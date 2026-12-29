@@ -1,0 +1,392 @@
+Personas necesitadas
+Sin vivienda
+Sin trabajo
+Mala alimentación
+Mala sanidad
+Inseguridad
+Personas ayudadas (12 meses)
+Necesitadas otra vez (12 meses)
+Se fueron o murieron (12 meses)
+Informe: necesidades cubiertas
+Informe: necesidades sin cubrir
+Dónde vive la gente
+Ayuda que duró un año
+Encarcelamiento
+{percent}%
+En zonas peligrosas
+En zonas intermedias
+En zonas más seguras
+Sin ningún techo
+En zonas contaminadas
+Quién vive dónde
+Personas presas
+Pasaron a delinquir (12 meses)
+Enviadas a la cárcel (12 meses)
+Ya habían estado antes (12 meses)
+Salieron en libertad (12 meses)
+El año antes de la cárcel
+Después de la cárcel
+Empleos creados (12 meses)
+Empleos perdidos (12 meses)
+Hallaron trabajo (12 meses)
+Personas ayudadas
+Necesitadas otra vez
+Se fueron o murieron necesitadas
+Empleos creados y perdidos
+Pasaron a delinquir
+{a}, {b}
+{a} o {b}
+{a} y otros
+{name} {n}
+({percent}%)
+vivienda {n}
+trabajo {n}
+comida {n}
+sanidad {n}
+seguridad {n}
+El primer recuento de este año se hace a final de mes.
+El recuento empieza el mes que viene.
+Por ahora no hay registro.
+{n} de {all} {all:persona|personas} {n:consta como necesitada|constan como necesitadas}, porque no {n:tiene|tienen} vivienda o trabajo, o porque su alimentación, su atención médica o su seguridad son malas.
+En la isla no consta nadie con necesidades.
+Cada persona se revisa una vez al mes, y la alimentación, la atención médica y la seguridad constan como malas cuando su propia satisfacción está por debajo de {line}, que es donde las cifras del juego se ponen en rojo.
+Haz clic en una fila para ver el registro que hay detrás de su cifra y marca una casilla para dibujarla en la gráfica.
+{n} {n:persona consta|personas constan} sin vivienda, es decir, sin ningún techo o en una chabola.
+{n} {n:persona consta|personas constan} sin trabajo.
+{n} {n:persona consta como mal alimentada|personas constan como mal alimentadas}, porque su propia satisfacción con la comida está por debajo de {line}.
+{n} {n:persona consta|personas constan} sin buena atención médica, porque su propia satisfacción con ella está por debajo de {line}.
+{n} {n:persona consta|personas constan} en situación de inseguridad, porque su propia satisfacción con la seguridad frente a la delincuencia está por debajo de {line}.
+No consta nadie sin vivienda.
+No consta nadie sin trabajo.
+No consta nadie mal alimentado.
+No consta nadie sin buena atención médica.
+No consta nadie en situación de inseguridad.
+La espera más larga registrada es de {months} {months:mes|meses}.
+La espera más larga registrada es de {years} {years:año|años}.
+La espera más larga registrada es de {years} {years:año|años} y {months} {months:mes|meses}.
+Este año se ha ayudado a {helped} {helped:persona|personas}, {new} {new:ha|han} empezado a pasar necesidad y {back} {back:ha|han} vuelto a pasarla después de recibir ayuda.
+{n} {n:persona ya no busca trabajo, porque estudia, se ha jubilado o espera|personas ya no buscan trabajo, porque estudian, se han jubilado o esperan} un hijo.
+{n} {n:persona ha pasado|personas han pasado} a delinquir.
+{died} {died:persona murió|personas murieron} y {left} {left:se fue|se fueron} de la isla mientras todavía esperaban.
+En las viviendas de la isla hay sitio para {n} {n:familia|familias} más.
+En ninguna vivienda de la isla hay sitio para otra familia.
+Todas las personas adultas sin vivienda ganan lo suficiente para que las admitan al menos en una vivienda con sitio libre.
+La única persona adulta sin vivienda gana demasiado poco para que la admitan en alguna vivienda con sitio libre.
+Ninguna de las {adults} personas adultas sin vivienda gana lo suficiente para que la admitan en alguna vivienda con sitio libre.
+{n} de las {adults} personas adultas sin vivienda {n:gana demasiado poco para que la admitan|ganan demasiado poco para que las admitan} en alguna vivienda con sitio libre.
+Esto se debe a que los ingresos de un hogar tienen que ser el triple del alquiler.
+Este año ha entrado gente a vivir en estas viviendas: {list}.
+{n} {n:persona ha nacido en la isla o ha llegado|personas han nacido en la isla o han llegado} este año.
+La cifra "Sin techo" del almanaque es ahora {n}, porque cuenta una persona por hogar, mientras que esta fila cuenta a todas las personas.
+Hay {n} {n:puesto libre|puestos libres}, entre ellos {plain} que no {plain:exige|exigen} estudios.
+No hay ningún puesto libre en la isla.
+Este año se {made:ha creado|han creado} {made} {made:puesto|puestos} de trabajo y se {lost:ha perdido|han perdido} {lost}.
+{n} {n:persona vive del delito y no se cuenta|personas viven del delito y no se cuentan} entre las personas sin trabajo.
+En los últimos doce meses la gente se ha quedado sin {n} {n:comida|comidas}.
+En ese tiempo, la falta de comida influyó en {n} {n:muerte|muertes}.
+La mala atención médica influyó en {n} {n:muerte|muertes} en los últimos doce meses.
+{n} {n:persona tiene|personas tienen} su casa donde la seguridad está por debajo de {line}.
+En los últimos doce meses los delincuentes mataron a tiros a {n} {n:persona|personas}.
+"Personas ayudadas" recoge a cada persona que el mes pasado tenía una necesidad y este mes ya no la tiene.
+"Necesitadas otra vez" recoge a cada persona que recibió ayuda y vuelve a tener la misma necesidad.
+En los últimos doce meses, la cifra fue de {n} {n:persona|personas}.
+Este año son por ahora {n} {n:persona|personas}.
+Por necesidad: {list}.
+El año pasado fueron {n} {n:persona|personas}.
+Las personas siguen en el registro después de recibir ayuda.
+A cada persona ayudada se la sigue durante doce meses, y la ayuda ha durado si en ese tiempo no vuelve a tener la misma necesidad.
+En el recuento de este año, la ayuda duró un año entero en {n} de {all} {all:persona|personas}{share}.
+La ayuda duró un año entero en {n} de {all} {all:persona|personas}{share}.
+Este año todavía no se han cumplido los doce meses de nadie, y nadie ha vuelto a pasar necesidad antes de cumplirlos.
+{n} {n:persona volvió|personas volvieron} a pasar necesidad antes, al cabo de {months} {months:mes|meses} de media.
+En el recuento del año pasado, la ayuda duró un año entero en {n} de {all} {all:persona|personas}{share}.
+"Se fueron o murieron necesitadas" recoge a cada persona que murió o se fue de la isla cuando todavía tenía una necesidad.
+En los últimos doce meses {died} {died:persona murió|personas murieron} y {left} {left:se fue|se fueron} de la isla.
+Este año {died} {died:persona ha muerto|personas han muerto} y {left} {left:se ha ido|se han ido} de la isla.
+Las personas que murieron necesitaban: {list}.
+Las personas que se fueron necesitaban: {list}.
+El año pasado {died} {died:persona murió|personas murieron} y {left} {left:se fue|se fueron} de la isla.
+Un puesto de trabajo se crea cuando un centro de trabajo abre o amplía su plantilla, y se pierde cuando cierra o recorta puestos. Los centros de trabajo se revisan una vez al mes.
+En los últimos doce meses se {made:ha creado|han creado} {made} {made:puesto|puestos} de trabajo y se {lost:ha perdido|han perdido} {lost}, mientras que {found} {found:persona encontró|personas encontraron} trabajo y {crime} {crime:pasó|pasaron} a delinquir.
+Se crearon puestos en: {list}.
+Se perdieron puestos en: {list}.
+El año pasado se {made:creó|crearon} {made} {made:puesto|puestos} de trabajo y se {lost:perdió|perdieron} {lost}.
+Este año {found} {found:persona ha encontrado|personas han encontrado} trabajo y {crime} {crime:ha pasado|han pasado} a delinquir, mientras que ahora {n} {n:está|están} sin trabajo.
+Cada persona se cuenta según el terreno en el que está su casa.
+Zonas peligrosas: {n} {n:persona tiene|personas tienen} allí su casa{share}.
+Zonas intermedias: {n} {n:persona tiene|personas tienen} allí su casa{share}.
+Zonas más seguras: {n} {n:persona tiene|personas tienen} allí su casa{share}.
+Zonas contaminadas: {n} {n:persona tiene|personas tienen} allí su casa{share}.
+Por edades: {children} {children:niño|niños}, {adults} {adults:adulto|adultos} y {retired} {retired:jubilado|jubilados}.
+El sueldo medio es de {pay} $.
+En el tercio de trabajadores que menos gana, el {low_crime}% vive en zonas peligrosas y el {low_safe}% en zonas más seguras, mientras que en el tercio que más gana son el {top_crime}% y el {top_safe}%.
+{n} {n:persona|personas}{share} {n:tiene|tienen} su casa donde la cifra de seguridad del juego está por debajo de {line}.
+{n} {n:persona|personas}{share} {n:tiene|tienen} su casa donde la cifra de seguridad del juego está entre {line} y {top}.
+{n} {n:persona|personas}{share} {n:tiene|tienen} su casa donde la cifra de seguridad del juego es de {line} o más.
+{n} {n:persona|personas}{share} {n:tiene|tienen} su casa donde la cifra de polución del juego es de {line} o más.
+Nadie tiene su casa donde la cifra de seguridad del juego está por debajo de {line}.
+Nadie tiene su casa donde la cifra de seguridad del juego está entre {line} y {top}.
+Nadie tiene su casa donde la cifra de seguridad del juego es de {line} o más.
+Nadie tiene su casa donde la cifra de polución del juego es de {line} o más.
+En toda la isla es de {pay} $.
+Personas según el tipo de vivienda: {list}.
+En el tercio de trabajadores que menos gana, el {low}% vive aquí, mientras que en el tercio que más gana es el {top}%.
+En un mes medio del año pasado eran {n} {n:persona|personas}.
+"Encarcelamiento" recoge a las personas que están en prisiones, mazmorras y campamentos de trabajos forzados, y no se cuenta ni como necesidad ni como ayuda.
+Ahora no hay nadie en la cárcel.
+{n} de {all} {all:persona|personas}{share} {n:está|están} ahora en la cárcel, {crime} por delinquir y {other} por otros motivos.
+{n} {n:persona detenida va|personas detenidas van} de camino a la cárcel.
+En los últimos doce meses {n} {n:persona fue enviada|personas fueron enviadas} a la cárcel y {released} {released:salió|salieron} en libertad. De las enviadas, {again} ya {again:había|habían} estado antes.
+{n} {n:niño tiene|niños tienen} a su padre o a su madre en la cárcel.
+Hay {n} {n:plaza|plazas} con guardia de servicio, y {taken} {taken:está ocupada|están ocupadas}.
+La pena para quien ingrese hoy es: {list}.
+{n} {n:persona ha muerto|personas han muerto} en la cárcel este año.
+{name} {years} {years:año|años}
+{name} ({mode}) {years} {years:año|años}
+{name} de por vida
+La delincuencia se anota como un tipo de trabajo, porque es de lo que vive la gente cuando no ha tenido suerte con el empleo. Se lleva aparte de los empleos y no se cuenta como ayuda.
+{n} {n:persona vive|personas viven} ahora del delito. En los últimos doce meses {turned} {turned:persona pasó|personas pasaron} a delinquir y {found} {found:encontró|encontraron} trabajo.
+Ahora hay {n} {n:puesto libre|puestos libres}, entre ellos {plain} que no {plain:exige|exigen} estudios.
+{n} {n:persona está|personas están} sin trabajo.
+Esto es lo que les había faltado en los doce meses anteriores, comparado con todos los demás adultos:
+Antes de pasar a delinquir, habían estado sin trabajo {months} {months:mes|meses} de media.
+Antes de pasar a delinquir, habían estado sin trabajo {years} {years:año|años} de media.
+Antes de pasar a delinquir, habían estado sin trabajo {years} {years:año|años} y {months} {months:mes|meses} de media.
+Sin vivienda: {n} de {all}{share}, frente al {others}% de los demás adultos.
+Sin trabajo: {n} de {all}{share}, frente al {others}% de los demás adultos.
+Mala alimentación: {n} de {all}{share}, frente al {others}% de los demás adultos.
+Mala sanidad: {n} de {all}{share}, frente al {others}% de los demás adultos.
+Inseguridad: {n} de {all}{share}, frente al {others}% de los demás adultos.
+Dos o más de estas carencias: {n} de {all}{share}, frente al {others}% de los demás adultos.
+Sin estudios: {n} de {all}{share}, frente al {others}% de los demás adultos.
+Constan menos de {n} personas, demasiado pocas para comparar.
+Las personas que están ahora en la cárcel entraron antes de que empezara este registro, así que no se sabe cómo fue su año anterior.
+Esto es lo que les había faltado a las personas presas en algún momento de los doce meses antes de que pasaran a delinquir, o antes de ingresar si las detuvieron por otros motivos. Para los demás adultos se cuentan los últimos doce meses.
+Este dato consta para {n} de {all}.
+Solo pasa a delinquir quien no tiene trabajo, por eso la cifra de "Sin trabajo" es alta aquí entre las personas detenidas por delinquir.
+Una diferencia no demuestra una causa.
+Nadie ha salido en libertad desde que empezó este registro.
+De las personas que salieron en libertad, {n} {n:vive|viven} ahora en la isla.
+{n} de {all}{share} {n:tiene trabajo o está jubilada|tienen trabajo o están jubiladas}.
+{n} de {all}{share} {n:tiene|tienen} vivienda.
+{n} de {all}{share} {n:tiene|tienen} las dos cosas.
+{n} {n:persona ha sido enviada|personas han sido enviadas} a la cárcel más de una vez.
+Este año se ha ayudado a {n} {n:persona|personas} ({list}).
+No consta nadie {list}.
+sin vivienda
+sin trabajo
+mal alimentado
+sin buena atención médica
+sin seguridad
+Nadie que haya recibido ayuda ha vuelto a pasar necesidad este año.
+Este año no ha muerto ni se ha ido de la isla nadie con necesidades.
+Hay {n} {n:puesto libre que no exige|puestos libres que no exigen} estudios.
+Todavía no hay nada de lo que informar.
+Estas cifras han subido desde el año pasado: {list}.
+Estas cifras han bajado desde el año pasado: {list}.
+{now} {now:persona pasa|personas pasan} necesidad, menos que el año pasado ({last}).
+{now} {now:persona pasa|personas pasan} necesidad, más que el año pasado ({last}).
+sin vivienda {now} (antes {last})
+sin trabajo {now} (antes {last})
+con mala alimentación {now} (antes {last})
+sin buena atención médica {now} (antes {last})
+sin seguridad {now} (antes {last})
+en zonas peligrosas {now} (antes {last})
+en zonas contaminadas {now} (antes {last})
+Vivienda: {n} {n:persona no tiene|personas no tienen} casa, mientras que en las viviendas hay sitio para {rooms} {rooms:familia|familias} más.
+Vivienda: {n} {n:persona no tiene|personas no tienen} casa.
+Trabajo: {n} {n:persona está|personas están} sin trabajo mientras hay {jobs} {jobs:puesto libre, que exige|puestos libres, y todos exigen} estudios.
+Trabajo: {n} {n:persona está|personas están} sin trabajo mientras hay {jobs} {jobs:puesto libre que no exige|puestos libres que no exigen} estudios.
+Trabajo: {n} {n:persona está|personas están} sin trabajo.
+Sanidad: {n} {n:persona no tiene|personas no tienen} buena atención médica{share}.
+Alimentación: {n} {n:persona está mal alimentada|personas están mal alimentadas}{share}.
+La falta de comida influyó en {n} {n:muerte|muertes}.
+Seguridad: {n} {n:persona sufre|personas sufren} inseguridad{share}.
+Necesitadas otra vez: {n} {n:persona que recibió ayuda ha|personas que recibieron ayuda han} vuelto a pasar necesidad este año ({list}).
+Se fueron o murieron necesitadas: {died} {died:persona ha muerto|personas han muerto} este año.
+Se fueron o murieron necesitadas: {left} {left:persona se ha ido|personas se han ido} de la isla este año.
+Se fueron o murieron necesitadas: {died} {died:persona ha muerto|personas han muerto} y {left} {left:persona se ha ido|personas se han ido} de la isla este año.
+El sueldo medio allí es de {pay} $, mientras que en toda la isla es de {all} $.
+La espera más larga registrada: {list}.
+Las esperas más largas registradas: {list}.
+sin vivienda durante {months} {months:mes|meses}
+sin vivienda durante {years} {years:año|años}
+sin vivienda durante {years} {years:año|años} y {months} {months:mes|meses}
+sin trabajo durante {months} {months:mes|meses}
+sin trabajo durante {years} {years:año|años}
+sin trabajo durante {years} {years:año|años} y {months} {months:mes|meses}
+con mala alimentación durante {months} {months:mes|meses}
+con mala alimentación durante {years} {years:año|años}
+con mala alimentación durante {years} {years:año|años} y {months} {months:mes|meses}
+sin buena atención médica durante {months} {months:mes|meses}
+sin buena atención médica durante {years} {years:año|años}
+sin buena atención médica durante {years} {years:año|años} y {months} {months:mes|meses}
+sin seguridad durante {months} {months:mes|meses}
+sin seguridad durante {years} {years:año|años}
+sin seguridad durante {years} {years:año|años} y {months} {months:mes|meses}
+Libertad: {n} {n:persona está contenta|personas están contentas} con su libertad{share}.
+Libertad: {n} {n:persona está descontenta|personas están descontentas} con su libertad{share}.
+Ocio: {n} {n:persona está contenta|personas están contentas} con el ocio{share}.
+Ocio: {n} {n:persona está descontenta|personas están descontentas} con el ocio{share}.
+Religión: {n} {n:persona está contenta|personas están contentas} con la religión{share}.
+Religión: {n} {n:persona está descontenta|personas están descontentas} con la religión{share}.
+Empleo: {n} {n:persona está contenta|personas están contentas} con su trabajo{share}.
+Empleo: {n} {n:persona está descontenta|personas están descontentas} con su trabajo{share}.
+Medio ambiente: {n} {n:persona está contenta|personas están contentas} con su entorno{share}.
+Medio ambiente: {n} {n:persona está descontenta|personas están descontentas} con su entorno{share}.
+Respeto: {n} {n:persona está contenta|personas están contentas} con El Presidente{share}.
+Respeto: {n} {n:persona está descontenta|personas están descontentas} con El Presidente{share}.
+Lujo: {n} {n:persona está contenta|personas están contentas} con los bienes de lujo{share}.
+Lujo: {n} {n:persona está descontenta|personas están descontentas} con los bienes de lujo{share}.
+En los últimos doce meses {n} {n:persona fue eliminada|personas fueron eliminadas}.
+Ningún edificio en funcionamiento ofrece ocio.
+{n} de ellas {n:gana|ganan} menos de lo que cuesta la entrada más barata, {price} $.
+No hay ninguna iglesia en funcionamiento.
+Calidad de la vivienda: {n} {n:persona con casa está descontenta|personas con casa están descontentas} con ella{share}.
+En los últimos doce meses ha habido {n} {n:protesta|protestas}.
+No consta ninguna necesidad sin cubrir.
+Los habitantes
+Unos pocos habitantes
+Algunos habitantes
+Muchos habitantes
+La mayoría de los habitantes
+Casi todos los habitantes
+Todos los habitantes
+{who} tienen miedo de la policía.
+{who} tienen miedo del gobierno.
+{who} tienen miedo de hablar con libertad.
+{who} protestan por su libertad.
+{who} protestan en las calles.
+{who} se sienten privados de libertad.
+{who} sienten que tienen muy poca libertad.
+{who} temen decir lo que piensan.
+{who} miden sus palabras.
+{who} sufren un hambre extrema.
+{who} se están muriendo de hambre.
+{who} trabajan y aun así pasan hambre.
+{who} tienen trabajo, pero no comida suficiente.
+{who} reciben demasiado poca comida.
+{who} están mal alimentados.
+{who} están pasando hambre.
+{who} se están quedando sin comer.
+{who} carecen de dinero para divertirse.
+{who} carecen de dinero para salir por la noche.
+{who} ganan demasiado poco para entrar en un local de ocio.
+{who} carecen de un sitio donde divertirse.
+{who} se quedan sin nada que hacer después del trabajo.
+{who} están descontentos con la oferta de ocio.
+{who} se divierten poco.
+{who} se aburren.
+{who} carecen de toda diversión.
+{who} carecen de trabajo y de casa.
+{who} están sin trabajo y en la calle.
+{who} trabajan y siguen sin casa.
+{who} tienen empleo, pero no casa.
+{who} son incapaces de pagar el alquiler.
+{who} ganan demasiado poco para las casas que siguen vacías.
+{who} se quedan fuera de las casas vacías a causa del alquiler.
+{who} carecen de un lugar donde vivir.
+{who} carecen de un hogar al que volver.
+{who} se están quedando sin techo.
+{who} están sin vivienda.
+{who} viven en chabolas o a la intemperie.
+{who} están descontentos con su casa.
+{who} viven en viviendas de mala calidad.
+{who} buscan trabajo sin encontrarlo.
+{who} carecen de un trabajo al que ir.
+{who} carecen de los estudios que piden los puestos libres.
+{who} están sin trabajo mientras hay puestos esperando a gente con estudios.
+{who} están en paro.
+{who} están sin trabajo.
+{who} se han quedado sin trabajo.
+{who} están a disgusto en el trabajo.
+{who} están descontentos con su empleo.
+{who} se están muriendo por falta de médico.
+{who} se están muriendo de males que un médico podría curar.
+{who} carecen de un médico al que acudir.
+{who} carecen de una clínica a la que acudir.
+{who} carecen de buena atención médica.
+{who} se quedan sin buena atención médica.
+{who} están esperando a un médico.
+{who} tienen que curarse por su cuenta.
+{who} mueren a tiros a manos de los delincuentes.
+{who} están muriendo en atracos.
+{who} se sienten amenazados por la delincuencia.
+{who} están preocupados por la delincuencia.
+{who} tienen miedo de la delincuencia.
+{who} viven con temor a la delincuencia.
+{who} viven donde hay mucha delincuencia.
+{who} tienen su casa en zonas peligrosas.
+{who} carecen de una iglesia a la que ir.
+{who} carecen de un lugar donde rezar.
+{who} están descontentos con las iglesias.
+{who} esperan más de sus iglesias.
+{who} están descontentos con su entorno.
+{who} están descontentos con el estado de la isla.
+{who} viven rodeados de suciedad.
+{who} viven en zonas contaminadas.
+{who} tienen la polución a la puerta de casa.
+{who} respiran aire malo en casa.
+{who} sienten poco respeto por El Presidente.
+{who} desconfían de El Presidente.
+{who} viven sin pequeños lujos.
+{who} son incapaces de comprarse nada bonito.
+{who} se están muriendo mientras esperan.
+{who} se están muriendo sin haber salido de la necesidad.
+{who} se van de la isla sin haber salido de la necesidad.
+{who} se rinden y se marchan.
+{who} vuelven a pasar necesidad después de recibir ayuda.
+{who} están recayendo en la necesidad.
+La gente tiene menos empleos entre los que elegir.
+La gente está viendo desaparecer empleos.
+{who} recibieron ayuda y en menos de un año vuelven a pasar necesidad.
+{who} recibieron una ayuda que no duró un año.
+Hay personas que llevan años esperando.
+Hay personas que han esperado años para recibir ayuda.
+Hay personas que llevan más de un año esperando.
+Hay personas que han esperado más de un año para recibir ayuda.
+Hay más personas necesitadas que el año pasado.
+La gente está peor que el año pasado.
+La gente está cayendo en la necesidad muy deprisa.
+Ya nadie pasa necesidad.
+Todo el mundo tiene lo que necesita, sin excepción.
+{who} se están instalando en viviendas.
+{who} están encontrando casa.
+{who} están encontrando trabajo.
+{who} están consiguiendo empleo.
+{who} comen mejor.
+{who} vuelven a tener comida suficiente.
+{who} están recibiendo atención médica.
+{who} están consiguiendo que los vea un médico.
+{who} están más a salvo de la delincuencia.
+{who} se sienten más seguros.
+{who} recibieron ayuda hace un año y siguen sin pasar necesidad.
+{who} llevan un año entero sin pasar necesidad.
+{who} tienen más empleos entre los que elegir.
+{who} ven que se abren nuevos puestos de trabajo.
+{who} viven donde hay poca delincuencia.
+{who} tienen su casa en zonas más seguras.
+La gente está consiguiendo no volver a pasar necesidad.
+Nadie está recayendo en la necesidad.
+Hay menos personas necesitadas que el año pasado.
+La gente está mejor que el año pasado.
+Todo el mundo tiene casa.
+Todo el mundo tiene trabajo.
+Todo el mundo tiene suficiente para comer.
+Todo el mundo tiene buena atención médica.
+Todo el mundo se siente bastante seguro.
+{who} están contentos con la oferta de ocio.
+{who} se divierten.
+{who} lo están pasando bien.
+{who} están contentos con su libertad.
+{who} se sienten libres.
+{who} dicen lo que piensan.
+{who} están a gusto en el trabajo.
+{who} disfrutan de su empleo.
+{who} están contentos con su casa.
+{who} se sienten a gusto en su casa.
+{who} están contentos con sus iglesias.
+{who} están contentos con su entorno.
+{who} viven en una isla limpia.
+{who} respetan a El Presidente.
+{who} confían en El Presidente.

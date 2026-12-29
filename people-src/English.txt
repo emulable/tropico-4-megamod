@@ -1,0 +1,392 @@
+People in Need
+Without a Home
+Without Work
+Poor Food
+Poor Health Care
+Unsafe
+People Helped (12 Months)
+Back in Need (12 Months)
+Left or Died in Need (12 Months)
+Report on Needs Met
+Report on Needs Unmet
+Where People Live
+Help That Lasted a Year
+Incarceration
+{percent}%
+In High-Crime Areas
+In Areas Between
+In Safer Areas
+No Home at All
+In Polluted Areas
+Who Lives Where
+People in Prison
+Turned to Crime (12 Months)
+Sent to Prison (12 Months)
+Had Been There Before (12 Months)
+Released (12 Months)
+The Year Before Prison
+After Prison
+Jobs Created (12 Months)
+Jobs Lost (12 Months)
+Found Work (12 Months)
+People Helped
+Back in Need
+Left or Died in Need
+Jobs Created and Lost
+Turned to Crime
+{a}, {b}
+{a} or {b}
+{a}, and others
+{name} {n}
+({percent}%)
+a home {n}
+work {n}
+food {n}
+health care {n}
+safety {n}
+This year's first count is made at the end of the month.
+The count begins next month.
+No record at present.
+{n} of {all} {all:person|people} {n:is|are} recorded in need, because they have no home, no work, or poor food, health care or safety.
+No one on the island is recorded in need.
+Every person is checked once a month, and food, health care and safety are recorded as poor when the person's own satisfaction is under {line}, which is where the game's numbers turn red.
+Click a row for the record behind its number, and tick a box to draw it on the graph.
+{n} {n:person is|people are} recorded without a home, which means no home at all or a shack.
+{n} {n:person is|people are} recorded without work.
+{n} {n:person is|people are} recorded poorly fed, since their own satisfaction with food is under {line}.
+{n} {n:person is|people are} recorded without good health care, since their own satisfaction with it is under {line}.
+{n} {n:person is|people are} recorded unsafe, since their own satisfaction with safety from crime is under {line}.
+No one is recorded without a home.
+No one is recorded without work.
+No one is recorded poorly fed.
+No one is recorded without good health care.
+No one is recorded unsafe.
+The longest wait on record is {months} {months:month|months}.
+The longest wait on record is {years} {years:year|years}.
+The longest wait on record is {years} {years:year|years} and {months} {months:month|months}.
+This year {helped} {helped:person has|people have} been helped, {new} {new:has|have} newly come into need, and {back} {back:has|have} come back into need after being helped.
+{n} {n:person is|people are} no longer looking, because they are at school, retired, or expecting a child.
+{n} {n:person|people} turned to crime.
+{died} {died:person|people} died and {left} left the island while they were still waiting.
+The homes on the island have room for {n} more {n:family|families}.
+No home on the island has room for another family.
+Every adult without a home earns enough to be admitted to at least one open home.
+The one adult without a home earns too little to be admitted to any open home.
+None of the {adults} adults without a home earns enough to be admitted to any open home.
+{n} of the {adults} adults without a home {n:earns|earn} too little to be admitted to any open home.
+This is because a household's pay must be three times the rent.
+People moved into these homes this year: {list}.
+{n} {n:person was|people were} born on the island or arrived this year.
+The almanac's own Homeless number is {n} at present, because it counts one person per household while this row counts every person.
+{n} {n:job is|jobs are} open, including {plain} that {plain:requires|require} no schooling.
+No job on the island is open.
+This year {made} {made:job was|jobs were} created and {lost} {lost:was|were} lost.
+{n} {n:person lives|people live} by crime and {n:is|are} not counted among the people without work.
+People went without {n} {n:meal|meals} in the last twelve months.
+In that time, lack of food played a part in {n} {n:death|deaths}.
+Poor health care played a part in {n} {n:death|deaths} in the last twelve months.
+{n} {n:person has|people have} a home where safety is under {line}.
+Criminals shot {n} {n:person|people} dead in the last twelve months.
+People Helped records each person who was in need last month and is no longer in need this month.
+Back in Need records each person who was helped and is in the same need again.
+In the last twelve months it was {n} {n:person|people}.
+This year it is {n} {n:person|people} so far.
+By need: {list}.
+Last year it was {n} {n:person|people}.
+People stay on record after they are helped.
+A person who is helped is checked on for twelve months, and the help has lasted if the same need does not come back in that time.
+Counted this year, help lasted a full year for {n} of {all} {all:person|people}{share}.
+Help lasted a full year for {n} of {all} {all:person|people}{share}.
+No one's twelve months are up yet this year, and no one has come back into need before that.
+{n} {n:person was|people were} back in need sooner, after {months} {months:month|months} on average.
+Counted last year, help lasted a full year for {n} of {all} {all:person|people}{share}.
+Left or Died in Need records each person who died, or left the island, while still in need.
+In the last twelve months {died} {died:person|people} died and {left} left the island.
+This year {died} {died:person has|people have} died and {left} {left:has|have} left the island.
+Those who died were in need of: {list}.
+Those who left were in need of: {list}.
+Last year {died} {died:person|people} died and {left} left the island.
+A job is created when a workplace opens or makes room for more workers, and lost when it closes or cuts places. Workplaces are checked once a month.
+In the last twelve months {made} {made:job was|jobs were} created and {lost} {lost:was|were} lost, while {found} {found:person|people} found work and {crime} turned to crime.
+Jobs were created at: {list}.
+Jobs were lost at: {list}.
+Last year {made} {made:job was|jobs were} created and {lost} {lost:was|were} lost.
+This year {found} {found:person|people} found work and {crime} turned to crime, while {n} {n:is|are} without work at present.
+People are counted by the ground their home stands on.
+High-crime areas: {n} {n:person has|people have} a home there{share}.
+Areas between: {n} {n:person has|people have} a home there{share}.
+Safer areas: {n} {n:person has|people have} a home there{share}.
+Polluted areas: {n} {n:person has|people have} a home there{share}.
+That is {children} {children:child|children}, {adults} {adults:adult|adults} and {retired} retired {retired:person|people}.
+The average pay is ${pay}.
+Of the lowest-paid third of workers, {low_crime}% live in high-crime areas and {low_safe}% in safer areas, while of the best-paid third it is {top_crime}% and {top_safe}%.
+{n} {n:person|people}{share} {n:has|have} a home where the game's number for safety is under {line}.
+{n} {n:person|people}{share} {n:has|have} a home where the game's number for safety is from {line} to {top}.
+{n} {n:person|people}{share} {n:has|have} a home where the game's number for safety is {line} or more.
+{n} {n:person|people}{share} {n:has|have} a home where the game's number for pollution is {line} or more.
+No one has a home where the game's number for safety is under {line}.
+No one has a home where the game's number for safety is from {line} to {top}.
+No one has a home where the game's number for safety is {line} or more.
+No one has a home where the game's number for pollution is {line} or more.
+On the whole island it is ${pay}.
+People by kind of home: {list}.
+Of the lowest-paid third of workers, {low}% live here, while of the best-paid third it is {top}%.
+In an average month last year it was {n} {n:person|people}.
+Incarceration records people in prisons, dungeons and labor camps, and it is counted neither as a need nor as help.
+No one is in prison at present.
+{n} of {all} {all:person|people}{share} {n:is|are} in prison at present, {crime} for crime and {other} on other grounds.
+{n} {n:person is|people are} under arrest and on the way there.
+In the last twelve months {n} {n:person was|people were} sent to prison and {released} {released:was|were} released. Of those sent, {again} had been there before.
+{n} {n:child has|children have} a parent in prison.
+There {n:is|are} {n} {n:place|places} with a guard on duty, and {taken} {taken:is|are} taken.
+The term for a person sent there today is: {list}.
+{n} {n:person has|people have} died in prison this year.
+{name} {years} {years:year|years}
+{name} ({mode}) {years} {years:year|years}
+{name} for life
+Crime is recorded as a line of work, since it is what people live by when a job has not worked out. It is kept apart from jobs and is not counted as help.
+{n} {n:person lives|people live} by crime at present. In the last twelve months {turned} {turned:person|people} turned to crime and {found} found a job.
+{n} {n:job is|jobs are} open at present, including {plain} that {plain:requires|require} no schooling.
+{n} {n:person is|people are} without work.
+This is what they had gone without in the twelve months before, compared with all other adults:
+Before they turned to crime, they had been without work for {months} {months:month|months} on average.
+Before they turned to crime, they had been without work for {years} {years:year|years} on average.
+Before they turned to crime, they had been without work for {years} {years:year|years} and {months} {months:month|months} on average.
+Without a home: {n} of {all}{share}, compared with {others}% of other adults.
+Without work: {n} of {all}{share}, compared with {others}% of other adults.
+Poor food: {n} of {all}{share}, compared with {others}% of other adults.
+Poor health care: {n} of {all}{share}, compared with {others}% of other adults.
+Unsafe: {n} of {all}{share}, compared with {others}% of other adults.
+Two or more of these: {n} of {all}{share}, compared with {others}% of other adults.
+No schooling: {n} of {all}{share}, compared with {others}% of other adults.
+Fewer than {n} people are on record, which is too few to compare.
+The people in prison at present went in before this record began, so the year before is not known.
+This is what people in prison had gone without at any time in the twelve months before they turned to crime, or before they went in if they were arrested on other grounds. All other adults are counted over the last twelve months.
+This is on record for {n} of {all}.
+Only people without a job turn to crime, so work stands high here for anyone arrested for crime.
+A difference does not prove a cause.
+No one has been released since this record began.
+Of the people who were released, {n} {n:lives|live} on the island at present.
+{n} of {all}{share} {n:has|have} a job or {n:is|are} retired.
+{n} of {all}{share} {n:has|have} a home.
+{n} of {all}{share} {n:has|have} both.
+{n} {n:person has|people have} been sent to prison more than once.
+{n} {n:person has|people have} been helped this year ({list}).
+No one is recorded {list}.
+without a home
+without work
+poorly fed
+without good health care
+unsafe
+No one who was helped has returned to need this year.
+No one died or left the island while in need this year.
+{n} {n:job that requires|jobs that require} no schooling {n:is|are} open.
+Nothing to report yet.
+These numbers are up since last year: {list}.
+These numbers are down since last year: {list}.
+{now} {now:person is|people are} in need, down from {last} last year.
+{now} {now:person is|people are} in need, up from {last} last year.
+without a home {now} (from {last})
+without work {now} (from {last})
+poorly fed {now} (from {last})
+without good health care {now} (from {last})
+unsafe {now} (from {last})
+living in high-crime areas {now} (from {last})
+living in polluted areas {now} (from {last})
+Housing: {n} {n:person is|people are} without a home while homes have room for {rooms} more {rooms:family|families}.
+Housing: {n} {n:person is|people are} without a home.
+Work: {n} {n:person is|people are} without work while {jobs} {jobs:job is open, which requires|jobs are open, all of which require} schooling.
+Work: {n} {n:person is|people are} without work while {jobs} {jobs:job that requires no schooling is|jobs that require no schooling are} open.
+Work: {n} {n:person is|people are} without work.
+Health care: {n} {n:person is|people are} without good health care{share}.
+Food: {n} {n:person is|people are} poorly fed{share}.
+Lack of food played a part in {n} {n:death|deaths}.
+Safety: {n} {n:person is|people are} unsafe{share}.
+Back in need: {n} {n:person who was helped has|people who were helped have} returned to need this year ({list}).
+Left or died in need: {died} {died:person|people} died this year.
+Left or died in need: {left} {left:person|people} left the island this year.
+Left or died in need: {died} {died:person|people} died and {left} {left:person|people} left the island this year.
+The average pay there is ${pay}, while on the whole island it is ${all}.
+Longest wait on record: {list}.
+Longest waits on record: {list}.
+without a home for {months} {months:month|months}
+without a home for {years} {years:year|years}
+without a home for {years} {years:year|years} and {months} {months:month|months}
+without work for {months} {months:month|months}
+without work for {years} {years:year|years}
+without work for {years} {years:year|years} and {months} {months:month|months}
+poorly fed for {months} {months:month|months}
+poorly fed for {years} {years:year|years}
+poorly fed for {years} {years:year|years} and {months} {months:month|months}
+without good health care for {months} {months:month|months}
+without good health care for {years} {years:year|years}
+without good health care for {years} {years:year|years} and {months} {months:month|months}
+unsafe for {months} {months:month|months}
+unsafe for {years} {years:year|years}
+unsafe for {years} {years:year|years} and {months} {months:month|months}
+Liberty: {n} {n:person is|people are} happy with their liberty{share}.
+Liberty: {n} {n:person is|people are} unhappy with their liberty{share}.
+Entertainment: {n} {n:person is|people are} happy with entertainment{share}.
+Entertainment: {n} {n:person is|people are} unhappy with entertainment{share}.
+Religion: {n} {n:person is|people are} happy with religion{share}.
+Religion: {n} {n:person is|people are} unhappy with religion{share}.
+Jobs: {n} {n:person is|people are} happy with their jobs{share}.
+Jobs: {n} {n:person is|people are} unhappy with their jobs{share}.
+Environment: {n} {n:person is|people are} happy with their surroundings{share}.
+Environment: {n} {n:person is|people are} unhappy with their surroundings{share}.
+Respect: {n} {n:person is|people are} happy with El Presidente{share}.
+Respect: {n} {n:person is|people are} unhappy with El Presidente{share}.
+Luxury: {n} {n:person is|people are} happy with luxury goods{share}.
+Luxury: {n} {n:person is|people are} unhappy with luxury goods{share}.
+{n} {n:person was|people were} eliminated in the last twelve months.
+No working building offers any.
+{n} of them earn less than the cheapest entrance, ${price}.
+No working church is open.
+Housing quality: {n} {n:person with a home is|people with a home are} unhappy with it{share}.
+There {n:was|were} {n} {n:protest|protests} in the last twelve months.
+No unmet need is on record.
+People
+A few people
+Some people
+Many people
+Most people
+Nearly all people
+All people
+{who} are afraid of the police.
+{who} are afraid of the government.
+{who} are afraid to speak freely.
+{who} are protesting for their liberty.
+{who} are protesting in the streets.
+{who} do not feel free.
+{who} feel they have too little liberty.
+{who} are afraid to speak their minds.
+{who} watch what they say.
+{who} are starving.
+{who} are dying of hunger.
+{who} work and still go hungry.
+{who} have work and not enough food.
+{who} are not getting enough food.
+{who} are poorly fed.
+{who} are going hungry.
+{who} are being left hungry.
+{who} cannot afford fun.
+{who} cannot afford a night out.
+{who} earn too little to get in anywhere fun.
+{who} have nowhere to go for fun.
+{who} have nothing to do after work.
+{who} are unhappy with the entertainment.
+{who} are not having much fun.
+{who} are bored.
+{who} are not having any fun.
+{who} have neither work nor a home.
+{who} are out of work and out of doors.
+{who} work and still have no home.
+{who} have a job and no home.
+{who} cannot afford the rent.
+{who} earn too little for the homes that stand empty.
+{who} are kept out of empty homes by the rent.
+{who} have nowhere to live.
+{who} have no home to go to.
+{who} are being left without a roof.
+{who} are without a home.
+{who} are living in shacks or in the open.
+{who} are unhappy with their homes.
+{who} live in poor housing.
+{who} cannot find work.
+{who} have no work to go to.
+{who} lack the schooling for the open jobs.
+{who} are out of work while jobs wait for the schooled.
+{who} are out of work.
+{who} are without work.
+{who} have been left without work.
+{who} are unhappy at work.
+{who} dislike their jobs.
+{who} are dying for want of a doctor.
+{who} are dying of what a doctor could treat.
+{who} have no doctor to go to.
+{who} have no clinic to go to.
+{who} are without good health care.
+{who} cannot get good health care.
+{who} are waiting for a doctor.
+{who} are left to get well on their own.
+{who} are being shot dead by criminals.
+{who} are dying in robberies.
+{who} do not feel safe from crime.
+{who} worry about crime.
+{who} are afraid of crime.
+{who} live in fear of crime.
+{who} live where crime is high.
+{who} have their homes in high-crime areas.
+{who} have no church to go to.
+{who} have nowhere to pray.
+{who} are unhappy with the churches.
+{who} want more from their churches.
+{who} are unhappy with their surroundings.
+{who} are unhappy with the state of the island.
+{who} live in dirty surroundings.
+{who} live in polluted areas.
+{who} have pollution at the door.
+{who} breathe bad air at home.
+{who} have little respect for El Presidente.
+{who} do not trust El Presidente.
+{who} go without small luxuries.
+{who} cannot buy anything nice.
+{who} are dying while they wait.
+{who} are dying still in need.
+{who} are leaving the island still in need.
+{who} are giving up and leaving.
+{who} are back in need after being helped.
+{who} are slipping back into need.
+People have fewer jobs to choose from.
+People are seeing jobs disappear.
+{who} were helped and are back in need within the year.
+{who} did not stay helped for a year.
+People have been waiting for years.
+People have waited years for help.
+People have been waiting for more than a year.
+People have waited more than a year for help.
+People are in need in greater numbers than last year.
+People are worse off than last year.
+People are falling into need fast.
+People are all out of need.
+People have what they need, every one of them.
+{who} are moving into homes.
+{who} are finding homes.
+{who} are finding work.
+{who} are getting jobs.
+{who} are eating better.
+{who} are getting enough food again.
+{who} are getting health care.
+{who} are getting to a doctor.
+{who} are safer from crime.
+{who} feel safer.
+{who} were helped a year ago and are still out of need.
+{who} have been out of need for a whole year.
+{who} have more jobs to choose from.
+{who} are seeing new jobs open.
+{who} live where crime is low.
+{who} have their homes in safer areas.
+People are staying out of need.
+People are not slipping back.
+People are in need in smaller numbers than last year.
+People are better off than last year.
+People all have a home.
+People all have work.
+People all have enough to eat.
+People all have good health care.
+People all feel safe enough.
+{who} are happy with the entertainment.
+{who} are having fun.
+{who} are enjoying themselves.
+{who} are happy with their liberty.
+{who} feel free.
+{who} speak their minds.
+{who} are happy at work.
+{who} like their jobs.
+{who} are happy with their homes.
+{who} like their homes.
+{who} are happy with their churches.
+{who} are happy with their surroundings.
+{who} live on a clean island.
+{who} respect El Presidente.
+{who} trust El Presidente.

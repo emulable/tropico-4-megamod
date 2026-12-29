@@ -1,0 +1,346 @@
+Presets
+Building
+Economy
+Game Rules
+Music
+Weather
+Comfort
+All Options
+Changed
+Building upkeep
+What buildings cost each month.
+Building cost
+What new buildings cost.
+Blueprint cost
+What blueprints cost.
+Fastest speed
+Raises the top game speed.
+Default (4x)
+God mode
+No elections, rebels or coups, and money refills monthly. No achievements.
+Default
+On
+Keep score when cheating
+Normally, using a cheat drops your mission score to 0.
+Off
+Road slopes
+How steep a road can be.
+Steeper
+Very steep
+No limit
+Where you can build
+Build on closed-off land and steeper ground.
+More land
+Even more
+Almost anywhere
+Placing buildings
+Move buildings in smaller steps.
+Smaller steps
+Tiny steps
+Police and robbers
+What the police do when they catch a robber.
+Arrest
+Shoot
+Wind turbine power
+How much power each wind turbine makes.
+Weather and time of day
+Pick one, or set your own with the three options below.
+Morning rain
+Rainy season
+Rain all day
+Rain at night
+Sound of rain
+Endless morning
+Endless day
+Endless sunset
+Endless night
+Custom
+Morning
+Day
+Cloudy
+Sunset
+Night
+Rain
+Time of day
+Stops the clock at one time of day.
+Keeps the same weather at every time of day.
+Clear
+Light rain
+Heavy rain
+Storm
+Thunder more often, and it rains through disasters too.
+No raindrops
+See and hear the rain, or leave some of it out.
+Has no effect while Time of day is set.
+12 AM
+2 AM
+4 AM
+6 AM
+8 AM
+10 AM
+12 PM
+2 PM
+4 PM
+6 PM
+8 PM
+10 PM
+Rain effects
+Sound only
+Visuals only
+Brightness
+How bright the island is.
+Contrast
+The difference between light and dark.
+Color
+How strong the colors are.
+Black and white
+Colorful nights
+Nights are less gray but just as dark.
+Bloom
+The glow around bright things.
+Low
+Medium
+Max
+Gamma
+Brightness for the whole screen, menus too. Full screen only.
+Haze
+The haze in the distance.
+Zoom out
+How far out the camera can zoom.
+Sharpening
+Crisper textures and edges.
+Ambient occlusion
+Soft shading in corners and under ledges.
+High
+Very high
+Camera shake
+The camera shakes during earthquakes, eruptions and explosions.
+Lightning flashes
+Dimmer flashes, and fewer of them.
+Soft
+Gentle glow
+Message time
+How long messages stay on screen.
+2x as long
+3x as long
+Building style automation
+A different style for each new apartment building.
+Building color automation
+Paints buildings in different colors for you. Repaint picks another color.
+Random
+Random, no gray
+Pollution
+How much your island pollutes. A change takes a few months to show.
+Private cars
+People walk short trips and use the metro more. Metro stations are cheaper and available from the start.
+Happiness
+Makes everyone happier or less happy.
+Random disasters
+Storms, earthquakes, fires, epidemics and recessions.
+Soundtrack
+Chill skips the two most intense songs.
+All songs
+Chill
+My music only
+Traffic fixes
+Cars keep intersections clear and drive around traffic jams.
+Roads in more places
+Build roads on land the map keeps closed, and along steeper hillsides.
+Chart fixes
+Corrects lines and years in the almanac charts, and makes the colors easier to tell apart.
+The extra land stays open in this city, because you built on it.
+Your own mix of the options below.
+Full screen only, and the game is in a window right now.
+Low right now, because Detail is set to Max in Options.
+The sky slowly brightens and fades. No flashes.
+No flashes.
+Bright white flashes, as the game shipped.
+Plays only the songs you added.
+You haven't added any songs yet, so the game's songs keep playing. See below to add yours.
+Cozy
+A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements.
+Recommended
+All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with.
+Everything the way the game shipped, bugs included, except that the bigger interface stays.
+Free Building
+Buildings and blueprints are free and can go almost anywhere. Changes nothing else.
+Easy on the Eyes
+No camera shake or lightning flashes, less haze, and messages stay longer. Changes nothing else.
+Always morning, always raining.
+Always cloudy, always raining.
+Always raining, but the time of day still changes.
+Always night, always raining.
+The sound of rain, with the normal weather.
+Always morning, no rain.
+Always daytime, no rain.
+Always sunset, no rain.
+Always night, no rain.
+Mod Options
+Undo
+Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\Tropico 4\4K UI Scaling\Music. The mod's Setup can also add .mp3 and other files.
+You haven't changed anything.
+IN USE
+USE THIS
+Now playing:
+No song is playing at the moment.
+UI Size
+Cursor Size
+Cursor Shadow
+Original
+Extreme
+Maximum
+Reload to apply
+Detailed citizen thoughts
+People have more on their minds, based on their own lives.
+More names
+Adds Caribbean names for new citizens.
+Edict cost
+What it costs to issue an edict.
+Construction time
+How long new buildings take to build.
+Export prices
+What your exports sell for. Import prices change too.
+Foreign aid
+The money you get from the US and the USSR each year.
+Tourist spending
+How much money tourists spend.
+Immigration
+How many people move to your island.
+Election support
+Makes people more or less likely to vote for you.
+Rebel attacks
+How often rebels attack, if you have any.
+Half as often
+Twice as often
+Changes show right away.
+Rotating buildings
+How far a building turns each time.
+Half as far
+5 degrees
+Borderless
+Building lights
+Lights up buildings from below at sunset and at night.
+Building transparency
+How close you can get before a building turns see-through.
+Nearer
+Farther
+Never
+First Person
+Menu
+W A S D: walk, Shift: run, mouse: look around
+Exit
+No Interruptions
+Turns off the HUD completely. Messages wait until you leave. Press Esc or Back to leave.
+Autosaves your game.
+Save your game first.
+Do you want to leave first person?
+Not while they are indoors.
+Gentler
+Attractions only
+All buildings
+Attractions, hotels, restaurants, pubs, landmarks and airports.
+Light brightness
+How bright the building lights are.
+Building lights are off right now.
+Nights
+How much of each day is night. Goes well with building lights.
+Touchscreen mode
+Drag to move the map, use large buttons, and tap a second time to build.
+How much people drive.
+Fewer
+None
+Only trucks, police and other work vehicles drive. People walk or take the metro, so build plenty of it.
+Other Mods
+Move up
+Changes to this list count from the next start of the game.
+This file has an error and was not read.
+Headlights
+Cars light up the road at sunset and at night.
+Fonts
+Font
+For all of the game's texts.
+Font Size
+For other fonts. The menus were drawn for a narrow font, so larger letters may not fit.
+Fit to menus
+Larger
+Full size
+Click a font to use it. To add your own, put .ttf files in %APPDATA%\Tropico 4\4K UI Scaling\Fonts and restart the game.
+Other fonts have not been tested in every menu, so some text may not fit.
+couldn't be copied into the game's folder
+not a TrueType font
+several fonts in one file
+can't be read
+some letters are missing
+still zipped
+too big
+too wide
+too tall
+This is not a TrueType font, and the game can draw no other kind. Many fonts come in both kinds, so look for the .ttf file of this one.
+There are several fonts in this file, and the game can only read files with one.
+This file is still zipped. Unzip it here, and the game will find the fonts that were in it.
+This file is damaged or incomplete, and it could crash the game. Download it again, or get the font from another place.
+The game stopped while it was taking in this font. To let it try once more, give the file another name.
+This file is too big for the game's memory.
+These letters, numbers or signs are missing, or they are empty:
+The letters are too wide for the menus. Even at the smallest size, long lines would lose their ends.
+Some strokes reach so far up or down that the letters themselves would be too small to read.
+So the font is not used, but the file itself was not changed.
+Report a Problem
+Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account.
+The report will include:
+OPEN GITHUB
+COPY TEXT
+All costs
+Everything the government pays for.
+All income
+Everything the government earns.
+Rebel recruits
+How readily people turn rebel.
+Crime
+How readily people turn to crime.
+Invasion threat
+A superpower on bad terms with you.
+Twice as fast
+Harder with the years
+Rises with every year you play.
++2% a year
++5% a year
+Slow, then fast
++10% a year
+Harder with income
+Rises with what you earned last year.
++4% per $100k
++10% per $100k
++20% per $100k
+Harder with treasury
+Rises with the money you hold.
+Harder on unrest too
+The three above also raise rebel recruits and crime.
+People and Politics
+Visuals
+Time and Weather
+Fixes and Extras
+Edicts at once
+How many edicts can be active, not counting one-time edicts.
+The edict limit is reached. Switch one off, or wait for one to end.
+Apartments
+Homes and public
+Repaint
+Search options
+Nothing matches.
+Night darkness
+How dark the nights are. Darker nights make the city's lights stand out.
+Dark
+Darkest
+Light
+A name in orange, marked (!), may cut off words or letters in your language.
+Language
+For all of the game's texts. Counts from the next start.
+Chinese
+Russian
+Arabic
+Darker
+Language and Fonts
+Game bug fixes
+Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family.
+A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family.

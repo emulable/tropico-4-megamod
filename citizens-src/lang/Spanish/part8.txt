@@ -1,0 +1,359 @@
+2630|¡Por fin algo de comer! Me había perdido {count} comidas.
+2631|¡He comido! Ya era hora.
+2632|Ya no me acordaba de lo buena que está la comida caliente.
+2633|He comido tan rápido que no he saboreado nada.
+2634|Vuelvo a tener comida, pero guardo un poco de pan por si acaso.
+2635|¡Gracias a Dios, vuelve a haber comida!
+2636|¡Tengo el estómago lleno! Qué gusto.
+2637|He salido a divertirme {times} y no he encontrado nada.
+2638|¿No hay ningún sitio en esta isla donde me dejen entrar?
+2639|¡Hace {ago} que no me divierto!
+2640|Otra vez me he arreglado para nada.
+2641|¡Llevo semanas aburriéndome!
+2642|Esta noche me toca quedarme en casa otra vez.
+2643|¡Mi primera noche de fiesta en {ago}!
+2644|¡Anoche me reí tanto que me duele la cara!
+2645|¡Por fin me dejaron entrar! Bailé toda la noche.
+2646|¡Por fin me he divertido! ¿Cuándo puedo volver?
+2647|¡Así que esto es divertirse!
+2648|He intentado ir a la iglesia {times}, pero no había sitio.
+2649|¡Otra vez sin un sitio donde rezar! Espero que Dios me oiga desde casa.
+2650|Hace {ago} que no voy a la iglesia.
+2651|He faltado muchos domingos. ¿Me perdonará Dios?
+2652|¡Otra vez sin ir a misa! Si mi madre lo supiera...
+2653|En la iglesia no hay sitio para mí, así que rezo en casa.
+2654|¡Por fin he tenido sitio en la iglesia, después de {ago}!
+2655|Qué bien sienta volver a la iglesia.
+2656|Tenía tantos pecados que confesar que el sacerdote se ha dormido.
+2657|Por fin he podido encender una vela por mi familia.
+2658|¡Qué alegría volver a cantar en la iglesia!
+2659|He ido al médico {times} y todavía no me ha visto ninguno.
+2660|¡Llevo {ago} pidiendo un médico!
+2661|Otra vez sin médico. Tendré que adivinar qué me pasa.
+2662|No hay médico. Mi tía dice que esto se cura con ron.
+2663|¡En la clínica me han vuelto a decir que no!
+2664|¡Es la {nth} vez que no consigo un médico!
+2665|Cuando por fin me vea un médico, ya me habré curado.
+2666|El médico me ha preguntado por qué he tardado tanto en ir. ¡Casi grito!
+2667|Después de {ago}, por fin me ha visto un médico.
+2668|Por fin me ha visto un médico, pero se me ha olvidado qué me dolía.
+2669|¡Tanto esperar por una pastillita! Pero ha funcionado.
+2670|¡Me siento mucho mejor! ¿Por qué han tardado tanto?
+2671|He ido de compras {times} y he vuelto con las manos vacías.
+2672|Solo quiero una radio. ¿Es mucho pedir?
+2673|Las tiendas siempre están cerradas o son demasiado caras.
+2674|Llevo {ago} intentando comprarme una camisa nueva.
+2675|¡Solo quiero un sombrero nuevo y bonito!
+2676|¡Por fin me he comprado algo bonito!
+2677|¡Me he comprado una cosa nueva! Se la he enseñado a todo el mundo.
+2678|Por fin tengo algo bonito. Espero no romperlo.
+2679|Hoy he gastado demasiado, ¡y no me arrepiento!
+2680|He pedido trabajo {times}. Siempre me dicen que no.
+2681|Buscar trabajo es el trabajo que más me ha durado.
+2682|He preguntado en toda la isla y nadie me necesita.
+2683|Ya acepto cualquier trabajo. ¡El que sea!
+2684|He gastado los zapatos buscando trabajo.
+2685|Otro día sin trabajo. ¿Y ahora qué hago?
+2686|Estoy cansadísim[o|a], ¡pero vuelvo a tener trabajo!
+2687|¡Por fin he encontrado trabajo, después de {ago}!
+2688|Me han preguntado cuándo podía empezar. ¡Ahora mismo, he dicho!
+2689|¡Mi primer sueldo en mucho tiempo! Lo he contado dos veces.
+2690|Ya me estoy quejando del trabajo nuevo. ¡Qué gusto!
+2691|¡Me han robado {times}! ¿Dónde está la policía?
+2692|¡Es la {nth} vez que me roban! ¿Por qué siempre a mí?
+2693|Ya no llevo dinero encima. Total, me lo iban a robar.
+2694|¡Creo que ha sido otra vez el mismo ladrón!
+2695|Me da miedo volver a casa de noche.
+2696|¡La policía nunca atrapa a nadie!
+2697|¡Me compré otra cartera y también me la robaron!
+2698|Me robaron hace {ago} y por la noche todavía me pongo nervios[o|a].
+2699|Cada vez que oigo pasos, agarro fuerte la cartera.
+2700|Últimamente no me ha robado nadie. ¡Toco madera!
+2701|Solo se llevaron unos dólares, pero me asusté mucho.
+2702|¡Me han despedido {times}! ¿Qué hago mal?
+2703|¡Es la {nth} vez que me despiden! No es justo.
+2704|¿Por qué siempre me echan a mí primero?
+2705|Todos los jefes me dicen que encontraré algo mejor. ¿Cuándo?
+2706|Cuando empieza a gustarme un trabajo, me despiden.
+2707|Me han arrestado {times}. La policía ya me llama por mi nombre.
+2708|Siempre me meten en la misma celda.
+2709|La policía me ha dicho "hasta pronto". Eso no me gusta.
+2710|¡Es la {nth} vez que me arrestan! ¡Que soy inocente!
+2711|Tengo una bolsa preparada por si me arrestan otra vez.
+2712|Hace {ago} que salí de la cárcel. Qué bien sienta.
+2713|Salí de la cárcel hace {ago} y la gente todavía me mira.
+2714|Ya no me meto en líos. ¡No pienso volver allí nunca!
+2715|Ahora puedo ir adonde quiera. ¡Es maravilloso!
+2716|Todos me preguntan dónde he estado. ¡Si ya lo saben!
+2717|Nadie quiere contratar a quien ha estado en la cárcel.
+2718|Ya pagué por lo que hice. ¿Por qué no me dan trabajo?
+2719|¿Cómo voy a vivir honradamente si nadie me da trabajo?
+2720|Estoy fuera de la cárcel y sin trabajo.
+2721|Llevo {ago} aquí dentro. Echo de menos el sol.
+2722|Cuento los días que faltan para salir.
+2723|Dicen que la cárcel me hará mejor persona, pero lo dudo.
+2724|Un guardia me cuenta todos sus problemas. ¡Y yo no puedo irme!
+2725|Aquí dentro todos los días son iguales.
+2726|Por la noche oigo el mar desde mi celda.
+2727|No encontraba trabajo, así que me puse a robar.
+2728|¡Yo solo quería un trabajo y he acabado en la cárcel!
+2729|Nadie se acordaba de mí hasta que me salté la ley.
+2730|El juez me preguntó por qué lo hice. ¡Necesitaba el dinero!
+2731|Al menos aquí dentro tengo cama y tres comidas.
+2732|He protestado {times} y no ha cambiado nada.
+2733|En mi primera manifestación pasé miedo. ¡Ya no!
+2734|Ya es mi {nth} manifestación. ¡Me duelen los pies!
+2735|¡Seguiré gritando hasta que su Excelencia me escuche!
+2736|He oído hablar a su Excelencia {times}. Ya me sé el discurso.
+2737|Otro discurso, y las mismas promesas de siempre.
+2738|La primera vez que oí un discurso lloré. La {nth}, me dormí.
+2739|Siempre aplaudo los discursos. ¡Los soldados miran!
+2740|¡Otra vez me han bajado el sueldo! ¿De qué voy a vivir?
+2741|¡Me han bajado el sueldo {times} seguidas!
+2742|Dijeron que no volverían a bajarme el sueldo. ¡Mentira!
+2743|Dicen que son malos tiempos. ¡Para mis jefes no!
+2744|¡Me han subido el sueldo {times} seguidas!
+2745|¡Otro aumento! Debo de caerles bien a los jefes.
+2746|¡Por fin puedo ahorrar un poco todos los meses!
+2747|No paran de subirme el sueldo. ¡Espero que no sea un error!
+2748|¡Llevo {ago} trabajando aquí sin un aumento!
+2749|Quiero un aumento, pero me da miedo pedirlo.
+2750|El mismo trabajo, el mismo sueldo y los zapatos más viejos.
+2751|Todo sube menos mi sueldo.
+2752|Es la {nth} vez que empiezo en un trabajo. Espero que este dure.
+2753|He tenido {count} trabajos y los he odiado todos.
+2754|A estas alturas he trabajado de casi todo.
+2755|Cada jefe nuevo grita igual que el anterior.
+2756|¡Cambio tanto de trabajo que se me olvida dónde trabajo!
+2757|Todos los nuevos me vienen con sus preguntas.
+2758|¡Años haciendo el mismo trabajo todos los días! Necesito un cambio.
+2759|Los nuevos me preguntan si con el tiempo es más fácil. ¡No!
+2760|A este trabajo le he dado los mejores años de mi vida.
+2761|Después de tantos años, al menos podrían regalarme un reloj.
+2762|¡Llevo aquí más tiempo que los jefes!
+2763|Sigo levantándome temprano, como si tuviera que trabajar.
+2764|Echo de menos mi antiguo trabajo. ¡Hasta a los jefes!
+2765|Llevo {ago} trabajando al lado de {mate} y no hablamos nunca.
+2766|En el trabajo siempre como con {mate}.
+2767|{mate} tararea la misma canción todo el día. ¡Qué tortura!
+2768|No sé qué haría en el trabajo sin {mate}.
+2769|{mate} y yo nos cubrimos las espaldas cuando vienen los jefes.
+2770|¡Me he mudado {times}! Estoy hart[o|a] de hacer cajas.
+2771|Esta es mi {nth} casa y sigue sin gustarme.
+2772|Las cartas nunca me encuentran. Me mudo demasiado.
+2773|Cada vez que me mudo pierdo algo.
+2774|¡En esta isla todas las casas tienen paredes de papel!
+2775|Llevo {ago} viviendo en la misma casa. Me gusta.
+2776|Llevo tanto tiempo en mi casa que ya no noto la humedad.
+2777|Los vecinos van y vienen, pero yo sigo aquí.
+2778|Conozco tan bien mi casa que no necesito ni lámpara.
+2779|Podría mudarme, pero adoro mi vieja casa.
+2780|{mate} vive en la casa de al lado desde hace {ago}. Nos llevamos bien.
+2781|¡Por la pared oigo todo lo que dice {mate}!
+2782|¡{mate} todavía no me ha devuelto la olla buena!
+2783|Si un día no oigo a {mate}, voy y llamo a la puerta.
+2784|Para divertirme voy siempre al mismo sitio. ¿Para qué cambiar?
+2785|Siempre voy al mismo sitio a por comida.
+2786|¡Todos los días la misma comida! Ya no puedo más.
+2787|En la iglesia siempre me siento en el mismo sitio.
+2788|Hace mucho que no falto a misa.
+2789|A estas alturas el sacerdote se sabe todos mis pecados.
+2790|¡Ya llevo {ago} con {spouse}! Cómo pasa el tiempo.
+2791|{spouse} y yo llevamos {ago} con la misma discusión.
+2792|Después de tantos años, nos seguimos queriendo como el primer día.
+2793|Nos conocemos tan bien que casi no hace falta hablar.
+2794|¿Nuestro secreto? ¡Cocina {spouse}!
+2795|Hace {ago} que murió {late}. Sigo comprando para dos.
+2796|No soy capaz de regalar las cosas de {late}.
+2797|La gente ya no me pregunta, pero me sigue doliendo.
+2798|Todas las noches le cuento mi día a {late}.
+2799|Al principio venían todos a verme. Ahora no viene nadie.
+2800|Sigo durmiendo en mi lado de la cama.
+2801|Hace {ago} que se fue {late}. Echo de menos nuestras charlas.
+2802|Me da miedo olvidar su cara.
+2803|Llevo {ago} sin {late}, y no se hace más fácil.
+2804|Ojalá {late} pudiera verme ahora.
+2805|Pienso en la edad que tendría ahora {late}.
+2806|Hace {ago} que enterramos a {late}.
+2807|Hay penas que no se van nunca.
+2808|Dicen que el tiempo lo cura todo, pero no es verdad.
+2809|Otra vez he puesto un plato de más en la mesa.
+2810|Cuanto más envejezco, más me parezco a {late}.
+2811|Me quedaron muchas cosas por preguntarle a {late}.
+2812|Debería haber escuchado más a mis padres.
+2813|Hoy he encontrado una vieja foto de la familia. He llorado.
+2814|El bebé nació hace {ago}, ¡y no he dormido desde entonces!
+2815|¡Ahora en casa manda el bebé!
+2816|¿Qué hago cuando llora el bebé?
+2817|¡Hoy el bebé se ha reído! Quiero contárselo a todo el mundo.
+2818|Llegué hace {ago} con una sola bolsa.
+2819|Me fui de {country} hace {ago}. A veces me entra la nostalgia.
+2820|Vine a esta isla para una temporada, ¡y aquí sigo!
+2821|Llevo aquí {ago} y todavía soy [el nuevo|la nueva].
+2822|Escribí a casa que aquí todo va bien. Mentí un poco.
+2823|¡Hace {count} años que mi vida no para de mejorar!
+2824|Las cosas van cada vez mejor. ¡Que dure!
+2825|Estoy mucho mejor que hace dos años.
+2826|¡Al final no se vive tan mal en esta isla!
+2827|¡Mi vida es mucho mejor que hace un año!
+2828|El año pasado no dormía de la preocupación. ¡Ahora duermo bien!
+2829|¡Por fin ha cambiado mi suerte!
+2830|Me preguntan por qué sonrío. ¡Ha sido un buen año!
+2831|¡Ya van {count} años malos seguidos! ¿Cuándo se acabará?
+2832|Cada año digo que no puede ir a peor, y va a peor.
+2833|El año pasado fue malo, pero este es peor.
+2834|No sé cuánto más voy a aguantar así.
+2835|¡Hace un año me iba tan bien! ¿Qué ha pasado?
+2836|¡Tendrías que haber visto lo bien que vivía el año pasado!
+2837|El año pasado tenía grandes planes. Ahora solo quiero ir tirando.
+2838|No sé cuándo empezó a torcerse todo.
+2839|¡El año pasado fue el mejor que he tenido en {ago}!
+2840|Me va bien, ¡y por una vez lo digo en serio!
+2841|¡Qué año tan bueno! ¿A quién le doy las gracias?
+2842|Ha sido el peor año que he tenido en {ago}.
+2843|He tenido años malos, pero ninguno como este.
+2844|No quiero hablar del año pasado.
+2845|Hace {ago} que no soy feliz. ¿A alguien le importa?
+2846|Tengo un mal día. Empezó hace meses.
+2847|No recuerdo la última vez que fui feliz.
+2848|Todos me dicen que me anime. ¡No puedo!
+2849|¡Llevo {ago} siendo feliz! ¿Durará?
+2850|¡Hace meses que nada me sale mal! Me pone nervios[o|a].
+2851|¡Me levanto feliz todas las mañanas!
+2852|¡He sobrevivido a {count} {storm} en esta isla!
+2853|¿Otra vez {storm}? Esta pobre isla ya no puede más.
+2854|¡Estoy hart[o|a] de {storm}! Quizá debería irme de aquí.
+2855|Otra vez no ha habido cena. Me duele la tripa.
+2856|Otra vez no había comida, así que he dibujado un pollo.
+2857|Hace {ago} que me suenan las tripas.
+2858|Los mayores dicen que no tienen hambre, pero yo sé que sí.
+2859|¡Nos hemos mudado otra vez! Justo cuando ya tenía amigos.
+2860|Esta es nuestra {nth} casa. Espero que nos quedemos aquí.
+2861|Nos hemos mudado {times}. ¡A mí siempre me toca llevar la lámpara!
+2862|Echo de menos nuestra antigua casa. ¡Tenía una lagartija!
+2863|Echo mucho de menos a {parent}. Ya hace {ago}.
+2864|Miro la puerta todo el rato, pero {parent} no va a volver.
+2865|Ahora todos me hablan muy bajito. No me gusta.
+2866|Ojalá pudiéramos cenar todos juntos otra vez.
+2867|¡Llevo {ago} en el mismo cole! ¿Cuándo termino?
+2868|¡Ya sé leer todos los carteles! Todos hablan de su Excelencia.
+2869|¡He escrito mi nombre en todos los pupitres del cole!
+2870|¡{mate} dice que hay un tiburón en el pozo del cole!
+2871|¡Con {mate} es con quien mejor me lo paso en el cole!
+2872|{mate} sabe silbar muy fuerte. Yo todavía no.
+2873|Le conté un secreto a {mate}, ¡y ahora lo sabe todo el cole!
+2874|El año pasado estábamos muy tristes, pero ahora estamos mejor.
+2875|¡Mamá vuelve a cantar!
+2876|¿Ahora somos ricos? ¡Todo es mucho más bonito!
+2877|En casa ya nadie quiere jugar conmigo.
+2878|Papá ya no me lleva nunca a hombros.
+2879|Antes nos reíamos en la cena. Ahora nadie habla.
+2880|¡Venga, que tengo prisa!
+2881|¡Hasta andando se va más rápido que en mi coche!
+2882|Llevo una eternidad detrás de este camión.
+2883|He apagado el motor. De aquí no nos movemos.
+2884|¡Veo el sitio adonde voy, pero no hay forma de llegar!
+2885|¡Pita todo lo que quieras! Yo tampoco puedo moverme.
+2886|Salí temprano para evitar el atasco. Como todos los demás.
+2887|¡Otra vez! ¡A pie habría llegado antes!
+2888|¡Me encanta conducir junto al mar con la ventanilla bajada!
+2889|Los frenos me funcionan. Casi siempre.
+2890|¡Quítate de la carretera, gallina boba!
+2891|Me encanta cantar en el coche. ¡Nadie me oye!
+2892|¡Hoy no hay tráfico! No me lo puedo creer.
+2893|Tengo que sujetar la puerta del coche mientras conduzco.
+2894|¡Qué fresquito se está aquí abajo en el metro!
+2895|¡Ya oigo venir el tren!
+2896|¿Por qué no habla nadie en el andén?
+2897|Menos mal que no estoy ahí arriba en un atasco.
+2898|Espero que haya un asiento libre en el tren.
+2899|¡Todavía no me creo que nuestra islita tenga metro!
+2900|¡El metro ha llegado puntual! Es un milagro.
+2901|Ni lluvia ni atascos. ¡Me encanta el metro!
+2902|Hoy me han cedido el asiento en el metro. ¡Qué amables!
+2903|¿Quién necesita coche? Yo voy en metro.
+2904|En el metro me da tiempo a leer el periódico entero.
+2905|¡Paso {hours} al día en la carretera!
+2906|Como en el coche. Ya solo me falta dormir en él.
+2907|Me paso {hours} al día en el coche. ¡Con lo bien que se está en la playa!
+2908|Me duele la espalda de estar todo el día en el coche.
+2909|Me compré un coche para ahorrar tiempo. ¡Qué risa!
+2910|Ojalá me pagaran por estar en los atascos.
+2911|Lo mejor del día es bajarme del coche.
+2912|¡Conduzco {hours} al día por este trabajo!
+2913|En el trabajo solo veo el coche que llevo delante.
+2914|Paso más tiempo conduciendo que trabajando.
+2915|Este coche es ahora mi oficina, y está hecho un desastre.
+2916|Me contrataron porque conozco las carreteras. ¡Odio las carreteras!
+2917|Me sé de memoria todos los baches de esta carretera.
+2918|Cada año tardo más en hacer este camino.
+2919|Últimamente todo el mundo llega tarde. Es el tráfico.
+2920|Cada mes hay más coches, y la carretera es la misma.
+2921|¡Tanto pitido me da dolor de cabeza!
+2922|¡Alguien debería hacer algo con este tráfico!
+2923|Hace un año no había tanto tráfico.
+2924|¡Ahora llego mucho más rápido que antes!
+2925|Esta semana he llegado temprano dos veces, ¡y nadie se lo creía!
+2926|Ahora hay menos tráfico. ¡Llego a casa antes de que anochezca!
+2927|¡He llegado a casa con la cena todavía caliente!
+2928|Qué tranquilas están las carreteras últimamente. Me gusta.
+2929|¡{parent} siempre está en el coche!
+2930|He dibujado a {parent} con ruedas en vez de pies.
+2931|¡Oigo nuestro coche desde muy lejos!
+2932|Estamos jugando a los atascos. ¡Nadie se puede mover!
+2933|No podemos cenar hasta que llegue el coche, ¡y tengo hambre!
+2934|¡Cuando sea mayor no voy a conducir nunca un coche!
+2935|no tengo una casa como es debido
+2936|no tengo un techo de verdad
+2937|no tengo casa donde vivir
+2938|duermo en una chabola
+2939|sigo esperando una casa
+2940|no tengo dónde vivir
+2941|donde duermo entra la lluvia
+2942|nadie me da una casa
+2943|no tengo trabajo
+2944|estoy sin empleo
+2945|no hay trabajo para mí
+2946|nadie me contrata
+2947|no encuentro trabajo
+2948|no gano dinero
+2949|me paso el día sin nada que hacer
+2950|sigo buscando trabajo
+2951|no como bien
+2952|casi todos los días paso hambre
+2953|nunca hay bastante comida
+2954|me acuesto con hambre
+2955|no como lo suficiente
+2956|hay poca cosa en mi plato
+2957|llevo semanas sin una buena comida
+2958|siempre me suenan las tripas
+2959|no tengo un buen médico
+2960|no hay ningún buen médico cerca
+2961|no consigo que me vean en la clínica
+2962|nadie me atiende cuando estoy enferm[o|a]
+2963|me tengo que curar por mi cuenta
+2964|en la clínica no hay sitio para mí
+2965|no me siento a salvo
+2966|hay delincuencia por todas partes
+2967|me da miedo salir de noche
+2968|hay ladrones en mi calle
+2969|mi calle es peligrosa
+2970|siempre temo que me roben
+2971|no puedo decir lo que pienso
+2972|tengo que medir mis palabras
+2973|siempre hay alguien escuchando
+2974|me guardo mis opiniones
+2975|no puedo hablar con libertad
+2976|hasta en mi casa tengo que hablar en voz baja
+2977|aquí no hay nada que hacer
+2978|me aburro todas las noches
+2979|esta isla es muy aburrida
+2980|no tengo adónde ir por la noche
+2981|en esta isla nunca pasa nada
+2982|no recuerdo la última vez que me divertí
+2983|no puedo ir a la iglesia
+2984|llevo meses sin ir a la iglesia
+2985|en la iglesia no hay sitio para mí
+2986|no tengo dónde rezar
+2987|echo de menos ir a misa
+2988|tengo que rezar en casa

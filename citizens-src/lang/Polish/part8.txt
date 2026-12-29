@@ -1,0 +1,359 @@
+2630|Nareszcie jedzenie! Tyle posiłków mnie ominęło.
+2631|Wreszcie udało mi się coś zjeść!
+2632|Już zapomniał[em|am], jak smakuje ciepły posiłek.
+2633|Jadł[em|am] tak szybko, że nawet nie poczuł[em|am] smaku.
+2634|Znowu mam co jeść, ale na wszelki wypadek chowam trochę chleba.
+2635|Bogu dzięki, znowu jest jedzenie!
+2636|Mam pełny żołądek! Co za uczucie.
+2637|Już {times} chciał[em|am] się zabawić i nic z tego nie wyszło.
+2638|Czy na tej wyspie nigdzie mnie nie wpuszczą?
+2639|Od {ago2} nie miał[em|am] żadnej rozrywki!
+2640|Znowu wystroił[em|am] się na darmo.
+2641|Nudzę się od tygodni!
+2642|Dziś wieczorem chyba znowu zostanę w domu.
+2643|To był mój pierwszy prawdziwy wieczór poza domem od {ago2}!
+2644|Tak się wczoraj śmiał[em|am], że bolą mnie policzki!
+2645|Nareszcie mnie wpuścili! Przetańczył[em|am] całą noc.
+2646|Nareszcie trochę zabawy! Kiedy następny raz?
+2647|Więc tak wygląda dobra zabawa!
+2648|Już {times} chciał[em|am] pójść do kościoła, ale nie było miejsca.
+2649|Znowu nie ma gdzie się pomodlić! Oby Bóg słyszał mnie z domu.
+2650|Nie był[em|am] w kościele od {ago2}.
+2651|Tyle niedziel bez mszy. Czy Bóg mi wybaczy?
+2652|Mama by się za mnie wstydziła. Ciągle opuszczam mszę!
+2653|W kościele nie ma dla mnie miejsca, więc modlę się w domu.
+2654|Pierwszy raz od {ago2} znalazło się dla mnie miejsce w kościele!
+2655|Dobrze znowu być w kościele.
+2656|Miał[em|am] tyle grzechów do wyznania, że ksiądz zasnął.
+2657|Wreszcie zapalił[em|am] świecę za rodzinę.
+2658|Jak dobrze było znowu śpiewać w kościele!
+2659|Już {times} chodził[em|am] do lekarza i ani razu mnie nie przyjął.
+2660|Od {ago2} proszę o lekarza!
+2661|Znowu nie ma lekarza. Muszę [sam|sama] zgadnąć, co mi jest.
+2662|Lekarza nie ma. Ciotka mówi, że rum pomoże.
+2663|Znowu odesłali mnie z przychodni z kwitkiem!
+2664|Po raz {nth} nie udało mi się dostać do lekarza!
+2665|Zanim dostanę się do lekarza, samo mi przejdzie.
+2666|Lekarz spytał, czemu tak długo zwlekał[em|am]. Chciało mi się krzyczeć!
+2667|Czekał[em|am] {ago}, ale lekarz wreszcie mnie zbadał.
+2668|Wreszcie trafił[em|am] do lekarza i zapomniał[em|am], co mnie bolało.
+2669|Tyle czekania na jedną małą pigułkę! Ale pomogła.
+2670|Czuję się o wiele lepiej! Czemu to tyle trwało?
+2671|Już {times} był[em|am] na zakupach i nic nie kupił[em|am].
+2672|Chcę tylko radio. Czy to tak wiele?
+2673|Sklepy są zawsze zamknięte albo za drogie.
+2674|Od {ago2} próbuję kupić nową koszulę.
+2675|Chcę tylko ładny nowy kapelusz!
+2676|Wreszcie kupił[em|am] sobie coś ładnego!
+2677|Kupił[em|am] coś nowego! Pokazuję to wszystkim.
+2678|Wreszcie mam coś ładnego. Oby się nie zepsuło.
+2679|Wydał[em|am] dziś za dużo i wcale nie żałuję!
+2680|Już {times} pytał[em|am] o pracę. Zawsze odmawiają.
+2681|Szukanie pracy to moje najdłuższe zajęcie w życiu.
+2682|Pytał[em|am] o pracę na całej wyspie. Nikt mnie nie potrzebuje.
+2683|Wezmę teraz każdą pracę. Naprawdę każdą!
+2684|Zdarł[em|am] buty, szukając pracy.
+2685|Kolejny dzień bez pracy. Co ja mam ze sobą zrobić?
+2686|Padam z nóg, ale znowu mam pracę!
+2687|Szukał[em|am] {ago} i wreszcie mam pracę!
+2688|Spytali, kiedy mogę zacząć. Mówię, że od zaraz!
+2689|Pierwsza wypłata od dawna! Przeliczył[em|am] ją dwa razy.
+2690|Już narzekam na nową pracę. Cudowne uczucie!
+2691|Okradli mnie już {times}! Gdzie jest policja?
+2692|Okradli mnie po raz {nth}! Dlaczego zawsze mnie?
+2693|Nie noszę już przy sobie pieniędzy, bo i tak by je ukradli.
+2694|To był chyba znowu ten sam złodziej!
+2695|Boję się wracać w nocy do domu.
+2696|Policja nigdy nikogo nie łapie!
+2697|Kupił[em|am] nowy portfel i ten też mi ukradli!
+2698|Okradli mnie {ago} temu, a ja w nocy dalej się boję.
+2699|Kiedy słyszę kroki, zawsze łapię się za portfel.
+2700|Ostatnio nikt mnie nie okradł. Odpukać!
+2701|Zabrali mi tylko parę dolarów, ale najadł[em|am] się strachu.
+2702|Zwolnili mnie już {times}! Co robię źle?
+2703|Zwolnili mnie po raz {nth}! To niesprawiedliwe.
+2704|Dlaczego zawsze zwalniają mnie pierwsz[ego|ą]?
+2705|Każdy szef mówi, że znajdę coś lepszego. Kiedy?
+2706|Jak tylko polubię jakąś pracę, to mnie zwalniają.
+2707|Aresztowali mnie już {times}. Policja zna mnie z imienia.
+2708|Zawsze wsadzają mnie do tej samej celi.
+2709|Policjant powiedział "do zobaczenia". Nie podoba mi się to.
+2710|Aresztowali mnie po raz {nth}! Naprawdę nic nie zrobił[em|am]!
+2711|Mam spakowaną torbę na wypadek, gdyby znowu mnie aresztowali.
+2712|Od {ago2} jestem na wolności. Dobrze mi z tym.
+2713|[Wyszedłem|Wyszłam] z więzienia {ago} temu, a ludzie dalej się gapią.
+2714|Nie pakuję się już w kłopoty. Nigdy tam nie wrócę!
+2715|Mogę teraz iść, dokąd chcę. To cudowne!
+2716|Wszyscy pytają, gdzie się podziewał[em|am]. A przecież wiedzą!
+2717|Nikt nie chce zatrudnić kogoś, kto siedział w więzieniu.
+2718|Odsiedział[em|am] swoje. Dlaczego nie chcą mi dać pracy?
+2719|Jak mam żyć uczciwie, skoro nikt nie daje mi pracy?
+2720|Jestem na wolności, ale bez pracy.
+2721|Siedzę tu od {ago2}. Brakuje mi słońca.
+2722|Liczę dni do wyjścia.
+2723|Mówią, że więzienie zrobi ze mnie lepszego człowieka. Wątpię.
+2724|Strażnik opowiada mi o swoich problemach. A ja nie mogę uciec!
+2725|Każdy dzień tutaj jest dokładnie taki sam.
+2726|W nocy słyszę z celi morze.
+2727|Nie było dla mnie pracy, więc zacz[ąłem|ęłam] kraść.
+2728|Chciał[em|am] tylko pracy, a trafił[em|am] do więzienia!
+2729|Nikt się mną nie przejmował, dopóki nie złamał[em|am] prawa.
+2730|Sędzia spytał, czemu to zrobił[em|am]. Potrzebował[em|am] pieniędzy!
+2731|Tu przynajmniej mam łóżko i trzy posiłki.
+2732|Protestował[em|am] już {times} i nic się nie zmieniło.
+2733|Na pierwszym proteście się bał[em|am]. Teraz już nie!
+2734|Protestował[em|am] już po raz {nth}. Bolą mnie stopy!
+2735|Będę krzyczeć, dopóki El Presidente nie posłucha!
+2736|Słyszał[em|am] przemowę El Presidente już {times}. Znam ją na pamięć.
+2737|Kolejna przemowa i te same obietnice co ostatnio.
+2738|Na pierwszej przemowie się popłakał[em|am], a na tej zasn[ąłem|ęłam].
+2739|Na przemowach zawsze klaszczę. Żołnierze patrzą!
+2740|Znowu obcięli mi pensję! Jak mam żyć?
+2741|Obcięli mi pensję {times} z rzędu!
+2742|Mówili, że pensję obetną tylko raz. Kłamali!
+2743|Mówią, że czasy są ciężkie. Ale nie dla mojego szefa!
+2744|Dostał[em|am] podwyżkę {times} z rzędu!
+2745|Kolejna podwyżka! Szef chyba mnie lubi.
+2746|Wreszcie mogę co miesiąc trochę odłożyć!
+2747|Ciągle podnoszą mi pensję. Oby to nie była pomyłka!
+2748|Pracuję tu od {ago2} i ani jednej podwyżki!
+2749|Chcę podwyżki, ale boję się poprosić.
+2750|Ta sama praca, ta sama pensja, starsze buty.
+2751|Wszystko drożeje, tylko moja pensja stoi w miejscu.
+2752|Zaczynam pracę po raz {nth}. Oby tym razem na dłużej.
+2753|Miał[em|am] już różne prace i żadnej nie lubił[em|am].
+2754|Robił[em|am] już wszystkiego po trochu.
+2755|Każdy nowy szef krzyczy tak samo jak poprzedni.
+2756|Tak często zmieniam pracę, że zapominam, gdzie pracuję!
+2757|Wszyscy nowi przychodzą do mnie z pytaniami.
+2758|Od lat codziennie ta sama praca! Przydałaby mi się odmiana.
+2759|Nowi pytają, czy potem jest łatwiej. Nie jest!
+2760|Oddał[em|am] tej pracy najlepsze lata życia.
+2761|Po tylu latach mogliby mi dać chociaż zegarek.
+2762|Pracuję tu dłużej niż szef!
+2763|Dalej wstaję wcześnie, jakby czekała na mnie praca.
+2764|Tęsknię za dawną pracą. Nawet za szefem!
+2765|{mate} pracuje obok mnie od {ago2}, a w ogóle nie rozmawiamy.
+2766|{mate} i ja zawsze jemy razem obiad w pracy.
+2767|{mate} cały dzień nuci tę samą piosenkę. Nie wytrzymam!
+2768|Dobrze, że {mate} pracuje razem ze mną.
+2769|{mate} i ja kryjemy się nawzajem, kiedy przychodzi szef.
+2770|Przeprowadzał[em|am] się już {times}! Mam dość pakowania.
+2771|Przeprowadził[em|am] się po raz {nth} i dalej mi się nie podoba.
+2772|Listy nigdy mnie nie znajdują, bo za często się przeprowadzam.
+2773|Przy każdej przeprowadzce coś gubię.
+2774|W każdym domu na tej wyspie są cienkie ściany!
+2775|Od {ago2} mieszkam w tym samym domu. Lubię go.
+2776|Mieszkam tu tak długo, że nie zauważam już wilgoci.
+2777|Sąsiedzi się zmieniają, a ja dalej tu mieszkam.
+2778|Znam swój dom tak dobrze, że nie potrzebuję lampy.
+2779|Mógł[bym|abym] się przeprowadzić, ale kocham swój stary dom.
+2780|{mate} mieszka obok od {ago2}. Dobrze się dogadujemy.
+2781|Przez ścianę słyszę wszystko, co mówi {mate}!
+2782|{mate} ciągle nie oddaje mi mojego najlepszego garnka!
+2783|Kiedy {mate} cały dzień siedzi cicho, idę zapukać.
+2784|Zawsze chodzę się bawić w to samo miejsce. Po co zmieniać?
+2785|Po jedzenie chodzę zawsze w to samo miejsce.
+2786|Codziennie to samo jedzenie! Mam już dość.
+2787|W kościele zawsze siadam w tym samym miejscu.
+2788|Od dawna nie opuścił[em|am] żadnej mszy.
+2789|Ksiądz zna już wszystkie moje grzechy.
+2790|{spouse} i ja jesteśmy po ślubie już {ago}! Kiedy to zleciało?
+2791|{spouse} i ja od {ago2} kłócimy się o to samo.
+2792|Po tylu latach nadal się kochamy.
+2793|Znamy się tak dobrze, że prawie nie musimy rozmawiać.
+2794|Nasz sekret? Gotuje {spouse}!
+2795|{late} nie żyje od {ago2}. Dalej robię zakupy dla dwojga.
+2796|Rzeczy mojej drugiej połówki dalej leżą w szafie. Nie umiem ich oddać.
+2797|Nikt już o to nie pyta, ale dalej boli.
+2798|Co wieczór opowiadam, jak minął mi dzień. {late} już nie odpowie.
+2799|Na początku wszyscy przychodzili. Teraz nie przychodzi nikt.
+2800|Dalej śpię tylko po swojej stronie łóżka.
+2801|{late} nie żyje od {ago2}. Wciąż brakuje mi naszych rozmów.
+2802|Boję się, że zapomnę twarz ukochanej osoby.
+2803|Jestem [sam|sama] już {ago}. Wcale nie jest łatwiej.
+2804|Szkoda, że {late} mnie teraz nie widzi.
+2805|Liczę, ile lat miałoby dziś moje dziecko.
+2806|Od {ago2} chodzę na grób mojego dziecka.
+2807|Każdego dnia tęsknię za swoim dzieckiem.
+2808|Mówią, że czas leczy rany. Nieprawda.
+2809|Znowu postawił[em|am] na stole talerz dla mojego dziecka.
+2810|Im jestem starsz[y|a], tym częściej mówię jak {late}.
+2811|O tyle rzeczy nie zdążył[em|am] zapytać.
+2812|Trzeba było częściej słuchać rodziców.
+2813|Znalazł[em|am] dziś stare rodzinne zdjęcie. Popłakał[em|am] się.
+2814|Dziecko urodziło się {ago} temu i od tej pory nie śpię!
+2815|W naszym domu rządzi teraz niemowlę!
+2816|Co robić, kiedy dziecko płacze?
+2817|Maleństwo się dziś zaśmiało! Muszę wszystkim powiedzieć.
+2818|Przyjechał[em|am] tu {ago} temu z jedną torbą.
+2819|Przyjechał[em|am] {country} {ago} temu. Czasem tęsknię.
+2820|Miał[em|am] tu zostać tylko na jeden sezon i dalej tu jestem!
+2821|Mieszkam tu od {ago2}, a dalej mówią o mnie "[ten nowy|ta nowa]".
+2822|Napisał[em|am] do domu, że wszystko w porządku. Trochę skłamał[em|am].
+2823|Co roku żyje mi się lepiej!
+2824|Jest coraz lepiej. Oby tak zostało!
+2825|Żyje mi się dużo lepiej niż dwa lata temu.
+2826|Życie na tej wyspie wcale nie jest takie złe!
+2827|Moje życie jest o wiele lepsze niż rok temu!
+2828|Rok temu nie mogł[em|am] spać ze zmartwienia. Teraz śpię dobrze!
+2829|Los się wreszcie do mnie uśmiechnął!
+2830|Pytają, czemu się uśmiecham. To był dobry rok!
+2831|Kolejny zły rok! Kiedy to się skończy?
+2832|Co roku mówię, że gorzej być nie może. A potem jest gorzej.
+2833|Zeszły rok był zły, ale ten jest gorszy.
+2834|Nie wiem, ile jeszcze wytrzymam.
+2835|Rok temu tak dobrze mi szło! Co się stało?
+2836|Szkoda, że nie widzieliście, jak dobrze żyło mi się rok temu!
+2837|Rok temu miał[em|am] wielkie plany. Teraz chcę tylko jakoś przeżyć.
+2838|Nie wiem, kiedy wszystko zaczęło się psuć.
+2839|To był mój najlepszy rok od {ago2}!
+2840|Wszystko u mnie w porządku. I tym razem mówię szczerze!
+2841|Co za dobry rok! Komu mam podziękować?
+2842|To był mój najgorszy rok od {ago2}.
+2843|Bywały złe lata, ale nigdy aż tak.
+2844|Nie chcę rozmawiać o zeszłym roku.
+2845|Od {ago2} jest mi źle. Czy kogoś to obchodzi?
+2846|Mam zły dzień. Zaczął się parę miesięcy temu.
+2847|Nie pamiętam, kiedy ostatnio był[em|am] szczęśliw[y|a].
+2848|Ciągle słyszę, że mam się rozchmurzyć. Nie umiem!
+2849|Od {ago2} jestem szczęśliw[y|a]! Czy tak już zostanie?
+2850|Od miesięcy wszystko się udaje! Aż mnie to niepokoi.
+2851|Co rano budzę się szczęśliw[y|a]!
+2852|Przeżył[em|am] na tej wyspie {storm} i dalej tu jestem!
+2853|Czy ta biedna wyspa wytrzyma następne {storm}?
+2854|Ciągle tylko {storm}! Może się stąd wyprowadzę.
+2855|Znowu nie było kolacji. Boli mnie brzuch.
+2856|Znowu nie było jedzenia, więc narysował[em|am] kurczaka.
+2857|W brzuchu burczy mi już od {ago2}.
+2858|Dorośli mówią, że nie są głodni, ale ja wiem, że są.
+2859|Znowu przeprowadzka! A dopiero co znalazł[em|am] przyjaciół.
+2860|Przeprowadziliśmy się po raz {nth}. Chcę już tu zostać.
+2861|Przeprowadzaliśmy się już {times}. Zawsze muszę nieść lampę!
+2862|Tęsknię za starym domem. Tam była jaszczurka!
+2863|{parent} nie żyje już od {ago2}. Bardzo tęsknię.
+2864|Ciągle patrzę na drzwi, ale {parent} już nie wróci.
+2865|Wszyscy mówią teraz do mnie tak cicho. Nie lubię tego.
+2866|Chcę, żebyśmy znowu wszyscy razem jedli kolację.
+2867|Chodzę do tej szkoły już {ago}! Kiedy skończę?
+2868|Umiem już przeczytać wszystkie plakaty! Na każdym jest El Presidente.
+2869|Napisał[em|am] swoje imię na każdej ławce w szkole!
+2870|{mate} mówi, że w szkolnej studni mieszka rekin!
+2871|{mate} i ja najbardziej się lubimy w całej szkole!
+2872|{mate} umie bardzo głośno gwizdać. Ja jeszcze nie.
+2873|{mate} zna mój sekret, więc teraz zna go cała szkoła!
+2874|W zeszłym roku było nam smutno, ale teraz jest lepiej.
+2875|Mama znowu śpiewa!
+2876|Czy jesteśmy teraz bogaci? Wszystko jest o wiele ładniejsze!
+2877|Nikt w domu nie chce się już ze mną bawić.
+2878|Tata nie nosi mnie już na barana.
+2879|Kiedyś przy kolacji się śmialiśmy. Teraz nikt nic nie mówi.
+2880|No jedź! Spieszę się!
+2881|Nawet piesi są szybsi niż mój samochód!
+2882|Całą wieczność wlokę się za tą ciężarówką.
+2883|Zgasił[em|am] silnik. I tak nigdzie nie jedziemy.
+2884|Widzę, dokąd jadę, ale nie mogę tam dojechać!
+2885|Możesz sobie trąbić! Ja też nie mogę ruszyć.
+2886|Wyjechał[em|am] wcześniej, żeby uniknąć korków, tak jak wszyscy inni.
+2887|Znowu! Pieszo był[bym|abym] szybciej!
+2888|Uwielbiam jeździć nad morzem z otwartym oknem!
+2889|Hamulce mi działają. Zazwyczaj.
+2890|Zejdź z drogi, głupia kuro!
+2891|Uwielbiam śpiewać w samochodzie. Nikt mnie nie słyszy!
+2892|Nie ma dziś korków! Nie mogę w to uwierzyć.
+2893|Kiedy prowadzę, muszę trzymać drzwi, żeby się nie otworzyły.
+2894|Tu na dole w metrze jest tak przyjemnie chłodno!
+2895|Słyszę, że jedzie pociąg!
+2896|Dlaczego na peronie nikt nie rozmawia?
+2897|Dobrze, że nie stoję teraz w korku tam na górze.
+2898|Oby w pociągu było wolne miejsce.
+2899|Wciąż nie mogę uwierzyć, że nasza mała wyspa ma metro!
+2900|Metro przyjechało punktualnie! To cud.
+2901|Ani deszczu, ani korków. Uwielbiam metro!
+2902|Ktoś ustąpił mi dziś miejsca w metrze. Jak miło!
+2903|Po co komu samochód? Ja jeżdżę metrem.
+2904|W metrze mogę przeczytać całą gazetę.
+2905|Spędzam w drodze {hours} dziennie!
+2906|Jem w samochodzie. Równie dobrze mogę w nim spać.
+2907|W samochodzie spędzam {hours} dziennie. Wolę plażę!
+2908|Od siedzenia cały dzień w samochodzie bolą mnie plecy.
+2909|Kupił[em|am] samochód, żeby oszczędzać czas. Dobre sobie!
+2910|Szkoda, że nie płacą mi za stanie w korkach.
+2911|Najlepsza chwila dnia to ta, kiedy wysiadam z samochodu.
+2912|Ta praca to {hours} dziennie za kierownicą!
+2913|W pracy widzę tylko samochód przede mną.
+2914|Więcej czasu jeżdżę, niż pracuję.
+2915|Ten samochód to teraz moje biuro. I straszny w nim bałagan.
+2916|Dostał[em|am] tę pracę, bo znam drogi. A ja nie cierpię tych dróg!
+2917|Znam na pamięć każdą dziurę w tej drodze.
+2918|Co roku jadę tą drogą coraz dłużej.
+2919|Wszyscy się teraz spóźniają. To przez korki.
+2920|Co miesiąc jest więcej samochodów, a droga ciągle ta sama.
+2921|Od tego trąbienia boli mnie głowa!
+2922|Niech ktoś coś zrobi z tymi korkami!
+2923|Rok temu nie było takich korków.
+2924|Dojeżdżam teraz dużo szybciej niż kiedyś!
+2925|Dwa razy w tym tygodniu był[em|am] przed czasem i nikt w to nie uwierzył!
+2926|Jest mniej korków. Wracam do domu przed zmrokiem!
+2927|Wrócił[em|am] do domu, zanim wystygł obiad!
+2928|Drogi są ostatnio takie spokojne. Podoba mi się to.
+2929|{parent} ciągle siedzi w samochodzie!
+2930|Na moim rysunku {parent} ma koła zamiast nóg.
+2931|Z daleka słyszę, że jedzie nasz samochód!
+2932|Bawimy się w korek. Nikomu nie wolno się ruszyć!
+2933|Nie możemy jeść, dopóki nie wróci samochód, a ja jestem głodn[y|a]!
+2934|Jak będę duż[y|a], nigdy nie będę jeździć samochodem!
+2935|nie mam porządnego domu
+2936|nie mam prawdziwego dachu nad głową
+2937|nie mam domu
+2938|śpię w szałasie
+2939|wciąż czekam na dom
+2940|nie mam gdzie mieszkać
+2941|deszcz pada mi na łóżko
+2942|nikt nie chce mi dać domu
+2943|nie mam pracy
+2944|jestem bez pracy
+2945|nie ma dla mnie pracy
+2946|nikt nie chce mnie zatrudnić
+2947|nie mogę znaleźć pracy
+2948|nic nie zarabiam
+2949|cały dzień nie mam co robić
+2950|wciąż szukam pracy
+2951|marnie jadam
+2952|prawie codziennie chodzę głodn[y|a]
+2953|zawsze brakuje jedzenia
+2954|chodzę spać głodn[y|a]
+2955|nie dojadam
+2956|na talerzu mam niewiele
+2957|od tygodni nie jadł[em|am] nic porządnego
+2958|ciągle burczy mi w brzuchu
+2959|nie mam dobrego lekarza
+2960|w okolicy nie ma dobrego lekarza
+2961|nie mogę się dostać do przychodni
+2962|nikt mnie nie leczy
+2963|muszę się leczyć [sam|sama]
+2964|w przychodni nie ma dla mnie miejsca
+2965|nie czuję się bezpiecznie
+2966|w okolicy jest pełno przestępców
+2967|boję się wychodzić w nocy
+2968|na mojej ulicy grasują złodzieje
+2969|moja ulica jest niebezpieczna
+2970|ciągle boję się złodziei
+2971|nie mogę mówić otwarcie
+2972|muszę uważać na słowa
+2973|zawsze ktoś podsłuchuje
+2974|swoje zdanie zachowuję dla siebie
+2975|nie wolno mi mówić szczerze
+2976|we własnym domu muszę szeptać
+2977|nie ma tu co robić
+2978|co wieczór się nudzę
+2979|ta wyspa jest strasznie nudna
+2980|wieczorem nie mam dokąd pójść
+2981|na tej wyspie nic się nie dzieje
+2982|dawno już się dobrze nie bawił[em|am]
+2983|nie mogę się dostać do kościoła
+2984|od miesięcy nie był[em|am] w kościele
+2985|w kościele nie ma dla mnie miejsca
+2986|nie mam gdzie się modlić
+2987|brakuje mi mszy
+2988|muszę się modlić w domu

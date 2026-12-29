@@ -1,0 +1,346 @@
+Voreinstellungen
+Bauen
+Wirtschaft
+Spielregeln
+Musik
+Wetter
+Komfort
+Alle Optionen
+Geändert
+Unterhaltskosten
+Was Gebäude jeden Monat kosten.
+Baukosten
+Was neue Gebäude kosten.
+Bauplankosten
+Was Baupläne kosten.
+Maximale Spielgeschwindigkeit
+Erhöht die maximale Spielgeschwindigkeit.
+Standard (4x)
+Gottmodus
+Keine Wahlen, Rebellen oder Putsche. Jeden Monat neues Geld. Keine Erfolge.
+Standard
+Ein
+Punkte trotz Cheats behalten
+Normalerweise setzt ein Cheat Ihre Missionspunkte auf 0.
+Aus
+Straßensteigung
+Wie steil eine Straße sein darf.
+Steiler
+Sehr steil
+Unbegrenzt
+Bauland
+Bauen Sie auf gesperrtem Land und an steileren Hängen.
+Mehr Land
+Noch mehr
+Fast überall
+Gebäude platzieren
+Gebäude in kleineren Schritten bewegen.
+Kleinere Schritte
+Winzige Schritte
+Polizei und Räuber
+Was die Polizei tut, wenn sie einen Räuber fasst.
+Verhaften
+Schießen
+Leistung der Windturbinen
+Wie viel Strom jede Windturbine erzeugt.
+Wetter und Tageszeit
+Wählen Sie etwas aus oder stellen Sie unten alles selbst ein.
+Morgenregen
+Regenzeit
+Dauerregen
+Regen bei Nacht
+Regengeräusche
+Ewiger Morgen
+Ewiger Tag
+Ewiger Abend
+Ewige Nacht
+Benutzerdefiniert
+Morgen
+Tag
+Bewölkt
+Sonnenuntergang
+Nacht
+Regen
+Tageszeit
+Hält die Uhr bei einer Tageszeit an.
+Das Wetter bleibt zu jeder Tageszeit gleich.
+Klar
+Leichter Regen
+Starker Regen
+Gewitter
+Öfter Donner, und es regnet auch während Katastrophen.
+Ohne Tropfen
+Regen sehen und hören oder einen Teil davon weglassen.
+Wirkt nicht, solange eine Tageszeit eingestellt ist.
+0 Uhr
+2 Uhr
+4 Uhr
+6 Uhr
+8 Uhr
+10 Uhr
+12 Uhr
+14 Uhr
+16 Uhr
+18 Uhr
+20 Uhr
+22 Uhr
+Regeneffekte
+Nur Ton
+Nur Bild
+Helligkeit
+Wie hell die Insel ist.
+Kontrast
+Der Unterschied zwischen Hell und Dunkel.
+Farben
+Wie kräftig die Farben sind.
+Schwarzweiß
+Farbige Nächte
+Nachts weniger Grau. Es bleibt genauso dunkel.
+Bloom
+Das Leuchten um helle Dinge.
+Niedrig
+Mittel
+Max
+Gamma
+Helligkeit für alles, auch die Menüs. Nur im Vollbild.
+Dunst
+Der Dunst in der Ferne.
+Herauszoomen
+Wie weit die Kamera herauszoomen kann.
+Schärfe
+Schärfere Texturen und Kanten.
+Umgebungsverdeckung
+Weiche Schatten in Ecken und unter Vorsprüngen.
+Hoch
+Sehr hoch
+Kamerawackeln
+Die Kamera wackelt bei Erdbeben, Vulkanausbrüchen und Explosionen.
+Blitze
+Schwächere und seltenere Blitze.
+Sanft
+Sanftes Leuchten
+Meldungsdauer
+Wie lange Meldungen auf dem Bildschirm bleiben.
+2x so lange
+3x so lange
+Gebäudestil automatisch
+Wählt für jedes neue Wohnhaus einen anderen Stil.
+Gebäudefarben automatisch
+Streicht Gebäude für Sie in verschiedenen Farben. Neu streichen wechselt die Farbe.
+Zufällig
+Zufällig ohne Grau
+Verschmutzung
+Wie stark Ihre Insel verschmutzt wird. Man merkt es erst nach Monaten.
+Privatautos
+Kurze Wege gehen die Leute zu Fuß, und sie nutzen öfter die Metro. Metrostationen sind billiger und von Anfang an verfügbar.
+Zufriedenheit
+Macht alle zufriedener oder unzufriedener.
+Zufällige Katastrophen
+Stürme, Erdbeben, Brände, Epidemien und Rezessionen.
+Soundtrack
+"Ruhig" lässt die zwei wildesten Lieder weg.
+Alle Lieder
+Ruhig
+Nur meine Musik
+Verkehrskorrekturen
+Autos halten Kreuzungen frei und umfahren Staus.
+Straßen an mehr Orten
+Bauen Sie Straßen auf Land, das die Karte sperrt, und an steileren Hängen.
+Diagrammkorrekturen
+Berichtigt Linien und Jahre in den Diagrammen des Journals und macht die Farben leichter unterscheidbar.
+Das zusätzliche Land bleibt in dieser Stadt offen, weil Sie darauf gebaut haben.
+Ihre eigene Mischung aus den Optionen unten.
+Nur im Vollbild. Das Spiel läuft gerade in einem Fenster.
+Zurzeit niedrig, weil "Details" in den Optionen auf "Max" steht.
+Der Himmel wird langsam heller und wieder dunkler. Keine Blitze.
+Keine Blitze.
+Grelle weiße Blitze wie im Originalspiel.
+Spielt nur die Lieder, die Sie hinzugefügt haben.
+Sie haben noch keine Lieder hinzugefügt, darum läuft weiter die Musik des Spiels. Wie es geht, steht unten.
+Gemütlich
+Ein entspanntes Spiel. Keine Katastrophen, keine Geldsorgen, sauberere Luft, bunte Häuser und ruhige Musik. Deaktiviert Erfolge.
+Empfohlen
+Alle Korrekturen, bessere Grafik und genaueres Platzieren von Gebäuden. Die Spielregeln bleiben gleich. Damit fangen Sie an.
+Alles wie im Originalspiel, auch die Fehler. Nur die größere Oberfläche bleibt.
+Freies Bauen
+Gebäude und Baupläne sind kostenlos, und Sie können fast überall bauen. Sonst ändert sich nichts.
+Augenschonend
+Kein Kamerawackeln, keine Blitze, weniger Dunst, und Meldungen bleiben länger. Sonst ändert sich nichts.
+Immer Morgen, immer Regen.
+Immer bewölkt, immer Regen.
+Immer Regen. Die Tageszeit wechselt weiter.
+Immer Nacht, immer Regen.
+Das Geräusch von Regen beim normalen Wetter.
+Immer Morgen, kein Regen.
+Immer Tag, kein Regen.
+Immer Sonnenuntergang, kein Regen.
+Immer Nacht, kein Regen.
+Mod-Optionen
+Rückgängig
+Klicken Sie auf ein Lied, um es abzuspielen. Nur angehakte Lieder werden gespielt. Eigene Musik: Legen Sie .ogg- oder .wav-Dateien in %APPDATA%\Tropico 4\4K UI Scaling\Music. Das Setup der Mod kann auch .mp3 und andere Dateien hinzufügen.
+Sie haben nichts geändert.
+AKTIV
+VERWENDEN
+Es läuft:
+Zurzeit läuft kein Lied.
+UI-Größe
+Cursorgröße
+Cursorschatten
+Original
+Extrem
+Maximum
+Neu laden nötig
+Ausführlichere Gedanken der Bürger
+Die Bürger machen sich mehr Gedanken, passend zu ihrem eigenen Leben.
+Mehr Namen
+Karibische Namen für neue Bürger.
+Kosten der Erlasse
+Was es kostet, einen Erlass zu verabschieden.
+Bauzeit
+Wie lange der Bau neuer Gebäude dauert.
+Exportpreise
+Was Ihre Exporte einbringen. Importpreise ändern sich mit.
+Entwicklungshilfe
+Das Geld, das Sie jedes Jahr von den USA und der UdSSR bekommen.
+Touristenausgaben
+Wie viel Geld Touristen ausgeben.
+Einwanderung
+Wie viele Menschen auf Ihre Insel ziehen.
+Unterstützung bei Wahlen
+Die Leute stimmen eher oder seltener für Sie.
+Rebellenangriffe
+Wie oft Rebellen angreifen, falls es welche gibt.
+Halb so oft
+Doppelt so oft
+Änderungen sind sofort zu sehen.
+Gebäude drehen
+Wie weit sich ein Gebäude pro Schritt dreht.
+Halb so weit
+5 Grad
+Randlos
+Gebäudebeleuchtung
+Beleuchtet Gebäude abends und nachts von unten.
+Gebäudetransparenz
+Wie nah man herankommt, bevor ein Gebäude durchsichtig wird.
+Näher
+Weiter weg
+Nie
+Egoperspektive
+Menü
+W A S D: gehen, Umschalt: rennen, Maus: umsehen
+Verlassen
+Keine Unterbrechungen
+Schaltet das HUD komplett aus. Meldungen warten, bis Sie zurück sind. Verlassen mit Esc oder Zurück.
+Das Spiel wird automatisch gespeichert.
+Speichern Sie vorher Ihr Spiel.
+Egoperspektive verlassen?
+Nicht, solange die Person in einem Gebäude ist.
+Sanfter
+Nur Attraktionen
+Alle Gebäude
+Attraktionen, Hotels, Restaurants, Kneipen, Wahrzeichen und Flughäfen.
+Helligkeit der Lichter
+Wie hell die Gebäudebeleuchtung ist.
+Die Gebäudebeleuchtung ist gerade aus.
+Nächte
+Wie viel von jedem Tag Nacht ist. Passt gut zur Gebäudebeleuchtung.
+Touchscreen-Modus
+Karte durch Ziehen bewegen, große Knöpfe, und zum Bauen ein zweites Mal tippen.
+Wie viel die Leute Auto fahren.
+Weniger
+Keine
+Nur Lkw, Polizei und andere Arbeitsfahrzeuge fahren. Die Leute gehen zu Fuß oder nehmen die Metro, also bauen Sie genug Stationen.
+Andere Mods
+Nach oben
+Änderungen an dieser Liste gelten ab dem nächsten Spielstart.
+Diese Datei enthält einen Fehler und wurde nicht gelesen.
+Scheinwerfer
+Autos beleuchten abends und nachts die Straße.
+Schriften
+Schriftart
+Für alle Texte des Spiels.
+Schriftgröße
+Für andere Schriften. Die Menüs sind für eine schmale Schrift gemacht, größere Buchstaben passen nicht immer.
+Passend
+Größer
+Volle Größe
+Klicken Sie auf eine Schrift, um sie zu verwenden. Eigene Schriften: Legen Sie .ttf-Dateien in %APPDATA%\Tropico 4\4K UI Scaling\Fonts und starten Sie das Spiel neu.
+Andere Schriften wurden nicht in jedem Menü getestet. Manche Texte passen vielleicht nicht.
+ließ sich nicht in den Spielordner kopieren
+keine TrueType-Schrift
+mehrere Schriften in einer Datei
+nicht lesbar
+einige Buchstaben fehlen
+noch gezippt
+zu groß
+zu breit
+zu hoch
+Das ist keine TrueType-Schrift, und das Spiel kann keine anderen anzeigen. Viele Schriften gibt es in beiden Formaten, suchen Sie also nach der .ttf-Datei dieser Schrift.
+In dieser Datei sind mehrere Schriften, und das Spiel kann nur Dateien mit einer einzigen lesen.
+Diese Datei ist noch gezippt. Entpacken Sie sie hier, dann findet das Spiel die Schriften darin.
+Diese Datei ist beschädigt oder unvollständig und könnte das Spiel abstürzen lassen. Laden Sie sie noch einmal herunter oder besorgen Sie die Schrift woanders.
+Das Spiel ist abgebrochen, als es diese Schrift einlesen wollte. Für einen neuen Versuch gib der Datei einen anderen Namen.
+Diese Datei ist zu groß für den Speicher des Spiels.
+Diese Buchstaben, Ziffern oder Zeichen fehlen oder sind leer:
+Die Buchstaben sind zu breit für die Menüs. Selbst in der kleinsten Größe würde bei langen Zeilen das Ende fehlen.
+Einige Striche reichen so weit nach oben oder unten, dass die Buchstaben selbst zu klein zum Lesen wären.
+Deshalb wird die Schrift nicht verwendet, die Datei selbst wurde aber nicht verändert.
+Problem melden
+Öffnet GitHub im Browser mit einem vorbereiteten Bericht. Gesendet wird erst, wenn Sie ihn dort abschicken. Sie brauchen ein kostenloses GitHub-Konto.
+Der Bericht enthält:
+GITHUB ÖFFNEN
+TEXT KOPIEREN
+Alle Kosten
+Alles, was die Regierung bezahlt.
+Alle Einnahmen
+Alles, was die Regierung verdient.
+Neue Rebellen
+Wie leicht jemand zum Rebellen wird.
+Kriminalität
+Wie leicht jemand kriminell wird.
+Invasionsgefahr
+Eine Supermacht, die schlecht auf Sie zu sprechen ist.
+Doppelt so rasch
+Mit den Jahren
+Steigt mit jedem gespielten Jahr.
++2% im Jahr
++5% im Jahr
+Erst langsam
++10% im Jahr
+Mit den Einnahmen
+Steigt mit den Einnahmen des letzten Jahres.
++4% je 100k $
++10% je 100k $
++20% je 100k $
+Mit dem Vermögen
+Steigt mit dem Geld in der Staatskasse.
+Auch Unruhe
+Die drei darüber erhöhen auch Rebellen und Kriminalität.
+Volk und Politik
+Optik
+Zeit und Wetter
+Korrekturen, Mehr
+Erlasse zugleich
+Wie viele Erlasse aktiv sein können, einmalige nicht gezählt.
+Grenze erreicht. Heben Sie einen auf oder warten Sie.
+Wohnblöcke
+Alle Gebäude
+Neu streichen
+Optionen suchen
+Nichts gefunden.
+Nachtdunkelheit
+Wie dunkel die Nächte sind. Je dunkler, desto mehr fallen die Stadtlichter auf.
+Dunkel
+Am dunkelsten
+Leicht
+Ein orangefarbener Name mit (!) kann in Ihrer Sprache Wörter oder Buchstaben abschneiden.
+Sprache
+Für alle Texte des Spiels. Gilt ab dem nächsten Start.
+Chinesisch
+Russisch
+Arabisch
+Dunkler
+Sprache und Schriften
+Spielfehler behoben
+Geübte Lkw-Fahrer laden mehr, Kriminalität entsteht dort, wo es unsicher ist, und eine Verhaftung trifft die Familie des Verhafteten.
+Ein Polizist wird die Zielperson verhaften. Die Dauer der Haft hängt vom Gefängnis ab. Dies verringert das Ansehen bei der Zielperson und ihrer Familie.

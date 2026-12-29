@@ -1,0 +1,381 @@
+1862|Dai vicini arriva un altro bambino. E sono sei!
+1863|Il governo vuole più bambini. E chi gli dà da mangiare?
+1864|Quanti bambini! Nella nostra via non dorme più nessuno.
+1865|Ormai la levatrice non ha più un giorno libero.
+1866|Ma quanti figli vuole farci fare il Presidente?
+1867|Il figlio dei vicini adesso è soldato. È così giovane!
+1868|L'esercito cerca ragazzi giovani. Si sono nascosti tutti.
+1869|Ormai i figli di tutti sono in divisa.
+1870|Hanno arruolato mio cugino. Dice che gridano tutto il giorno.
+1871|Chi lavorerà i campi se l'esercito si prende tutti gli uomini?
+1872|La polizia segreta non esiste. Me l'ha detto la polizia segreta!
+1873|Adesso sono gentile con tutti. Chiunque potrebbe essere una spia.
+1874|Il mio vicino è sparito per una settimana. Non vuole dire dov'era.
+1875|Quell'uomo con gli occhiali scuri mi segue di nuovo!
+1876|Quella macchina è ferma nella mia via da tre giorni.
+1877|Cos'è questo ticchettio nel telefono?
+1878|Al telefono ormai parliamo solo del tempo.
+1879|Spero che alla polizia piaccia ascoltare mia zia al telefono.
+1880|Brutte notizie? Non dirmele al telefono!
+1881|Mi lamentavo al telefono, e poi è arrivata la polizia.
+1882|Non possono ascoltare le mie telefonate. Non ho il telefono!
+1883|Non salto più una messa. Controllano!
+1884|Un prete mi ha chiesto dei miei vicini. Non ho detto niente.
+1885|Adesso mi confesso ogni settimana, per sicurezza.
+1886|Non sono [un eretico|un'eretica]! Almeno credo.
+1887|Domenica la chiesa era piena. Hanno tutti paura.
+1888|Ho sepolto i miei portafortuna prima che li trovassero i preti.
+1889|Razione doppia! Non riesco a mandare giù un altro boccone.
+1890|Dopo cena è avanzato qualcosa! Non succede mai.
+1891|Due piatti a testa! Viva il Presidente!
+1892|Al mercato mi hanno dato il doppio. Credevo fosse un errore.
+1893|Con la razione doppia ingrassa anche il cane.
+1894|Adesso mangiamo il doppio. Spero che il cibo non finisca.
+1895|La vecchietta qui accanto ha finalmente la pensione.
+1896|Adesso pagano la gente perché è vecchia!
+1897|Mio zio ha avuto la pensione, e adesso vanno tutti a trovarlo.
+1898|Adesso i vecchi hanno i soldi. Si lamentano lo stesso.
+1899|Adesso pagano anche gli studenti per studiare!
+1900|Presto tutti sull'isola sapranno leggere!
+1901|La nonna dei vicini impara a leggere a settant'anni!
+1902|Il mio vicino finalmente sa scrivere il suo nome.
+1903|Adesso sanno leggere tutti, così nascondo le mie lettere.
+1904|La prima parola del libro di scuola è "Presidente".
+1905|Ho ballato con una persona in maschera. Chi era?
+1906|Tre giorni di tamburi! Adoro il carnevale!
+1907|C'è un trombettista che dorme davanti alla mia porta.
+1908|A carnevale ho ballato così tanto che mi fanno male i piedi.
+1909|A carnevale ballano anche i musoni.
+1910|Mi hanno abbassato le tasse. Ora posso comprare un mango in più!
+1911|Le tasse sono scese. E i prezzi?
+1912|Oggi sorrideva anche l'esattore delle tasse.
+1913|Meno tasse! Potrei farci l'abitudine.
+1914|Il governo mi prende meno soldi. Dov'è la fregatura?
+1915|Niente più affitto! Non ci posso credere.
+1916|Chi riscuote gli affitti non ha più niente da fare. Bene!
+1917|Se le case sono gratis, ne voglio una più grande!
+1918|Ogni mese metto ancora da parte i soldi dell'affitto. È l'abitudine.
+1919|Case gratis per tutti! Dove ci si mette in fila?
+1920|Il pane costa di più ogni volta che lo compro!
+1921|Non ho mai avuto tanti soldi, e non posso comprare niente!
+1922|Il Presidente è venuto bene sulle banconote nuove. Peccato che non valgano niente.
+1923|La settimana scorsa un mango costava un dollaro. Adesso ne costa tre!
+1924|I miei risparmi valgono ogni giorno di meno.
+1925|L'inchiostro delle banconote nuove mi resta sulle dita!
+1926|Cos'era quel lampo enorme in mezzo al mare?
+1927|Provano le bombe vicino alla nostra isola? Chi ha detto di sì?
+1928|Quella bomba ha fatto tremare tutta l'isola!
+1929|Ci hanno detto di non guardare la bomba. Io ho guardato.
+1930|Qualcuno ha preso dei soldi per quel test nucleare. Io no.
+1931|Mi hanno fatto la multa per una buccia di mango!
+1932|Dove butto questa buccia di banana? Non voglio una multa.
+1933|Adesso le strade sono pulitissime!
+1934|Mi è caduto il cappello e mi hanno fatto la multa per i rifiuti!
+1935|A noi fanno la multa se sporchiamo. E alle capre chi la fa?
+1936|Il poliziotto mi ha chiesto come mi sento. Che strano.
+1937|Adesso la polizia dice per favore. Ma ti arresta lo stesso.
+1938|Oggi un poliziotto mi ha chiesto scusa! Quasi svenivo.
+1939|Adesso i poliziotti sono così educati. Non mi fido.
+1940|Mi piace guardare i poliziotti che provano a essere gentili.
+1941|Mio cugino ha sposato l'uomo che ama. Ho pianto tutto il giorno!
+1942|Due donne della nostra via si sono sposate. Abbiamo ballato tutti!
+1943|Oggi c'è stato un matrimonio con due sposi e nessuna sposa. Che festa!
+1944|Due spose a un matrimonio, e la torta più buona della mia vita!
+1945|I due uomini della porta accanto si sono sposati. Sono così felici.
+1946|Ho visto il Papa! Beh, ho visto il suo cappello.
+1947|Il Papa ci ha benedetti tutti! Mi sento già meglio.
+1948|Hanno sistemato la strada per il Papa. Dovrebbe venire ogni anno!
+1949|Avevo il Papa a due passi! Non lo dimenticherò mai.
+1950|Il Papa mi ha fatto ciao con la mano! E il Presidente pure.
+1951|Ci hanno detto di festeggiare, quindi festeggio!
+1952|Un giorno libero per tutti! Adoro questa festa.
+1953|Mi hanno dato una bandierina e mi hanno detto quando sventolarla.
+1954|Ho cantato l'inno, ma so solo la prima strofa.
+1955|Cos'è che festeggiamo?
+1956|Adoro i fuochi d'artificio! Il mio cane li odia.
+1957|La lezione di oggi era che va tutto bene.
+1958|Oggi mi hanno insegnato le opinioni giuste. Ho preso appunti.
+1959|All'esame la risposta era sempre "il Presidente". L'ho passato!
+1960|A lezione di politica nessuno fa domande. Meglio di no.
+1961|A lezione di politica mi addormento sempre.
+1962|Il libro del Presidente ha delle belle foto, tutte del Presidente.
+1963|Dico a tutti che ho finito il libro del Presidente. Non è vero.
+1964|Duecento pagine di pensieri del Presidente! Devo proprio?
+1965|Ci sarà un esame sul libro del Presidente?
+1966|Tengo il libro del Presidente dove gli ospiti possono vederlo.
+1967|Il mio vicino è tornato dalla prigione. È così magro.
+1968|I ribelli sono scesi dalle colline. Sono proprio come noi.
+1969|Hanno liberato i prigionieri. Le loro madri sono così felici.
+1970|Hanno perdonato tutti! Anche i ribelli?
+1971|Il mio nuovo vicino era un ribelle. È molto simpatico.
+1972|I padroni delle fabbriche sono arrabbiati per le nuove regole. Bene!
+1973|Finalmente la fabbrica passa dei guai per tutto quel fumo.
+1974|Si sente di nuovo l'odore del mare! E anche del mercato del pesce.
+1975|Oggi l'aria è così pulita che vedo tutta la strada!
+1976|Il bucato è ancora bianco quando si asciuga!
+1977|La mia paga si conta sulle dita di una mano.
+1978|La mia paga è così piccola che la busta mi sembrava vuota.
+1979|Guadagno {pay} $ al mese. In una settimana sono finiti.
+1980|Questa è la paga media dell'isola? Non è la mia!
+1981|Ho chiesto un aumento. Il capo sta ancora ridendo.
+1982|Tutto questo lavoro per così pochi soldi!
+1983|Ho un lavoro e sono ancora pover[o|a].
+1984|Su quest'isola c'è qualcuno di ricco. Non sono io.
+1985|Al mercato ci vado solo per guardare.
+1986|A casa dico che guadagno più di {pay} $.
+1987|Giorno di paga! Sono ricc[o|a] fino a domani.
+1988|Mi hanno promesso un aumento. Sto ancora aspettando.
+1989|Con questa paga andrò in pensione a centodieci anni.
+1990|Chi vuoi che mi derubi? Guadagno solo {pay} $ al mese.
+1991|Ho le scarpe bucate. Forse l'anno prossimo ne compro di nuove.
+1992|{pay} $ al mese! Lo dico a tutti.
+1993|Guadagno bene. Non ditelo ai vicini!
+1994|Da quando guadagno bene ho un sacco di cugini.
+1995|Posso comprare il rum buono ogni settimana!
+1996|Guadagno più di quasi tutti qui, ed è bellissimo!
+1997|I soldi non sono tutto, ma aiutano parecchio.
+1998|I contadini lavorano più di me e guadagnano meno. Mi dispiace.
+1999|Ho comprato delle scarpe nuove, e quelle vecchie vanno ancora bene!
+2000|Guadagno {pay} $ al mese! Meglio non dirlo ai vicini.
+2001|Il negoziante è gentilissimo, adesso che ho i soldi.
+2002|La settimana scorsa ho offerto da bere a tutti. Posso permettermelo!
+2003|Guadagno {pay} $ al mese e riesco anche a risparmiare qualcosa.
+2004|Guadagno più di quanto abbia mai guadagnato mio padre.
+2005|Adesso ho un sarto tutto mio!
+2006|Mi sembra di lavorare solo per pagare l'affitto.
+2007|Oggi è arrivata la paga. L'affitto se l'è già mangiata.
+2008|L'affitto è di {rent} $ e io guadagno {pay} $. E come mangio?
+2009|L'affitto è aumentato di nuovo. La mia paga no.
+2010|Potrei trovare qualcosa di meno caro, ma sarebbe una baracca.
+2011|Questo tetto mi costa una fortuna!
+2012|Dopo l'affitto mi restano i soldi solo per il riso.
+2013|Di nuovo il giorno dell'affitto! Magari si dimenticano di me.
+2014|Dovrei cercare un lavoro più vicino a casa.
+2015|Esco di casa col buio e torno col buio.
+2016|Arrivo al lavoro già stanc[o|a]!
+2017|Per andare al lavoro mi alzo prima del gallo.
+2018|Anche oggi ho pranzato per strada, andando al lavoro.
+2019|Ho di nuovo le scarpe consumate, perché il lavoro è così lontano.
+2020|Ogni giorno attraverso tutta l'isola per andare al lavoro.
+2021|Ogni mattina a metà strada mi viene voglia di tornare a casa.
+2022|Abito accanto al lavoro e arrivo tardi lo stesso!
+2023|Posso tornare a casa a pranzo tutti i giorni!
+2024|Niente lunghe camminate per me. Lavoro qui dietro l'angolo.
+2025|Abito così vicino al lavoro che il capo viene a svegliarmi.
+2026|{spouse} russa come un trattore, ma mi mancherebbe.
+2027|{spouse} mi dà sempre la metà più grande del mango.
+2028|{spouse} si preoccupa troppo per me.
+2029|Quando {spouse} racconta il nostro matrimonio, sbaglia sempre tutto.
+2030|{spouse} canta sempre in cucina. Mi piace tanto.
+2031|Litighiamo sempre, ma sposerei di nuovo la stessa persona.
+2032|A casa c'è chi sa esattamente come mi piace il caffè.
+2033|Da quando sono sposat[o|a] non ho mai ragione.
+2034|A casa abbiamo una sola sedia comoda, così facciamo a turno.
+2035|Un mango per {kids} figli. Finirà male.
+2036|Ho {kids} figli e solo due mani!
+2037|Ogni sera conto i bambini. Ci sono tutti!
+2038|Al più piccolo toccano sempre i vestiti vecchi.
+2039|I bambini sono troppo silenziosi. Cos'hanno rotto?
+2040|Quale dei miei {kids} figli mi ha preso il cappello?
+2041|Ho detto ai bambini che i soldi non crescono sugli alberi. Sono andati a vedere.
+2042|I miei figli litigano tutto il giorno e dormono come angioletti.
+2043|I miei figli mangiano come lupi!
+2044|Una volta dormivo fino a tardi. Poi sono arrivati i figli.
+2045|Di figli ne ho uno solo, e mi preoccupo tutto il giorno.
+2046|A casa mi chiedono un fratellino o una sorellina. Vedremo.
+2047|A casa mi credono la persona più forte dell'isola!
+2048|Sul disegno c'è scritto [papà|mamma]. Ma ho davvero quella faccia?
+2049|Come fa una creatura così piccola a fare tanto disordine?
+2050|Anche stasera si cena da soli.
+2051|Tutti mi chiedono quando mi sposo.
+2052|A casa non mi aspetta nessuno.
+2053|Ai matrimoni mi mettono sempre vicino al prete.
+2054|Vorrei sposarmi, ma qui conosco già tutti.
+2055|Ho l'amaca tutta per me!
+2056|Il bambino ha scalciato di nuovo! Non vedo l'ora di conoscerlo.
+2057|Al mercato tutti provano a indovinare se è maschio o femmina.
+2058|Adesso mangio per due, e tutti e due abbiamo voglia di guaiava.
+2059|Non mi vedo più i piedi! Ci sono ancora?
+2060|Spero che il mio bambino sia felice su quest'isola.
+2061|Ho {age} anni e so tutto!
+2062|Ho l'età per votare. Mi sento così importante.
+2063|I vecchi dicono sempre che prima era tutto meglio.
+2064|Forse un giorno lascerò quest'isola. O forse la governerò!
+2065|A {age} anni mio padre aveva una barca sua. Io non so neanche nuotare.
+2066|Sono grande ormai, ma per tutti resto [un ragazzino|una ragazzina]!
+2067|Ho grandi progetti. Prima mi serve solo qualche soldo.
+2068|Perché tutti quelli più grandi di me mi danno consigli?
+2069|Spero che oggi l'insegnante non mi interroghi.
+2070|Sono troppo grande per questi banchi di scuola.
+2071|Spero di trovare un lavoro migliore con questo diploma.
+2072|Ho letto tutta la notte e non mi ricordo niente.
+2073|Quanti libri da leggere! Mi fa male la testa.
+2074|Gli esami sono la settimana prossima. Ho cominciato a pregare.
+2075|Firmo con una X. È una X bellissima.
+2076|C'è un nuovo avviso sul muro. Se solo sapessi leggerlo.
+2077|Conto con le dita. Fino a dieci va benissimo.
+2078|Non ho mai visto una scuola da dentro. Chissà com'è.
+2079|Non ho studiato, ma so quando sta per piovere.
+2080|I lavori facili li danno tutti a chi sa leggere.
+2081|Non so leggere il giornale, ma mi piacciono le foto.
+2082|Il mio diploma è in latino. Non ci capisco niente.
+2083|Tutta la via mi porta le lettere da leggere.
+2084|Ho fatto l'università, ma in famiglia non mi ascoltano lo stesso.
+2085|Mia madre dice a tutti che ho fatto l'università.
+2086|So tutte le capitali del mondo! Nessuno me le chiede mai.
+2087|Ho studiato tutti quegli anni per questo?
+2088|Sono venut[o|a] {country} per il sole.
+2089|Vengo {country} e mi manca il mio paese. Chi l'avrebbe detto?
+2090|Qui per tutti sono [quello|quella] che viene {country}.
+2091|I miei mi scrivono {country}. Vogliono sapere se mangio.
+2092|Vengo {country}. Qui nessuno ci è mai stato!
+2093|Mi chiedono sempre da dove vengo.
+2094|Sono arrivat[o|a] qui con una valigia e un grande sogno.
+2095|Stanotte ho sognato il mio vecchio paese.
+2096|Finalmente so tutte le parole dell'inno!
+2097|Qui il cibo è strano, ma mi ci sto abituando.
+2098|Sono in pensione, ma mi sveglio ancora prima dell'alba.
+2099|Oggi è arrivata la pensione! Mi compro qualcosa di bello.
+2100|Ho lavorato tutta la vita. Adesso mi siedo.
+2101|La pensione non è molto, ma arriva sempre.
+2102|Mi piace guardare i giovani che vanno al lavoro.
+2103|Adesso ho così tanto tempo libero. Che cosa ci faccio?
+2104|Ho smesso di lavorare, ma nessuno l'ha detto al mio stomaco.
+2105|Ho lavorato quarant'anni e mi hanno dato solo una stretta di mano.
+2106|Non ho la pensione. Vivo grazie ai vicini.
+2107|Alla mia età non posso più lavorare. Chi mi darà da mangiare?
+2108|I miei risparmi non dureranno ancora molto. E poi cosa faccio?
+2109|Passo le giornate all'ombra. Almeno quella è gratis.
+2110|Quando ci darà una pensione il Presidente, a noi vecchi?
+2111|Dicono che penso troppo. Ci devo pensare.
+2112|Nessuno vuole giocare a domino con me. Vinco sempre.
+2113|Tutti vengono da me con i loro problemi.
+2114|Non credo a tutto quello che leggo sul giornale.
+2115|Su quest'isola pensa qualcun altro oltre a me?
+2116|A me bisogna sempre spiegare le cose due volte.
+2117|Ci metto un po', ma alla fine ci arrivo.
+2118|Ho perso di nuovo a domino, ma mi piace giocare lo stesso.
+2119|Non ho tanti pensieri. Dormo come un bambino.
+2120|Non ho capito una parola, ma ho fatto sì con la testa.
+2121|Con i libri non ci so fare, ma con le galline sono un asso.
+2122|Quando si sente un botto, io vado a vedere.
+2123|Ho detto a un soldato che mi stava pestando un piede!
+2124|Tutti hanno paura di quel cagnone. Io lo accarezzo ogni giorno.
+2125|Non ho paura di niente! Beh, forse dei serpenti.
+2126|Perché hanno tutti sempre così paura?
+2127|Stanotte ho sentito un rumore e ho messo la testa sotto la coperta.
+2128|Mi lamenterei, ma qualcuno potrebbe sentirmi.
+2129|Quando vedo un cane cambio sempre strada.
+2130|Quel gallo mi spaventa ogni santa mattina.
+2131|Mi hanno dato il resto sbagliato, ma non ho avuto il coraggio di dirlo.
+2132|Qualcuno mi segue? Meglio camminare più in fretta.
+2133|Qualcuno deve pur comandare. Di solito tocca a me.
+2134|Perché mi seguono sempre tutti?
+2135|Se vuoi una cosa fatta bene, chiedi a me.
+2136|Tutta la via vuole che parli io col padrone di casa.
+2137|Do ordini a tutti da quando avevo sei anni.
+2138|Decida qualcun altro. Io do una mano.
+2139|Ho visto una fila e mi sono mess[o|a] in coda. Per cosa sarà?
+2140|Non chiedere a me. Gli altri cosa ne pensano?
+2141|Vai prima tu. Io ti vengo dietro.
+2142|Alla riunione ho dato ragione a tutti. È più semplice.
+2143|Un giorno mi metterò in affari!
+2144|Ogni mattina controllo il prezzo dello zucchero.
+2145|Voglio una fabbrica tutta mia. Anzi, due!
+2146|Se è gratis, non può essere buono.
+2147|Chiamo tutti compagno, anche il fornaio.
+2148|Le riunioni di partito sono così lunghe! Tutti devono fare un discorso.
+2149|Dovremmo dividere tutto! Cominci pure il mio vicino.
+2150|Nel circolo di lettura siamo in quattro e abbiamo un solo libro.
+2151|Ho scritto una lettera al giornale, ma non l'hanno pubblicata.
+2152|Abbiamo discusso di politica fino a mezzanotte.
+2153|A quest'isola servono più biblioteche e meno parate!
+2154|Stamattina ero in chiesa prima del prete!
+2155|Ogni sera prego per tutta l'isola.
+2156|Su quest'isola si balla troppo.
+2157|Non salto mai la festa di un santo, e ce ne sono tante.
+2158|Ogni domenica lucido gli stivali.
+2159|Adoro le belle parate! Tutti che marciano a tempo!
+2160|Sull'attenti quando passa la bandiera!
+2161|Oggi ho piantato un albero. Spero che le capre non lo mangino.
+2162|Ogni anno ci sono meno pellicani. Importa a qualcuno?
+2163|Raccolgo i rifiuti in spiaggia, ma ce ne sono sempre altri.
+2164|Tropico ai tropicani, dico io!
+2165|Compro solo scarpe fatte a Tropico, anche se fanno male.
+2166|I turisti possono dare un'occhiata, ma poi tornino a casa loro.
+2167|Ho la bandiera più grande di tutta la via!
+2168|Il Presidente ha sempre ragione!
+2169|Ho un ritratto del Presidente in ogni stanza.
+2170|Perché la gente si lamenta? Questa città l'ha costruita il Presidente!
+2171|La mia capra si chiama Presidente. Le voglio un gran bene.
+2172|Dal mio tetto non entra acqua! Neanche una goccia.
+2173|Ho una porta che si chiude e finestre che si aprono. Sono felice.
+2174|I muri sono così spessi che non sento i vicini.
+2175|Ho un pavimento vero! Lo spazzo tutti i giorni.
+2176|Casa mia è abbastanza bella da invitare il prete a cena.
+2177|Abbiamo un salotto! Una stanza intera solo per stare seduti.
+2178|Oggi ho montato una mensola. Ora mi serve qualcosa da metterci sopra.
+2179|Adoro tornare a casa la sera.
+2180|Neanche mia madre ha trovato un difetto in casa mia.
+2181|Adesso ho posto per gli ospiti. Spero che non vengano tutti!
+2182|Il vento ha soffiato tutta la notte e la mia casa è ancora in piedi.
+2183|Ho dipinto la porta di blu. È bellissima!
+2184|In casa mia c'è sempre un bel fresco.
+2185|C'era così tanto da mangiare che non ho finito il piatto!
+2186|Carne la domenica e pesce il venerdì. Mangio come un re!
+2187|Non mi ricordo l'ultima volta che ho avuto fame.
+2188|La camicia mi va stretta. Si mangia troppo bene.
+2189|Pesce, frutta e poi un sonnellino. Questa sì che è vita!
+2190|Cosa mangio oggi? C'è così tanta scelta.
+2191|So già cosa c'è stasera a cena, e non vedo l'ora!
+2192|Oggi ho cucinato il maiale con i vicini. Squisito!
+2193|Oggi a pranzo c'era il formaggio. Il formaggio!
+2194|A colazione ho mangiato papaia fresca.
+2195|Ho mangiato così tanto che mi serve un sonnellino.
+2196|Il cibo non mi preoccupa più.
+2197|C'era troppo pepe nella zuppa, ma l'ho mangiata tutta.
+2198|Adesso mangio tre volte al giorno!
+2199|La cintura comincia a stringere. La vita è bella!
+2200|Avevo la tosse e in clinica me l'hanno fatta passare!
+2201|La medicina è cattivissima, ma funziona.
+2202|Il dottore mi ha detto di riposare di più. Che gran dottore!
+2203|Il mio dottore mi chiama per nome.
+2204|Oggi in clinica ho aspettato pochissimo.
+2205|Il dottore dice che sono in gran forma!
+2206|Il dottore mi ha ascoltato il cuore e ha detto che sto bene.
+2207|Qui i dottori si lavano anche le mani!
+2208|Le pillole hanno funzionato! Mi sento rinat[o|a].
+2209|Dopo la puntura mi hanno dato una caramella, come ai bambini.
+2210|Stavolta il dottore ha tolto il dente giusto!
+2211|L'infermiera è così gentile che quasi mi piace stare male.
+2212|È bello sapere che c'è un dottore qui vicino.
+2213|Il dottore dice basta rum. Voglio un altro dottore!
+2214|Ho dimenticato di chiudere a chiave e non hanno rubato niente!
+2215|Il poliziotto della mia via si annoia. Buon segno!
+2216|Torno a casa col buio e non ho nessuna paura.
+2217|Qui una volta hanno rubato una bicicletta. Poi l'hanno riportata.
+2218|Ho prestato una scala al vicino e me l'ha ridata!
+2219|La notte nella nostra via c'è una gran pace.
+2220|Ho perso la chiave di casa e non mi preoccupo nemmeno.
+2221|Il nostro cane da guardia dorme tutta la notte. Anch'io.
+2222|Nella nostra via i bambini giocano fuori anche col buio.
+2223|L'unico crimine nella nostra via è la tromba del vicino.
+2224|Quando bussano di notte, apro e basta.
+2225|Nella nostra via la polizia ci viene solo quando si perde.
+2226|Ho dormito su una panchina e nessuno mi ha rubato il portafoglio!
+2227|Dormo con tutte le finestre aperte.
+2228|Il giornale ha preso in giro il Presidente e non hanno arrestato nessuno!
+2229|Ho detto cosa penso del governo e sono ancora qui!
+2230|Ho parlato male del governo a un poliziotto. Era d'accordo!
+2231|Posso ascoltare tutte le radio che voglio.
+2232|Posso leggere qualsiasi libro. Nessuno controlla.
+2233|È bello dire ad alta voce quello che penso.
+2234|Io e il mio vicino discutiamo di politica tutto il giorno.
+2235|Ho scritto un reclamo e l'ho firmato col mio vero nome!
+2236|Posso votare chi voglio.
+2237|Ho raccontato una barzelletta sul Presidente e hanno riso tutti!
+2238|Nessuno apre le mie lettere prima di me.
+2239|Ho detto che il governo sbaglia e non mi è successo niente!
+2240|Qui posso dire quello che penso.
+2241|Non credo che qualcuno mi stia spiando.
+2242|Dico quello che penso e la notte dormo bene.

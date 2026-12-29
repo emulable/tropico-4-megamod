@@ -1,0 +1,123 @@
+# What stands in brackets before a line: English | Korean. A word in braces is filled in as in the lines.
+Without a home|집 없음
+Without work|일자리 없음
+Hungry|배고픔
+No good health care|의료 부족
+Unsafe|치안 불안
+Barely getting by|힘든 생활
+Not free|자유 없음
+Cannot afford fun|비싼 오락
+Nothing to do|놀 곳 없음
+Bored|지루함
+No church|교회 없음
+Missing church|교회에 못 감
+Unhappy at work|직장 불만
+Polluted home|집 주변 공해
+Polluted workplace|직장 주변 공해
+Dull surroundings|삭막한 동네
+No respect for El Presidente|대통령 불신
+Poor housing|열악한 집
+No small luxuries|사치품 없음
+Unhappy|불행
+Walking through pollution|탁한 공기
+In a rough part of town|위험한 동네
+Somewhere pretty|예쁜 곳
+Caught a glimpse of El Presidente|대통령 목격
+Hurricane|허리케인
+Tornado|토네이도
+Tsunami|지진해일
+Volcano|화산 폭발
+Earthquake|지진
+Drought|가뭄
+Fire|화재
+Oil spill|석유 유출
+Fighting in the streets|시가전
+Fired|해고
+Evicted|퇴거
+Was arrested|체포된 적 있음
+In prison|수감 중
+In a labor camp|강제 노동 수용소
+Under arrest|체포됨
+Living by crime|범죄로 먹고살기
+Family member arrested|가족 체포
+Lost a family member|가족을 잃음
+Saw nothing|못 본 척
+Took a bribe|뇌물
+A bribe in the family|가족의 뇌물
+Decorated|훈장
+Denounced by the church|이단 선고
+Protested|시위
+At the movies|영화관
+Heard the speech|연설
+Voted for El Presidente|대통령에게 투표
+Low pay|낮은 월급
+Good pay|높은 월급
+High rent|비싼 집세
+Far from work|먼 직장
+Expecting|임신
+Student|학업
+Immigrant|이민 생활
+Retired|은퇴
+Retired, no pension|연금 없는 은퇴
+Content|만족
+Stuck in traffic|교통 체증
+On the road|운전 중
+On the metro|지하철 안
+Rides the metro|지하철 이용
+# from the diary
+Nothing to eat|먹을 것 없음
+Nowhere to go|갈 곳 없음
+No doctor|의사 없음
+Asked for work|구직 중
+, {times} in a row|, {times} 연속
+Food again|드디어 식사
+Fun again|드디어 놀러 감
+Church again|드디어 교회에 감
+A doctor at last|드디어 의사를 만남
+A small luxury at last|드디어 작은 사치
+Work at last|드디어 취직
+Robbed {times}|강도 {times}
+Robbed once|강도 한 번
+Fired {times}|해고 {times}
+Arrested {times}|체포 {times}
+In prison: {ago}|수감 중: {ago}
+Before prison|수감 전
+Out of prison|출소
+Out of prison, no work|출소, 일자리 없음
+Protested {times}|시위 {times}
+Heard {count} speeches|연설 {count}번 들음
+Pay cut {times}|임금 인하 {times}
+Raised {times}|임금 인상 {times}
+Changed jobs|이직
+Same job|같은 직장
+Same job: {ago}|같은 직장: {ago}
+No raise in {ago}|임금 동결: {ago}
+Used to work|예전 직장
+Drives for the job, {hours} hours a day|하루 {hours} 운전하는 일
+On the road {hours} hours a day|길에서 하루 {hours}
+More time in traffic than last year|작년보다 심한 교통 체증
+Less time in traffic than last year|작년보다 나아진 교통
+Moved|이사
+Moved {times}|이사 {times}
+Same home|같은 집
+Same home: {ago}|같은 집: {ago}
+A regular|단골
+Married {ago}|결혼 생활: {ago}
+Widowed: {ago}|사별: {ago}
+Lost a child|자식을 잃음
+Lost a parent|부모를 잃음
+A baby in the house|집에 아기가 있음
+Arrived {ago} ago|{ago} 전에 도착
+Better every year|해마다 나아짐
+Better than last year|작년보다 나음
+Worse every year|해마다 나빠짐
+Worse than last year|작년보다 나쁨
+Best year so far|지금까지 최고의 해
+Worst year so far|지금까지 최악의 해
+Unhappy: {ago}|불행: {ago}
+Happy: {ago}|행복: {ago}
+Same school|같은 학교
+A parent always on the road|늘 차에 있는 부모님
+A bad year|나쁜 한 해
+A good year|좋은 한 해
+Quite a year|다사다난한 한 해

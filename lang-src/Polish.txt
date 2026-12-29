@@ -1,0 +1,346 @@
+Gotowe ustawienia
+Budowanie
+Gospodarka
+Zasady gry
+Muzyka
+Pogoda
+Wygoda
+Wszystkie opcje
+Zmienione
+Koszt utrzymania budynków
+Ile budynki kosztują co miesiąc.
+Koszt budowy
+Ile kosztują nowe budynki.
+Koszt planów
+Ile kosztują plany.
+Najwyższa prędkość
+Zwiększa najwyższą prędkość gry.
+Domyślnie (4x)
+Tryb Boga
+Bez wyborów, buntowników i zamachów. Co miesiąc pieniądze. Bez osiągnięć.
+Domyślnie
+Wł.
+Zachowaj wynik mimo cheatów
+Zwykle użycie cheatu obniża wynik misji do 0.
+Wył.
+Nachylenie dróg
+Jak stroma może być droga.
+Bardziej strome
+Bardzo strome
+Bez ograniczeń
+Gdzie można budować
+Buduj na zamkniętym terenie i na bardziej stromym gruncie.
+Więcej terenu
+Jeszcze więcej
+Prawie wszędzie
+Ustawianie budynków
+Przesuwaj budynki z większą dokładnością.
+Dokładniej
+Bardzo dokładnie
+Policja i złodzieje
+Co robi policja, gdy złapie złodzieja.
+Aresztuj
+Strzelaj
+Moc elektrowni wiatrowych
+Ile prądu daje każda elektrownia wiatrowa.
+Pogoda i pora dnia
+Wybierz gotowy zestaw albo ustaw własny trzema opcjami poniżej.
+Poranny deszcz
+Pora deszczowa
+Deszcz cały dzień
+Deszcz nocą
+Odgłos deszczu
+Wieczny poranek
+Wieczny dzień
+Wieczny zachód
+Wieczna noc
+Własne
+Poranek
+Dzień
+Pochmurno
+Zachód słońca
+Noc
+Deszcz
+Pora dnia
+Zatrzymuje zegar o wybranej porze dnia.
+Pogoda jest taka sama o każdej porze dnia.
+Bezchmurnie
+Lekki deszcz
+Ulewa
+Burza
+Częstsze grzmoty, a deszcz pada także podczas katastrof.
+Bez kropel
+Deszcz widać i słychać; część można wyłączyć.
+Nie działa, gdy ustawiono porę dnia.
+0:00
+2:00
+4:00
+6:00
+8:00
+10:00
+12:00
+14:00
+16:00
+18:00
+20:00
+22:00
+Efekty deszczu
+Tylko dźwięk
+Tylko obraz
+Jasność
+Jak jasna jest wyspa.
+Kontrast
+Różnica między jasnym a ciemnym.
+Nasycenie
+Jak mocne są kolory.
+Czarno-białe
+Kolorowe noce
+Mniej szarości w nocy. Jest tak samo ciemno.
+Bloom
+Poświata wokół jasnych obiektów.
+Niskie
+Średnie
+Max
+Gamma
+Jasność całego ekranu, także menu. Tylko na pełnym ekranie.
+Zamglenie
+Mgiełka w oddali.
+Oddalenie kamery
+Jak daleko można oddalić kamerę.
+Wyostrzanie
+Ostrzejsze tekstury i krawędzie.
+Okluzja otoczenia
+Miękkie cienie w kątach i pod gzymsami.
+Wysokie
+Bardzo wysokie
+Drgania kamery
+Kamera drży podczas trzęsień ziemi, erupcji i eksplozji.
+Błyskawice
+Słabsze i rzadsze błyski.
+Łagodne
+Lekka poświata
+Czas komunikatów
+Jak długo komunikaty pozostają na ekranie.
+2x dłużej
+3x dłużej
+Automatyczny styl budynków
+Wybiera inny styl dla każdego nowego budynku mieszkalnego.
+Automatyczne kolory budynków
+Sam maluje budynki na różne kolory. "Przemaluj" wybiera inny kolor.
+Losowo
+Losowo bez szarych
+Zanieczyszczenie
+Jak bardzo wyspa jest zanieczyszczana. Efekt widać po kilku miesiącach.
+Prywatne auta
+Ludzie na krótkich trasach chodzą pieszo i częściej jeżdżą metrem. Stacje są tańsze i dostępne od początku.
+Zadowolenie
+Wszyscy są bardziej albo mniej zadowoleni.
+Losowe katastrofy
+Huragany, trzęsienia ziemi, pożary, epidemie i recesje.
+Ścieżka dźwiękowa
+"Spokojna" pomija dwa najbardziej żywiołowe utwory.
+Wszystkie utwory
+Spokojna
+Tylko moja muzyka
+Poprawki ruchu
+Auta nie blokują skrzyżowań i omijają korki.
+Drogi w nowych miejscach
+Buduj drogi na terenie zamkniętym przez mapę i na bardziej stromych zboczach.
+Poprawki wykresów
+Poprawia linie i lata na wykresach w almanachu, a kolory łatwiej odróżnić.
+Dodatkowy teren pozostaje otwarty w tym mieście, bo coś na nim stoi.
+Twoje własne ustawienie opcji poniżej.
+Tylko na pełnym ekranie. Gra jest teraz w oknie.
+Teraz niskie, bo "Ogólna jakość" w Opcjach to "Max".
+Niebo powoli jaśnieje i gaśnie. Bez błysków.
+Bez błysków.
+Jasne, białe błyski, jak w oryginalnej grze.
+Gra tylko utwory, które dodasz.
+Nie dodano jeszcze żadnych utworów, więc nadal gra muzyka z gry. Poniżej opisano, jak je dodać.
+Przytulnie
+Spokojna gra. Bez katastrof i kłopotów z pieniędzmi, czystsze powietrze, kolorowe domy i łagodna muzyka. Wyłącza osiągnięcia.
+Zalecane
+Wszystkie poprawki, lepsza grafika i dokładniejsze ustawianie budynków. Zasady gry się nie zmieniają. Od tego zaczynasz.
+Wszystko jak w oryginalnej grze, razem z błędami. Zostaje tylko większy interfejs.
+Swobodne budowanie
+Budynki i plany są darmowe i można je stawiać prawie wszędzie. Nic więcej się nie zmienia.
+Przyjazne dla oczu
+Bez drgań kamery i błyskawic, mniej mgły, a komunikaty widać dłużej. Nic więcej się nie zmienia.
+Zawsze poranek, zawsze deszcz.
+Zawsze pochmurno, zawsze deszcz.
+Zawsze deszcz. Pora dnia nadal się zmienia.
+Zawsze noc, zawsze deszcz.
+Odgłos deszczu przy zwykłej pogodzie.
+Zawsze poranek, bez deszczu.
+Zawsze dzień, bez deszczu.
+Zawsze zachód słońca, bez deszczu.
+Zawsze noc, bez deszczu.
+Opcje moda
+Cofnij
+Kliknij utwór, aby go odtworzyć. Grane są tylko zaznaczone utwory. Aby dodać własne, umieść pliki .ogg lub .wav w %APPDATA%\Tropico 4\4K UI Scaling\Music. Instalator moda (Setup) może też dodać pliki .mp3 i inne.
+Nic nie zmieniono.
+W UŻYCIU
+UŻYJ
+Teraz gra:
+W tej chwili nic nie gra.
+Skala interfejsu
+Rozmiar kursora
+Cień kursora
+Oryginalny
+Ekstremalnie
+Maksimum
+Wczytaj ponownie
+Szczegółowe myśli obywateli
+Obywatele mają więcej myśli związanych z ich własnym życiem.
+Więcej imion
+Dodaje karaibskie imiona i nazwiska dla nowych obywateli.
+Koszt dekretów
+Ile kosztuje wydanie dekretu.
+Czas budowy
+Jak długo trwa budowa nowych budynków.
+Ceny eksportowe
+Ile zarabiasz na eksporcie. Ceny importu też się zmieniają.
+Pomoc zagraniczna
+Pieniądze, które co roku dostajesz od USA i ZSRR.
+Wydatki turystów
+Ile pieniędzy wydają turyści.
+Imigracja
+Ile osób przeprowadza się na twoją wyspę.
+Poparcie w wyborach
+Ludzie chętniej albo mniej chętnie na ciebie głosują.
+Ataki buntowników
+Jak często atakują buntownicy, jeśli jacyś są.
+2x rzadziej
+2x częściej
+Zmiany widać od razu.
+Obracanie budynków
+O ile budynek obraca się za każdym razem.
+O połowę mniej
+5 stopni
+Bez ramki
+Oświetlenie budynków
+Podświetla budynki od dołu o zachodzie słońca i w nocy.
+Przezroczystość budynków
+Jak blisko można podejść, zanim budynek stanie się przezroczysty.
+Bliżej
+Dalej
+Nigdy
+Widok z pierwszej osoby
+Menu
+W A S D: chodzenie, Shift: bieg, mysz: rozglądanie się
+Wyjdź
+Bez przerywania
+Całkowicie wyłącza interfejs. Komunikaty czekają, aż wyjdziesz. Aby wyjść, naciśnij Esc lub Wstecz.
+Gra zostanie zapisana automatycznie.
+Najpierw zapisz grę.
+Wyjść z widoku z pierwszej osoby?
+Nie, gdy ta osoba jest w budynku.
+Łagodniej
+Tylko atrakcje
+Wszystkie budynki
+Atrakcje, hotele, restauracje, puby, zabytki i lotniska.
+Jasność świateł
+Jak jasne jest oświetlenie budynków.
+Oświetlenie budynków jest teraz wyłączone.
+Noce
+Jaka część każdej doby to noc. Dobrze pasuje do oświetlenia budynków.
+Tryb dotykowy
+Przeciągnij, aby przesunąć mapę, używaj dużych przycisków i dotknij drugi raz, aby budować.
+Jak często ludzie jeżdżą autem.
+Mniej
+Brak
+Jeżdżą tylko ciężarówki, policja i inne pojazdy służbowe. Ludzie chodzą pieszo lub jeżdżą metrem, więc zbuduj dość stacji.
+Inne mody
+W górę
+Zmiany na tej liście działają od następnego uruchomienia gry.
+Ten plik zawiera błąd i nie został wczytany.
+Reflektory
+Samochody oświetlają drogę o zachodzie słońca i w nocy.
+Czcionki
+Czcionka
+Dla wszystkich tekstów w grze.
+Rozmiar czcionki
+Dla innych czcionek. Menu zaprojektowano dla wąskiej czcionki, więc większe litery mogą się nie zmieścić.
+Dopasowany
+Większy
+Pełny rozmiar
+Kliknij czcionkę, aby jej użyć. Aby dodać własne, umieść pliki .ttf w %APPDATA%\Tropico 4\4K UI Scaling\Fonts i uruchom grę ponownie.
+Inne czcionki nie były sprawdzane w każdym menu, więc część tekstu może się nie zmieścić.
+nie udało się skopiować do folderu gry
+to nie jest czcionka TrueType
+kilka czcionek w jednym pliku
+nie można odczytać
+brakuje niektórych liter
+jeszcze spakowany
+za duży
+za szeroka
+za wysoka
+To nie jest czcionka TrueType, a gra nie potrafi wyświetlać innych. Wiele czcionek występuje w obu formatach, więc poszukaj pliku .ttf tej czcionki.
+W tym pliku jest kilka czcionek, a gra czyta tylko pliki z jedną.
+Ten plik jest jeszcze spakowany. Rozpakuj go tutaj, a gra znajdzie czcionki, które w nim są.
+Ten plik jest uszkodzony lub niekompletny i mógłby zawiesić grę. Pobierz go ponownie albo zdobądź czcionkę z innego miejsca.
+Gra przerwała działanie podczas wczytywania tej czcionki. Aby spróbowała jeszcze raz, zmień nazwę pliku.
+Ten plik jest za duży dla pamięci gry.
+Brakuje tych liter, cyfr lub znaków albo są puste:
+Litery są za szerokie na menu. Nawet przy najmniejszym rozmiarze długie wiersze traciłyby końcówki.
+Niektóre kreski sięgają tak wysoko lub nisko, że same litery byłyby za małe, żeby je przeczytać.
+Dlatego czcionka nie jest używana, ale sam plik nie został zmieniony.
+Zgłoś problem
+Otwiera GitHub w przeglądarce ze zgłoszeniem do uzupełnienia. Nic nie zostanie wysłane, dopóki go tam nie zatwierdzisz. Potrzebne jest darmowe konto GitHub.
+Zgłoszenie będzie zawierać:
+OTWÓRZ GITHUB
+KOPIUJ TEKST
+Wszystkie koszty
+Wszystko, za co płaci rząd.
+Wszystkie dochody
+Wszystko, co zarabia rząd.
+Nowi buntownicy
+Jak łatwo ludzie zostają buntownikami.
+Przestępczość
+Jak łatwo ludzie zostają przestępcami.
+Groźba inwazji
+Mocarstwo, z którym masz złe stosunki.
+2x szybciej
+Z upływem lat
+Rośnie z każdym rozegranym rokiem.
++2% rocznie
++5% rocznie
+Najpierw wolno
++10% rocznie
+Z dochodami
+Rośnie wraz z dochodem z zeszłego roku.
++4% na 100k $
++10% na 100k $
++20% na 100k $
+Ze skarbcem
+Rośnie wraz z pieniędzmi w skarbcu.
+Także niepokoje
+Trzy powyższe zwiększają też liczbę buntowników i przestępców.
+Ludzie i polityka
+Wygląd
+Czas i pogoda
+Poprawki i dodatki
+Dekrety naraz
+Ile dekretów może być aktywnych, nie licząc jednorazowych.
+Osiągnięto limit dekretów. Wyłącz któryś lub zaczekaj.
+Mieszkania
+Domy i publiczne
+Przemaluj
+Szukaj opcji
+Nic nie pasuje.
+Ciemność nocy
+Jak ciemne są noce. Im ciemniejsze, tym lepiej widać światła miasta.
+Ciemne
+Najciemniejsze
+Lekka
+Nazwa w kolorze pomarańczowym z (!) oznacza, że w twoim języku słowa lub litery mogą być obcięte.
+Język
+Dla wszystkich tekstów w grze. Działa od następnego uruchomienia.
+Chiński
+Rosyjski
+Arabski
+Ciemniejsze
+Język i czcionki
+Poprawki błędów gry
+Wprawni kierowcy ciężarówek przewożą więcej, przestępczość rodzi się tam, gdzie jest niebezpiecznie, a aresztowanie martwi rodzinę aresztowanego.
+Policjant aresztuje i przetrzyma wybraną osobę. Jak długo, zależy od więzienia. Obniży to szacunek u celu i jego rodziny.

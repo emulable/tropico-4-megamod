@@ -1,0 +1,346 @@
+Préréglages
+Construction
+Economie
+Règles du jeu
+Musique
+Météo
+Confort
+Tout voir
+Modifiées
+Entretien des bâtiments
+Ce que coûtent les bâtiments chaque mois.
+Prix des bâtiments
+Ce que coûtent les nouveaux bâtiments.
+Prix des plans
+Ce que coûtent les plans.
+Vitesse maximale
+Augmente la vitesse maximale du jeu.
+Par défaut (4x)
+Mode Dieu
+Ni élections, ni rebelles, ni coups d'Etat. Argent chaque mois. Pas de Succès.
+Par défaut
+Activé
+Garder le score en trichant
+Normalement, tricher ramène le score de la mission à 0.
+Désactivé
+Pente des routes
+La pente maximale d'une route.
+Plus raide
+Très raide
+Sans limite
+Où construire
+Construisez sur les terrains interdits et les pentes plus raides.
+Plus de terrain
+Encore plus
+Presque partout
+Placer les bâtiments
+Déplacez les bâtiments avec plus de précision.
+Plus précis
+Très précis
+Police et voleurs
+Ce que fait la police quand elle attrape un voleur.
+Arrêter
+Tirer
+Puissance des éoliennes
+La quantité d'électricité produite par chaque éolienne.
+Météo et heure du jour
+Choisissez une ambiance, ou composez-la avec les trois options ci-dessous.
+Pluie du matin
+Saison des pluies
+Pluie continue
+Pluie de nuit
+Bruit de pluie
+Matin sans fin
+Jour sans fin
+Crépuscule sans fin
+Nuit sans fin
+Personnalisé
+Matin
+Journée
+Nuageux
+Crépuscule
+Nuit
+Pluie
+Heure du jour
+Arrête l'horloge à une heure précise.
+Garde la même météo à toute heure.
+Dégagé
+Pluie légère
+Forte pluie
+Orage
+Tonnerre plus fréquent, et la pluie continue pendant les catastrophes.
+Sans gouttes
+Voir et entendre la pluie, ou en retirer une partie.
+Sans effet quand une heure du jour est choisie.
+0 h
+2 h
+4 h
+6 h
+8 h
+10 h
+12 h
+14 h
+16 h
+18 h
+20 h
+22 h
+Effets de pluie
+Son seul
+Image seule
+Luminosité
+La luminosité de l'île.
+Contraste
+L'écart entre le clair et le sombre.
+Couleurs
+L'intensité des couleurs.
+Noir et blanc
+Nuits colorées
+Moins de gris la nuit. Il fait toujours aussi sombre.
+Bloom
+Le halo autour de ce qui brille.
+Faible
+Moyen
+Max
+Gamma
+Luminosité de tout l'écran, menus compris. Plein écran seulement.
+Brume
+La brume au loin.
+Zoom arrière
+Jusqu'où la caméra peut reculer.
+Netteté
+Des textures et des contours plus nets.
+Occlusion ambiante
+Des ombres douces dans les coins et sous les rebords.
+Elevé
+Très élevé
+Secousses de caméra
+La caméra tremble pendant les séismes, les éruptions et les explosions.
+Eclairs
+Des éclairs moins vifs et moins fréquents.
+Doux
+Lueur douce
+Durée des messages
+Le temps que les messages restent à l'écran.
+2x plus long
+3x plus long
+Style automatique des bâtiments
+Choisit un style différent pour chaque nouvel immeuble.
+Couleurs automatiques des bâtiments
+Peint les bâtiments de couleurs différentes à votre place. Repeindre change la couleur.
+Aléatoire
+Aléatoire sans gris
+Pollution
+A quel point votre île pollue. L'effet se voit après quelques mois.
+Voitures privées
+Les gens font les petits trajets à pied et prennent plus le métro. Les stations sont moins chères et disponibles dès le début.
+Satisfaction
+Rend tout le monde plus ou moins satisfait.
+Catastrophes aléatoires
+Tempêtes, séismes, incendies, épidémies et récessions.
+Bande-son
+"Détente" saute les deux morceaux les plus intenses.
+Tous
+Détente
+Ma musique
+Correctifs du trafic
+Les voitures dégagent les carrefours et contournent les bouchons.
+Des routes partout
+Construisez des routes sur les terrains fermés par la carte et sur des pentes plus fortes.
+Correctifs des graphiques
+Corrige les lignes et les années des graphiques de l'almanach, et rend les couleurs plus faciles à distinguer.
+Dans cette ville, les terrains ajoutés restent ouverts, car vous y avez déjà construit.
+Votre propre mélange des options ci-dessous.
+Plein écran seulement. Le jeu est actuellement en mode fenêtré.
+Faible en ce moment, car "Détails" est sur "Max" dans les Options.
+Le ciel s'éclaire puis s'assombrit lentement. Aucun éclair.
+Aucun éclair.
+Des éclairs blancs et vifs, comme dans le jeu d'origine.
+Ne joue que les morceaux que vous avez ajoutés.
+Vous n'avez pas encore ajouté de morceaux : la musique du jeu continue. Voir ci-dessous pour ajouter les vôtres.
+Cosy
+Une partie tranquille. Ni catastrophes ni soucis d'argent, un air plus pur, des logements colorés et une musique calme. Désactive les Succès.
+Recommandé
+Toutes les corrections, de meilleurs graphismes et un placement plus précis des bâtiments. Les règles du jeu ne changent pas. C'est le réglage de départ.
+Tout comme dans le jeu d'origine, bugs compris. Seule l'interface agrandie reste.
+Construction libre
+Les bâtiments et les plans sont gratuits et se placent presque partout. Ne change rien d'autre.
+Confort visuel
+Ni secousses ni éclairs, moins de brume, et les messages restent plus longtemps. Ne change rien d'autre.
+Toujours le matin, toujours la pluie.
+Toujours nuageux, toujours la pluie.
+Toujours la pluie. L'heure du jour change quand même.
+Toujours la nuit, toujours la pluie.
+Le bruit de la pluie, avec la météo normale.
+Toujours le matin, sans pluie.
+Toujours le jour, sans pluie.
+Toujours le crépuscule, sans pluie.
+Toujours la nuit, sans pluie.
+Options du mod
+Annuler
+Cliquez sur un morceau pour l'écouter. Seuls les morceaux cochés sont joués. Pour ajouter les vôtres, mettez des fichiers .ogg ou .wav dans %APPDATA%\Tropico 4\4K UI Scaling\Music. Le programme Setup du mod peut aussi ajouter des .mp3 et d'autres fichiers.
+Vous n'avez rien modifié.
+ACTIF
+UTILISER
+En cours :
+Aucun morceau en ce moment.
+Taille interface
+Taille curseur
+Ombre curseur
+Original
+Extrême
+Maximum
+Recharger la partie
+Pensées détaillées
+Les citoyens ont plus de choses en tête, tirées de leur propre vie.
+Plus de noms
+Ajoute des noms caribéens pour les nouveaux citoyens.
+Prix des décrets
+Ce que coûte la promulgation d'un décret.
+Durée des chantiers
+Le temps qu'il faut pour construire un bâtiment.
+Prix à l'exportation
+Ce que rapportent vos exportations. Les importations suivent.
+Aide étrangère
+L'argent versé chaque année par les USA et l'URSS.
+Dépenses des touristes
+Ce que dépensent les touristes.
+Immigration
+Combien de gens viennent s'installer sur votre île.
+Soutien aux élections
+Les gens votent plus ou moins volontiers pour vous.
+Attaques rebelles
+La fréquence des attaques, si vous avez des rebelles.
+2x moins souvent
+2x plus souvent
+Les changements sont visibles aussitôt.
+Rotation des bâtiments
+De combien un bâtiment tourne à chaque fois.
+Moitié moins
+5 degrés
+Sans bordure
+Eclairage des bâtiments
+Eclaire les bâtiments par en dessous au coucher du soleil et la nuit.
+Transparence des bâtiments
+A quelle distance un bâtiment devient transparent.
+Plus près
+Plus loin
+Jamais
+Vue à la première personne
+Menu
+Z Q S D : marcher, Maj : courir, souris : regarder
+Quitter
+Sans interruption
+Désactive entièrement l'interface. Les messages attendent votre retour. Echap ou Retour pour quitter.
+Votre partie est sauvegardée automatiquement.
+Sauvegardez d'abord votre partie.
+Quitter la vue à la première personne ?
+Impossible tant que la personne est dans un bâtiment.
+Plus douces
+Attractions
+Tous les bâtiments
+Attractions, hôtels, restaurants, bars, monuments et aéroports.
+Intensité des lumières
+L'intensité de l'éclairage des bâtiments.
+L'éclairage des bâtiments est désactivé.
+Nuits
+Part de la nuit dans chaque journée. Va bien avec l'éclairage des bâtiments.
+Mode tactile
+Faites glisser pour déplacer la carte, utilisez de grands boutons et touchez une seconde fois pour construire.
+A quel point les gens utilisent la voiture.
+Moins
+Aucune
+Seuls les camions, la police et les véhicules de service roulent. Les gens marchent ou prennent le métro : prévoyez assez de stations.
+Autres mods
+Monter
+Les changements dans cette liste s'appliquent au prochain démarrage du jeu.
+Ce fichier contient une erreur et n'a pas été lu.
+Phares
+Les voitures éclairent la route au coucher du soleil et la nuit.
+Polices
+Police
+Pour tous les textes du jeu.
+Taille de police
+Pour les autres polices. Les menus ont été dessinés pour une police étroite : des lettres plus grandes peuvent déborder.
+Adaptée aux menus
+Plus grande
+Taille réelle
+Cliquez sur une police pour l'utiliser. Pour ajouter les vôtres, mettez des fichiers .ttf dans %APPDATA%\Tropico 4\4K UI Scaling\Fonts et redémarrez le jeu.
+Les autres polices n'ont pas été testées dans tous les menus : certains textes peuvent déborder.
+copie impossible dans le dossier du jeu
+pas une police TrueType
+plusieurs polices dans un fichier
+illisible
+certaines lettres manquent
+encore compressé
+trop lourd
+trop large
+trop haut
+Ce n'est pas une police TrueType, et le jeu ne peut pas en afficher d'autres. Beaucoup de polices existent dans les deux formats : cherchez le fichier .ttf de celle-ci.
+Ce fichier contient plusieurs polices, et le jeu ne lit que les fichiers qui n'en contiennent qu'une.
+Ce fichier est encore compressé. Décompressez-le ici et le jeu trouvera les polices qu'il contient.
+Ce fichier est endommagé ou incomplet et pourrait faire planter le jeu. Téléchargez-le à nouveau ou trouvez la police ailleurs.
+Le jeu s'est arrêté en lisant cette police. Pour qu'il essaie encore une fois, donnez un autre nom au fichier.
+Ce fichier est trop lourd pour la mémoire du jeu.
+Ces lettres, chiffres ou signes manquent ou sont vides :
+Les lettres sont trop larges pour les menus. Même à la plus petite taille, la fin des longues lignes serait coupée.
+Certains traits montent ou descendent si loin que les lettres elles-mêmes seraient trop petites pour être lues.
+La police n'est donc pas utilisée, mais le fichier lui-même n'a pas été modifié.
+Signaler un problème
+Ouvre GitHub dans votre navigateur avec un rapport à compléter. Rien n'est envoyé avant que vous ne le validiez là-bas. Il vous faut un compte GitHub gratuit.
+Le rapport contiendra :
+OUVRIR GITHUB
+COPIER
+Toutes les dépenses
+Tout ce que paie le gouvernement.
+Tous les revenus
+Tout ce que gagne le gouvernement.
+Nouveaux rebelles
+La facilité avec laquelle on se rebelle.
+Criminalité
+La facilité avec laquelle on devient criminel.
+Menace d'invasion
+Une superpuissance en mauvais termes avec vous.
+Deux fois plus vite
+Plus dur avec les années
+Monte à chaque année de jeu.
++2% par an
++5% par an
+Lent puis rapide
++10% par an
+Plus dur avec les revenus
+Monte avec les revenus de l'an dernier.
++4% / 100k $
++10% / 100k $
++20% / 100k $
+Plus dur avec le trésor
+Monte avec l'argent que vous avez.
+Rebelles et crime aussi
+Les trois ci-dessus augmentent aussi rebelles et criminalité.
+Peuple et politique
+Visuels
+Heure et météo
+Correctifs et bonus
+Décrets en même temps
+Nombre de décrets actifs permis, hors décrets ponctuels.
+Limite de décrets atteinte. Désactivez-en un ou attendez la fin de l'un d'eux.
+Appartements
+Logis et publics
+Repeindre
+Chercher une option
+Aucun résultat.
+Obscurité des nuits
+La noirceur des nuits. Plus elles sont noires, mieux les lumières de la ville ressortent.
+Sombres
+Les plus sombres
+Légère
+Un nom en orange, marqué (!), peut couper des mots ou des lettres dans votre langue.
+Langue
+Pour tous les textes du jeu. Prend effet au prochain démarrage.
+Chinois
+Russe
+Arabe
+Plus sombres
+Langue et polices
+Bogues du jeu corrigés
+Les routiers qualifiés transportent davantage, le crime naît là où l'on n'est pas en sécurité, et une arrestation affecte la famille de la personne arrêtée.
+Un agent de police arrête la cible et l'emprisonne. La durée dépend de la prison. Cela diminue le respect de la cible et de sa famille.

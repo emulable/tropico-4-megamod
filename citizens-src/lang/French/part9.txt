@@ -1,0 +1,268 @@
+2989|je n'aime pas mon travail
+2990|mon travail est ennuyeux
+2991|je déteste aller travailler
+2992|mon travail m'épuise
+2993|je compte les heures au travail
+2994|mon travail n'est pas fait pour moi
+2995|on est à l'étroit chez moi
+2996|mes murs sont humides
+2997|ma maison tombe en ruine
+2998|ma maison est un taudis
+2999|tout est cassé chez moi
+3000|il n'y a pas de place chez moi
+3001|l'air est sale chez moi
+3002|il y a de la fumée partout chez moi
+3003|mon quartier sent mauvais
+3004|je respire de la fumée toute la nuit
+3005|mon linge propre sent la fumée
+3006|je ne peux pas ouvrir une fenêtre chez moi
+3007|je ne pense pas beaucoup de bien d'El Presidente
+3008|je n'aime pas El Presidente
+3009|El Presidente ne m'impressionne pas
+3010|je ne fais pas confiance à El Presidente
+3011|El Presidente m'a déçu[|e]
+3012|je ne voterais pas pour El Presidente
+3013|je ne peux rien m'acheter de beau
+3014|il n'y a rien de beau dans les boutiques
+3015|je ne m'offre jamais rien
+3016|je ne trouve pas de nouvelle chemise
+3017|je n'ai jamais rien de beau
+3018|toutes mes affaires sont vieilles
+3019|la paie est mauvaise
+3020|ma paie est trop basse
+3021|je gagne très peu
+3022|les salaires sont misérables
+3023|ma paie ne dure pas longtemps
+3024|on me paie trois fois rien
+3025|je n'ai plus un sou à la fin du mois
+3026|je n'arrive pas à mettre d'argent de côté
+3027|le loyer est trop cher
+3028|le loyer me prend un tiers de ma paie
+3029|je paie trop de loyer
+3030|presque tout mon argent part dans le loyer
+3031|le propriétaire prend un tiers de ma paie
+3032|j'ai du mal à payer le loyer
+3033|mon travail est loin
+3034|j'habite trop loin de mon travail
+3035|il faut marcher longtemps pour aller au travail
+3036|je travaille de l'autre côté de l'île
+3037|je mets toute la matinée pour aller au travail
+3038|mon travail est loin de chez moi
+3039|je marche des heures pour aller au travail
+3040|je perds des heures sur la route tous les jours
+3041|je passe ma journée dans ma voiture
+3042|je suis en retard tous les jours à cause des bouchons
+3043|la circulation est terrible ici
+3044|je suis toujours dans les bouchons
+3045|je passe mes soirées dans les bouchons
+3046|je n'ai pas eu {gone} depuis longtemps
+3047|je ne trouve plus {gone}
+3048|il n'y a plus {gone} au marché
+3049|je dois me passer {gone}
+3050|personne ne vend plus {gone}
+3051|je n'ai pas vu {gone} depuis des mois
+3052|on ne trouve plus {gone} nulle part
+3053|j'ai mal aux genoux
+3054|je n'ai plus vingt ans
+3055|je perds la mémoire
+3056|je ne monte plus les collines comme avant
+3057|j'ai mal au dos tous les matins
+3058|j'oublie toujours tout
+3059|je ne suis pas marié[|e]
+3060|je me sens seul[|e]
+3061|personne ne m'attend chez moi
+3062|je dors seul[|e]
+3063|personne ne m'attend le soir
+3064|je ne suis toujours pas marié[|e]
+3065|j'ai une bonne maison
+3066|j'habite une belle maison
+3067|ma maison est confortable
+3068|j'aime la maison où j'habite
+3069|j'ai une jolie maison
+3070|je suis fi[er|ère] de ma maison
+3071|ma maison n'a aucun défaut
+3072|on est bien au sec chez moi
+3073|j'ai un vrai toit au-dessus de la tête
+3074|je ne vis pas dans une cabane
+3075|je dors sous un vrai toit
+3076|j'ai quatre vrais murs
+3077|j'ai une vraie maison où rentrer le soir
+3078|j'ai ma propre porte d'entrée
+3079|j'ai un travail
+3080|j'ai du travail tous les jours
+3081|il y a toujours du travail pour moi
+3082|je ne suis pas paresseu[x|se]
+3083|je vais travailler tous les matins
+3084|je ne suis pas au chômage
+3085|je mange bien
+3086|il y a toujours à manger sur ma table
+3087|je ne me couche jamais le ventre vide
+3088|mon assiette est toujours pleine
+3089|je fais trois repas par jour
+3090|j'ai largement de quoi manger
+3091|je mange quelque chose de différent tous les jours
+3092|la nourriture est bonne
+3093|j'ai un bon médecin
+3094|le médecin me reçoit quand je suis malade
+3095|il y a une bonne clinique tout près
+3096|je suis en bonne santé
+3097|je peux voir un médecin quand il le faut
+3098|on me soigne bien à la clinique
+3099|ma rue est calme
+3100|je me sens en sécurité la nuit
+3101|personne ne se fait voler dans ma rue
+3102|je peux rentrer à pied la nuit sans danger
+3103|je n'ai pas besoin de fermer ma porte à clé
+3104|il n'y a presque pas de crimes par ici
+3105|je peux dire ce que je pense
+3106|je suis libre de donner mon avis
+3107|personne ne me dit quoi penser
+3108|je peux lire ce que je veux
+3109|personne ne m'espionne
+3110|je peux me plaindre autant que je veux
+3111|il y a plein de choses à faire le soir
+3112|je m'amuse bien ici
+3113|les soirées sont amusantes ici
+3114|il y a toujours de la musique quelque part
+3115|j'adore sortir le soir
+3116|je sais où aller le samedi soir
+3117|je vais à l'église tous les dimanches
+3118|il y a toujours une place pour moi à l'église
+3119|j'aime mon église
+3120|je suis content[|e] de mon église
+3121|l'église est toujours là pour moi
+3122|je ne manque jamais la messe
+3123|j'aime bien mon travail
+3124|mon travail me plaît
+3125|je prends plaisir à travailler
+3126|mon travail est fait pour moi
+3127|je suis heureu[x|se] au travail
+3128|les lundis ne me dérangent pas
+3129|mes journées de travail passent vite
+3130|je ne voudrais pas changer de travail
+3131|j'aime ce que je fais dans la vie
+3132|j'habite un joli coin
+3133|j'ai une très belle vue
+3134|mon coin de l'île est agréable
+3135|l'air est pur là où j'habite
+3136|il y a des arbres tout autour de chez moi
+3137|les oiseaux me réveillent le matin
+3138|je respecte El Presidente
+3139|je fais confiance à El Presidente
+3140|El Presidente fait du bon travail
+3141|j'aime bien El Presidente
+3142|El Presidente a mon vote
+3143|je crois en El Presidente
+3144|la paie est bonne
+3145|je suis bien payé[|e]
+3146|je gagne bien ma vie
+3147|mon travail paie bien
+3148|ma paie est excellente
+3149|je gagne plus que la plupart des gens
+3150|il me reste de l'argent tous les mois
+3151|je gagne pas mal d'argent
+3152|je n'ai pas à compter chaque sou
+3153|j'habite juste à côté de mon travail
+3154|je peux aller au travail à pied
+3155|mon travail est au bout de la rue
+3156|je suis au travail en une minute
+3157|je ne marche jamais longtemps pour aller au travail
+3158|je travaille au coin de la rue
+3159|le métro m'emmène à l'autre bout de la ville
+3160|j'ai le métro
+3161|le métro me fait gagner du temps
+3162|le métro m'évite une longue marche
+3163|je peux prendre le métro
+3164|je trouve toujours {food}
+3165|il y a toujours {food} au marché
+3166|je peux acheter {food} tous les jours
+3167|on a toujours {food}
+3168|on trouve {food} partout
+3169|il y a toujours {food} sur l'île
+3170|je peux avoir {food} quand je veux
+3171|j'ai {spouse}
+3172|{spouse} me rend heureu[x|se]
+3173|{spouse} est toujours là pour moi
+3174|{spouse} m'attend à la maison
+3175|{spouse} m'aime toujours
+3176|je partage ma vie avec {spouse}
+3177|j'ai mes enfants
+3178|mes enfants sont contents de me voir
+3179|mes enfants me font rire
+3180|je suis fi[er|ère] de mes enfants
+3181|mes enfants grandissent bien
+3182|j'ai une famille
+3183|j'ai mon enfant
+3184|mon enfant m'accueille avec le sourire
+3185|mon enfant me fait rire
+3186|je suis fi[er|ère] de mon enfant
+3187|mon enfant grandit bien
+3188|j'ai une famille
+3189|je touche une retraite
+3190|ma retraite arrive tous les mois
+3191|je peux compter sur ma retraite
+3192|le gouvernement me verse une retraite
+3193|je suis à la retraite
+3194|je n'ai plus besoin de travailler
+3195|On ne peut pas tout avoir.
+3196|Ca pourrait être pire.
+3197|Je ne devrais pas me plaindre.
+3198|C'est la vie.
+3199|Tant pis.
+3200|Je me débrouillerai.
+3201|J'essaie de ne pas y penser.
+3202|C'est ça, Tropico.
+3203|Il faudra bien faire avec.
+3204|J'essaie de voir le bon côté des choses.
+3205|C'est comme ça.
+3206|Il y a toujours quelque chose qui ne va pas.
+3207|Je ne me plains pas !
+3208|Reposez-moi la question demain.
+3209|La vie est belle !
+3210|Que demander de plus ?
+3211|Quelle chance j'ai !
+3212|Viva Tropico !
+3213|Pourvu que ça dure !
+3214|Les choses s'arrangent !
+3215|Je n'arrive pas à y croire !
+3216|J'adore cette île !
+3217|Pas mal du tout !
+3218|Je n'ai pas à me plaindre.
+3219|C'est la belle vie !
+3220|Je pourrais m'y habituer !
+3221|Mes voisins sont jaloux !
+3222|Je suis un[|e] Tropiquien[|ne] heureu[x|se] !
+3223|Rien à manger ! Ca fait {times} de suite.
+3224|Encore rien à manger. J'ai si faim !
+3225|Toujours rien à manger. Ca va durer longtemps ?
+3226|C'est le {nth} repas de suite que je saute !
+3227|Encore nulle part où aller. Ca fait {times} de suite.
+3228|C'est le {nth} soir sans rien à faire !
+3229|Encore raté. Moi qui m'étais bien coiffé[|e] !
+3230|Toujours pas de place pour moi à l'église. Ca fait {times} de suite.
+3231|J'ai encore dû prier dehors.
+3232|C'est la {nth} fois que je ne peux pas entrer à l'église.
+3233|Pas de médecin cette fois non plus. Ca fait {times} de suite.
+3234|J'ai demandé un médecin pour la {nth} fois. Rien !
+3235|Cette fois encore, personne n'a pu me recevoir. Qu'est-ce qu'il leur faut ?
+3236|Toujours rien à acheter. J'ai cherché {times}.
+3237|Je suis encore allé[|e] regarder les belles choses. Regarder, c'est gratuit.
+3238|Pas de travail cette fois non plus. Ca fait {times} de suite.
+3239|J'ai demandé du travail pour la {nth} fois. Ils ont dit non.
+3240|Toujours pas de travail, et je ne sais plus où demander.
+3241|Toujours pas de maison. J'ai cherché {times}.
+3242|C'est la {nth} fois que je cherche une maison. Rien !
+3243|Pas de maison aujourd'hui non plus. Je réessaierai demain.
+3244|On m'a encore volé[|e]. Ca fait {times}.
+3245|On me vole pour la {nth} fois ! Où est la police ?
+3246|Encore un vol ! Qu'est-ce qu'il me reste à prendre ?
+3247|Encore viré[|e]. Ca fait {times}.
+3248|Viré[|e] pour la {nth} fois ! Qu'est-ce que je fais de travers ?
+3249|Encore viré[|e]. Je commençais tout juste à m'habituer.
+3250|Encore une arrestation. Ca fait {times}.
+3251|On m'arrête pour la {nth} fois ! Qu'est-ce que j'ai encore fait ?
+3252|Encore une arrestation. Ils connaissent mon nom, maintenant.
+3253|Encore une augmentation ! Ca fait {times} de suite. Je dois être doué[|e].
+3254|Ils m'ont encore augmenté[|e] ! Je me sens riche.
+3255|Ils ont encore baissé mon salaire. Ca fait {times} de suite, ça suffit !
+3256|Ils baissent ma paie pour la {nth} fois. Comment je vais vivre ?

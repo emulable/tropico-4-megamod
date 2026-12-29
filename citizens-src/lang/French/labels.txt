@@ -1,0 +1,123 @@
+# What stands in brackets before a line: English | French. A word in braces is filled in as in the lines.
+Without a home|Sans logement
+Without work|Sans travail
+Hungry|Faim
+No good health care|Pas de bons soins
+Unsafe|Insécurité
+Barely getting by|Beaucoup de soucis
+Not free|Pas de liberté
+Cannot afford fun|Sorties trop chères
+Nothing to do|Rien à faire
+Bored|Ennui
+No church|Pas d'église
+Missing church|Loin de l'église
+Unhappy at work|Travail déplaisant
+Polluted home|Logement pollué
+Polluted workplace|Lieu de travail pollué
+Dull surroundings|Quartier triste
+No respect for El Presidente|Pas de respect pour El Presidente
+Poor housing|Mauvais logement
+No small luxuries|Pas de petits luxes
+Unhappy|Tristesse
+Walking through pollution|Air pollué
+In a rough part of town|Quartier dangereux
+Somewhere pretty|Bel endroit
+Caught a glimpse of El Presidente|El Presidente tout près
+Hurricane|Ouragan
+Tornado|Tornade
+Tsunami|Tsunami
+Volcano|Eruption
+Earthquake|Tremblement de terre
+Drought|Sécheresse
+Fire|Incendie
+Oil spill|Marée noire
+Fighting in the streets|Combats dans les rues
+Fired|Licenciement
+Evicted|Expulsion
+Was arrested|Une arrestation
+In prison|En prison
+In a labor camp|Au camp de travail
+Under arrest|En état d'arrestation
+Living by crime|Vivre du crime
+Family member arrested|Un proche arrêté
+Lost a family member|Deuil dans la famille
+Saw nothing|Rien vu
+Took a bribe|Pot-de-vin
+A bribe in the family|Pot-de-vin dans la famille
+Decorated|Médaille
+Denounced by the church|Accusation d'hérésie
+Protested|Manifestation
+At the movies|Au cinéma
+Heard the speech|Le discours
+Voted for El Presidente|Vote pour El Presidente
+Low pay|Petit salaire
+Good pay|Bon salaire
+High rent|Loyer élevé
+Far from work|Travail trop loin
+Expecting|Bébé en route
+Student|Etudes
+Immigrant|Un nouveau pays
+Retired|A la retraite
+Retired, no pension|Retraite sans pension
+Content|Tout va bien
+Stuck in traffic|Dans les bouchons
+On the road|Sur la route
+On the metro|Dans le métro
+Rides the metro|Trajet en métro
+# from the diary
+Nothing to eat|Rien à manger
+Nowhere to go|Nulle part où aller
+No doctor|Pas de médecin
+Asked for work|Recherche d'emploi
+, {times} in a row|, {times} de suite
+Food again|Enfin à manger
+Fun again|Enfin une sortie
+Church again|De retour à l'église
+A doctor at last|Enfin un médecin
+A small luxury at last|Enfin un petit luxe
+Work at last|Enfin du travail
+Robbed {times}|Vol, {times}
+Robbed once|Un vol
+Fired {times}|Licenciement, {times}
+Arrested {times}|Arrestation, {times}
+In prison: {ago}|En prison : {ago}
+Before prison|Avant la prison
+Out of prison|Enfin libre
+Out of prison, no work|Libre, mais sans travail
+Protested {times}|Manifestation, {times}
+Heard {count} speeches|Discours entendus : {count}
+Pay cut {times}|Baisse de salaire, {times}
+Raised {times}|Augmentation, {times}
+Changed jobs|Changement de travail
+Same job|Même travail
+Same job: {ago}|Même travail : {ago}
+No raise in {ago}|Pas d'augmentation : {ago}
+Used to work|Ancien travail
+Drives for the job, {hours} hours a day|Au volant pour le travail, {hours} par jour
+On the road {hours} hours a day|Sur la route, {hours} par jour
+More time in traffic than last year|Plus de bouchons que l'an dernier
+Less time in traffic than last year|Moins de bouchons que l'an dernier
+Moved|Déménagement
+Moved {times}|Déménagement, {times}
+Same home|Même logement
+Same home: {ago}|Même logement : {ago}
+A regular|Comme d'habitude
+Married {ago}|Mariage : {ago}
+Widowed: {ago}|Veuvage : {ago}
+Lost a child|Perte d'un enfant
+Lost a parent|Perte d'un parent
+A baby in the house|Un bébé à la maison
+Arrived {ago} ago|Arrivée : il y a {ago}
+Better every year|Mieux chaque année
+Better than last year|Mieux que l'an dernier
+Worse every year|Pire chaque année
+Worse than last year|Pire que l'an dernier
+Best year so far|La meilleure année
+Worst year so far|La pire année
+Unhappy: {ago}|Tristesse : {ago}
+Happy: {ago}|Bonheur : {ago}
+Same school|Même école
+A parent always on the road|Parent toujours sur la route
+A bad year|Une mauvaise année
+A good year|Une bonne année
+Quite a year|Une sacrée année

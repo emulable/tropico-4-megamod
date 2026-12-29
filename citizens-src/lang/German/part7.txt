@@ -1,0 +1,387 @@
+2243|Ich habe so viel getanzt, dass mir die Füße wehtun.
+2244|Jeden Abend ist irgendwo Musik! Wann schlafen die Leute eigentlich?
+2245|Ich bin am Freitag ausgegangen und am Samstag nach Hause gekommen.
+2246|Die Band hat mein Lieblingslied zweimal gespielt!
+2247|Ich habe gestern beim Kartenspielen gewonnen. Die Getränke gehen auf mich!
+2248|In der Show habe ich Tränen gelacht.
+2249|Ich war schon zweimal in derselben Show und würde wieder hingehen!
+2250|Ich habe die ganze Nacht getanzt, in meinem besten Hemd!
+2251|Ich glaube, jemand von der Band hat mir gestern zugezwinkert.
+2252|Ich habe gestern auf dem ganzen Heimweg gesungen. Tut mir leid, Nachbarn!
+2253|Die Füße tun weh, die Stimme ist weg. Was für eine Nacht!
+2254|Ich kann den Samstagabend kaum erwarten!
+2255|Keiner hier tanzt so schlecht wie ich, und es ist mir egal!
+2256|Auf dieser Insel ist immer was los.
+2257|Der Barmann weiß schon, was ich will, bevor ich bestelle.
+2258|Ich habe heute meinen Lieblingsplatz in der Kirche bekommen.
+2259|Ich habe alles gebeichtet. Jetzt geht es mir viel besser.
+2260|Heute war die Predigt kurz. Gott ist gut!
+2261|Ich habe heute für meine Mutter eine Kerze angezündet. Hoffentlich hat sie es gesehen.
+2262|Gott passt auf mich auf. Ich schlafe nachts gut.
+2263|Der Priester hat gefragt, was mein Knie macht. Wie nett!
+2264|Ich singe laut in der Kirche, auch wenn ich nicht singen kann.
+2265|Ich werfe immer eine Münze in den Klingelbeutel.
+2266|In der Kirche ist es so friedlich.
+2267|Ich habe um Regen gebetet, und es hat geregnet!
+2268|Morgens höre ich so gern die Kirchenglocken.
+2269|Ohne meinen Rosenkranz gehe ich nicht aus dem Haus.
+2270|Nach der Messe stehen wir alle auf der Kirchentreppe und tratschen.
+2271|Ich bin bei der Predigt eingeschlafen. Gott verzeih mir!
+2272|Ich danke Gott jeden Tag für das, was ich habe.
+2273|Ich bekomme ${pay} für eine Arbeit, die ich liebe!
+2274|Mag außer mir eigentlich noch jemand Montage?
+2275|Ich bin gut in meinem Beruf, und das weiß ich auch.
+2276|Der Chef hat mich heute gelobt!
+2277|Ich bin müde, aber es war ein guter Arbeitstag.
+2278|Bei der Arbeit vergeht der Tag so schnell.
+2279|Meine Arbeit könnte ich im Schlaf machen.
+2280|Ich war zwei Tage krank, und die Arbeit hat mir gefehlt!
+2281|Heute bin ich länger bei der Arbeit geblieben, und es hat mir nichts ausgemacht.
+2282|Meine Familie kann von meiner Arbeit nichts mehr hören.
+2283|Mein Chef und ich kommen gut miteinander aus.
+2284|Heute sind wir mit allem fertig geworden! Ich bin stolz auf uns.
+2285|Sie zahlen mir ${pay}, und ich würde es für weniger tun. Nicht verraten!
+2286|Der Neue hat mich heute um Rat gefragt. Mich!
+2287|Ich freue mich schon auf die Arbeit morgen!
+2288|Ich schimpfe über meine Arbeit, aber eigentlich mag ich sie.
+2289|Jeden Morgen singt ein Vogel vor meinem Fenster.
+2290|Ich gehe jeden Tag an den Blumen vorbei, nur um daran zu riechen.
+2291|Manchmal vergesse ich, wie schön es hier ist.
+2292|Hier gibt es weit und breit keinen Schornstein!
+2293|Für so eine Aussicht wie meine zahlen Touristen viel Geld.
+2294|Am Ende meiner Straße ist gleich das Meer!
+2295|Nachmittags weht bei mir immer eine angenehme Brise.
+2296|Ich esse jeden Mittag unter einem Baum. Besser geht es nicht!
+2297|Meine Wäsche riecht nach Jasmin, wenn ich sie reinhole.
+2298|Von den Sonnenuntergängen hier kriege ich nie genug.
+2299|Ein Besucher hat gesagt, ich wohne im Paradies. Finde ich auch!
+2300|Hier ist es so still, dass ich die Palmen rauschen höre.
+2301|Wo ich wohne, ist die Luft so frisch!
+2302|Jemand hat an unserer Straße Blumen gepflanzt. Wie schön!
+2303|In klaren Nächten sehe ich von meinem Haus aus alle Sterne.
+2304|Wenn ich dabei bin, beleidigt keiner El Presidente!
+2305|El Presidente ist mal an mir vorbeigefahren. Das erzähle ich heute noch allen!
+2306|Ich würde El Presidente zweimal wählen, wenn ich dürfte.
+2307|Die Leute meckern zu viel. Eine Insel zu regieren ist harte Arbeit!
+2308|El Presidente würde ich sogar mein Maultier anvertrauen.
+2309|Ich lese jede Rede von El Presidente.
+2310|Vor El Presidente gab es hier gar nichts!
+2311|Ich schneide jedes Bild von El Presidente aus der Zeitung aus.
+2312|Auf El Presidente lasse ich nichts kommen.
+2313|Ich klatsche bei den Reden, auch wenn es mir keiner befiehlt.
+2314|Ich habe El Presidente einen Brief geschrieben, um Danke zu sagen.
+2315|Wenn hier etwas Gutes passiert, danke ich El Presidente.
+2316|Die Rede hat drei Stunden gedauert. Von mir aus gern noch länger!
+2317|Meinen Papagei nenne ich El Presidente!
+2318|Ich würde El Presidente jederzeit wählen!
+2319|Jeden Morgen ziehe ich den Hut vor dem Bild von El Presidente.
+2320|Nie fragt mich jemand, was los ist.
+2321|Ich weiß nicht mehr, wann ich zuletzt einen guten Tag hatte.
+2322|Ich kann nicht schlafen. Zu viele Sorgen.
+2323|Die Leute sagen, es könnte schlimmer sein. Ich wüsste nicht, wie.
+2324|Ich stehe müde auf und gehe müde ins Bett.
+2325|Die Sonne scheint, und es ist mir egal.
+2326|Nie bekomme ich gute Nachrichten.
+2327|Ich habe meinen Namen auf den Tisch geschrieben. Der Lehrer war sauer.
+2328|Wir haben gelernt, dass Tropico die beste Insel der Welt ist!
+2329|Wir singen jeden Morgen ein Lied über El Presidente.
+2330|Der Lehrer sagt, ich frage zu viel. Warum?
+2331|Wir hatten heute Mathe. Ich hasse Mathe!
+2332|Der Lehrer hat gefragt, was Papa macht. Ich habe gesagt, er schimpft.
+2333|Ich habe heute eine ganze Seite laut vorgelesen!
+2334|Ich kann bis zehn zählen! Danach kommt ganz viel.
+2335|Oma bringt mir die Buchstaben bei. Die meisten kennt sie.
+2336|Es gibt keine Schule. Da muss ich den ganzen Tag im Haus helfen.
+2337|Ich spiele mit den Ziegen Schule. Ich bin [der Lehrer|die Lehrerin]!
+2338|Keine Schule! Ich kann jeden Tag an den Strand!
+2339|Mama, warum haben wir keine Schule?
+2340|Ich will lesen lernen.
+2341|Was ist ein Lohn? Papa sagt, er reicht nie.
+2342|Am Zahltag gibt es bei uns Fleisch!
+2343|Ich warte immer an der Ecke, wenn Feierabend ist.
+2344|Warum müssen Erwachsene jeden Tag arbeiten?
+2345|Bei uns zu Hause geht keiner mehr zur Arbeit.
+2346|Was heißt "arbeitslos"?
+2347|Bei uns hat heute auch wieder keiner Arbeit gefunden.
+2348|Bei uns gibt es keinen Zahltag mehr.
+2349|Ich kann meine Muscheln verkaufen, wenn wir Geld brauchen.
+2350|Nachts zählen sie unser Geld. Sie denken, ich schlafe.
+2351|Ich muss alles teilen, sogar mein Bett!
+2352|Mama zählt uns jeden Abend vor dem Schlafen.
+2353|Ich war das nicht! Ich war es noch nie!
+2354|Mama sagt, sie hat uns alle gleich lieb. Ich glaube, mich am meisten.
+2355|Wenn ich allein sein will, muss ich auf einen Baum klettern.
+2356|Mama ruft mich immer erst beim falschen Namen.
+2357|Wir streiten uns dauernd, aber wir vertragen uns immer wieder.
+2358|Immer bin ich schuld! Es ist ja sonst keiner da.
+2359|Ich muss mein Spielzeug mit keinem teilen!
+2360|Ich wollte einen Bruder, aber Papa hat mir ein Huhn gebracht.
+2361|Ich spiele in beiden Mannschaften, also gewinne ich immer!
+2362|Ich hätte so gern einen Bruder oder eine Schwester.
+2363|Mama, warum stinkt es hier so?
+2364|Ich habe geniest, und es war grau! Guck mal!
+2365|Von dem Rauch tun mir die Augen weh.
+2366|Ich halte die Luft an, bis es nicht mehr stinkt.
+2367|In der Pfütze ist ein Regenbogen!
+2368|Die Luft schmeckt hier komisch.
+2369|Wo sind die ganzen Vögel hin?
+2370|Das ist El Presidente? Ich dachte, da kommt jemand Größeres.
+2371|El Presidente hat mir zugewinkt!
+2372|Mama sagt, bei El Presidente muss ich leise sein.
+2373|El Presidente ist direkt an mir vorbeigegangen!
+2374|Papa schimpft immer, wenn El Presidente im Radio ist.
+2375|El Presidente hat so glänzende Schuhe!
+2376|Ich erzähle allen, dass ich El Presidente gesehen habe!
+2377|Warum sind alle so still, wenn El Presidente da ist?
+2378|Alle rennen! Wo laufen wir hin?
+2379|Mama, lass meine Hand nicht los!
+2380|Papa sagt, alles ist gut, aber ich glaube, er hat Angst.
+2381|Alle Erwachsenen beten. Soll ich auch beten?
+2382|Was kracht da so? Warum sagt mir das keiner?
+2383|Die Hunde verstecken sich. Ich will mich auch verstecken.
+2384|Ich muss meine Katze finden!
+2385|Nachts waren Männer in Uniform bei uns.
+2386|Zu Hause dürfen wir nicht über die Verhaftung reden.
+2387|Wenn die Polizei fragt, soll ich sagen, dass ich nichts weiß.
+2388|Wann kommt man aus dem Gefängnis nach Hause? Keiner sagt es mir.
+2389|Beim Abendessen ist jetzt ein Stuhl leer.
+2390|Meine Freunde dürfen nicht mehr zu uns kommen.
+2391|Ich male ein Bild. Das schicken wir ins Gefängnis.
+2392|Guck mal, die vielen Blumen! Ich will welche mitnehmen.
+2393|Hier ist es so schön! Können wir bleiben?
+2394|Ich habe einen tollen Stein gefunden. Der gehört jetzt mir!
+2395|Ich will auf die Palme klettern!
+2396|Hier gefällt es mir. Es riecht gut.
+2397|Ich war ganz nah bei dem Vogel, und er ist nicht weggeflogen!
+2398|Ich bin traurig und weiß nicht, warum.
+2399|Das ist unfair! Alles ist immer unfair!
+2400|Warum muss ich immer warten, bis ich älter bin?
+2401|Keiner will mit mir spielen.
+2402|Ich laufe von zu Hause weg! Nach dem Abendessen.
+2403|Keiner fragt mich, was ich will!
+2404|Heute rede ich mit keinem.
+2405|Ich will nicht mein Leben lang auf dem Feld arbeiten.
+2406|Eines Tages steige ich auf ein Boot und komme nie wieder.
+2407|Ich werde nicht so wie meine Eltern!
+2408|Ich will [Ingenieur|Ingenieurin] werden. Was machen die eigentlich?
+2409|Ich kann es kaum erwarten, endlich wählen zu dürfen.
+2410|Alle fragen mich, was ich werden will. Ich weiß es noch nicht!
+2411|Ich übe schon mal mein Autogramm, falls ich berühmt werde.
+2412|Ich habe große Pläne, aber nicht auf dieser Insel.
+2413|Später werde ich mal richtig reich!
+2414|Als ich meiner Mutter gesagt habe, dass ich die Welt sehen will, hat sie gelacht.
+2415|Wenn ich älter bin, will mich die Armee haben. Meine Mutter sagt Nein.
+2416|Auf dieser Insel kenne ich schon alles.
+2417|Hier ist nie was los!
+2418|Hier kennt mich jeder, und alle erzählen meiner Mutter alles!
+2419|Es gibt nur einen Radiosender, und der ist langweilig.
+2420|Wir standen wieder den ganzen Tag an der Ecke herum.
+2421|Da draußen ist die ganze Welt, und ich sitze hier fest!
+2422|Zum Spielen bin ich zu alt und für alles andere zu jung.
+2423|Ich werfe seit zwei Stunden Steine ins Meer.
+2424|Warum geht es in Geschichte immer um El Presidente?
+2425|Der Lehrer sagt, ich habe eine große Zukunft vor mir. Hoffentlich.
+2426|Ich habe geschrieben, dass Tropico toll ist, und bekam die beste Note!
+2427|Auf unserer Karte in der Schule ist Tropico das größte Land.
+2428|Mein Lehrer hat gesagt, ich soll nicht mehr nach der Regierung fragen.
+2429|Ich trage Bücher mit mir herum, damit ich klug aussehe.
+2430|Meine Mutter sagt, unser Haus ist kein Hotel.
+2431|In meinem Alter hat mein Vater schon gearbeitet. Das sagt er jeden Tag!
+2432|Zum Helfen bin ich alt genug, aber abends wegbleiben darf ich nicht!
+2433|Meine Oma sagt, früher war alles besser.
+2434|Meine Eltern streiten sich schon wieder. Ich kann alles hören.
+2435|Ich liebe meine Familie, aber ich will ein eigenes Zimmer!
+2436|Meine Eltern fragen zu viel.
+2437|Mein Vater und ich haben heute das Dach repariert. Das war schön.
+2438|Ich bringe nie Freunde mit nach Hause, weil ich mich zu sehr schäme.
+2439|Ich stoße mir immer den Kopf an unserer Tür.
+2440|Mein Vater verspricht uns immer ein richtiges Haus.
+2441|Unser Dach ist ein altes Segel, das die ganze Nacht flattert.
+2442|Ich könnte ein besseres Haus bauen als unseres!
+2443|Wir schlafen alle in einem Zimmer, und alle schnarchen.
+2444|Wie soll ich denn wachsen, wenn es nichts zu essen gibt?
+2445|Ich habe gesagt, ich habe keinen Hunger, damit meine Mutter etwas isst.
+2446|Ich habe dauernd Hunger!
+2447|Ist das alles zum Abendessen?
+2448|Die Nachbarn kochen gerade. Das riecht so gut!
+2449|Mein Arm war gebrochen, und ein Zimmermann hat ihn geschient!
+2450|Eine Krankenschwester sehen wir nur, wenn das Schiff kommt.
+2451|Ich habe seit Wochen Zahnschmerzen, und keiner kann was machen!
+2452|Meine Mutter glaubt, Meerwasser hilft gegen alles.
+2453|Ich glaube, ich brauche eine Brille. Wen fragt man da?
+2454|Ich bin jetzt größer als mein Vater!
+2455|Ich habe einen Fisch gefangen, so lang wie mein Arm!
+2456|Heute hat mich jemand nach dem Weg gefragt, als wäre ich erwachsen.
+2457|Meine Mutter hat mich heute nach meiner Meinung gefragt und richtig zugehört.
+2458|Ich bin bis zum großen Felsen geschwommen und wieder zurück!
+2459|Beim Domino schlage ich alle in unserer Straße, sogar die alten Männer.
+2460|Ich bin mit allem fertig. Jetzt geht's an den Strand!
+2461|Huhn. Huhn. Huhn weg.
+2462|Hoch, Mama, hoch!
+2463|Nicht schlafen! Nein! Nicht schlafen!
+2464|Schuh aus. Anderer Schuh auch aus.
+2465|Sand. Sand essen. Bäh, Sand!
+2466|Lieber Wauwau.
+2467|Meins! Meins! Auch meins!
+2468|Papa Hut. Jetzt mein Hut.
+2469|Hallo, Mond!
+2470|Winke, winke, Vogel!
+2471|Platsch! Platsch!
+2472|Hingefallen. Hoch. Hingefallen.
+2473|Mehr Banane!
+2474|Heiß, heiß!
+2475|Großes Schiff! Tut tut!
+2476|Fuß. Mein Fuß. Noch ein Fuß.
+2477|Bum! Bum! Bum!
+2478|Wo ist Mama? Da!
+2479|Tür auf. Tür zu. Tür auf. Tür zu.
+2480|Mango. Hand klebt. Mama klebt.
+2481|Eins, zwei, zwei, zwei!
+2482|Was das? Was das?
+2483|Ziege guckt. Mama!
+2484|Nase. Mama Nase. Meine Nase.
+2485|Noch mal! Noch mal!
+2486|Nicht laufen! Tragen!
+2487|Aua! Böse Krabbe!
+2488|Mama, Hunger!
+2489|Mehr, Mama, mehr!
+2490|Teller leer.
+2491|Bauch aua.
+2492|Wo Suppe?
+2493|Brot weg. Alles weg.
+2494|Essen kommt bald. Sagt Mama.
+2495|Mama weint. Ich auch.
+2496|Hust, hust. Mama.
+2497|Kopf heiß. Will zu Mama.
+2498|Ohr aua, Mama.
+2499|Heute nicht spielen. Mama singt.
+2500|Bäh! Kein Tee mehr!
+2501|Juckt! Juckt!
+2502|Bett nass! Regen!
+2503|Wand schubsen. Wand wackelt!
+2504|Wind macht bum! Mama!
+2505|Kalt. Mama kuscheln.
+2506|Huhn im Bett!
+2507|Wo mein Bett?
+2508|Will nach Hause.
+2509|Ich bin {age} und kann es immer noch nicht glauben!
+2510|Meine Knie tun weh. Bestimmt gibt es Regen.
+2511|Mit {age} ist schon das Aufstehen vom Stuhl harte Arbeit.
+2512|Ich wollte doch irgendwas machen. Was war das noch?
+2513|Ich habe schon zwei von meinen Ärzten überlebt!
+2514|Ich bin {age} und stehe jeden Tag vor den Hähnen auf.
+2515|Ich höre nicht mehr gut. Viel verpasst habe ich nicht.
+2516|Wie ich {age} geworden bin? Mit Rum und viel Mittagsschlaf.
+2517|Ich mache jetzt alles langsam. Wozu die Eile?
+2518|Der Heimweg wird jedes Jahr länger.
+2519|Die meisten alten Freunde liegen schon auf dem Friedhof.
+2520|Meine Zähne sind weg. Zum Glück mag ich Suppe.
+2521|An meine Kindheit erinnere ich mich, aber nicht an das Frühstück von heute.
+2522|Ich weiß noch, da war der Hafen bloß ein Steg.
+2523|Als ich jung war, gab es auf dieser Insel nur eine Straße.
+2524|Früher hatten wir nichts, aber wir waren glücklich.
+2525|In meiner Jugend waren die Fische viel größer!
+2526|Ich kannte diese Insel schon, als sie noch keinen Präsidenten hatte.
+2527|Wir sind früher überall zu Fuß hingegangen. Heute wollen alle Autos!
+2528|Die alten Lieder waren besser. Wie gingen die noch mal?
+2529|Früher kannte ich jeden auf dieser Insel.
+2530|Hier bin ich früher auf Bäume geklettert. Jetzt ist da eine Straße.
+2531|Viele wollen die alten Zeiten zurück. Ich nicht. Wir hatten Hunger!
+2532|Früher war es auf dieser Insel so schön ruhig.
+2533|Die jungen Leute haben es immer so eilig.
+2534|Die Kinder nennen mich alt. Die werden auch mal alt!
+2535|Die Jugend von heute will immer alles sofort.
+2536|Ein nettes Kind hat mir heute den Korb den Hügel hochgetragen.
+2537|Das nennen die tanzen? Ich zeige denen mal, wie das geht!
+2538|Ich erzähle den Kindern meine Geschichten, aber sie hören nie zu.
+2539|In unserer Jugend haben wir nicht so viel gemeckert!
+2540|Die Kinder heutzutage sind so groß. Was kriegen die zu essen?
+2541|Ich koche immer zu viel Reis für eine Person.
+2542|Im Haus ist es so still. Ich lasse das Radio an.
+2543|Beim Abendessen leistet mir nur eine Eidechse Gesellschaft.
+2544|Ich hätte abends gern jemanden zum Reden.
+2545|Ich sage laut Gute Nacht, aber keiner antwortet.
+2546|Mir fehlt jemand zum Streiten.
+2547|Wem würde es auffallen, wenn mir etwas passiert?
+2548|Mein Chef ist jünger als meine Schuhe!
+2549|Alle fragen, wann ich in Rente gehe. Wovon denn?
+2550|In meinem Alter noch arbeiten! Wann darf ich mich ausruhen?
+2551|Einen ganzen Arbeitstag macht mein Rücken nicht mehr mit.
+2552|Sie haben mir leichte Arbeit versprochen. Die ist überhaupt nicht leicht!
+2553|Ich bin langsamer als früher, aber keiner macht es besser.
+2554|Ich habe meinen Chef ausgebildet, und jetzt gibt er mir Befehle!
+2555|Ich hasse Montage, aber wenigstens habe ich Arbeit.
+2556|Mir tun die Hände weh, aber es ist ehrliche Arbeit.
+2557|Ich schimpfe gern über die Arbeit. Wer nicht?
+2558|Mein Chef weiß endlich, wie ich heiße!
+2559|Zum Glück habe ich Arbeit. Manche haben keine.
+2560|Ich habe Arbeit! Das reicht mir.
+2561|Auf dem Markt gibt es so viel, ich weiß gar nicht, was ich kaufen soll!
+2562|{food} gibt es hier immer, und noch viel mehr.
+2563|Hier gibt es Sachen, bei denen ich gar nicht weiß, wie man sie kocht!
+2564|Diese Woche habe ich jeden Tag etwas anderes gegessen.
+2565|Ich habe heute eine komische Frucht gekauft. Wie isst man die?
+2566|Was gibt es heute zu essen? Ich kann mich kaum entscheiden!
+2567|Die Nachbarn kaufen jeden Tag {food}. Wird das nicht langweilig?
+2568|Ich liebe den Markt. Es gibt immer was Neues zu probieren.
+2569|Ich bin Durchschnitt, und mein Lohn auch.
+2570|Ich verdiene ${pay} im Monat, etwa so viel wie alle anderen.
+2571|Mein Lohn reicht bis zum Monatsende, aber nur knapp.
+2572|Ich bin nicht reich, aber arm bin ich auch nicht.
+2573|Ich verdiene ${pay} im Monat. Etwas mehr wäre schön!
+2574|Der Chef sagt, nächstes Jahr gibt es vielleicht mehr Lohn. Hoffentlich!
+2575|Ich nehme jeden Tag meine Pillen, und mir geht es prima!
+2576|Der Arzt sagt, mein Herz ist noch stark.
+2577|Ich bin den ganzen Hügel ohne Pause hochgegangen!
+2578|Meine Freunde reden nur über ihre Wehwehchen. Ich habe keine!
+2579|Ich habe eine neue Brille. Jetzt kann ich wieder Zeitung lesen!
+2580|Ich bin alt, aber der Arzt hält mich in Schwung.
+2581|Ich werde noch hundert Jahre alt!
+2582|{spouse} bringt mich nach all den Jahren immer noch zum Lachen.
+2583|Ich gehe immer noch gern mit {spouse} spazieren.
+2584|Ich würde {spouse} sofort wieder heiraten.
+2585|Das Geheimnis einer langen Ehe? Ein schlechtes Gedächtnis.
+2586|Meine bessere Hälfte weiß schon vor mir, was ich denke.
+2587|Wir halten nach all den Jahren immer noch Händchen.
+2588|Mein Kind arbeitet so fleißig. Ich bin stolz.
+2589|Vom ersten Lohn hat mir mein Kind ein Geschenk gekauft!
+2590|Mein Kind schimpft jetzt über den Chef. Wie schnell sie groß werden!
+2591|Mein Kind geht jetzt arbeiten. Wo sind nur die Jahre geblieben?
+2592|Mein Kind hat Arbeit, isst aber immer noch bei mir.
+2593|Mein Kind hat endlich Arbeit! Ich muss mir keine Sorgen mehr machen.
+2594|Ich erzähle allen, dass mein Kind Arbeit hat.
+2595|Ich kam mit einem Koffer aus {country}, und ich bleibe!
+2596|Keiner fragt mich mehr, wo ich herkomme.
+2597|Meine Familie in {country} will mich zurück, aber mir gefällt es hier.
+2598|Das Nachbarskind bringt mir bei, wie man hier redet.
+2599|Ich dachte, ich bekomme Heimweh. Von wegen!
+2600|Ich bin jetzt [ein echter Tropicaner|eine echte Tropicanerin]!
+2601|Ich bin in {country} geboren, aber mein Zuhause ist hier.
+2602|Wenn ich meine Kochbanane aufesse, kriege ich eine Mango!
+2603|Ich habe heute zweimal gefrühstückt! Aber nicht Mama verraten!
+2604|Ich habe so viel gegessen, mein Bauch ist rund wie eine Trommel!
+2605|Ich rieche schon das Essen! Hoffentlich gibt es Fisch.
+2606|Ich habe dem Huhn meine Brotrinde gegeben, und Mama hat es gesehen!
+2607|Ich habe aus meinem Reis einen großen Berg gebaut!
+2608|Oma sagt, ich esse mehr als Papa!
+2609|Ich habe ein eigenes Bett, aber bei Gewitter schlafe ich bei Mama.
+2610|Ich weiß unsere Hausnummer, also kann ich mich nicht verlaufen.
+2611|Wenn es regnet, bleibt es bei uns im Haus schön trocken.
+2612|Ich habe ein Boot an die Wand gemalt. Mama fand das nicht gut.
+2613|Meine Freunde sagen, unser Haus ist richtig groß!
+2614|Ich habe ein Fenster direkt neben meinem Bett!
+2615|Ich kenne die besten Verstecke in unserem Haus.
+2616|Ich darf draußen spielen, bis es dunkel wird!
+2617|Ich war heute ganz allein einkaufen!
+2618|Der Polizist in unserer Straße weiß, wie ich heiße!
+2619|Mein Ball lag die ganze Nacht draußen, und er war noch da!
+2620|Wenn wir in unserer Straße sind, lässt Mama meine Hand los.
+2621|Alle Nachbarn kennen mich und sagen Hallo.
+2622|Jetzt gab es schon {times} hintereinander nichts zu essen!
+2623|Letztes Mal gab es nichts zu essen, und heute wieder nicht.
+2624|Nie gibt es was zu essen! Zum Schimpfen bin ich zu schwach.
+2625|Bei mir sind {count} Mahlzeiten ausgefallen. Langsam mache ich mir Sorgen.
+2626|Meine Sachen werden mir alle zu weit.
+2627|Wozu den Tisch decken? Es gibt ja nichts.
+2628|Ich habe seit {ago2} nichts Richtiges mehr gegessen.
+2629|Schon wieder nichts zu essen. Wie lange soll das noch gehen?

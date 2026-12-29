@@ -1,0 +1,402 @@
+0001|J'ai eu une augmentation ! Je vais tout dépenser d'un coup.
+0002|Une augmentation ! Ma famille l'a déjà dépensée.
+0003|J'ai eu une augmentation ! J'ai recompté l'argent deux fois.
+0004|On m'a augmenté[|e]. Je me demande ce que j'ai fait de bien.
+0005|Me voilà riche ! Du rhum pour tout le monde !
+0006|Je gagne {pay} $ maintenant ! Je me sens déjà riche.
+0007|J'ai enfin eu l'augmentation que je réclamais !
+0008|Je suis riche ! Enfin, disons moins pauvre.
+0009|On m'a augmenté[|e] sans même que je le demande !
+0010|Mon salaire a augmenté, mais le prix du riz aussi.
+0011|C'est une petite augmentation, mais je prends !
+0012|Mon salaire augmente ! Je vais enfin m'acheter des chaussures neuves.
+0013|Ils m'ont enfin augmenté[|e]. Il était temps !
+0014|J'ai hâte d'annoncer mon augmentation à tout le monde !
+0015|Mon salaire a augmenté. Cette île est bien gérée, finalement !
+0016|J'ai eu une augmentation ! Ce soir, c'est ma tournée !
+0017|Avec cette augmentation, je serai riche dans une quarantaine d'années.
+0018|J'ai eu une augmentation. Ne le dites pas à mon propriétaire !
+0019|Ils ont baissé mon salaire ? Alors je vais travailler moins.
+0020|Moins d'argent pour le même travail ? Non merci !
+0021|Ils ont baissé mon salaire, mais pas mon loyer.
+0022|Mon salaire a baissé. Comment l'annoncer à ma famille ?
+0023|Je ne peux pas me serrer la ceinture davantage !
+0024|Je ne gagne plus que {pay} $. Rendez-moi mon ancien salaire !
+0025|Le patron dit qu'on est une grande famille, et il baisse mon salaire !
+0026|Ils baissent mon salaire pour faire des économies. Et les miennes ?
+0027|Cette baisse de salaire est provisoire, paraît-il. Comme la dernière...
+0028|Avec ce salaire, je n'ai même plus de quoi acheter du rhum !
+0029|Ils ont baissé mon salaire, et ils me remercient de ma compréhension !
+0030|Avec un salaire pareil, la viande, ce sera seulement le dimanche.
+0031|Mon salaire a baissé. Et celui du patron, il a baissé aussi ?
+0032|Même travail, moins de salaire. C'est juste, ça ?
+0033|Mon enveloppe de paie est bien mince, ce mois-ci.
+0034|On m'a licencié[|e] juste quand je commençais à bien m'en sortir !
+0035|J'ai perdu mon travail aujourd'hui. Que vais-je dire à ma famille ?
+0036|J'espère retrouver du travail avant de ne plus avoir d'argent.
+0037|J'ai perdu mon travail. Au moins, demain, je peux faire la grasse matinée.
+0038|Ils ont dit que ça n'avait rien de personnel. Pour moi, ça l'était.
+0039|J'ai travaillé si dur pour eux, et ils m'ont quand même licencié[|e] !
+0040|Après tout le travail que j'ai fait, ils me licencient !
+0041|Le patron n'a même pas osé me regarder en me licenciant.
+0042|Me voilà au chômage, et les voisins en parlent déjà.
+0043|Ils m'ont licencié[|e]. J'ai dit quelque chose de mal ?
+0044|On m'a mis[|e] à la porte et personne ne m'a dit au revoir.
+0045|J'ai perdu mon travail. Qu'est-ce que je vais faire de mes journées ?
+0046|Ils m'ont félicité[|e] pour mon travail, et puis ils m'ont viré[|e] !
+0047|Comment annoncer à la maison que j'ai perdu mon travail ?
+0048|Viré[|e] un vendredi ! Mon week-end est fichu.
+0049|Ils disent qu'il n'y a plus de travail pour moi. Du travail, il y en a plein !
+0050|Je n'ai plus de travail, et ma dernière paie ne durera pas une semaine.
+0051|Comme il n'y a pas de médecin, je vais demander à ma grand-mère.
+0052|J'ai attendu le médecin si longtemps que j'ai guéri d'ennui.
+0053|La clinique est toujours trop pleine ou trop loin.
+0054|Pas de médecin. Un bon verre de rhum fera l'affaire.
+0055|Pas de médecin aujourd'hui. Ce n'est sûrement rien, hein ?
+0056|Si ce rhume me tue, je vais vraiment me fâcher !
+0057|Est-ce qu'il y a au moins un médecin sur cette île ?
+0058|Le prêtre a prié pour mon genou, mais j'ai toujours mal.
+0059|J'ai dû faire mon bandage moi-même. Où sont les médecins ?
+0060|Je suis trop malade pour faire la queue à la clinique !
+0061|J'ai toussé devant la clinique, et on m'a quand même renvoyé[|e] chez moi !
+0062|Ma grand-mère dit que le rhum guérit tout. On verra bien.
+0063|La clinique m'a dit de revenir la semaine prochaine. Je suis malade maintenant !
+0064|J'ai affreusement mal à une dent, et personne ne peut me l'arracher !
+0065|J'ai mal à la poitrine et il n'y a personne pour m'examiner.
+0066|Trop de malades et pas assez de médecins !
+0067|Toujours malade. Toujours pas de médecin.
+0068|Il n'y a pas d'église ici, alors j'ai prié dans la cour.
+0069|Je n'ai pas trouvé de prêtre, alors je me suis confessé[|e] au barman.
+0070|Où est-ce qu'on est censé prier, ici ?
+0071|Je voulais aller à l'église, mais je n'ai pas pu entrer.
+0072|Tant pis, j'allumerai une bougie à la maison pour prier.
+0073|J'espère que Dieu m'entend, même sans église.
+0074|Je n'ai pas trouvé d'église, alors j'ai prié sur la plage.
+0075|J'ai tant de choses à confesser, et personne pour m'écouter !
+0076|J'ai encore raté la messe, alors ma tante va être furieuse.
+0077|Je n'ai pas pu aller à l'église. J'espère que Dieu comprendra.
+0078|Il n'y a pas assez de prêtres sur cette île !
+0079|L'église était pleine, alors j'ai écouté par la fenêtre.
+0080|Pas d'église pour moi aujourd'hui. Je prierai ce soir à la maison.
+0081|Je marcherais des heures s'il y avait une église au bout.
+0082|J'ai prié pour avoir une nouvelle église, et j'attends toujours.
+0083|Rien à faire ce soir, comme d'habitude.
+0084|J'ai cherché partout de quoi m'amuser, et je n'ai rien trouvé.
+0085|Pas de musique, pas de danse, rien à boire. C'est quoi, cette île ?
+0086|Je m'ennuie tellement que j'ai failli retourner travailler.
+0087|Ce soir, je vais encore regarder les murs.
+0088|Où est la fête, ce soir ? Je n'entends pas de musique !
+0089|Sur cette île, on ne fait que travailler et dormir.
+0090|J'ai très envie de danser, mais il n'y a nulle part où aller.
+0091|Je m'ennuyais tellement que j'ai déplacé tous mes meubles.
+0092|J'ai encore passé la soirée à regarder les vagues.
+0093|Pas de musique, pas de danse, rien de rien !
+0094|J'ai mis mes plus beaux habits, mais pour aller où ?
+0095|Je me suis couché[|e] tôt, vu qu'il n'y avait rien à faire.
+0096|J'ai joué aux dominos contre moi-même. J'ai perdu.
+0097|Sur cette île, toutes les soirées se ressemblent !
+0098|Il n'y a rien à manger, alors je vais encore boire de l'eau.
+0099|Le marché est encore vide !
+0100|J'ai tellement faim que je n'arrive plus à réfléchir.
+0101|J'ai cherché à manger partout et je n'ai rien trouvé.
+0102|Ce soir encore, on va se passer de dîner.
+0103|Je n'ai jamais demandé à me mettre au régime !
+0104|Je n'ai rien mangé depuis hier.
+0105|Ce soir, la soupe, c'est juste de l'eau chaude.
+0106|Je me suis encore couché[|e] sans dîner.
+0107|Aujourd'hui, je n'ai mangé qu'une peau de mangue.
+0108|Quelqu'un fait la cuisine, je le sens d'ici. J'ai si faim !
+0109|Je suis allé[|e] au marché, mais les étals sont vides.
+0110|Je n'ai rien mangé de la journée et j'ai les jambes qui tremblent.
+0111|J'ai mâché de la canne à sucre toute la journée, mais j'ai encore faim.
+0112|Il ne reste que du sel à la maison.
+0113|Ils disent que la récolte a été bonne. Alors où est la nourriture ?
+0114|Toute la nuit, j'ai rêvé de bananes plantains frites.
+0115|Pas de travail aujourd'hui, et hier non plus.
+0116|J'ai demandé partout, mais personne n'a besoin de bras.
+0117|Personne n'embauche. Moi, je m'embaucherais !
+0118|C'est donc si dur de trouver du travail sur cette île ?
+0119|Je porterai n'importe quoi pour n'importe qui. Il me faut du travail !
+0120|J'ai attendu au port toute la matinée et personne ne m'a embauché[|e].
+0121|Le contremaître m'a dit de revenir la semaine prochaine. Encore !
+0122|Je déteste qu'on me demande ce que je fais dans la vie.
+0123|Je sais porter, je sais creuser, et personne ne veut de moi !
+0124|J'ai cherché du travail toute la journée. J'ai mal aux pieds !
+0125|J'ai balayé deux fois chez moi aujourd'hui. Il me faut un travail !
+0126|La liste des gens qui cherchent du travail est longue.
+0127|Mes mains deviennent toutes douces. Il faut que je travaille !
+0128|J'ai réparé le filet d'un voisin contre un bol de riz.
+0129|On construit partout sur l'île, alors pourquoi ne pas m'embaucher ?
+0130|J'ai mis mes beaux habits. Aujourd'hui, on va peut-être m'embaucher !
+0131|Toutes les belles maisons sont déjà prises.
+0132|Je n'ai pas les moyens d'avoir mieux.
+0133|Toujours rien. Bon, je reste où je suis.
+0134|J'ai dû visiter toutes les maisons de cette île !
+0135|Les maisons qui me plaisent sont toutes trop chères.
+0136|Je suis encore passé[|e] devant les belles maisons. J'en veux une !
+0137|Il ne reste plus une seule bonne maison sur cette île !
+0138|Je suis allé[|e] voir une maison. Quarante autres personnes aussi !
+0139|Je veux juste une maison avec un vrai plancher.
+0140|Ils disent qu'ils construisent de nouvelles maisons. Où ça ?
+0141|J'ai trouvé un bel endroit, mais quelqu'un y habite déjà.
+0142|Le propriétaire a regardé mes vieilles chaussures et a dit non.
+0143|Je ne trouve pas mieux, alors je vais encore réparer le toit.
+0144|J'ai demandé une nouvelle maison et on m'a mis[|e] sur une liste.
+0145|Tout ce que je veux, c'est une maison avec une fenêtre qui ferme !
+0146|Même les crabes de la plage ont une maison !
+0147|Je me promène, c'est tout. Ne faites pas attention à moi.
+0148|Je ne vais nulle part en particulier.
+0149|Au moins, marcher, c'est encore gratuit.
+0150|Allons voir ce que font les voisins.
+0151|J'avais vraiment besoin de me dégourdir les jambes.
+0152|Aujourd'hui, je prends le chemin le plus long.
+0153|La mer est belle, vue d'ici.
+0154|Si on me demande, je suis très occupé[|e].
+0155|On ne peut pas se perdre sur une île aussi petite.
+0156|Je suis passé[|e] trois fois devant ce palmier. On est amis, maintenant.
+0157|J'ai fait signe à un pélican. Il m'a ignoré[|e].
+0158|Je me demande où mène cette route.
+0159|Qu'est-ce qu'il y a au bout de cette route ?
+0160|Rien ne presse aujourd'hui. Je vais faire un petit tour.
+0161|Encore le coiffeur ? Je crois que je tourne en rond.
+0162|C'était quoi, ce bruit ? Je vais voir.
+0163|C'est l'heure de la sieste. Je l'ai bien méritée !
+0164|Je rentre dormir. Réveillez-moi pour le dîner.
+0165|Ca suffit pour aujourd'hui. Où est mon hamac ?
+0166|Je vais m'allonger avant qu'il m'arrive autre chose.
+0167|J'ai du mal à garder les yeux ouverts.
+0168|J'espère rêver d'un jour de congé.
+0169|D'abord, dormir. Les problèmes, plus tard.
+0170|J'ai tellement sommeil que je pourrais dormir debout.
+0171|Bonne nuit, Tropico ! Et pas trop de bruit.
+0172|Je ferme les yeux une minute. Ou dix heures.
+0173|J'ai tellement mal aux pieds que je vais me coucher.
+0174|Enfin au lit ! Que personne ne me dérange !
+0175|Je bâille depuis midi.
+0176|Si ce coq me réveille trop tôt, je le mange !
+0177|J'espère que les moustiques me laisseront tranquille cette nuit.
+0178|Quelle longue journée ! Je veux mon oreiller.
+0179|Toute la famille a faim. Il faut que je me dépêche !
+0180|J'espère qu'il reste quelque chose de bon au marché.
+0181|Il n'y a rien à manger à la maison. Allez, au marché !
+0182|Qu'est-ce que je vais leur faire à manger, ce soir ?
+0183|Je vais au marché. Je prendrai ce qu'il y a.
+0184|Chacun veut autre chose. Ce sera du riz pour tout le monde !
+0185|Si le poisson est frais, ce soir, c'est un festin !
+0186|Si je ne vais pas chercher à manger, personne n'ira !
+0187|Je trouve toujours les mangues les moins chères du marché.
+0188|Le poissonnier essaie toujours de m'arnaquer !
+0189|La marmite est vide à la maison. Vite !
+0190|Voyons... du riz, des haricots, et quoi d'autre, déjà ?
+0191|Je goûterai juste un peu à tout sur le chemin du retour.
+0192|J'espère qu'il reste encore du pain au marché.
+0193|Le déjeuner, c'est le meilleur moment de ma journée !
+0194|Je vais manger. Laissez-moi passer !
+0195|Je pense à manger depuis le petit déjeuner.
+0196|D'abord, manger. Le reste peut attendre.
+0197|Mmm, ça sent bon par là !
+0198|J'ai si faim que je mangerais n'importe quoi.
+0199|Je vais manger jusqu'à ce qu'on m'arrête.
+0200|C'est bientôt l'heure du déjeuner ?
+0201|Je pourrais manger un cochon entier !
+0202|Encore du riz et des haricots ! Ca me va.
+0203|Je veux juste manger en paix. Ne me parlez pas !
+0204|Pourvu qu'il reste du ragoût de chèvre !
+0205|Aujourd'hui, je me ressers. Peut-être même deux fois !
+0206|Je ne suis jamais en retard pour le dîner !
+0207|J'espère que le cuisinier est de bonne humeur aujourd'hui.
+0208|Peu importe ce que je mange, tant que c'est chaud.
+0209|J'ai tellement de choses à dire au médecin aujourd'hui.
+0210|J'espère qu'il n'y a pas la queue chez le médecin.
+0211|Ma tante dit que ce n'est rien, mais je veux voir un médecin.
+0212|Je vais chez le médecin. J'espère que l'aiguille est petite.
+0213|Cette toux ne veut pas s'en aller.
+0214|J'espère que le médecin saura ce que c'est.
+0215|J'ai mal au genou chaque fois qu'il pleut.
+0216|J'ai même pris un bain avant d'aller chez le médecin !
+0217|J'ai mal à une dent, mais j'ai peur qu'on me l'arrache !
+0218|J'aurais dû aller chez le médecin il y a des semaines.
+0219|J'espère tomber sur le bon médecin, cette fois.
+0220|Avec le remède de grand-mère, c'est pire. Il me faut un médecin !
+0221|J'ai mal au ventre. Ca doit être le poisson.
+0222|Je déteste quand le médecin a les mains froides !
+0223|La salle d'attente est toujours pleine de gens qui toussent.
+0224|Je vais voir le médecin tant que je peux encore marcher.
+0225|J'ai de la fièvre depuis dimanche. Ca suffit comme ça !
+0226|Je me sens toujours mieux après la messe.
+0227|Je vais prier pour une bonne récolte.
+0228|Direction l'église. J'ai bien des raisons de dire merci.
+0229|Je vais confesser mes péchés. Ca risque d'être long.
+0230|Aujourd'hui, je mets mes beaux habits pour aller à l'église.
+0231|Je vais allumer un cierge pour ma mère.
+0232|J'ai beaucoup de choses à demander à Dieu, cette semaine.
+0233|Les cloches sonnent ! Je suis en retard pour la messe !
+0234|Il fait toujours bon et frais dans l'église.
+0235|J'espère que le sermon sera court.
+0236|Tu m'entends, Seigneur ? J'arrive !
+0237|J'adore chanter à l'église, même si je chante très mal.
+0238|J'emporte toujours le chapelet de ma grand-mère à l'église.
+0239|J'aime aller à l'église, parce que tous mes amis y sont.
+0240|Je me demande toujours où va l'argent de la quête.
+0241|Fini le travail. Où est la musique ?
+0242|Ce soir, je danse jusqu'à ne plus tenir debout !
+0243|J'attends ça depuis le début de la semaine !
+0244|Ce qu'il me faut, c'est un verre bien frais entre amis.
+0245|Je sors ce soir. Ne m'attendez pas !
+0246|Juste un verre, ce soir. Peut-être deux.
+0247|Un coup de peigne, et à moi la fête !
+0248|L'orchestre ne connaît que trois chansons, mais je les adore.
+0249|Personne ne me bat aux dominos !
+0250|Après une journée pareille, il me faut de la musique.
+0251|J'entends des gens rire là-bas. Attendez-moi !
+0252|Ca fait combien de temps que je ne me suis pas amusé[|e] ?
+0253|Le rhum est coupé à l'eau, mais tant pis !
+0254|J'ai besoin de bien rire, aujourd'hui.
+0255|Il faut bien que quelqu'un fasse le travail, et c'est toujours moi.
+0256|Allez, au travail. Il faut avoir l'air occupé.
+0257|Si je suis en retard, je dirai que c'est à cause des embouteillages.
+0258|C'est l'heure d'aller gagner mes {pay} $.
+0259|Mon jour de congé est déjà fini ?
+0260|Si je suis encore en retard, le patron va me tuer !
+0261|Je n'ai vraiment pas envie de travailler aujourd'hui.
+0262|Ma chemise propre ne va pas le rester longtemps.
+0263|Je suis en avance au travail ! Ca n'arrive jamais.
+0264|Tout ce travail pour {pay} $ par mois...
+0265|Si le patron demande, j'étais à l'heure !
+0266|La même route, le même travail, tous les jours.
+0267|Je ferai ma part aujourd'hui, mais rien de plus !
+0268|Je prends le prochain bateau et je m'en vais !
+0269|Adieu, Tropico ! Tu ne vas pas me manquer.
+0270|Mes valises sont prêtes et je ne reviendrai pas !
+0271|Il doit bien y avoir une meilleure île que celle-ci.
+0272|Je quitte cette île pour toujours !
+0273|J'ai vendu tout ce que j'avais pour payer ce voyage.
+0274|Je prends le prochain bateau. Adieu, les voisins !
+0275|J'ai donné mes meilleures années à cette île, et pour quoi ?
+0276|Ce n'est pas la vie que je voulais.
+0277|J'ai connu de mauvaises années, mais celle-ci est la pire.
+0278|Je dis à tout le monde que ça va, mais ce n'est pas vrai.
+0279|Si ça empire encore, je vais hurler !
+0280|J'aimerais pouvoir tout recommencer.
+0281|S'il vous plaît, ne me demandez pas comment je vais.
+0282|Cette journée est enfin finie. C'est déjà ça.
+0283|A quoi bon se plaindre ? Personne n'écoute.
+0284|J'ai essayé de penser à quelque chose de bien, et j'ai renoncé.
+0285|Je veux juste m'asseoir et regarder la mer.
+0286|Ma mère disait que ça irait mieux un jour. Quand ?
+0287|J'ai dormi tout le dimanche et je suis encore fatigué[|e].
+0288|Certains jours, j'ai envie de prendre un bateau et de ne jamais revenir.
+0289|Ce qui ne va pas ? Par où commencer ?
+0290|Je ne sais plus quand j'ai ri pour la dernière fois.
+0291|Il paraît que l'île va bien. Ca ne se voit pas.
+0292|J'ai siffloté toute la journée !
+0293|De bons repas, de bons amis, une bonne vie !
+0294|Si c'est un rêve, ne me réveillez pas !
+0295|Pour une fois, je ne trouve aucune raison de me plaindre !
+0296|La vie est douce sur cette île.
+0297|Je me suis surpris[|e] à chanter aujourd'hui !
+0298|J'ai tout ce que j'ai toujours voulu !
+0299|Tout va si bien pour moi. Touchons du bois !
+0300|J'ai écrit à mon cousin, et je n'avais que de bonnes nouvelles !
+0301|Pourquoi je souris ? Parce que je suis heureu[x|se] !
+0302|Je me suis réveillé[|e] de bonne humeur, même avant mon café !
+0303|C'est la vie que ma mère a toujours voulue pour moi.
+0304|Même le policier m'a dit bonjour aujourd'hui !
+0305|J'ai bu mon café en regardant le lever du soleil. Parfait !
+0306|Tout s'est bien passé aujourd'hui. Absolument tout !
+0307|Je ne changerais rien. A part les moustiques.
+0308|J'en ai assez de voir la tête d'El Presidente partout.
+0309|Je dirigerais cette île mieux qu'El Presidente !
+0310|On dit qu'El Presidente aime le peuple. Ca ne se voit pas beaucoup.
+0311|Encore un discours, encore une promesse en l'air.
+0312|El Presidente n'aura pas ma voix !
+0313|La voiture d'El Presidente est passée sans s'arrêter, comme toujours.
+0314|Le palais a une nouvelle fontaine, et nous, on n'a même pas de puits !
+0315|Encore une statue d'El Presidente ? Pour quoi faire ?
+0316|El Presidente promet tout et ne fait rien.
+0317|Il y a une fête au palais tous les soirs. Qui paie ?
+0318|El Presidente ne connaît même pas mon nom.
+0319|El Presidente n'a jamais fait la guerre. Alors pourquoi toutes ces médailles ?
+0320|Ma grand-mère dit qu'El Presidente nous vole. Elle a raison !
+0321|J'aimerais voir El Presidente vivre de riz et de haricots.
+0322|El Presidente a fait quoi pour nous, au juste ?
+0323|El Presidente sait toujours ce qui est bon pour nous.
+0324|Quel grand dirigeant, El Presidente ! Et quel chapeau !
+0325|El Presidente est ce qui nous est arrivé de mieux !
+0326|Je pourrais écouter El Presidente toute la journée !
+0327|El Presidente est sage, bon, et sûrement en train de m'écouter.
+0328|J'ai accroché le portrait d'El Presidente au-dessus de mon lit.
+0329|El Presidente m'a serré la main un jour. Je ne l'ai toujours pas lavée !
+0330|Tout ça, c'est El Presidente qui l'a construit pour nous !
+0331|Je suivrais El Presidente n'importe où !
+0332|Je ne comprends pas toujours El Presidente, mais je suis d'accord !
+0333|El Presidente a parlé de notre ville dans un discours !
+0334|Je ne m'inquiète pas. El Presidente s'occupe de tout.
+0335|Chez moi, personne ne dit du mal d'El Presidente !
+0336|Je salue toujours en passant devant le palais.
+0337|El Presidente a ma voix, maintenant et pour toujours !
+0338|J'ai appris à mon perroquet à dire "Viva El Presidente" !
+0339|A mon avis, El Presidente mérite une augmentation !
+0340|El Presidente travaille si dur pour nous. Parfois, ça m'inquiète.
+0341|Ma nouvelle maison a même une vraie porte !
+0342|J'ai déménagé aujourd'hui, et mes anciens voisins vont me manquer.
+0343|Je viens d'emménager et j'ai déjà perdu mes clés !
+0344|J'aime bien ma nouvelle maison. Il ne pleut même pas dedans !
+0345|Nouvelle maison, nouvelle vie !
+0346|J'ai tout déménagé en un seul voyage.
+0347|J'ai une nouvelle maison ! J'en ai déjà fait trois fois le tour.
+0348|Il a plu cette nuit et je suis resté[|e] au sec. J'adore cette maison !
+0349|Je n'arrive toujours pas à croire que c'est ma maison.
+0350|Mes nouveaux voisins n'arrêtent pas de me regarder.
+0351|Dans ma nouvelle maison, le sol est vraiment plat !
+0352|Chez moi, maintenant, les fenêtres s'ouvrent pour de vrai !
+0353|C'est si calme dans ma nouvelle maison que je n'arrive pas à dormir !
+0354|J'ai accroché mon tableau au mur, et maintenant je me sens chez moi.
+0355|Ma nouvelle maison a une étagère ! Qu'est-ce que je vais mettre dessus ?
+0356|Mon ancienne maison peut bien s'écrouler. Ca m'est égal !
+0357|Ma tante est venue voir ma nouvelle maison, et elle la déteste.
+0358|J'ai une serrure à ma porte, maintenant. Quel luxe !
+0359|On est mariés ! Je n'arrête pas de sourire.
+0360|On est mariés ! Toute la rue est venue à la fête.
+0361|Maintenant que je suis marié[|e], il faut que j'apprenne à cuisiner.
+0362|Personne ne s'y est opposé, alors nous voilà mariés !
+0363|On est mariés ! On a deux chaises et un lit.
+0364|Je suis marié[|e] ! Je n'arrête pas de regarder mon alliance.
+0365|Je me suis marié[|e] avec des chaussures prêtées, et je suis si heureu[x|se] !
+0366|Le bébé va arriver et rien n'est prêt !
+0367|J'attends un bébé ! J'espère qu'il dormira la nuit.
+0368|Un bébé arrive ! Il va nous falloir plus de place.
+0369|J'attends un bébé, et tout le monde me donne des conseils.
+0370|J'attends un bébé ! A qui l'annoncer en premier ?
+0371|Ce sera un garçon ou une fille ? J'ai hâte de savoir !
+0372|Le bébé est là ! Bruyant, affamé et parfait.
+0373|Le bébé est enfin là ! Je ne dormirai plus jamais.
+0374|Le bébé est là ! Dix doigts et dix orteils !
+0375|Mon bébé ressemble à ma grand-mère !
+0376|J'ai un bébé ! Je ne suis pas prêt[|e] !
+0377|Je voudrais garder mon bébé dans mes bras toute la journée.
+0378|Me voilà adulte. Ca commence quand, la belle vie ?
+0379|J'ai enfin l'âge de rentrer tard !
+0380|Je suis adulte, mais je ne sens aucune différence.
+0381|A peine adulte, et on m'a déjà donné une pelle !
+0382|En âge de travailler, moi ? Mais je m'amusais bien !
+0383|Le voisin m'a serré la main aujourd'hui, comme à une grande personne !
+0384|Enfin un nouveau travail ! J'espère que ça paie bien.
+0385|J'espère que ce travail sera mieux que le précédent.
+0386|Je commence un nouveau travail. Pourvu que le patron soit gentil !
+0387|J'ai dit que j'apprenais vite. Maintenant, je n'ai plus le choix !
+0388|C'est mon premier jour au travail, et j'ai un peu le trac.
+0389|Ce travail ne peut pas être pire que l'ancien.
+0390|J'ai mon diplôme ! Ma mère va pleurer toute la journée.
+0391|J'ai eu mon diplôme ! Je l'accroche au mur tout de suite.
+0392|Fini, l'école ! Qu'est-ce que je vais faire de mes journées ?
+0393|J'ai eu mon diplôme, et toute ma famille a pleuré !
+0394|-
+0395|Le jour du diplôme, j'ai lancé mon chapeau si haut que je l'ai perdu.
+0396|J'ai terminé l'école ! Et maintenant ?
+0397|Oh non, j'ai oublié de faire mes devoirs !
+0398|Encore l'école ? Mais j'y suis allé[|e] hier !
+0399|J'espère que le professeur ne va pas m'interroger aujourd'hui.
+0400|J'ai du mal à tenir derrière ces petits pupitres.
+0401|J'apprends enfin à lire correctement.
+0402|C'est l'heure de l'école. Aujourd'hui, je lève la main !

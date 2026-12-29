@@ -1,0 +1,392 @@
+Menschen in Not
+Ohne Wohnung
+Ohne Arbeit
+Schlechte Nahrung
+Mangelnde Arztversorgung
+Ohne Sicherheit
+Geholfen (12 Monate)
+Erneut in Not (12 Monate)
+Fort oder gestorben (12 Monate)
+Bericht: Gedeckter Bedarf
+Bericht: Ungedeckter Bedarf
+Wo die Menschen wohnen
+Hilfe, die ein Jahr hielt
+Haft
+{percent} %
+Bei hoher Kriminalität
+In mittleren Gegenden
+In sichereren Gegenden
+Ganz ohne Unterkunft
+In verschmutzten Gegenden
+Wer wo wohnt
+Menschen in Haft
+Kriminell geworden (12 Monate)
+Neu in Haft (12 Monate)
+Schon früher in Haft (12 Monate)
+Entlassen (12 Monate)
+Das Jahr vor der Haft
+Nach der Haft
+Neue Stellen (12 Monate)
+Verlorene Stellen (12 Monate)
+Arbeit gefunden (12 Monate)
+Aus der Not geholfen
+Erneut in Not
+In Not gestorben oder fortgezogen
+Neue und verlorene Stellen
+Kriminell geworden
+{a}, {b}
+{a} oder {b}
+{a} und andere
+{name} {n}
+({percent} %)
+Wohnung {n}
+Arbeit {n}
+Nahrung {n}
+Gesundheitsversorgung {n}
+Sicherheit {n}
+Die erste Zählung dieses Jahres erfolgt am Monatsende.
+Die Zählung beginnt nächsten Monat.
+Zurzeit liegt kein Eintrag vor.
+Von {all} {all:Menschen|Menschen} {n:ist|sind} {n} als notleidend erfasst, weil ihnen eine Wohnung oder Arbeit fehlt oder weil es bei Nahrung, Gesundheitsversorgung oder Sicherheit schlecht steht.
+Niemand auf der Insel ist als notleidend erfasst.
+Jeder Mensch wird einmal im Monat geprüft, und Nahrung, Gesundheitsversorgung und Sicherheit gelten als schlecht, wenn die eigene Zufriedenheit unter {line} liegt, also dort, wo die Zahlen im Spiel rot werden.
+Ein Klick auf eine Zeile zeigt, was hinter ihrer Zahl steht, und ein Haken im Kästchen zeichnet sie in das Diagramm ein.
+{n} {n:Mensch ist|Menschen sind} als wohnungslos erfasst, das heißt ganz ohne Unterkunft oder in einer Hütte.
+{n} {n:Mensch ist|Menschen sind} als arbeitslos erfasst.
+{n} {n:Mensch ist|Menschen sind} als schlecht ernährt erfasst, weil die eigene Zufriedenheit mit der Nahrung unter {line} liegt.
+{n} {n:Mensch ist|Menschen sind} ohne gute Gesundheitsversorgung erfasst, weil die eigene Zufriedenheit damit unter {line} liegt.
+{n} {n:Mensch ist|Menschen sind} ohne Sicherheit erfasst, weil die eigene Zufriedenheit mit dem Schutz vor Verbrechen unter {line} liegt.
+Niemand ist als wohnungslos erfasst.
+Niemand ist als arbeitslos erfasst.
+Niemand ist als schlecht ernährt erfasst.
+Niemand ist ohne gute Gesundheitsversorgung erfasst.
+Niemand ist ohne Sicherheit erfasst.
+Die längste erfasste Wartezeit beträgt {months} {months:Monat|Monate}.
+Die längste erfasste Wartezeit beträgt {years} {years:Jahr|Jahre}.
+Die längste erfasste Wartezeit beträgt {years} {years:Jahr|Jahre} und {months} {months:Monat|Monate}.
+In diesem Jahr wurde {helped} {helped:Menschen|Menschen} geholfen, {new} {new:ist|sind} neu in Not geraten, und {back} {back:ist|sind} nach erhaltener Hilfe wieder in Not geraten.
+{n} {n:Mensch sucht|Menschen suchen} wegen Schule, Ruhestand oder Schwangerschaft nicht mehr.
+{n} {n:Mensch ist|Menschen sind} kriminell geworden.
+{died} {died:Mensch ist|Menschen sind} gestorben und {left} {left:hat|haben} die Insel verlassen, während sie noch auf Hilfe warteten.
+In den Wohnungen der Insel ist noch Platz für {n} weitere {n:Familie|Familien}.
+In keiner Wohnung der Insel ist noch Platz für eine weitere Familie.
+Alle Erwachsenen ohne Wohnung verdienen genug, um in mindestens eine freie Wohnung einziehen zu dürfen.
+Der eine Erwachsene ohne Wohnung verdient zu wenig, um in eine der freien Wohnungen einziehen zu dürfen.
+Keiner der {adults} Erwachsenen ohne Wohnung verdient genug, um in eine der freien Wohnungen einziehen zu dürfen.
+{n} der {adults} Erwachsenen ohne Wohnung {n:verdient|verdienen} zu wenig, um in eine der freien Wohnungen einziehen zu dürfen.
+Der Grund ist, dass ein Haushalt das Dreifache der Miete verdienen muss.
+In diese Wohnungen sind in diesem Jahr Menschen eingezogen: {list}.
+{n} {n:Mensch ist|Menschen sind} in diesem Jahr auf der Insel geboren worden oder angekommen.
+Die Zahl "Obdachlos" im Journal beträgt zurzeit {n}, weil dort nur eine Person je Haushalt zählt, während diese Zeile jeden Menschen zählt.
+{n} {n:Stelle ist|Stellen sind} frei, darunter {plain}, für die keine Schulbildung nötig ist.
+Auf der Insel ist keine Stelle frei.
+In diesem Jahr {made:ist|sind} {made} {made:Stelle|Stellen} entstanden und {lost} {lost:ist|sind} verloren gegangen.
+{n} {n:Mensch lebt|Menschen leben} vom Verbrechen und {n:zählt|zählen} nicht zu den Menschen ohne Arbeit.
+In den letzten zwölf Monaten mussten Menschen auf {n} {n:Mahlzeit|Mahlzeiten} verzichten.
+In dieser Zeit spielte Nahrungsmangel bei {n} {n:Todesfall|Todesfällen} eine Rolle.
+In den letzten zwölf Monaten spielte schlechte Gesundheitsversorgung bei {n} {n:Todesfall|Todesfällen} eine Rolle.
+{n} {n:Mensch wohnt|Menschen wohnen} dort, wo die Sicherheit unter {line} liegt.
+Verbrecher haben in den letzten zwölf Monaten {n} {n:Menschen|Menschen} erschossen.
+"Aus der Not geholfen" erfasst alle, die im letzten Monat in Not waren und es in diesem Monat nicht mehr sind.
+"Erneut in Not" erfasst alle, denen geholfen wurde und die wieder in derselben Not sind.
+In den letzten zwölf Monaten {n:war|waren} es {n} {n:Mensch|Menschen}.
+In diesem Jahr {n:ist|sind} es bisher {n} {n:Mensch|Menschen}.
+Nach Bedarf: {list}.
+Im letzten Jahr {n:war|waren} es {n} {n:Mensch|Menschen}.
+Auch nach erhaltener Hilfe bleiben die Menschen erfasst.
+Wem geholfen wurde, der wird noch zwölf Monate lang geprüft, und die Hilfe hat gehalten, wenn dieselbe Not in dieser Zeit nicht wiederkehrt.
+Bei den in diesem Jahr Gezählten hielt die Hilfe für {n} von {all} {all:Menschen|Menschen}{share} ein volles Jahr.
+Die Hilfe hielt für {n} von {all} {all:Menschen|Menschen}{share} ein volles Jahr.
+In diesem Jahr sind noch für niemanden die zwölf Monate um, und bisher ist auch niemand vorher wieder in Not geraten.
+{n} {n:Mensch war|Menschen waren} schon früher wieder in Not, im Durchschnitt nach {months} {months:Monat|Monaten}.
+Bei den im letzten Jahr Gezählten hielt die Hilfe für {n} von {all} {all:Menschen|Menschen}{share} ein volles Jahr.
+"In Not gestorben oder fortgezogen" erfasst alle, die noch in Not waren, als sie starben oder die Insel verließen.
+In den letzten zwölf Monaten {died:ist|sind} {died} {died:Mensch|Menschen} gestorben und {left} {left:hat|haben} die Insel verlassen.
+In diesem Jahr {died:ist|sind} {died} {died:Mensch|Menschen} gestorben und {left} {left:hat|haben} die Insel verlassen.
+Den Verstorbenen fehlte: {list}.
+Den Fortgezogenen fehlte: {list}.
+Im letzten Jahr {died:ist|sind} {died} {died:Mensch|Menschen} gestorben und {left} {left:hat|haben} die Insel verlassen.
+Eine Stelle entsteht, wenn ein Betrieb öffnet oder Platz für mehr Arbeitskräfte schafft, und sie geht verloren, wenn er schließt oder Plätze streicht. Die Betriebe werden einmal im Monat geprüft.
+In den letzten zwölf Monaten {made:ist|sind} {made} {made:Stelle|Stellen} entstanden und {lost} {lost:ist|sind} verloren gegangen, während {found} {found:Mensch|Menschen} Arbeit gefunden {found:hat|haben} und {crime} kriminell geworden {crime:ist|sind}.
+Stellen sind hier entstanden: {list}.
+Stellen sind hier verloren gegangen: {list}.
+Im letzten Jahr {made:ist|sind} {made} {made:Stelle|Stellen} entstanden und {lost} {lost:ist|sind} verloren gegangen.
+In diesem Jahr {found:hat|haben} {found} {found:Mensch|Menschen} Arbeit gefunden und {crime} {crime:ist|sind} kriminell geworden, während zurzeit {n} ohne Arbeit {n:ist|sind}.
+Gezählt wird nach dem Grund, auf dem die eigene Wohnung steht.
+Gegenden mit hoher Kriminalität: Dort {n:wohnt|wohnen} {n} {n:Mensch|Menschen}{share}.
+Mittlere Gegenden: Dort {n:wohnt|wohnen} {n} {n:Mensch|Menschen}{share}.
+Sicherere Gegenden: Dort {n:wohnt|wohnen} {n} {n:Mensch|Menschen}{share}.
+Verschmutzte Gegenden: Dort {n:wohnt|wohnen} {n} {n:Mensch|Menschen}{share}.
+Das sind {children} {children:Kind|Kinder}, {adults} {adults:Erwachsener|Erwachsene} und {retired} {retired:Mensch|Menschen} im Ruhestand.
+Der Durchschnittslohn beträgt ${pay}.
+Vom am schlechtesten bezahlten Drittel der Arbeitskräfte wohnen {low_crime} % in Gegenden mit hoher Kriminalität und {low_safe} % in sichereren Gegenden, beim am besten bezahlten Drittel sind es {top_crime} % und {top_safe} %.
+{n} {n:Mensch|Menschen}{share} {n:wohnt|wohnen} dort, wo der Sicherheitswert im Spiel unter {line} liegt.
+{n} {n:Mensch|Menschen}{share} {n:wohnt|wohnen} dort, wo der Sicherheitswert im Spiel zwischen {line} und {top} liegt.
+{n} {n:Mensch|Menschen}{share} {n:wohnt|wohnen} dort, wo der Sicherheitswert im Spiel {line} oder höher ist.
+{n} {n:Mensch|Menschen}{share} {n:wohnt|wohnen} dort, wo der Verschmutzungswert im Spiel {line} oder höher ist.
+Niemand wohnt dort, wo der Sicherheitswert im Spiel unter {line} liegt.
+Niemand wohnt dort, wo der Sicherheitswert im Spiel zwischen {line} und {top} liegt.
+Niemand wohnt dort, wo der Sicherheitswert im Spiel {line} oder höher ist.
+Niemand wohnt dort, wo der Verschmutzungswert im Spiel {line} oder höher ist.
+Auf der ganzen Insel beträgt er ${pay}.
+Menschen nach Art der Wohnung: {list}.
+Vom am schlechtesten bezahlten Drittel der Arbeitskräfte wohnen {low} % hier, beim am besten bezahlten Drittel sind es {top} %.
+In einem durchschnittlichen Monat des letzten Jahres {n:war|waren} es {n} {n:Mensch|Menschen}.
+Unter "Haft" werden die Menschen in Gefängnissen, Kerkern und Arbeitslagern erfasst, und das zählt weder als Not noch als Hilfe.
+Zurzeit ist niemand in Haft.
+{n} von {all} {all:Menschen|Menschen}{share} {n:ist|sind} zurzeit in Haft, {crime} wegen eines Verbrechens und {other} aus anderen Gründen.
+{n} {n:Mensch ist|Menschen sind} verhaftet und auf dem Weg dorthin.
+In den letzten zwölf Monaten {n:kam|kamen} {n} {n:Mensch|Menschen} in Haft und {released} {released:wurde|wurden} entlassen. Von den neu Inhaftierten {again:war|waren} {again} schon früher in Haft.
+{n} {n:Kind hat|Kinder haben} einen Elternteil in Haft.
+Bewachte Haftplätze gibt es {n}, davon {taken:ist|sind} {taken} belegt.
+Wer heute eingewiesen wird, bleibt so lange: {list}.
+{n} {n:Mensch ist|Menschen sind} in diesem Jahr in Haft gestorben.
+{name} {years} {years:Jahr|Jahre}
+{name} ({mode}) {years} {years:Jahr|Jahre}
+{name} lebenslang
+Das Verbrechen wird als eine Art Erwerb erfasst, denn davon leben Menschen, wenn es mit einer Arbeit nicht geklappt hat. Es wird getrennt von den Stellen geführt und zählt nicht als Hilfe.
+{n} {n:Mensch lebt|Menschen leben} zurzeit vom Verbrechen. In den letzten zwölf Monaten {turned:ist|sind} {turned} {turned:Mensch|Menschen} kriminell geworden und {found} {found:hat|haben} Arbeit gefunden.
+{n} {n:Stelle ist|Stellen sind} zurzeit frei, darunter {plain}, für die keine Schulbildung nötig ist.
+{n} {n:Mensch ist|Menschen sind} ohne Arbeit.
+Daran hatte es ihnen in den zwölf Monaten davor gefehlt, im Vergleich zu allen anderen Erwachsenen:
+Bevor sie kriminell wurden, waren sie im Durchschnitt {months} {months:Monat|Monate} lang ohne Arbeit.
+Bevor sie kriminell wurden, waren sie im Durchschnitt {years} {years:Jahr|Jahre} lang ohne Arbeit.
+Bevor sie kriminell wurden, waren sie im Durchschnitt {years} {years:Jahr|Jahre} und {months} {months:Monat|Monate} lang ohne Arbeit.
+Ohne Wohnung: {n} von {all}{share}, bei anderen Erwachsenen {others} %.
+Ohne Arbeit: {n} von {all}{share}, bei anderen Erwachsenen {others} %.
+Schlechte Nahrung: {n} von {all}{share}, bei anderen Erwachsenen {others} %.
+Mangelnde Arztversorgung: {n} von {all}{share}, bei anderen Erwachsenen {others} %.
+Ohne Sicherheit: {n} von {all}{share}, bei anderen Erwachsenen {others} %.
+Zwei oder mehr davon: {n} von {all}{share}, bei anderen Erwachsenen {others} %.
+Keine Schulbildung: {n} von {all}{share}, bei anderen Erwachsenen {others} %.
+Erfasst sind weniger als {n} Menschen, und das sind zu wenige für einen Vergleich.
+Wer jetzt in Haft ist, kam vor Beginn dieser Aufzeichnung dorthin, deshalb ist das Jahr davor nicht bekannt.
+Daran hatte es den Menschen in Haft irgendwann in den zwölf Monaten gefehlt, bevor sie kriminell wurden oder, bei einer Verhaftung aus anderen Gründen, bevor sie in Haft kamen. Bei allen anderen Erwachsenen zählen die letzten zwölf Monate.
+Das ist für {n} von {all} erfasst.
+Kriminell werden nur Menschen ohne Arbeit, deshalb ist der Wert bei "Ohne Arbeit" hier für alle hoch, die wegen eines Verbrechens verhaftet wurden.
+Ein Unterschied beweist noch keine Ursache.
+Seit Beginn dieser Aufzeichnung wurde niemand entlassen.
+Von den Entlassenen {n:lebt|leben} zurzeit {n} auf der Insel.
+{n} von {all}{share} {n:hat|haben} Arbeit oder {n:ist|sind} im Ruhestand.
+{n} von {all}{share} {n:hat|haben} eine Wohnung.
+{n} von {all}{share} {n:hat|haben} beides.
+{n} {n:Mensch war|Menschen waren} schon mehr als einmal in Haft.
+In diesem Jahr wurde {n} {n:Menschen|Menschen} geholfen ({list}).
+Es ist niemand erfasst, der {list} ist.
+wohnungslos
+arbeitslos
+schlecht ernährt
+ohne gute Gesundheitsversorgung
+ohne Sicherheit
+Niemand, dem geholfen wurde, ist in diesem Jahr wieder in Not geraten.
+In diesem Jahr ist niemand in Not gestorben oder fortgezogen.
+Frei {n:ist|sind} {n} {n:Stelle|Stellen}, für die keine Schulbildung nötig ist.
+Noch gibt es nichts zu berichten.
+Diese Zahlen sind seit dem letzten Jahr gestiegen: {list}.
+Diese Zahlen sind seit dem letzten Jahr gesunken: {list}.
+{now} {now:Mensch ist|Menschen sind} in Not, im letzten Jahr waren es noch {last}.
+{now} {now:Mensch ist|Menschen sind} in Not, mehr als im letzten Jahr ({last}).
+ohne Wohnung {now} (vorher {last})
+ohne Arbeit {now} (vorher {last})
+schlecht ernährt {now} (vorher {last})
+ohne gute Gesundheitsversorgung {now} (vorher {last})
+ohne Sicherheit {now} (vorher {last})
+in Gegenden mit hoher Kriminalität {now} (vorher {last})
+in verschmutzten Gegenden {now} (vorher {last})
+Wohnen: {n} {n:Mensch ist|Menschen sind} ohne Wohnung, obwohl die Wohnungen noch Platz für {rooms} weitere {rooms:Familie|Familien} haben.
+Wohnen: {n} {n:Mensch ist|Menschen sind} ohne Wohnung.
+Arbeit: {n} {n:Mensch ist|Menschen sind} ohne Arbeit, während {jobs} {jobs:Stelle frei ist, die Schulbildung erfordert|Stellen frei sind, die alle Schulbildung erfordern}.
+Arbeit: {n} {n:Mensch ist|Menschen sind} ohne Arbeit, während {jobs} {jobs:Stelle frei ist|Stellen frei sind}, für die keine Schulbildung nötig ist.
+Arbeit: {n} {n:Mensch ist|Menschen sind} ohne Arbeit.
+Gesundheit: {n} {n:Mensch ist|Menschen sind} ohne gute Gesundheitsversorgung{share}.
+Nahrung: {n} {n:Mensch ist|Menschen sind} schlecht ernährt{share}.
+Nahrungsmangel spielte bei {n} {n:Todesfall|Todesfällen} eine Rolle.
+Sicherheit: {n} {n:Mensch ist|Menschen sind} ohne Sicherheit{share}.
+Erneut in Not: {n} {n:Mensch, dem geholfen wurde, ist|Menschen, denen geholfen wurde, sind} in diesem Jahr wieder in Not geraten ({list}).
+In Not gestorben oder fortgezogen: {died} {died:Mensch ist|Menschen sind} in diesem Jahr gestorben.
+In Not gestorben oder fortgezogen: {left} {left:Mensch hat|Menschen haben} in diesem Jahr die Insel verlassen.
+In Not gestorben oder fortgezogen: {died} {died:Mensch ist|Menschen sind} in diesem Jahr gestorben und {left} {left:Mensch hat|Menschen haben} die Insel verlassen.
+Der Durchschnittslohn beträgt dort ${pay}, auf der ganzen Insel dagegen ${all}.
+Längste erfasste Wartezeit: {list}.
+Längste erfasste Wartezeiten: {list}.
+ohne Wohnung seit {months} {months:Monat|Monaten}
+ohne Wohnung seit {years} {years:Jahr|Jahren}
+ohne Wohnung seit {years} {years:Jahr|Jahren} und {months} {months:Monat|Monaten}
+ohne Arbeit seit {months} {months:Monat|Monaten}
+ohne Arbeit seit {years} {years:Jahr|Jahren}
+ohne Arbeit seit {years} {years:Jahr|Jahren} und {months} {months:Monat|Monaten}
+schlecht ernährt seit {months} {months:Monat|Monaten}
+schlecht ernährt seit {years} {years:Jahr|Jahren}
+schlecht ernährt seit {years} {years:Jahr|Jahren} und {months} {months:Monat|Monaten}
+ohne gute Gesundheitsversorgung seit {months} {months:Monat|Monaten}
+ohne gute Gesundheitsversorgung seit {years} {years:Jahr|Jahren}
+ohne gute Gesundheitsversorgung seit {years} {years:Jahr|Jahren} und {months} {months:Monat|Monaten}
+ohne Sicherheit seit {months} {months:Monat|Monaten}
+ohne Sicherheit seit {years} {years:Jahr|Jahren}
+ohne Sicherheit seit {years} {years:Jahr|Jahren} und {months} {months:Monat|Monaten}
+Freiheit: {n} {n:Mensch ist|Menschen sind} mit der eigenen Freiheit zufrieden{share}.
+Freiheit: {n} {n:Mensch ist|Menschen sind} mit der eigenen Freiheit unzufrieden{share}.
+Unterhaltung: {n} {n:Mensch ist|Menschen sind} mit der Unterhaltung zufrieden{share}.
+Unterhaltung: {n} {n:Mensch ist|Menschen sind} mit der Unterhaltung unzufrieden{share}.
+Religion: {n} {n:Mensch ist|Menschen sind} in Sachen Religion zufrieden{share}.
+Religion: {n} {n:Mensch ist|Menschen sind} in Sachen Religion unzufrieden{share}.
+Arbeitsplatz: {n} {n:Mensch ist|Menschen sind} mit der eigenen Arbeit zufrieden{share}.
+Arbeitsplatz: {n} {n:Mensch ist|Menschen sind} mit der eigenen Arbeit unzufrieden{share}.
+Umwelt: {n} {n:Mensch ist|Menschen sind} mit der Umgebung zufrieden{share}.
+Umwelt: {n} {n:Mensch ist|Menschen sind} mit der Umgebung unzufrieden{share}.
+Respekt: {n} {n:Mensch ist|Menschen sind} mit El Presidente zufrieden{share}.
+Respekt: {n} {n:Mensch ist|Menschen sind} mit El Presidente unzufrieden{share}.
+Luxus: {n} {n:Mensch ist|Menschen sind} mit den Luxusgütern zufrieden{share}.
+Luxus: {n} {n:Mensch ist|Menschen sind} mit den Luxusgütern unzufrieden{share}.
+{n} {n:Mensch wurde|Menschen wurden} in den letzten zwölf Monaten eliminiert.
+Kein Betrieb, der zurzeit arbeitet, bietet Unterhaltung an.
+{n} von ihnen {n:verdient|verdienen} weniger, als der günstigste Eintritt kostet: ${price}.
+Keine Kirche ist in Betrieb.
+Wohnqualität: {n} {n:Mensch mit Wohnung ist|Menschen mit Wohnung sind} damit unzufrieden{share}.
+In den letzten zwölf Monaten gab es {n} {n:Protest|Proteste}.
+Es ist kein ungedeckter Bedarf erfasst.
+Die Menschen
+Ein paar Menschen
+Einige Menschen
+Viele Menschen
+Die meisten Menschen
+Fast alle Menschen
+Alle Menschen
+{who} haben Angst vor der Polizei.
+{who} haben Angst vor der Regierung.
+{who} trauen sich nicht, offen zu reden.
+{who} protestieren für ihre Freiheit.
+{who} protestieren auf der Straße.
+{who} fühlen sich nicht frei.
+{who} finden, dass sie zu wenig Freiheit haben.
+{who} haben Angst, ihre Meinung zu sagen.
+{who} passen auf, was sie sagen.
+{who} leiden schweren Hunger.
+{who} sterben vor Hunger.
+{who} arbeiten und hungern trotzdem.
+{who} haben Arbeit, aber nicht genug zu essen.
+{who} bekommen nicht genug zu essen.
+{who} sind schlecht ernährt.
+{who} hungern.
+{who} müssen Hunger leiden.
+{who} können sich kein Vergnügen leisten.
+{who} können es sich nicht leisten, abends auszugehen.
+{who} verdienen zu wenig, um irgendwo Spaß zu haben.
+{who} wissen nicht, wo sie sich vergnügen sollen.
+{who} haben nach der Arbeit nichts zu tun.
+{who} sind mit der Unterhaltung unzufrieden.
+{who} haben wenig Spaß.
+{who} langweilen sich.
+{who} haben gar keinen Spaß.
+{who} haben weder Arbeit noch Wohnung.
+{who} sind ohne Arbeit und ohne Dach über dem Kopf.
+{who} arbeiten und haben trotzdem keine Wohnung.
+{who} haben eine Stelle, aber keine Wohnung.
+{who} können die Miete nicht bezahlen.
+{who} verdienen zu wenig für die leer stehenden Wohnungen.
+{who} kommen wegen der Miete nicht in die leeren Wohnungen.
+{who} wissen nicht, wo sie wohnen sollen.
+{who} haben kein Zuhause.
+{who} bleiben ohne Dach über dem Kopf.
+{who} sind ohne Wohnung.
+{who} leben in Hütten oder im Freien.
+{who} sind mit ihrer Wohnung unzufrieden.
+{who} wohnen schlecht.
+{who} finden keine Arbeit.
+{who} haben keinen Arbeitsplatz.
+{who:Den Menschen|Ein paar Menschen|Einigen Menschen|Vielen Menschen|Den meisten Menschen|Fast allen Menschen|Allen Menschen} fehlt die Schulbildung für die freien Stellen.
+{who} sind arbeitslos, während Stellen auf Leute mit Schulbildung warten.
+{who} sind arbeitslos.
+{who} sind ohne Arbeit.
+{who} stehen ohne Arbeit da.
+{who} sind bei der Arbeit unzufrieden.
+{who} mögen ihre Arbeit nicht.
+{who} sterben, weil ein Arzt fehlt.
+{who} sterben an Leiden, die ein Arzt behandeln könnte.
+{who} haben keinen Arzt, zu dem sie gehen können.
+{who} haben keine Klinik, zu der sie gehen können.
+{who} sind ohne gute Gesundheitsversorgung.
+{who} bekommen keine gute Gesundheitsversorgung.
+{who} warten auf einen Arzt.
+{who} müssen ohne Hilfe wieder gesund werden.
+{who} werden von Verbrechern erschossen.
+{who} sterben bei Raubüberfällen.
+{who} fühlen sich vor Verbrechen nicht sicher.
+{who} sorgen sich wegen der Kriminalität.
+{who} haben Angst vor Verbrechen.
+{who} leben in Angst vor Verbrechen.
+{who} leben dort, wo die Kriminalität hoch ist.
+{who} wohnen in Gegenden mit hoher Kriminalität.
+{who} haben keine Kirche, in die sie gehen können.
+{who} haben keinen Ort zum Beten.
+{who} sind mit den Kirchen unzufrieden.
+{who} erwarten mehr von ihren Kirchen.
+{who} sind mit ihrer Umgebung unzufrieden.
+{who} sind mit dem Zustand der Insel unzufrieden.
+{who} leben in einer schmutzigen Umgebung.
+{who} leben in verschmutzten Gegenden.
+{who} haben die Verschmutzung vor der Haustür.
+{who} atmen zu Hause schlechte Luft.
+{who} haben wenig Respekt vor El Presidente.
+{who} trauen El Presidente nicht.
+{who} müssen auf kleinen Luxus verzichten.
+{who} können sich nichts Schönes kaufen.
+{who} sterben, während sie auf Hilfe warten.
+{who} sterben in Not.
+{who} verlassen in Not die Insel.
+{who} geben auf und gehen fort.
+{who} sind nach erhaltener Hilfe wieder in Not.
+{who} rutschen wieder in die Not ab.
+Die Menschen haben weniger Stellen zur Auswahl.
+Die Menschen erleben, wie Stellen verschwinden.
+{who} haben Hilfe bekommen und sind vor Ablauf eines Jahres wieder in Not.
+{who:Den Menschen|Ein paar Menschen|Einigen Menschen|Vielen Menschen|Den meisten Menschen|Fast allen Menschen|Allen Menschen} hat die Hilfe kein Jahr lang gereicht.
+Die Menschen warten seit Jahren.
+Die Menschen warten seit Jahren auf Hilfe.
+Die Menschen warten seit mehr als einem Jahr.
+Die Menschen warten seit mehr als einem Jahr auf Hilfe.
+Mehr Menschen als im letzten Jahr sind in Not.
+Den Menschen geht es schlechter als im letzten Jahr.
+Immer mehr Menschen geraten rasch in Not.
+Alle Menschen sind aus der Not heraus.
+Alle Menschen haben, was sie brauchen.
+{who} ziehen in Wohnungen ein.
+{who} finden eine Wohnung.
+{who} finden Arbeit.
+{who} bekommen eine Stelle.
+{who} essen besser.
+{who} bekommen wieder genug zu essen.
+{who} werden ärztlich versorgt.
+{who} kommen zu einem Arzt.
+{who} sind vor Verbrechen sicherer.
+{who} fühlen sich sicherer.
+{who} haben vor einem Jahr Hilfe bekommen und sind noch immer nicht wieder in Not.
+{who} sind seit einem ganzen Jahr nicht mehr in Not.
+{who} haben mehr Stellen zur Auswahl.
+{who} erleben, wie neue Stellen entstehen.
+{who} leben dort, wo die Kriminalität niedrig ist.
+{who} wohnen in sichereren Gegenden.
+Die Menschen geraten nicht erneut in Not.
+Die Menschen rutschen nicht wieder ab.
+Weniger Menschen als im letzten Jahr sind in Not.
+Den Menschen geht es besser als im letzten Jahr.
+Alle Menschen haben eine Wohnung.
+Alle Menschen haben Arbeit.
+Alle Menschen haben genug zu essen.
+Alle Menschen haben eine gute Gesundheitsversorgung.
+Alle Menschen fühlen sich sicher genug.
+{who} sind mit der Unterhaltung zufrieden.
+{who} haben Spaß.
+{who} amüsieren sich.
+{who} sind mit ihrer Freiheit zufrieden.
+{who} fühlen sich frei.
+{who} sagen offen ihre Meinung.
+{who} sind bei der Arbeit zufrieden.
+{who} mögen ihre Arbeit.
+{who} sind mit ihrer Wohnung zufrieden.
+{who} mögen ihr Zuhause.
+{who} sind mit ihren Kirchen zufrieden.
+{who} sind mit ihrer Umgebung zufrieden.
+{who} leben auf einer sauberen Insel.
+{who} respektieren El Presidente.
+{who} vertrauen El Presidente.

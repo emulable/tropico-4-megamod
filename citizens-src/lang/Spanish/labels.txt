@@ -1,0 +1,123 @@
+# What stands in brackets before a line: English | Spanish. A word in braces is filled in as in the lines.
+Without a home|Sin techo
+Without work|Sin trabajo
+Hungry|Hambre
+No good health care|Sin buena atención médica
+Unsafe|Inseguridad
+Barely getting by|Muchos problemas
+Not free|Sin libertad
+Cannot afford fun|Sin dinero para divertirse
+Nothing to do|Nada que hacer
+Bored|Aburrimiento
+No church|Sin iglesia
+Missing church|Lejos de la iglesia
+Unhappy at work|Descontento en el trabajo
+Polluted home|Polución en casa
+Polluted workplace|Polución en el trabajo
+Dull surroundings|Entorno triste
+No respect for El Presidente|Sin respeto por su Excelencia
+Poor housing|Mala vivienda
+No small luxuries|Sin pequeños lujos
+Unhappy|Tristeza
+Walking through pollution|Aire contaminado
+In a rough part of town|Barrio peligroso
+Somewhere pretty|Un lugar bonito
+Caught a glimpse of El Presidente|Su Excelencia a la vista
+Hurricane|Huracán
+Tornado|Tornado
+Tsunami|Tsunami
+Volcano|Erupción
+Earthquake|Terremoto
+Drought|Sequía
+Fire|Incendio
+Oil spill|Vertido de petróleo
+Fighting in the streets|Combates en las calles
+Fired|Despido
+Evicted|Desahucio
+Was arrested|Tras el arresto
+In prison|En prisión
+In a labor camp|En un campo de trabajo
+Under arrest|Bajo arresto
+Living by crime|Vivir del crimen
+Family member arrested|Un familiar arrestado
+Lost a family member|Muerte en la familia
+Saw nothing|No vi nada
+Took a bribe|Soborno
+A bribe in the family|Soborno en la familia
+Decorated|Medalla
+Denounced by the church|Acusación de herejía
+Protested|Protesta
+At the movies|En el cine
+Heard the speech|El discurso
+Voted for El Presidente|Voto a su Excelencia
+Low pay|Sueldo bajo
+Good pay|Buen sueldo
+High rent|Alquiler alto
+Far from work|Trabajo lejano
+Expecting|Un bebé en camino
+Student|Estudios
+Immigrant|Un nuevo país
+Retired|Jubilación
+Retired, no pension|Jubilación sin pensión
+Content|Todo va bien
+Stuck in traffic|En un atasco
+On the road|De camino
+On the metro|En el metro
+Rides the metro|Viajes en metro
+# from the diary
+Nothing to eat|Nada que comer
+Nowhere to go|Ningún sitio adonde ir
+No doctor|Sin médico
+Asked for work|Buscando trabajo
+, {times} in a row|, {times} seguidas
+Food again|Comida de nuevo
+Fun again|Diversión de nuevo
+Church again|De vuelta en la iglesia
+A doctor at last|Por fin un médico
+A small luxury at last|Por fin un pequeño lujo
+Work at last|Por fin trabajo
+Robbed {times}|Robo, {times}
+Robbed once|Un robo
+Fired {times}|Despido, {times}
+Arrested {times}|Arresto, {times}
+In prison: {ago}|En prisión: {ago}
+Before prison|Antes de la prisión
+Out of prison|De nuevo en libertad
+Out of prison, no work|En libertad, sin trabajo
+Protested {times}|Protesta, {times}
+Heard {count} speeches|Discursos oídos: {count}
+Pay cut {times}|Reducción de salario, {times}
+Raised {times}|Aumento de salario, {times}
+Changed jobs|Cambio de trabajo
+Same job|El mismo trabajo
+Same job: {ago}|El mismo trabajo: {ago}
+No raise in {ago}|Sin aumento: {ago}
+Used to work|Antiguo trabajo
+Drives for the job, {hours} hours a day|Al volante por trabajo, {hours} al día
+On the road {hours} hours a day|En la carretera, {hours} al día
+More time in traffic than last year|Más atascos que el año pasado
+Less time in traffic than last year|Menos atascos que el año pasado
+Moved|Mudanza
+Moved {times}|Mudanza, {times}
+Same home|La misma casa
+Same home: {ago}|La misma casa: {ago}
+A regular|Cliente habitual
+Married {ago}|Matrimonio: {ago}
+Widowed: {ago}|Viudez: {ago}
+Lost a child|Muerte de un hijo
+Lost a parent|Duelo en la familia
+A baby in the house|Un bebé en casa
+Arrived {ago} ago|Llegada hace {ago}
+Better every year|Cada año mejor
+Better than last year|Mejor que el año pasado
+Worse every year|Cada año peor
+Worse than last year|Peor que el año pasado
+Best year so far|El mejor año hasta ahora
+Worst year so far|El peor año hasta ahora
+Unhappy: {ago}|Infelicidad: {ago}
+Happy: {ago}|Felicidad: {ago}
+Same school|El mismo colegio
+A parent always on the road|Padres siempre en la carretera
+A bad year|Un mal año
+A good year|Un buen año
+Quite a year|Menudo año

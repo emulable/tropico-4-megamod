@@ -1,0 +1,123 @@
+# What stands in brackets before a line: English | German. A word in braces is filled in as in the lines.
+Without a home|Ohne Wohnung
+Without work|Ohne Arbeit
+Hungry|Hunger
+No good health care|Kein guter Arzt
+Unsafe|Keine Sicherheit
+Barely getting by|Viele Sorgen
+Not free|Keine Freiheit
+Cannot afford fun|Kein Geld zum Ausgehen
+Nothing to do|Nichts los
+Bored|Langeweile
+No church|Keine Kirche
+Missing church|Lange nicht in der Kirche
+Unhappy at work|Unzufrieden bei der Arbeit
+Polluted home|Schlechte Luft zu Hause
+Polluted workplace|Schlechte Luft bei der Arbeit
+Dull surroundings|Triste Umgebung
+No respect for El Presidente|Kein Respekt vor El Presidente
+Poor housing|Schlechte Wohnung
+No small luxuries|Kein kleiner Luxus
+Unhappy|Unglücklich
+Walking through pollution|Schlechte Luft
+In a rough part of town|In einer üblen Gegend
+Somewhere pretty|Schöne Gegend
+Caught a glimpse of El Presidente|El Presidente in der Nähe
+Hurricane|Hurrikan
+Tornado|Tornado
+Tsunami|Tsunami
+Volcano|Vulkanausbruch
+Earthquake|Erdbeben
+Drought|Dürre
+Fire|Feuer
+Oil spill|Ölpest
+Fighting in the streets|Kämpfe in den Straßen
+Fired|Entlassen
+Evicted|Zwangsräumung
+Was arrested|Frühere Verhaftung
+In prison|Im Gefängnis
+In a labor camp|Im Arbeitslager
+Under arrest|Verhaftet
+Living by crime|Lebt vom Verbrechen
+Family member arrested|Verhaftung in der Familie
+Lost a family member|Tod in der Familie
+Saw nothing|Nichts gesehen
+Took a bribe|Bestechungsgeld
+A bribe in the family|Bestechung in der Familie
+Decorated|Orden erhalten
+Denounced by the church|Der Ketzerei beschuldigt
+Protested|Protest
+At the movies|Im Kino
+Heard the speech|Die Rede
+Voted for El Presidente|Stimme für El Presidente
+Low pay|Niedriger Lohn
+Good pay|Guter Lohn
+High rent|Hohe Miete
+Far from work|Weiter Arbeitsweg
+Expecting|Baby unterwegs
+Student|Im Studium
+Immigrant|Neue Heimat
+Retired|Im Ruhestand
+Retired, no pension|Ruhestand ohne Rente
+Content|Zufrieden
+Stuck in traffic|Im Stau
+On the road|Unterwegs
+On the metro|In der Metro
+Rides the metro|Fährt mit der Metro
+# from the diary
+Nothing to eat|Nichts zu essen
+Nowhere to go|Nirgends was los
+No doctor|Kein Arzt
+Asked for work|Auf Arbeitssuche
+, {times} in a row|, {times} hintereinander
+Food again|Endlich wieder Essen
+Fun again|Endlich wieder Spaß
+Church again|Wieder in der Kirche
+A doctor at last|Endlich ein Arzt
+A small luxury at last|Endlich ein kleiner Luxus
+Work at last|Endlich Arbeit
+Robbed {times}|Schon {times} ausgeraubt
+Robbed once|Einmal ausgeraubt
+Fired {times}|Schon {times} entlassen
+Arrested {times}|Schon {times} verhaftet
+In prison: {ago}|Seit {ago2} im Gefängnis
+Before prison|Vor dem Gefängnis
+Out of prison|Wieder frei
+Out of prison, no work|Wieder frei, keine Arbeit
+Protested {times}|Schon {times} protestiert
+Heard {count} speeches|Schon {count} Reden gehört
+Pay cut {times}|Lohn {times} gekürzt
+Raised {times}|Lohn {times} erhöht
+Changed jobs|Neue Arbeit
+Same job|Dieselbe Arbeit
+Same job: {ago}|Dieselbe Arbeit seit {ago2}
+No raise in {ago}|Seit {ago2} keine Lohnerhöhung
+Used to work|Frühere Arbeit
+Drives for the job, {hours} hours a day|Fährt beruflich, {hours} am Tag
+On the road {hours} hours a day|Unterwegs, {hours} am Tag
+More time in traffic than last year|Mehr im Stau als letztes Jahr
+Less time in traffic than last year|Weniger im Stau als letztes Jahr
+Moved|Umzug
+Moved {times}|Schon {times} umgezogen
+Same home|Dasselbe Zuhause
+Same home: {ago}|Dasselbe Zuhause seit {ago2}
+A regular|Wie immer
+Married {ago}|Seit {ago2} verheiratet
+Widowed: {ago}|Seit {ago2} verwitwet
+Lost a child|Kind verloren
+Lost a parent|Elternteil verloren
+A baby in the house|Ein Baby im Haus
+Arrived {ago} ago|Vor {ago2} angekommen
+Better every year|Jedes Jahr besser
+Better than last year|Besser als letztes Jahr
+Worse every year|Jedes Jahr schlechter
+Worse than last year|Schlechter als letztes Jahr
+Best year so far|Bestes Jahr bisher
+Worst year so far|Schlimmstes Jahr bisher
+Unhappy: {ago}|Seit {ago2} unglücklich
+Happy: {ago}|Seit {ago2} glücklich
+Same school|Dieselbe Schule
+A parent always on the road|Eltern immer unterwegs
+A bad year|Ein schlechtes Jahr
+A good year|Ein gutes Jahr
+Quite a year|Ein bewegtes Jahr

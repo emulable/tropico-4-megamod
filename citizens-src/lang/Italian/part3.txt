@@ -1,0 +1,344 @@
+0757|Se oggi protestiamo, saltiamo l'esame!
+0758|È uscita tutta la classe! Anche l'insegnante!
+0759|Ho passato la notte a dipingere questo striscione.
+0760|Vogliamo scuole migliori e vacanze più lunghe!
+0761|La protesta è finita. Adesso mi tocca fare i compiti.
+0762|Ho marciato tutto il giorno. Sempre meglio che fare matematica.
+0763|Ho gridato così tanto che ho perso la voce.
+0764|Basta fumo! Non si respira!
+0765|Qualcuno deve pur difendere gli alberi!
+0766|Quand'ero piccol[o|a] il mare era blu. Cos'è successo?
+0767|Ho urlato contro la fabbrica tutto il giorno, e fuma ancora.
+0768|La protesta è finita, e adesso raccolgo i rifiuti.
+0769|Vado a casa. Spero di aver salvato qualche albero oggi.
+0770|Niente più lezioni finché non avremo una vera scuola!
+0771|Oggi do una lezione al governo!
+0772|Almeno il mio cartello è scritto senza errori!
+0773|Per anni ho chiesto con gentilezza. Adesso grido!
+0774|Si torna in classe. Spero che la scuola sia ancora in piedi.
+0775|Abbiamo marciato tutto il giorno, e il tetto della scuola perde ancora.
+0776|Spero che oggi qualcuno a Palazzo ci abbia sentito.
+0777|Ho solo questa padella!
+0778|Ti ho già tirato tutte e due le scarpe!
+0779|Non muoverti, così ti colpisco!
+0780|Tenete la posizione! Ehi, dove andate?
+0781|Dovevo stare più attent[o|a] durante l'addestramento!
+0782|Gettate le armi! Per favore!
+0783|Per Tropico e per la libertà!
+0784|Ho aspettato anni nella giungla per questo!
+0785|Non sprecate i proiettili! Ne abbiamo pochi!
+0786|Ahi! Mi sa che mi hanno pres[o|a]...
+0787|Mi avevano detto che sarebbe stato facile...
+0788|Dovevo abbassarmi...
+0789|Dite a tutti che ho avuto coraggio...
+0790|Vado solo a chiamare aiuto! Molto lontano da qui!
+0791|Qualcuno deve pur sopravvivere per raccontarlo!
+0792|Non sparate! Me ne stavo andando!
+0793|Da oggi questo paese lo comanda l'esercito!
+0794|Niente di personale, Presidente!
+0795|Entro stasera avremo un generale a Palazzo!
+0796|State indietro! Ho ancora quattro proiettili!
+0797|Ho giurato di proteggere il Presidente. Adesso mi tocca farlo!
+0798|Resistete! Il Presidente ci guarda dalla finestra!
+0799|Quello là lo conosco! Mi deve dei soldi!
+0800|Chi pulirà questo disastro domani?
+0801|Voglio solo arrivare viv[o|a] a domani.
+0802|Con metà di questa gente ci sono andat[o|a] a scuola!
+0803|Mio cugino combatte dall'altra parte.
+0804|Un giorno i bambini lo studieranno a scuola!
+0805|Difendete il cancello! Il Presidente sta ancora facendo le valigie!
+0806|Difenderemo il Palazzo fino all'ultimo uomo! Spero di non essere io.
+0807|Via dal prato del Palazzo!
+0808|Ho sempre voluto vedere il Palazzo da dentro!
+0809|Apri, Presidente! Abbiamo qualche lamentela!
+0810|Dove ti nascondi, Presidente?
+0811|L'abbiamo pagato noi con le tasse, quindi possiamo spaccarlo!
+0812|Bruciamo tutto! No, aspettate, prima portiamo fuori il cibo!
+0813|Giù tutto! Tanto era un edificio brutto.
+0814|Non so neanche più perché sto gridando!
+0815|Quest'isola è nostra! I primi a star male qui siamo stati noi!
+0816|Mio nonno è arrivato qui in barca. Adesso basta barche!
+0817|Ho attraversato un oceano per fuggire da tutto questo.
+0818|Lavoriamo sodo e paghiamo l'affitto, proprio come voi!
+0819|Sono qui solo per lavorare! Lasciatemi in pace!
+0820|Dov'è finita tutta l'acqua? Vado a vedere da vicino...
+0821|Ho sempre voluto una casa più vicina al mare...
+0822|Sono uscit[o|a] solo a prendere il bucato...
+0823|Se ne va il tetto... e me ne vado anch'io...
+0824|Da quassù vedo casa mia!
+0825|Quella era una capra volante?
+0826|Il dottore mi aveva detto di non agitarmi troppo...
+0827|Ancora una rampa di scale...
+0828|Avevo tanti progetti per l'anno prossimo...
+0829|Se solo fossi andat[o|a] prima dal dottore...
+0830|Un momento, cosa stavo dicendo...
+0831|Strano, non mi sento più il braccio...
+0832|Sono sopravvissut[o|a] a tre dottori. Niente male!
+0833|È stata una vita lunga, e quasi sempre bella.
+0834|Dovevo proprio vivere su un'isola piena di zucchero...
+0835|Solo un'ultima fetta di torta...
+0836|Tre ore, e il Presidente sta ancora parlando...
+0837|Non reggo un'altra parola di questo discorso...
+0838|Pensavo fosse solo un po' di tosse...
+0839|Mi fa male quando respiro...
+0840|Morire per uno starnuto. Che figura!
+0841|Questa febbre non vuole scendere...
+0842|Sono giall[o|a] come una banana. Non è un buon segno...
+0843|Non dovevo bere da quel pozzo...
+0844|Dovevo prendere solo una pillola?
+0845|Un momento, queste pillole sono per i cavalli!
+0846|Ho così fame... Voglio solo dormire...
+0847|Stanotte ho sognato un piatto pieno...
+0848|Chi sono questi uomini vestiti di scuro?
+0849|Diranno che è stato un incidente...
+0850|Il cartello diceva che questa macchina era sicura...
+0851|Il caposquadra mi aveva detto di sbrigarmi...
+0852|In clinica mi hanno detto di tornare domani...
+0853|C'era troppa fila in clinica...
+0854|Dicevano che il dottore stava arrivando...
+0855|In clinica ormai toccava a me...
+0856|Il dottore più vicino era troppo lontano...
+0857|Allora il rum non è una medicina...
+0858|Neanche il dottore riusciva a leggere l'etichetta...
+0859|Il dottore diceva che queste pillole curavano tutto...
+0860|Dicevano che sarebbe stata una missione facile...
+0861|Spero che la medaglia la diano alla mia famiglia...
+0862|Tutto questo per un portafoglio.
+0863|Avevo solo cinque dollari...
+0864|Perché deve sempre toccare a me?
+0865|Lo sapevo che oggi sarebbe andata male...
+0866|Il sergente diceva che queste granate erano finte...
+0867|Pensavo che sparassimo a salve...
+0868|La polizia! Tieniti il portafoglio!
+0869|Hanno le pistole! Dovevo continuare a rubare galline.
+0870|Pessima idea! Via, via!
+0871|Non mi prenderete mai viv[o|a]! Spero!
+0872|Non torno in prigione! Si mangia malissimo!
+0873|Venite a prendermi! Ho ancora sei proiettili!
+0874|Polizia! Getta la pistola, o mi tocca compilare i moduli!
+0875|Polizia! Siete circondati! Beh, da me.
+0876|State calmi! In addestramento l'ho fatto una volta.
+0877|Mamma ha detto di andare fuori. Non ha detto dove.
+0878|Seguo una gallina. Chissà dove va.
+0879|Ho trovato un bastone bellissimo!
+0880|Ho fatto rimbalzare un sasso sei volte! Va bene, quattro.
+0881|Conosco tutti i cani di questa strada.
+0882|Posso stare fuori fino a cena!
+0883|Dalla cima dell'albero di mango vedo casa nostra.
+0884|Oggi ho contato undici lucertole.
+0885|Mamma dice che è ora di dormire. Ancora cinque minuti!
+0886|Non ho sonno! Mi sdraio solo un pochino.
+0887|Dormo nel letto con due cugini, e tirano calci.
+0888|Sento i grandi che parlano dietro il muro.
+0889|Vado a letto prima che mamma si ricordi delle faccende.
+0890|Mamma dice che dormendo si cresce. Io voglio diventare alt[o|a]!
+0891|Le zanzare mi pungono sempre quando dormo.
+0892|Se mi addormento subito, domani arriva prima.
+0893|Stanotte lasciate la luce accesa, per favore.
+0894|Mamma mi chiama per mangiare. Arrivo!
+0895|Vado a mangiare. Sì, mi sono lavat[o|a] le mani!
+0896|Spero che non sia di nuovo pesce.
+0897|Se arrivo per prim[o|a], prendo il pezzo più grande.
+0898|Mangerò tutto quello che ho nel piatto!
+0899|Ieri il cane si è mangiato il mio pane. Oggi no!
+0900|Ho così fame che mangerei anche le verdure.
+0901|Mamma dice che non ha fame. L'ha detto anche ieri.
+0902|Mamma mi ha mandat[o|a] a letto presto perché non c'è la cena.
+0903|Ho chiesto cosa c'è per cena. Papà ha detto che non c'è niente.
+0904|Non riesco a smettere di pensare al pane.
+0905|Ho masticato canna da zucchero perché non c'è da mangiare.
+0906|Ho fame. Anche il cane ha fame.
+0907|Mamma mi ha dato i soldi per la spesa. Non devo perderli!
+0908|Porto a casa la spesa. Un morso piccolo non si nota!
+0909|Mamma ha detto di tornare subito a casa con la spesa.
+0910|Perché tocca sempre a me andare a fare la spesa?
+0911|Spero di non far cadere le uova!
+0912|Adesso la spesa la faccio io. Mamma dice che sono di grande aiuto.
+0913|Mamma mi porta dal dottore. Non ci voglio andare!
+0914|Ho tossito solo una volta, e adesso devo andare dal dottore.
+0915|Sono cadut[o|a] dall'albero di mango. Mi fa male il braccio!
+0916|Il dottore ha le caramelle, quindi ci vado volentieri.
+0917|Papà dice che il dottore non mi farà male. Speriamo.
+0918|Ahi! Per andare in chiesa mamma mi pettina sempre troppo forte.
+0919|Per la chiesa ho messo le scarpe buone, e mi fanno male.
+0920|La vecchietta della porta accanto russa sempre in chiesa.
+0921|In chiesa devo stare ferm[o|a] per un'ora intera!
+0922|Devo dire al prete cosa ho fatto. Oh-oh.
+0923|Ho finito le faccende. Esco a giocare!
+0924|Giochiamo a palla in strada, e io sto in porta!
+0925|Non riesco più a stare ferm[o|a]!
+0926|La scuola è finita! Andiamo!
+0927|Gioco finché non fa buio.
+0928|Mamma dice che ho la febbre, ma non c'è il dottore.
+0929|Sto male e non c'è il dottore. Almeno non vado a scuola.
+0930|Mi fa male un dente, e non c'è nessuno che lo tolga.
+0931|Sto male, e mi danno solo il tè.
+0932|Sono settimane che tossisco.
+0933|Non c'è il dottore, così papà mi ha lavato il taglio in mare. Ahi!
+0934|Non c'è una chiesa, così preghiamo a casa con papà.
+0935|Se non c'è la chiesa, perché devo mettermi questa camicia?
+0936|Mamma è triste perché non possiamo andare in chiesa.
+0937|La chiesa è troppo lontana per andarci a piedi.
+0938|Dio mi sente anche se non c'è una chiesa?
+0939|Ho detto a mamma che mi annoiavo, e lei mi ha mess[o|a] a fare le faccende.
+0940|Ho già fatto tutti i miei giochi cento volte.
+0941|Ho una palla, ma nessuno con cui giocare.
+0942|Ho guardato le formiche tutto il giorno. Che noia, qui!
+0943|Quando viene il circo sulla nostra isola?
+0944|Papà dice che quando era piccolo lui ci si annoiava ancora di più.
+0945|Voglio una bicicletta, ma il negozio non ne ha.
+0946|Mia cugina ha le scarpe nuove. Le voglio anch'io!
+0947|In negozio non ci sono mai giocattoli.
+0948|Per il compleanno ho chiesto una radio. Non me l'hanno data.
+0949|Guardo i pattini a rotelle nel catalogo tutti i giorni.
+0950|Il dottore mi ha guardat[o|a] nelle orecchie. Che solletico!
+0951|Il dottore dice che sto bene. Adesso devo andare a scuola.
+0952|Il dottore mi ha dato una caramella perché non ho pianto.
+0953|Adesso sto meglio. Basta manghi acerbi!
+0954|Ho potuto fare la linguaccia al dottore!
+0955|Il dottore dice che diventerò più alt[o|a] di papà!
+0956|In chiesa ho cantato più forte di tutti!
+0957|Ho pregato per avere bei voti. È più facile che studiare.
+0958|Il prete parlava e parlava, e io quasi mi addormentavo.
+0959|La moneta di mamma nel cestino l'ho messa io!
+0960|In chiesa ho fatto [il bravo|la brava] tutto il tempo. Quasi.
+0961|Ho contato tutte le candele della chiesa. Quaranta!
+0962|Ho vinto! Ho vinto! Ho vinto!
+0963|Era così divertente che ho dimenticato di mangiare.
+0964|Abbiamo giocato finché non si vedeva più la palla.
+0965|Ho i vestiti tutti sporchi, e mamma si arrabbierà.
+0966|Che bello! Lo rifacciamo domani?
+0967|Perché la scuola non è così divertente?
+0968|Ho le scarpe nuove! Non me le tolgo più!
+0969|Adesso abbiamo una radio, ma io non posso toccarla.
+0970|Ho una matita nuova con la gomma in cima!
+0971|Mamma ha comprato il sapone nuovo. Adesso profumo di fiori.
+0972|Ho una tavoletta di cioccolato tutta per me!
+0973|Guardate cosa ho preso al negozio!
+0974|Nella nostra classe c'è un solo libro per tutti.
+0975|Mamma dice che per diventare qualcuno devo andare a scuola.
+0976|A scuola mi piace guardare fuori dalla finestra.
+0977|Sulla cartina a scuola la nostra isola è solo un puntino.
+0978|Spero che oggi non ci sia il compito in classe.
+0979|Sono di nuovo in ritardo per la scuola!
+0980|Abbiamo cambiato casa! La gallina l'ho portata io.
+0981|Ho attraversato di corsa tutte le stanze della casa nuova!
+0982|Mamma ha pianto quando ha visto la casa nuova. Di gioia!
+0983|Nella casa nuova ho un angolo tutto mio.
+0984|La nostra casa nuova ha uno strano odore.
+0985|Abbiamo una casa nuova, ma mi manca quella vecchia.
+0986|Papà è andato a cercare casa, ma è tornato triste.
+0987|Dormo vicino alla porta. Vorrei una stanza vera.
+0988|Papà dice che per ora dobbiamo restare in questa casa.
+0989|Avevamo trovato una bella casa, ma l'ha presa qualcun altro.
+0990|Non c'è una casa abbastanza grande per tutti noi.
+0991|Ho disegnato la casa che voglio. Ha le scale!
+0992|A casa nostra non ride più nessuno.
+0993|Non mi piace qui. Non piace neanche a mamma.
+0994|I grandi dicono che questi sono gli anni più belli. Spero di no!
+0995|Quando sarò grande me ne andrò lontano!
+0996|Papà non fischietta più.
+0997|Oggi è stata una brutta giornata, e ieri anche.
+0998|Mamma canta quando cucina. Mi piace tanto.
+0999|Ho la pancia piena, e domani non c'è scuola!
+1000|Sono felice! Non so neanche perché.
+1001|Oggi abbiamo mangiato tutti all'aperto, e papà raccontava barzellette.
+1002|Sono tornat[o|a] a casa di corsa, solo perché ne avevo voglia!
+1003|Mi piacciono il mare, i manghi e il mio letto.
+1004|Papà chiude la finestra prima di parlare del Presidente.
+1005|Mamma ha girato il ritratto del Presidente verso il muro.
+1006|A scuola dobbiamo cantare per il Presidente. Io muovo solo la bocca.
+1007|Cosa fa il Presidente tutto il giorno? Papà non me lo dice.
+1008|Mio zio parla male del Presidente. Shh!
+1009|A casa ce l'hanno tutti con il Presidente.
+1010|Mamma dice che abbiamo un tetto grazie al Presidente.
+1011|Da grande voglio fare il Presidente!
+1012|Abbiamo una foto del Presidente accanto ai santi.
+1013|Ho salutato la macchina del Presidente, e ha suonato il clacson!
+1014|Il Presidente piace a tutta la mia famiglia.
+1015|So tutte le parole della canzone sul Presidente.
+1016|Per vedere il Presidente sono salit[o|a] su un albero!
+1017|Mamma dice di stare dritt[o|a] e applaudire.
+1018|È finito il discorso?
+1019|Il Presidente mi ha salutat[o|a] con la mano!
+1020|Oggi niente scuola perché c'è il discorso. Evviva!
+1021|Spero che il Presidente ci prometta più gelato.
+1022|Qualcuno grida in strada. Cosa c'è scritto sul cartello?
+1023|Voglio guardare la protesta, ma mamma dice di no.
+1024|Conosco chi ha il cartello! Abita nella mia strada.
+1025|Gridano tutti. Posso gridare anch'io?
+1026|Ma il Presidente li sente gridare?
+1027|Un uomo mi ha preso i soldi che mamma mi ha dato per il pane!
+1028|Mi ha rubato la borsa! Dentro c'era il mio pranzo!
+1029|Non avevo soldi, così il ladro si è preso il mio cappello.
+1030|Ho rincorso il ladro, ma era troppo veloce.
+1031|Che paura! Voglio andare a casa.
+1032|Ridammeli! Quei soldi non sono neanche miei!
+1033|La polizia è venuta a casa nostra e ha portato via uno di noi.
+1034|Hanno arrestato uno della mia famiglia. Nessuno mi dice perché.
+1035|Guardo sempre la porta e aspetto che torni a casa.
+1036|Hanno messo in prigione uno di noi. Ho paura.
+1037|Ma dalla prigione poi si torna a casa?
+1038|Voglio che torni tutto come prima.
+1039|Dopo il funerale sono andat[o|a] a scuola. Non riuscivo ad ascoltare.
+1040|Al funerale tutti mi dicevano di essere forte.
+1041|Partiamo con la nave, e non torniamo più.
+1042|Perché non possiamo portare anche il cane?
+1043|Papà dice che dove andiamo c'è la neve!
+1044|Oggi ho dovuto salutare tutti i miei amici.
+1045|Dobbiamo partire prima che faccia giorno.
+1046|Mamma, un giorno torneremo qui?
+1047|Vendo manghi agli altri bambini.
+1048|Mamma dice che nella vita niente è gratis.
+1049|Metto da parte tutte le monete. Ne ho già due!
+1050|Se spazzo il cortile, voglio essere pagat[o|a]!
+1051|La palla è mia, quindi le regole le faccio io.
+1052|Sarò la persona più ricca di quest'isola!
+1053|Papà dice che bisogna dividere tutto. Anche i miei giocattoli?
+1054|Se siamo tutti uguali, perché io vado a letto per prim[o|a]?
+1055|Mio zio dice che un giorno la fabbrica sarà degli operai.
+1056|Non è giusto che certi bambini non abbiano le scarpe.
+1057|Ho tolto io le erbacce dall'orto, quindi un po' di fagioli sono miei!
+1058|Adesso papà chiama tutti "compagno". Anche la capra!
+1059|Ho letto tutti i libri di casa. Tutti e due!
+1060|Papà dice che se sai leggere nessuno ti può imbrogliare.
+1061|Ho chiesto perché il mare è blu. Non lo sa nessuno!
+1062|Ho detto a mio zio che si sbagliava, e avevo ragione io!
+1063|Preferisco leggere che giocare fuori.
+1064|Mamma dice che sono io il cervello della famiglia.
+1065|Papà dice che Dio vede tutto. Devo fare [il bravo|la brava].
+1066|Prima di mangiare diciamo sempre la preghiera.
+1067|Il prete dice che ho un cuore buono.
+1068|Ho dato le mie caramelle a un bimbo piccolo, come dice il prete.
+1069|I santi stanno sulla mensola più bella di casa.
+1070|Ho detto una bugia, e adesso non riesco a dormire.
+1071|Mio cugino è entrato nell'esercito. Voglio andarci anch'io!
+1072|Vado a scuola marciando. Sinistra, destra, sinistra!
+1073|Oggi un soldato mi ha fatto provare il suo berretto!
+1074|Da grande voglio fare il generale.
+1075|Quando passano i soldati, io e papà ci alziamo sempre in piedi.
+1076|Ogni mattina faccio il saluto alla guardia. Una volta ha risposto!
+1077|Il fumo della fabbrica fa scappare gli uccelli.
+1078|Ho rimesso il granchio in mare, e lui mi ha pizzicat[o|a]!
+1079|Non tagliate gli alberi! Io mi ci arrampico.
+1080|Il fiume è sempre stato così marrone?
+1081|Papà dice che dobbiamo tenere pulita l'isola.
+1082|Papà dice che noi tropicani facciamo le cose meglio di tutti.
+1083|A mio zio non piacciono gli stranieri, ma io ne ho conosciuto uno simpatico.
+1084|Abbiamo una grande bandiera sopra la porta.
+1085|Sono fier[o|a] di essere tropican[o|a]!
+1086|Noi mangiamo solo cose della nostra isola.
+1087|Mamma mi insegna le vecchie canzoni della nostra isola.
+1088|Ho speso 199 $ per questo viaggio. Come minimo dev'essere il paradiso!
+1089|Finalmente sono qui, ma la mia valigia no.
+1090|Eccomi! Dove si prende da bere gratis?
+1091|Sono qui per gli uccelli. Spero che ci siano i pappagalli.
+1092|Cercavo la natura incontaminata. E tutta questa gente?
+1093|Ho portato il siero contro i morsi di serpente. Spero che non serva!
+1094|I miei genitori credono che io sia in biblioteca.
+1095|In quattro in una stanza con due letti. Sarà fantastico!
+1096|Per questo viaggio ho speso tutti i soldi dei libri.
+1097|La mia agenzia di viaggi mi sentirà!
+1098|Perché nessuno mi porta le valigie?
+1099|Come sarebbe, non c'è un'uscita per la prima classe?
+1100|Dicevano che quest'isola non la conosceva nessuno. E allora perché c'è la fila?

@@ -1,0 +1,87 @@
+-- time on the road (diary.lua counts it: from getting into a car to getting out of it) and the metro.
+-- {hours} three, ten: hours a day, out of twenty-four; {parent} Mama or Papa, whichever of the two does the driving
+
+	road_now = {
+		"Move! I'm in a hurry!",
+		"Even the people on foot are faster than my car!",
+		"I've been stuck behind this same truck forever.",
+		"I turned off the engine. We're not going anywhere.",
+		"I can see where I'm going, but I can't get there!",
+		"Honk all you want, because I can't move either.",
+		"I left early to miss the traffic, and so did everybody else.",
+		"Not again! I could've walked!",
+		"An old man walked past me. Then he walked past me again, going home.",
+	},
+	-- standing in a line of cars, in a town that has a metro
+	road_metro = {
+		"There's a metro under me. I bet they're laughing.",
+		"I could be home by now if I'd taken the metro.",
+	},
+	-- one person in a few hundred
+	clerk = {
+		"I write down what everybody is thinking. Nobody asks what I think.",
+		"Today I wrote down fifty thoughts. Forty of them were about lunch.",
+	},
+	road_driving = {
+		"I love driving by the sea with the window down!",
+		"My brakes work. Most of the time.",
+		"Get off the road, you silly chicken!",
+		"I love singing in the car. Nobody can hear me!",
+		"There's no traffic today! I can't believe it.",
+		"I have to hold the car door shut while I drive.",
+	},
+	metro_now = {
+		"It's so nice and cool down here in the metro!",
+		"I can hear the train coming!",
+		"Why does nobody talk on the platform?",
+		"I'm glad I'm not stuck in a car up there.",
+		"I hope there's a free seat on the train.",
+	},
+	metro = {
+		"I still can't believe our little island has a metro!",
+		"The metro was on time! It's a miracle.",
+		"No rain and no traffic. I love the metro!",
+		"Somebody gave me a seat on the metro today. How nice!",
+		"Who needs a car? I take the metro.",
+		"I can read the whole newspaper on the metro.",
+	},
+	h_road = {
+		"I spend {hours} hours a day on the road!",
+		"I already eat in my car, so I might as well sleep in it too.",
+		"{hours} hours a day in the car. I'd rather be at the beach!",
+		"My back hurts from sitting in the car all day.",
+		"I got a car to save time. What a joke!",
+		"I wish they paid me for sitting in traffic.",
+		"The best part of my day is getting out of the car.",
+	},
+	h_road_job = {
+		"I drive {hours} hours a day for this job!",
+		"All I see at work is the car in front of me.",
+		"I spend more time driving than working.",
+		"This car is my office now, and it's a mess.",
+		"They hired me because I know the roads, and I hate the roads!",
+		"I know every hole in this road by heart.",
+	},
+	h_road_more = {
+		"This drive gets longer every year.",
+		"Everybody is late these days. It's the traffic.",
+		"There are more cars every month, but it's still the same road.",
+		"All this honking gives me a headache!",
+		"Somebody should do something about this traffic!",
+		"The traffic wasn't this bad a year ago.",
+	},
+	h_road_less = {
+		"I get there much faster than I used to!",
+		"I was early twice this week, and nobody believed it!",
+		"There's less traffic now. I get home before dark!",
+		"I got home while dinner was still hot!",
+		"The roads are so quiet these days. I like it.",
+	},
+	c_road = {
+		"{parent} is always in the car!",
+		"I drew {parent} with wheels instead of feet.",
+		"I can hear our car coming from far away!",
+		"We're playing traffic jam. Nobody is allowed to move!",
+		"We can't eat until the car comes home, and I'm hungry!",
+		"When I'm big, I'm never going to drive a car!",
+	},

@@ -1,0 +1,375 @@
+1101|Ho avuto la nausea per tutto il viaggio, ma adesso sto bene.
+1102|Wow, palme vere! Posso arrampicarmi?
+1103|Mamma dice che qui non ci sono squali. Io volevo vederne uno!
+1104|Dalla mia camera si vede il mare, se salgo sul letto.
+1105|Dopo un viaggio così lungo vado subito a letto.
+1106|C'è un ventilatore sul soffitto. Spero che resti lassù.
+1107|Ho chiesto una camera tranquilla e me ne hanno data una accanto al generatore.
+1108|C'è un geco sul soffitto! L'ho chiamato Paco.
+1109|Ho già saltato su tutti e due i letti. Questo è mio!
+1110|Papà ha dato la mancia al signore delle valigie. La voglio anch'io!
+1111|Sono ross[o|a] come un peperone, e non riesco neanche a sedermi.
+1112|Ho pagato 3 $ per questo cappello. Il negozio accanto lo vende a 1 $!
+1113|Mi sa che in tutte le mie foto c'è il mio pollice.
+1114|Nel prezzo ci sono due pasti al giorno. Quand'è il prossimo?
+1115|Oggi ho visto nove specie di uccelli!
+1116|Ho chiesto a un uomo come si chiama quell'albero. Ha detto: "Albero".
+1117|Questo sentiero non è sulla mia cartina. Mi sa che mi sono pers[o|a].
+1118|Ho raccolto una bella conchiglia, ma ci abita un granchio.
+1119|Ho dormito fino a mezzogiorno. Questa sì che è vita!
+1120|Ho dormito al sole e mi sono scottat[o|a] solo da un lato.
+1121|Abbiamo finito i soldi, ed è solo mercoledì.
+1122|Dove sono i miei amici? Hanno loro la chiave della stanza!
+1123|È tanto difficile avere del ghiaccio nel bicchiere?
+1124|Ho chiesto una limousine, e mi hanno mandato un asino.
+1125|Fa troppo caldo. Qualcuno dovrebbe fare qualcosa.
+1126|Che case minuscole! Ci abita davvero qualcuno?
+1127|Qui c'è un bambino che sale sulle palme senza scarpe!
+1128|A papà si spella il naso, e non vuole che lo aiuti.
+1129|Hanno solo il gelato al cocco. Odio il cocco!
+1130|Ho messo un granchio nella borsa di mamma. Non diteglielo!
+1131|Torno a casa con dodici rullini di foto!
+1132|Vorrei restare un'altra settimana, ma ho finito i soldi.
+1133|Che gente gentile! Questo posto mi mancherà.
+1134|Non voglio tornare a casa! Papà ha dovuto portarmi in braccio.
+1135|In valigia mi porto a casa quaranta conchiglie.
+1136|Qui ho imparato a nuotare! Non vedo l'ora di farlo vedere ai miei amici.
+1137|Non è stato male. Agli amici dirò che è stato fantastico.
+1138|Il sole era bello. Il resto così così.
+1139|È stata una bella settimana, ma l'ho pagata troppo.
+1140|La spiaggia mi è piaciuta, ma mi mancava la televisione.
+1141|Mi sono piaciute le lucertole. Il resto era roba da grandi.
+1142|La cosa più bella è stata il viaggio. E adesso lo rifacciamo!
+1143|Torno a casa prima, e non vogliono rimborsarmi!
+1144|L'opuscolo mentiva su tutto!
+1145|La cosa più bella che ho visto qui è il biglietto di ritorno.
+1146|Finalmente si parte! La valigia era pronta da giorni.
+1147|Qui non c'era altro da fare che scrivere sul diario.
+1148|Papà dice che un giorno ci rideremo sopra. Io no!
+1149|Ho chiesto cosa c'è da vedere qui. Nessuno ha saputo rispondermi.
+1150|La mia guida ha una sola pagina su quest'isola.
+1151|Non c'è niente da vedere, così ho fotografato una capra.
+1152|L'uomo all'ingresso ormai sa come mi chiamo.
+1153|Questo l'ho già visto, e non è cambiato.
+1154|Ancora qui? Non c'è nient'altro su quest'isola?
+1155|Mi è piaciuto più di quanto mi aspettassi.
+1156|Bravi! Ho applaudito fino a farmi male alle mani.
+1157|Valeva ogni dollaro speso!
+1158|È la cosa più bella che abbia mai visto!
+1159|Ho riso così tanto che mi è caduta la limonata.
+1160|Da grande voglio farlo anch'io per lavoro!
+1161|E io ho pagato per questo?
+1162|La cosa più bella era l'insegna.
+1163|Ho fatto una foto, giusto per educazione.
+1164|Bene, l'ho visto. Possiamo andare?
+1165|Mamma dice che è istruttivo. Vuol dire che è noioso.
+1166|Non mi hanno fatto toccare niente!
+1167|Papà ha detto che andavamo via presto. Un'eternità fa!
+1168|Sto qui al sole da colazione, e non mi muovo.
+1169|Mi sono addormentat[o|a] con il libro addosso. Ora ho un'abbronzatura quadrata.
+1170|Ho la sabbia nelle scarpe e anche nel panino!
+1171|Guarderei le barche dei pescatori tutto il giorno.
+1172|Scavo una buca fino all'altra parte del mondo!
+1173|Un'onda mi ha preso il secchiello! Ridammelo!
+1174|Posso entrare in acqua solo fino alle ginocchia. Non è giusto!
+1175|La guida dice che qui vivevano i pirati. Dov'è l'oro?
+1176|Non sento la guida. Qualcuno ha detto "serpente"?
+1177|Ho fatto una foto. Non ho idea di cosa fosse.
+1178|Vanno tutti così piano! Voglio stare davanti io.
+1179|La guida ha detto che ci sono le scimmie. Dove sono le scimmie?
+1180|Perché andiamo a vedere un panorama? Ce l'abbiamo già in albergo!
+1181|Ho trovato un sasso grosso, e lo deve portare mamma.
+1182|Abbiamo visto l'albergo, la spiaggia e il Palazzo. Tutto qui?
+1183|Qui fanno tutti la stessa foto, e l'ho fatta anch'io.
+1184|Che vista! Però nessuno mi aveva parlato della salita.
+1185|Da qui vedo il nostro albergo! È piccolissimo!
+1186|Voglio tirare un sasso di sotto!
+1187|Mamma dice che devo ricordarmelo per sempre. Io ho fame.
+1188|Al porto! È appena arrivata una nave.
+1189|Al porto. Altre casse da scaricare!
+1190|Si va in mare. Spero che i pesci abbocchino!
+1191|Vado a pesca. Per lavoro, purtroppo.
+1192|Qualcuno deve pur portare via l'immondizia.
+1193|Al lavoro. Tappatevi il naso.
+1194|Vado a scrivere le notizie. Tutte buone, ovviamente.
+1195|Al giornale. Chissà cosa posso scrivere oggi.
+1196|In banca. Se solo fossero soldi miei!
+1197|Al lavoro. Adoro l'odore dei soldi!
+1198|Al bar. La gente ha sete!
+1199|Un'altra serata a servire da bere.
+1200|In cattedrale. Le anime non si salvano da sole.
+1201|Al lavoro. Il mio capo vede tutto.
+1202|In chiesa. Le anime non si salvano da sole.
+1203|Al lavoro. Il mio capo vede tutto.
+1204|In ufficio. Quanti moduli da timbrare!
+1205|Un altro giorno, un altro timbro.
+1206|In cucina! Cosa preparo oggi?
+1207|Vado a cucinare. E posso assaggiare tutto!
+1208|Alla centrale. Spero di premere i pulsanti giusti.
+1209|Al lavoro, altrimenti si spegne la luce.
+1210|In albergo. Quanti letti da rifare!
+1211|Al lavoro. I turisti sono così disordinati!
+1212|Al casinò. Il banco vince sempre!
+1213|Vado a guardare la gente che perde soldi.
+1214|In negozio. Spero che oggi qualcuno compri qualcosa.
+1215|È ora di aprire il negozio!
+1216|In scena! Dove sono le mie piume?
+1217|Al lavoro. Mi fanno già male i piedi.
+1218|Allo stadio. Oggi si vince!
+1219|Vado ad allenarmi. Senza fatica non si vince!
+1220|Al lavoro. Un sorriso per tutti!
+1221|Vado ad aiutare i turisti. Si perdono sempre.
+1222|Vado al lavoro. Non posso dire dove.
+1223|Vado al lavoro. Non posso dire altro.
+1224|Poi torno alla mia baracca.
+1225|Un tetto non sarebbe male, prima o poi.
+1226|Vorrei avere una casa dove tornare.
+1227|Non ho una casa che mi aspetta.
+1228|Odio vivere in una baracca.
+1229|Non mi aspetta nessuno.
+1230|Ho tutto il tempo che voglio.
+1231|Non ho altro da fare.
+1232|Tanto non ho un lavoro.
+1233|Ho fame, come al solito.
+1234|Non faccio che pensare alla cena.
+1235|Mi brontola lo stomaco.
+1236|Questa tosse non mi passa.
+1237|Vorrei poter vedere un dottore.
+1238|Mi fa male dappertutto.
+1239|Mi fanno male le ginocchia.
+1240|Spero che nessuno mi derubi per strada.
+1241|Meglio tenere d'occhio il portafoglio.
+1242|Non mi piace camminare da sol[o|a].
+1243|Voglio essere a casa prima che faccia buio.
+1244|La vita è bella.
+1245|Lunga vita a Tropico!
+1246|Non mi posso lamentare!
+1247|Che giornata!
+1248|Nel mio tetto ci sono più buchi che lamiera.
+1249|Mi hanno mess[o|a] in lista per una casa. Ma quanto è lunga la lista?
+1250|Continuano a contare i senzatetto. Perché non costruiscono case?
+1251|La baracca perde, ma almeno non pago l'affitto.
+1252|Questa baracca l'ho costruita io. Si vede.
+1253|Quando piove fuori, piove anche dentro.
+1254|Voglio solo quattro mura e un tetto.
+1255|Vorrei solo una porta da chiudere a chiave la notte.
+1256|Non ne posso più di vivere così.
+1257|Come faccio a ricevere la posta se non ho un indirizzo?
+1258|Stanotte il vento si è portato via una parete.
+1259|Per una volta vorrei dormire sotto un tetto vero.
+1260|Stanotte una capra è entrata nella baracca. Mi serve una porta!
+1261|Quando piove, il mio tetto di lamiera sembra un tamburo.
+1262|Mia sorella vuole venire a trovarmi, ma dove dormirebbe?
+1263|Vorrei un posto dove tenere le mie cose.
+1264|La pioggia mi ha bagnato di nuovo i vestiti.
+1265|Una casa me la costruirei da sol[o|a], ma non ho i soldi per i mattoni.
+1266|Dicono che non posso vivere qui. E dove vado?
+1267|Oggi ho visto una bella casa. Vorrei che fosse mia.
+1268|Mia nonna aveva una casa migliore della mia.
+1269|Di notte sento tutti i cani e i galli. Non riesco a dormire!
+1270|Non sono pigr[o|a]! È che lavoro non ce n'è.
+1271|Per ogni lavoro vogliono un diploma, e io non ce l'ho!
+1272|Io lavoro bene. Basta che qualcuno mi assuma!
+1273|Mia madre continua a chiedermi se ho trovato lavoro.
+1274|Non ne posso più di stare tutto il giorno senza far niente.
+1275|Cerco lavoro tutti i giorni e non lo trovo mai.
+1276|Ormai accetterei qualsiasi lavoro!
+1277|Dicono che la disoccupazione è bassa. A casa mia è al cento per cento.
+1278|Mi hanno detto di tornare domani. Di nuovo!
+1279|Ogni mattina mi lucido le scarpe, nel caso trovi lavoro.
+1280|Guardo arrivare le barche tutto il giorno. Cos'altro posso fare?
+1281|Non lavoro da così tanto che ho le mani morbide.
+1282|Il lavoro l'hanno dato al cugino del caposquadra!
+1283|Mi alzo ancora presto, ma non so dove andare.
+1284|Ho perfino proposto di lavorare gratis. Mi hanno detto di no!
+1285|Ho chiesto un lavoro a tutti quelli che conosco.
+1286|Perfino il mulo al porto ha un lavoro!
+1287|La gente si lamenta del lavoro. Magari ne avessi uno io!
+1288|Non lavoro da così tanto che mi manca il lunedì.
+1289|Vado a letto con la fame e mi sveglio con la fame.
+1290|Oggi ho troppa fame per fare qualsiasi cosa.
+1291|Continuo a sognare un bel piatto di ananas.
+1292|Ieri sera per cena avevo solo mezza banana.
+1293|Sono così magr[o|a] che mi si contano le costole.
+1294|Dicono che su quest'isola mangiano tutti bene. Io no!
+1295|Quando arriverà del cibo vero su quest'isola?
+1296|Ho rifatto la zuppa con lo stesso vecchio osso.
+1297|Spero che i manghi maturino presto. Ho fame!
+1298|A colazione ho avuto solo un bicchiere d'acqua.
+1299|La gallina del vicino comincia a sembrarmi deliziosa.
+1300|Ancora granturco! Non c'è nient'altro da mangiare?
+1301|Sono andat[o|a] al mercato, ma non ho potuto comprare niente.
+1302|Sento il profumo della cena di tutti, ma della mia no.
+1303|Ho pescato tutta la mattina e non ho preso niente.
+1304|Cosa darei per un bel pezzo di carne!
+1305|Per cena avevo una banana. Tutto qui.
+1306|Ho mangiato delle erbe raccolte per strada. Ora ho mal di pancia.
+1307|Ho questa tosse da non so quanto tempo.
+1308|Ho aspettato tutta la mattina, e il dottore non è mai arrivato.
+1309|Ho provato tutti i rimedi della nonna.
+1310|Sto bene. Devo solo sdraiarmi un po'.
+1311|Se non ci penso, magari passa da solo.
+1312|Il dottore bravo più vicino sta su un'altra isola.
+1313|Una bella dormita è l'unica medicina che ho.
+1314|Qualcuno dovrebbe proprio dare un'occhiata a questo sfogo.
+1315|Il barbiere mi ha tolto un dente. Era quello sbagliato!
+1316|Non trovo un dottore, così mastico delle erbe.
+1317|Sono settimane che mi fa male la schiena.
+1318|Mi sono tagliat[o|a] la mano e l'ho lavata col rum. Fa ancora male.
+1319|La mia medicina non ha etichetta. Spero che sia una medicina!
+1320|Ho provato a curare la febbre con una cipolla. Ora sto male e puzzo!
+1321|Mio zio si è ammalato, e non c'era un dottore. Mi manca.
+1322|Questo dolore non passa. Ho bisogno di un dottore.
+1323|Non c'è un dottore, così sono andat[o|a] dal veterinario.
+1324|Dormo con un occhio aperto.
+1325|Prego, derubatemi pure! Non ho più niente.
+1326|Torno sempre a casa per la strada più lunga, perché è più sicura.
+1327|Conosco per nome tutti i ladri del quartiere.
+1328|Ogni sera controllo la serratura tre volte.
+1329|Dov'è la polizia quando serve?
+1330|Dicono che ora ci sono meno crimini. Dove?
+1331|Ho paura di uscire quando fa buio.
+1332|Mi hanno rubato il gallo, e so chi è stato!
+1333|Porto un secondo portafoglio apposta per i ladri.
+1334|Ho messo le sbarre alla finestra. Mi hanno rubato le sbarre.
+1335|Hanno detto che stanotte erano fuochi d'artificio. Non credo.
+1336|Sono sempre gentile con quelli all'angolo. Mi fanno paura.
+1337|Al mio vicino hanno rubato il cane da guardia!
+1338|Ho visto cos'è successo all'angolo, ma non parlo.
+1339|Vorrei solo sedermi fuori la sera senza avere paura.
+1340|Ho denunciato il furto, ma nessuno ha fatto niente.
+1341|Di questi tempi le mie opinioni me le tengo per me.
+1342|Adoro il Presidente! La polizia mi ha sentit[o|a]?
+1343|La libertà di parola è garantita. Quella dopo aver parlato, un po' meno.
+1344|Mi sono guardat[o|a] alle spalle prima di pensarlo.
+1345|Ormai parlo sempre sottovoce, anche quando sono sol[o|a].
+1346|Qualcuno apre tutte le mie lettere prima di me.
+1347|A che serve votare? Sappiamo tutti chi vincerà.
+1348|Con i vicini non parlo mai del governo.
+1349|Il giornale dice che siamo tutti felici. Io no!
+1350|Quell'uomo col giornale mi osserva da giorni.
+1351|Alla radio ci sono solo i discorsi del Presidente.
+1352|Ho raccontato una barzelletta sul governo. Nessuno ha osato ridere.
+1353|Mio cugino si è lamentato ad alta voce. Non l'abbiamo più visto.
+1354|Non ho niente da nascondere, ma lo nascondo lo stesso.
+1355|A casa parliamo solo del tempo, che è più sicuro.
+1356|Non so mai di chi posso fidarmi.
+1357|Attenti a quello che dite! I vicini ascoltano.
+1358|Mi hanno di nuovo obbligat[o|a] a offrirmi volontari[o|a] per la parata.
+1359|Il libro che voglio leggere è proibito.
+1360|Mi hanno chiesto la mia opinione. Ho detto che non ce l'ho!
+1361|Spero di non parlare nel sonno.
+1362|{price} $ per entrare? Io ne guadagno solo {pay}!
+1363|Ascolto la musica da fuori. È gratis.
+1364|Non posso pagare {price} $ per una sola serata!
+1365|Sono tutti fuori a divertirsi, e io non posso permettermelo.
+1366|Il divertimento comincia da {price} $. Io mi fermo a {pay}.
+1367|Su quest'isola si divertono solo i ricchi!
+1368|L'uomo all'ingresso ha riso quando ha visto i miei soldi.
+1369|{price} $ solo per entrare? È un furto!
+1370|Volevo solo dare un'occhiata dentro, ma hanno chiuso la tenda.
+1371|Sento la musica, ma non posso permettermi di entrare.
+1372|Non c'è un prezzo più basso per quelli come me?
+1373|Non ho abbastanza soldi per divertirmi.
+1374|Qui non c'è altro da fare che lavorare e dormire.
+1375|Ho guardato salire la marea. Questa è stata la mia serata.
+1376|Per divertirmi sto sedut[o|a]. A volte mi alzo.
+1377|Perché nessuno apre un bar su quest'isola?
+1378|Su quest'isola non succede mai niente di emozionante!
+1379|Ieri sera abbiamo guardato una falena intorno alla lampada. Che noia!
+1380|L'evento della settimana è stato una capra su un tetto.
+1381|Il sabato sera non c'è un posto dove andare!
+1382|Le storie del mio vicino le ho sentite cento volte.
+1383|Giochiamo a carte ogni sera. Metà delle carte non c'è più.
+1384|Vado a letto presto, tanto non c'è altro da fare.
+1385|Non mi diverto da un sacco di tempo.
+1386|Mi annoio così tanto che ho cominciato a parlare con le galline.
+1387|Mi ci vorrebbe un ballo, o almeno un bicchiere.
+1388|Un turista mi ha chiesto cosa c'è di divertente qui, e non ho saputo rispondere.
+1389|Ieri sera sono uscit[o|a]. Alle otto ero già a casa.
+1390|Le stesse canzoni e la stessa gente, ogni santa sera!
+1391|Vivo su un'isola da vacanze e avrei bisogno di una vacanza!
+1392|Sono uscit[o|a] per divertirmi, ma era una noia.
+1393|Su quest'isola ho già fatto tutto quello che c'era da fare!
+1394|Sono uscit[o|a] per conoscere gente nuova. Erano sempre gli stessi!
+1395|Per divertirci facciamo la stessa cosa ogni settimana.
+1396|Non c'è una chiesa, così prego a casa.
+1397|I miei peccati si accumulano e non c'è un prete!
+1398|Mi piacerebbe una chiesa. Mi siederei perfino in prima fila.
+1399|Prego ad alta voce. La gente pensa che parli da sol[o|a].
+1400|Com'è possibile che un'isola intera non abbia una chiesa?
+1401|Non c'è un prete, così le preghiere le guida un'anziana.
+1402|Mio cugino si è dovuto sposare senza un prete.
+1403|La domenica mi vesto bene, ma la chiesa non c'è.
+1404|Prego a casa. Spero che Dio mi senta.
+1405|Abbiamo sepolto mio zio senza un prete. Spero che riposi in pace.
+1406|La chiesa era di nuovo piena, così ho pregato fuori.
+1407|Ci vuole una chiesa più grande. Non trovo mai posto.
+1408|Ho fatto tardi in chiesa e mi è toccato stare in piedi.
+1409|Non mi confesso da mesi, e la lista è lunga.
+1410|La messa finisce sempre prima che io arrivi.
+1411|Vorrei sempre andare in chiesa, ma non ci riesco mai.
+1412|La chiesa è così lontana che mi perdo sempre metà della messa.
+1413|Ho una candela per il mio santo, ma non riesco ad andare in chiesa.
+1414|C'è un prete nuovo? È tanto che non vado in chiesa!
+1415|Ho saltato tante domeniche. Spero che Dio mi perdoni.
+1416|Il mio vicino va in chiesa e prega anche per me.
+1417|Al lavoro sogno la spiaggia tutto il giorno.
+1418|Il mio lavoro è noioso e il capo è anche peggio.
+1419|Ci saranno modi più facili per guadagnare {pay} $!
+1420|Oggi il mio turno non finiva più.
+1421|Il mio lavoro lo so fare bene. È questa la cosa triste.
+1422|Aspetto il venerdì già dal lunedì mattina.
+1423|Ho chiesto un aumento, e mi hanno aumentato il lavoro!
+1424|Qualcuno deve fare il mio lavoro. Ma perché io?
+1425|Faccio il lavoro di due persone e mi pagano per una.
+1426|Ho sognato il lavoro tutta la notte. Dovrebbero pagarmi anche quello!
+1427|La parte migliore del mio lavoro è tornare a casa.
+1428|Quando passa il capo faccio finta di lavorare. È una fatica!
+1429|Vado al lavoro più piano che posso.
+1430|Qui l'aria ha un sapore. Non è un buon segno.
+1431|Ho steso le lenzuola bianche e le ho ritirate grigie!
+1432|Mi ricordo quando da qui si vedevano le colline.
+1433|Da queste parti brucia sempre qualcosa.
+1434|Ormai il pesce sa di fabbrica.
+1435|Il fumo mi fa tossire tutta la notte.
+1436|Spazzo via la fuliggine ogni giorno, e il giorno dopo è di nuovo lì.
+1437|Tengo le finestre chiuse, ma la puzza entra lo stesso.
+1438|L'acqua vicino a casa mia è arancione. Non promette niente di buono.
+1439|I pomodori davanti a casa hanno un aspetto strano. Io non li mangio!
+1440|Neanche le zanzare vogliono vivere qui!
+1441|Nella mia strada tossiscono tutti, perfino il gallo.
+1442|Ogni mattina mi sveglio con la fuliggine nel naso.
+1443|Chi viene a trovarmi chiede sempre dell'odore. Quale odore?
+1444|Dicono che il fumo è progresso. Io non respiro!
+1445|Ho salutato il Presidente. Nessuna risposta.
+1446|Vorrei dirne quattro al Presidente!
+1447|Il mio ritratto del Presidente copre un buco nel muro.
+1448|Ho qualche suggerimento per il Presidente. Anzi, parecchi!
+1449|Ai discorsi applaudo solo perché lo fanno tutti.
+1450|Il Presidente è bravo a fare promesse e nient'altro.
+1451|Ma chi ce l'ha messo lì il Presidente?
+1452|Hanno dato il nome del Presidente a una strada. È piena di buche.
+1453|Se sento un altro discorso del Presidente, mi metto a urlare!
+1454|In ogni nuovo ritratto il Presidente sembra più giovane.
+1455|Mi sono tolt[o|a] il cappello davanti al Presidente, ma solo perché avevo caldo.
+1456|Non ho niente di bello da dire sul Presidente.
+1457|Dove le ha prese il Presidente tutte quelle medaglie?
+1458|Il Presidente ama il popolo? Non me n'ero accort[o|a].
+1459|Quando il Presidente dice "sacrificio", io nascondo i soldi.
+1460|Il vento passa attraverso i muri di casa mia.
+1461|Un giorno il tetto mi cadrà in testa!
+1462|Viviamo in undici in due stanze!
+1463|Una casa ce l'ho, ma non è un granché.
+1464|Il padrone di casa dice che l'umidità è compresa nell'affitto.
+1465|Casa mia è così piccola che non riesco a stare in piedi.
+1466|C'è un buco nel pavimento. Attenti a dove mettete i piedi!
+1467|Attraverso il muro sento il vicino che starnutisce.
+1468|I muri sono umidi, e anche il letto.
+1469|Mio cugino è venuto a stare da me per una settimana. Due anni fa!
+1470|C'è qualcosa che vive nel soffitto. Ho paura di guardare.
+1471|C'è un fungo che cresce accanto al mio letto!
+1472|Il padrone di casa ha guardato la crepa nel muro e se n'è andato.
+1473|Dalla mia finestra vedo solo un'altra finestra.
+1474|Mi piacerebbe avere una stanza tutta per me.
+1475|A tenere su il muro ormai è solo la vernice.

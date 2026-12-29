@@ -1,0 +1,123 @@
+# What stands in brackets before a line: English | Polish. A word in braces is filled in as in the lines.
+Without a home|Bez domu
+Without work|Bez pracy
+Hungry|Głód
+No good health care|Słaba opieka zdrowotna
+Unsafe|Brak bezpieczeństwa
+Barely getting by|Same kłopoty
+Not free|Brak wolności
+Cannot afford fun|Zbyt droga rozrywka
+Nothing to do|Nic się nie dzieje
+Bored|Nuda
+No church|Brak kościoła
+Missing church|Tęsknota za kościołem
+Unhappy at work|Niezadowolenie z pracy
+Polluted home|Brudne powietrze w domu
+Polluted workplace|Brudne powietrze w pracy
+Dull surroundings|Ponura okolica
+No respect for El Presidente|Brak szacunku dla El Presidente
+Poor housing|Kiepskie mieszkanie
+No small luxuries|Brak drobnych luksusów
+Unhappy|Smutek
+Walking through pollution|Brudne powietrze
+In a rough part of town|Niebezpieczna okolica
+Somewhere pretty|Ładne miejsce
+Caught a glimpse of El Presidente|El Presidente w pobliżu
+Hurricane|Huragan
+Tornado|Tornado
+Tsunami|Tsunami
+Volcano|Erupcja wulkanu
+Earthquake|Trzęsienie ziemi
+Drought|Susza
+Fire|Pożar
+Oil spill|Wyciek ropy
+Fighting in the streets|Walki na ulicach
+Fired|Zwolnienie z pracy
+Evicted|Eksmisja
+Was arrested|Dawne aresztowanie
+In prison|W więzieniu
+In a labor camp|W obozie pracy
+Under arrest|Aresztowanie
+Living by crime|Życie z przestępstw
+Family member arrested|Aresztowanie w rodzinie
+Lost a family member|Śmierć w rodzinie
+Saw nothing|Nikt nic nie widział
+Took a bribe|Łapówka
+A bribe in the family|Łapówka w rodzinie
+Decorated|Medal
+Denounced by the church|Oskarżenie o herezję
+Protested|Protest
+At the movies|W kinie
+Heard the speech|Przemowa
+Voted for El Presidente|Głos na El Presidente
+Low pay|Niska pensja
+Good pay|Dobra pensja
+High rent|Wysoki czynsz
+Far from work|Daleko do pracy
+Expecting|Dziecko w drodze
+Student|Nauka
+Immigrant|Nowa ojczyzna
+Retired|Na emeryturze
+Retired, no pension|Bez emerytury
+Content|Zadowolenie
+Stuck in traffic|W korku
+On the road|W drodze
+On the metro|W metrze
+Rides the metro|Jazda metrem
+# from the diary
+Nothing to eat|Nic do jedzenia
+Nowhere to go|Nie ma dokąd pójść
+No doctor|Brak lekarza
+Asked for work|Szukanie pracy
+, {times} in a row|, {times} z rzędu
+Food again|Znowu jedzenie
+Fun again|Znowu rozrywka
+Church again|Znowu w kościele
+A doctor at last|Wreszcie lekarz
+A small luxury at last|Wreszcie drobny luksus
+Work at last|Wreszcie praca
+Robbed {times}|Kradzież: {times}
+Robbed once|Jedna kradzież
+Fired {times}|Zwolnienie z pracy: {times}
+Arrested {times}|Aresztowanie: {times}
+In prison: {ago}|W więzieniu: {ago}
+Before prison|Przed więzieniem
+Out of prison|Znów na wolności
+Out of prison, no work|Na wolności, bez pracy
+Protested {times}|Protest: {times}
+Heard {count} speeches|Przemowy: {count}
+Pay cut {times}|Obniżka pensji: {times}
+Raised {times}|Podwyżka: {times}
+Changed jobs|Zmiana pracy
+Same job|Ta sama praca
+Same job: {ago}|Ta sama praca: {ago}
+No raise in {ago}|Bez podwyżki: {ago}
+Used to work|Dawna praca
+Drives for the job, {hours} hours a day|Za kółkiem w pracy, {hours} dziennie
+On the road {hours} hours a day|W drodze, {hours} dziennie
+More time in traffic than last year|Więcej korków niż rok temu
+Less time in traffic than last year|Mniej korków niż rok temu
+Moved|Przeprowadzka
+Moved {times}|Przeprowadzka: {times}
+Same home|Ten sam dom
+Same home: {ago}|Ten sam dom: {ago}
+A regular|Jak zwykle
+Married {ago}|Małżeństwo: {ago}
+Widowed: {ago}|Żałoba: {ago}
+Lost a child|Strata dziecka
+Lost a parent|Strata rodzica
+A baby in the house|Niemowlę w domu
+Arrived {ago} ago|Przyjazd {ago} temu
+Better every year|Z roku na rok lepiej
+Better than last year|Lepiej niż rok temu
+Worse every year|Z roku na rok gorzej
+Worse than last year|Gorzej niż rok temu
+Best year so far|Najlepszy rok do tej pory
+Worst year so far|Najgorszy rok do tej pory
+Unhappy: {ago}|Smutek: {ago}
+Happy: {ago}|Szczęście: {ago}
+Same school|Ta sama szkoła
+A parent always on the road|Rodzic wiecznie w drodze
+A bad year|Zły rok
+A good year|Dobry rok
+Quite a year|Burzliwy rok

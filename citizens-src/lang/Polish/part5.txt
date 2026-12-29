@@ -1,0 +1,386 @@
+1476|Życie jest piękne! Gdzie tu haczyk?
+1477|Mam jedzenie, dach nad głową i pracę. Czego chcieć więcej?
+1478|Nie mam dziś na co narzekać. Pierwszy raz w życiu!
+1479|Niech żyje El Presidente! Dziś mówię to szczerze.
+1480|Jestem szczęśliw[y|a]. Tylko nie mówcie o tym urzędowi skarbowemu.
+1481|Dobrze mi się układa. Oby tak dalej.
+1482|Rum czy kawa? To dziś mój największy problem.
+1483|Słońce wyszło, więc ja też wychodzę.
+1484|Niech ktoś podziękuje ode mnie El Presidente.
+1485|Jestem wyspan[y|a], najedzon[y|a] i nikt na mnie nie krzyczał.
+1486|Wszystko u mnie dobrze. I tym razem to prawda.
+1487|Podoba mi się tutaj. Chyba zostanę.
+1488|Zostało mi trochę pieniędzy z wypłaty. Czy to normalne?
+1489|Nic złego się dziś nie stało. Oby jutro było tak samo.
+1490|Cały dzień nucę tę samą piosenkę. Lubię ją.
+1491|Kogut obudził mnie o czwartej, a ja nawet się nie zezłościł[em|am].
+1492|Mam wszystko, czego mi trzeba.
+1493|Gorąca kawa i świeży chleb. Co za piękny poranek!
+1494|Nigdzie mi się dziś nie spieszy.
+1495|Mówię dziś wszystkim dzień dobry, nawet żołnierzom.
+1496|Przez godzinę siedział[em|am] i nic nie robił[em|am]. Było cudownie!
+1497|Wracam dziś do domu dłuższą drogą. Tak po prostu.
+1498|Robię już plany na przyszły rok!
+1499|Mango spadło mi prosto pod nogi. To mój szczęśliwy dzień!
+1500|Tak się dziś uśmiał[em|am], że boli mnie brzuch.
+1501|W tym tygodniu nie mam większych zmartwień.
+1502|Długa drzemka w hamaku. Co za miły dzień!
+1503|Niech ten dzień się nie kończy.
+1504|Dał[em|am] parę groszy biedakowi w porcie. Od razu mi lepiej.
+1505|Wczoraj był dobry dzień i dziś też jest!
+1506|Cały dzień się uśmiecham i [sam|sama] nie wiem czemu.
+1507|Zaczęło padać dopiero, gdy wyschło mi pranie. Ale mam szczęście!
+1508|Hamak, morze i zero zmartwień!
+1509|Kiedyś myślał[em|am] o wyjeździe z tej wyspy. Już nie!
+1510|Co za udany tydzień! Oby następny był taki sam.
+1511|Mama mówi, że jesteśmy na liście i dostaniemy dom. Kiedy będzie nasza kolej?
+1512|W dachu jest dziura i deszcz kapie mi na łóżko.
+1513|Z łóżka widzę gwiazdy. Tata mówi, że to niedobrze.
+1514|Tata zrobił nasz dom ze starych desek.
+1515|Kiedy pada, wszyscy śpimy w suchym kącie.
+1516|Przyszedł jakiś pan i nas policzył, ale domu nam nie dał.
+1517|Nie mamy adresu. To jak mają do nas przychodzić listy?
+1518|Mamo, kiedy będziemy mieć dom?
+1519|Wiatr znowu zabrał nam drzwi i tata poszedł ich szukać.
+1520|Koza sąsiadów ma lepszy dach niż my!
+1521|Sąsiedzi mają w domu schody! Ja też chcę schody.
+1522|Mama mówi, że niedługo będziemy mieć prawdziwy dom. Niedługo, czyli kiedy?
+1523|Chce mi się jeść, a mama mówi, że jedzenie będzie jutro.
+1524|Narysował[em|am] wielki obiad. Teraz jeszcze bardziej chce mi się jeść.
+1525|Poprosił[em|am] mamę o dokładkę, ale już nic nie było.
+1526|Mama mówi, że nie jest głodna, ale ja myślę, że jest.
+1527|Zupa to znowu prawie sama woda.
+1528|Wiem, gdzie są wszystkie drzewa mango!
+1529|W brzuchu mi burczy. Czy wszyscy to słyszą?
+1530|Tata pokroił dziś chleb na bardzo małe kawałki.
+1531|Wylizał[em|am] talerz do czysta i dalej jestem głodn[y|a].
+1532|Połowę swojego chleba zostawiam na później.
+1533|Nie mogę zasnąć, kiedy jestem głodn[y|a].
+1534|Ciągle kaszlę. Kiedy przyjdzie doktor?
+1535|Babcia posmarowała mnie czymś śmierdzącym. Nie pomogło.
+1536|Boli mnie ząb, ale nie powiem tacie.
+1537|Jak wygląda doktor? Nigdy żadnego nie widział[em|am].
+1538|Mama ciągle dotyka mi czoła. Chyba się martwi.
+1539|Mam trzydzieści jeden krostek! Policzył[em|am].
+1540|Wszyscy w domu mają ode mnie katar. Przepraszam!
+1541|Mama każe mi pić herbatę z jakimiś liśćmi. Fuj!
+1542|Mama co wieczór modli się za mnie. Chcę już być zdrow[y|a].
+1543|Muszę leżeć w łóżku, aż wyzdrowieję. Ale nuda!
+1544|Po ciemku nie wolno mi wychodzić. To niesprawiedliwe!
+1545|Mama bardzo mocno trzyma mnie za rękę, kiedy wracamy do domu.
+1546|Mama mówi, że jak jest ciemno, to nie wolno bawić się na dworze.
+1547|Kiedy na dworze krzyczą, kładziemy się na podłodze.
+1548|Tata na noc zastawia drzwi stołem.
+1549|Na drodze leżał nóż! Mama kazała mi go zostawić.
+1550|Widział[em|am] pana, który wychodził przez okno z radiem!
+1551|Starsi chłopcy zabrali mi kulki! Niech oddadzą.
+1552|Ktoś ukradł naszą kurę. Tęsknię za nią.
+1553|Złapał[em|am] dziś kraba i nazwał[em|am] go Generałem!
+1554|Jak dorosnę, będę El Presidente. Albo piratem!
+1555|Dziś nie ma szkoły! Najlepszy dzień w życiu!
+1556|[Sam|Sama] zjadł[em|am] dziś pięć mango!
+1557|Biegam najszybciej na całej ulicy!
+1558|Mama mówi, że rosnę jak na drożdżach.
+1559|Znalazł[em|am] najlepszy patyk na świecie!
+1560|Jak dorosnę, chcę mieć taki kapelusz jak El Presidente.
+1561|Wypadł mi dziś ząb! Chcesz zobaczyć?
+1562|Pies już przychodzi, jak go wołam. Czasami.
+1563|Wykopał[em|am] dziś wielką dziurę. Jutro będzie jeszcze większa!
+1564|Mama dziś śpiewała. Lubię, jak śpiewa.
+1565|Złapał[em|am] jaszczurkę! A potem ją wypuścił[em|am].
+1566|Tata zabrał mnie na ryby! Nic nie złapaliśmy.
+1567|Mam tajną kryjówkę. Nikomu nie mów!
+1568|Umiem już gwizdać! Wszyscy chcą, żebym przestał[|a].
+1569|Babcia znowu opowiadała mi o rekinie.
+1570|Cały dzień bawił[em|am] się w deszczu!
+1571|Niedługo mam urodziny! Może dostanę rower.
+1572|Ścigał[em|am] się na plaży z łódką i prawie wygrał[em|am]!
+1573|Mam jedenaście kapsli. Jestem bogat[y|a]!
+1574|Wczoraj mogł[em|am] iść późno spać!
+1575|Nikt dziś na mnie nie krzyczał.
+1576|Mam tyle problemów, że nie wiem, od czego zacząć.
+1577|O jutrze wolę nawet nie myśleć.
+1578|Dlaczego wszystko wali się naraz?
+1579|Jakoś przetrwał[em|am] ten dzień. Na razie wystarczy.
+1580|Przespał[em|am] całą noc i dalej jestem zmęczon[y|a].
+1581|Jeden problem za drugim!
+1582|Nie mam już nawet siły się martwić.
+1583|Mówią, że mogło być gorzej. Niby jak?
+1584|Żeby chociaż jeden problem mniej!
+1585|Każdy dzień jest cięższy od poprzedniego.
+1586|Z niczym już sobie nie radzę!
+1587|Wracam z pracy tak brudn[y|a], że szczeka na mnie własny pies.
+1588|Znowu mam pełno pyłu w jedzeniu.
+1589|Szef mówi, że jak śmierdzi, to interes się kręci.
+1590|W pracy zasłaniam twarz szmatą. W południe jest już czarna.
+1591|Nawet ptaki omijają miejsce, w którym pracuję.
+1592|Ta praca niszczy mi płuca.
+1593|Kałuże w pracy są zielone. Czy to normalne?
+1594|Wracam z pracy, a w ustach dalej mam smak dymu.
+1595|Mieszkam na wyspie i nawet nie widzę morza!
+1596|Jedyna zielona rzecz na mojej ulicy to okiennica.
+1597|Na naszej ulicy było jedno drzewo i je ścięli!
+1598|Mam piękny widok na mur.
+1599|Posadził[em|am] kwiat. To jedyny na całej ulicy.
+1600|Szare mury, szara droga, wszystko szare!
+1601|Na mojej ulicy pojawił się motyl! Chyba się zgubił.
+1602|Zabetonowali ostatni kawałek trawy.
+1603|Na pocztówkach widać palmy. To gdzie one są?
+1604|Od świąt myję się tym samym kawałkiem mydła.
+1605|Wciąż śnią mi się te buty z wystawy.
+1606|Marzy mi się cygaro, które nie leżało na ziemi.
+1607|Moja najlepsza koszula to zarazem moja jedyna koszula.
+1608|Za {pay}$ miesięcznie nie kupię sobie nic ładnego.
+1609|Siostra od lat ma ten sam pusty flakonik po perfumach.
+1610|Chociaż raz chciał[bym|abym] kupić coś, czego nie potrzebuję!
+1611|Sąsiedzi mają radio. Ja też bym chciał[|a].
+1612|Nie stać mnie było nawet na wstążkę dla siostrzenicy na urodziny.
+1613|Mam dość cerowania starych ubrań.
+1614|Kawa z cukrem? Tylko w niedzielę.
+1615|Kawałek czekolady i już był[bym|abym] szczęśliw[y|a].
+1616|Wstrzymuję oddech, dopóki stąd nie wyjdę!
+1617|Oczy mi łzawią od tego dymu.
+1618|To chmura czy dym?
+1619|Tutejsze powietrze ma smak. Fuj!
+1620|Rano ta koszula była czysta. I jak ona teraz wygląda!
+1621|Dlaczego woda ma tu trzy kolory?
+1622|Muszę tu oddychać przez rękaw.
+1623|Co tak śmierdzi? Coś tu zdechło?
+1624|Dym jest tak gęsty, że przywitał[em|am] się z latarnią.
+1625|Cały dzień będę tym śmierdzieć.
+1626|Słyszę za sobą kroki. Lepiej przyspieszę!
+1627|Idę dalej i robię groźną minę...
+1628|Dlaczego ci ludzie patrzą na moje buty?
+1629|Tutaj lepiej pilnować portfela.
+1630|Wszystkie okiennice zamknięte. To zły znak.
+1631|Nie podoba mi się ta ulica. Trzeba było iść inną drogą.
+1632|Ktoś przed chwilą gwizdnął. Znikam stąd!
+1633|Żadna latarnia tu nie świeci.
+1634|Na widok tego typa w bramie przechodzą mnie ciarki.
+1635|Tak tu ładnie. Nie będę się spieszyć.
+1636|Oby nikt nigdy nic tu nie zbudował.
+1637|Miły wiaterek i trochę cienia. Czego chcieć więcej?
+1638|Zupełnie jak na pocztówce!
+1639|Turyści płacą za ten widok, a ja mam go za darmo!
+1640|Światło tak pięknie przebija się przez palmy.
+1641|Mogę tu stać i patrzeć cały dzień.
+1642|Na chwilę zapomniał[em|am] o wszystkich zmartwieniach.
+1643|Pachnie tu kwiatami i morzem.
+1644|Tam jest El Presidente! Jak wyglądam?
+1645|El Presidente ma jeszcze większy kapelusz niż na plakatach!
+1646|El Presidente do mnie macha! A ja odmachuję obiema rękami!
+1647|Widzę stąd medale El Presidente!
+1648|Widzę El Presidente! Będzie co opowiadać!
+1649|Kiedy przechodzi El Presidente, zawsze staję na baczność.
+1650|Niech żyje El Presidente! Niech żyje!
+1651|Idzie El Presidente. Popatrzę w drugą stronę.
+1652|Uśmiecham się do El Presidente, ale nieszczerze.
+1653|Kłaniam się tylko dlatego, że patrzą strażnicy.
+1654|Mam El Presidente dużo do powiedzenia, ale brak mi odwagi.
+1655|Ci ochroniarze na mnie patrzą. Tylko spokojnie!
+1656|O nie, El Presidente! Szybko, udawaj, że pracujesz!
+1657|Muszę wiwatować na cześć El Presidente. Oby brzmiało szczerze.
+1658|El Presidente przechodzi tuż obok mnie!
+1659|Hej, czy to nie El Presidente?
+1660|To dlatego posprzątali ulicę! El Presidente tu jest.
+1661|Może zapytam El Presidente o dziury na mojej ulicy?
+1662|Ochroniarze El Presidente mają naprawdę ładne buty.
+1663|Ciekawe, co El Presidente jada na obiad.
+1664|Tyle zamieszania o jedną osobę!
+1665|Sąsiedzi nie uwierzą, że widział[em|am] El Presidente.
+1666|Siedzę pod stołem, dopóki ten wiatr nie ustanie.
+1667|Nawet palmy się położyły!
+1668|W radiu kazali nie wychodzić z domu. Potem radio zamilkło.
+1669|Właśnie przeleciała obok mnie kura!
+1670|Oby po tym huraganie coś jeszcze stało.
+1671|To tornado idzie w naszą stronę!
+1672|Tornado porwało mi taczkę!
+1673|Tornado zabrało jeden dom, a sąsiedni zostawiło. Dlaczego?
+1674|Nie wyjdę z tego rowu, dopóki tornado nie przejdzie.
+1675|Na moim podwórku leży dach sąsiadów. A gdzie mój?
+1676|Morze cofnęło się z plaży. To nie wróży nic dobrego.
+1677|Idzie wielka fala! Uciekajcie na wzgórza!
+1678|Na środku ulicy leży łódź rybacka!
+1679|Woda wdarła się aż do domów.
+1680|Nie wiedział[em|am], że umiem tak szybko wejść na palmę.
+1681|Wulkan dymi. Czy tak ma być?
+1682|Mam popiół we włosach, w zupie i w butach.
+1683|Ziemia pod stopami jest ciepła. Nie podoba mi się to.
+1684|Nawet kozy uciekają przed wulkanem.
+1685|Lawa! Nie ma co się gapić, uciekam!
+1686|Ziemia się trzęsie! Dokąd uciekać?
+1687|Najpierw rozszczekały się psy, a potem wszystko się zatrzęsło.
+1688|Mam pęknięcie w ścianie. Widać przez nie sąsiadów.
+1689|Stoję na środku drogi. Tu nic na mnie nie spadnie.
+1690|Nigdy w życiu nie odmówił[em|am] tylu modlitw w minutę.
+1691|Kukurydza sięga mi w tym roku ledwo do kostek.
+1692|Jedna chmura przez cały dzień i ani kropli deszczu.
+1693|W stawie zostało samo błoto. Biedne kaczki.
+1694|Wszyscy modlą się o deszcz, nawet ci, co nigdy się nie modlą.
+1695|Mam kubek wody do mycia. Jeden kubek!
+1696|Kurz, kurz, wszędzie kurz. Kiedy spadnie deszcz?
+1697|Potrzeba więcej wiader! Ogień się rozprzestrzenia!
+1698|Ile dymu! Czyj to dom się pali?
+1699|Ludzie wynoszą meble na ulicę.
+1700|Aż tutaj czuć żar od ognia.
+1701|Wszyscy pobiegli do pożaru. Niektórzy nawet pomagali.
+1702|Cała plaża jest czarna od ropy.
+1703|Morze śmierdzi jak stacja benzynowa.
+1704|Biedne ptaki są całe w ropie i nie mogą latać.
+1705|Kto kupi ryby o smaku ropy?
+1706|Był[em|am] na plaży i teraz mam czarne stopy.
+1707|Mówią, że ropa jest cenna. Ale nie na mojej plaży!
+1708|Na ulicy strzelają! Chowam się pod łóżko.
+1709|Obie strony mówią, że walczą o moje dobro. Nie mogą gdzie indziej?
+1710|Wszystko mi jedno, kto wygra. Niech tylko przestaną strzelać.
+1711|Facet z karabinem pyta, po czyjej jestem stronie. Po twojej, mówię.
+1712|Muszę kupić chleb, a na ulicy strzelają.
+1713|Na wszelki wypadek zasłaniam okno materacem.
+1714|Powiedzieli, że już mnie nie potrzebują. Nadal mnie to boli.
+1715|Przez tydzień szkolił[em|am] nowego, a potem to on dostał moją pracę!
+1716|Mówię wszystkim, że [sam odszedłem|sama odeszłam]. To nieprawda.
+1717|Wciąż nie wierzę, że mnie zwolnili.
+1718|Szef uścisnął mi rękę, a potem mnie zwolnił.
+1719|Zwolnili mnie, a ja i tak budzę się o piątej.
+1720|Zwolnili mnie! Po tym wszystkim, co dla nich zrobił[em|am]!
+1721|Wystawili mi łóżko na ulicę!
+1722|W dziesięć minut wyrzucili mnie z domu.
+1723|Powiedzieli, że mój dom jest im potrzebny. Mnie też był!
+1724|Czasem jeszcze przechodzę obok dawnego domu.
+1725|Wyrzucili mnie z domu, ale przynajmniej nie połamali mebli.
+1726|Godzina! Tyle czasu dali mi na spakowanie.
+1727|Zatrzymał[em|am] klucz do starego domu. [Sam|Sama] nie wiem po co.
+1728|Aresztowali mnie i wypuścili, ale nie powiedzieli za co.
+1729|Policja zna teraz moje nazwisko. Nie podoba mi się to.
+1730|Policja przesłuchiwała mnie przez dwa dni. Co za męka.
+1731|Policja oddała mi pasek, ale zegarka już nie.
+1732|Nigdy więcej nie chcę oglądać celi od środka.
+1733|Podpisał[em|am] jakiś papier, żeby wyjść z więzienia. Co w nim było?
+1734|Kiedy pytają, gdzie się podziewał[em|am], nie mówię o więzieniu.
+1735|Wypuścili mnie za dobre sprawowanie. Trudno tak wytrzymać!
+1736|Żyję z kradzieży. Przynajmniej nie mam szefa.
+1737|Nikt nie chciał dać mi pracy, więc teraz kradnę.
+1738|Przestanę kraść, kiedy ktoś da mi pracę.
+1739|Kradnę tylko to, czego potrzebuję. No, prawie.
+1740|Matce mówię, że pracuję w porcie.
+1741|Wszyscy, których okradam, są tak samo biedni jak ja!
+1742|Od tego kradzenia i uciekania bolą mnie kolana.
+1743|Nikogo nie obchodził[em|am], dopóki nie zacz[ąłem|ęłam] kraść.
+1744|Zanim kogoś okradnę, zawsze mówię dobry wieczór.
+1745|Nie jestem złym człowiekiem, po prostu nie mam pracy.
+1746|W więzieniu przynajmniej karmią.
+1747|Mam dach nad głową, łóżko i drzwi zamknięte na klucz.
+1748|Strażnicy liczą nas co rano. A dokąd można stąd pójść?
+1749|Ciągle mówią, że niedługo wyjdę.
+1750|Nikt nie chce mi powiedzieć, za co siedzę!
+1751|Strażnicy nudzą się chyba tak samo jak ja.
+1752|Zaznaczam dni na ścianie.
+1753|Z okna mam widok na mur.
+1754|Ktoś tu chrapie przez całą noc.
+1755|To mój pierwszy dach, który nie przecieka.
+1756|{spouse} przychodzi do mnie na widzenia. Tęsknię za domem.
+1757|{spouse} pisze do mnie listy, ale strażnicy czytają je pierwsi.
+1758|Dziś odwiedził nas ksiądz. Nie został długo.
+1759|Ktoś napisał na ścianie "Jestem niewinny". Ja też!
+1760|Mamy godzinę dziennie na spacerniaku. Chodzę w kółko.
+1761|Cały dzień muszę tu patrzeć na portret El Presidente.
+1762|Przy wejściu zabrali mi zegarek. Która godzina?
+1763|Śniło mi się, że znowu jestem w domu.
+1764|-
+1765|Jakiś człowiek z karabinem patrzy, jak pracuję.
+1766|Pracuję od świtu do nocy i nikt mi nie płaci.
+1767|Mówią, że ta praca mi służy. A ja ledwo stoję na nogach.
+1768|Zawsze chciał[em|am] mieć stałą pracę, ale nie taką!
+1769|Też chciał[bym|abym] sobie usiąść, jak ten strażnik.
+1770|W nocy widać stąd światła miasta. Chcę do domu.
+1771|Idę, już idę! Nie trzeba mnie popychać.
+1772|Puść moją rękę! Przecież nie uciekam.
+1773|Aresztowali mnie i jeszcze muszę iść na piechotę!
+1774|To musi być jakaś pomyłka!
+1775|Wszyscy się na mnie gapią! Co za wstyd.
+1776|Czekajcie! Mam garnek na ogniu!
+1777|Co ja takiego zrobił[em|am]? Niech mi ktoś powie!
+1778|Przyszli w nocy i zabrali kogoś z naszej rodziny.
+1779|Powiedzieli, że chodzi tylko o parę pytań.
+1780|Noszę do więzienia jedzenie. Oby strażnicy je przekazywali.
+1781|Dlaczego aresztowali kogoś z mojej rodziny? Nikt nic nie mówi.
+1782|Od aresztowania sąsiedzi z nami nie rozmawiają.
+1783|Szkoda, że tak rzadko pozwalają na widzenia.
+1784|Przy naszym stole jedno krzesło stoi puste.
+1785|Pochowaliśmy kogoś z rodziny. Wszyscy wiedzą, jak to się stało.
+1786|Nie umiem oddać ubrań kogoś, kogo już z nami nie ma.
+1787|Zabili kogoś z mojej rodziny, a ja boję się o tym mówić.
+1788|Nie było procesu. Nie przysłali nawet listu.
+1789|Co niedzielę chodzę na grób.
+1790|W domu nie wymawiamy już tego imienia. Za bardzo boli.
+1791|Czasem w nocy wciąż czekam na kogoś, kto już nie wróci.
+1792|Powiedzieli, że to był wypadek. Bał[em|am] się pytać dalej.
+1793|Nic nie widział[em|am]. Nawet mnie tam nie było!
+1794|Słyszał[em|am] strzały i nie wychodził[em|am] z domu.
+1795|Zabili kogoś, kogo znał[em|am], i nikt o tym nie mówi.
+1796|Nie chodzę już koło tamtego rogu. Ktoś tam zginął.
+1797|Nie pytajcie mnie, co się stało na naszej ulicy.
+1798|Nie mogę zapomnieć tego, co wtedy widział[em|am].
+1799|Trzeba było pomóc. Za bardzo się bał[em|am].
+1800|Dostał[em|am] pieniądze od El Presidente. Co za wielki przywódca!
+1801|Wzi[ąłem|ęłam] łapówkę. A kto by nie wziął?
+1802|Sprzedał[em|am] El Presidente swoją lojalność. Trzeba było zażądać więcej!
+1803|Zapłacili mi, żebym siedział[|a] cicho, więc siedzę cicho.
+1804|Miał[em|am] wyrzuty sumienia, dopóki nie przeliczył[em|am] łapówki.
+1805|Za pieniądze od El Presidente kupił[em|am] nowe buty.
+1806|Ktoś z mojej rodziny wziął łapówkę. Teraz jadamy lepsze obiady.
+1807|Odkąd przyszły pieniądze, nikt w domu nie narzeka na El Presidente.
+1808|Mamy nowe radio. Wiem, kto za nie zapłacił.
+1809|Brudne pieniądze, ale dobre jedzenie.
+1810|Skąd moja rodzina ma tyle pieniędzy? Lepiej nie pytać.
+1811|Dali mi medal! Ale za co?
+1812|Codziennie noszę swój medal, żeby nikt nie zapomniał.
+1813|Wbili mi medal prosto w pierś. Au!
+1814|Za medal chleba nie kupię.
+1815|Co wieczór patrzę na swój medal. Rozpiera mnie duma!
+1816|Ksiądz przy wszystkich nazwał nas heretykami!
+1817|Na mój widok sąsiedzi robią znak krzyża.
+1818|Ksiądz mówi, że pójdę do piekła.
+1819|Nie jestem [heretykiem|heretyczką]! Opuścił[em|am] tylko kilka mszy.
+1820|Nie wpuszczają mnie do kościoła. Oby Bóg jednak wpuścił.
+1821|Był[em|am] na proteście, ale chował[em|am] twarz za transparentem.
+1822|Krzyczeliśmy pod pałacem cały dzień. Nikt nie wyszedł.
+1823|Na proteście stał[em|am] z tyłu, żeby łatwo było uciec.
+1824|Zdarł[em|am] gardło na proteście i nic się nie zmieniło.
+1825|Na proteście policjant zapisał moje nazwisko. Oj, niedobrze.
+1826|Tylu ludzi przyszło na protest! Nie jestem w tym [sam|sama].
+1827|W tym filmie El Presidente w pojedynkę wygrywa wojnę!
+1828|W filmach El Presidente przerasta wszystkich o głowę.
+1829|Po filmie wszyscy klaskali, to ja też, na wszelki wypadek.
+1830|W filmie wyspa była taka ładna. Gdzie to jest?
+1831|W kinie jest tak przyjemnie chłodno. O czym był ten film?
+1832|Dwie godziny na słońcu dla jednej przemowy!
+1833|El Presidente obiecuje nam wszystko. Kiedy to dostaniemy?
+1834|Cała przemowa była o przyszłości. A co z dniem dzisiejszym?
+1835|Nie słyszał[em|am] ani słowa z przemowy, ale klaskał[em|am].
+1836|Ktoś zemdlał podczas przemowy. Szczęściarz!
+1837|El Presidente mówi, że jesteśmy jedną wielką rodziną. Pewnie dlatego tak się kłócimy.
+1838|Miał[em|am] ochotę uciec z przemowy, ale żołnierze patrzyli.
+1839|Policjant pomógł mi zagłosować na El Presidente. Jak miło!
+1840|Zagłosował[em|am] na El Presidente. A był ktoś inny na liście?
+1841|Zagłosował[em|am] na El Presidente. Oby policja o tym wiedziała!
+1842|Głosował[em|am] na El Presidente i wygraliśmy!
+1843|Zagłosował[em|am] na El Presidente. Oby nie przyszło mi żałować.
+1844|Za mój głos dali mi darmowy ryż. Uwielbiam wybory!
+1845|Koniec z rumem? Za jakie grzechy?
+1846|Kawa w barze smakuje ostatnio zupełnie jak rum.
+1847|Odkąd jest zakaz, nie piję. W każdym razie nie publicznie.
+1848|Robimy rum, ale pić go nie wolno!
+1849|Policja wylała cały rum do morza. Prawie się popłakał[em|am].
+1850|Na każdym rogu stoi żołnierz. Staram się uśmiechać.
+1851|Muszę być w domu przed dziewiątą. Nie jestem dzieckiem!
+1852|Nie będzie wyborów, dopóki nie zrobi się bezpiecznie. Czyli kiedy?
+1853|Idę tylko po chleb, a żołnierze już dwa razy sprawdzali mi dokumenty.
+1854|Żołnierze są tu, żeby mnie chronić. To czemu się boję?
+1855|Tak cicho, odkąd na ulicach jest wojsko. Aż za cicho.
+1856|Schował[em|am] książki pod łóżkiem. Nikomu nie mówcie!
+1857|Dopiero gdy spalili książki, zachciało mi się czytać.
+1858|Pierwszy raz widzę, jak palą książki. Smutno mi.
+1859|Żołnierz pytał, czy mam książki. Mówię, że nie umiem czytać.
+1860|Dzisiaj palą książki. A co jutro?
+1861|Całe miasto śmierdzi spalonym papierem.

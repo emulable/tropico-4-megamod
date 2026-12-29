@@ -1,0 +1,392 @@
+Ludzie w potrzebie
+Bez domu
+Bez pracy
+Złe jedzenie
+Zła opieka zdrowotna
+Brak bezpieczeństwa
+Otrzymali pomoc (12 mies.)
+Znów w potrzebie (12 mies.)
+Wyjazdy i zgony (12 mies.)
+Raport: co zapewniono
+Raport: czego brakuje
+Gdzie ludzie mieszkają
+Pomoc na cały rok
+Więziennictwo
+{percent}%
+W groźnych okolicach
+W okolicach pośrednich
+W spokojniejszych okolicach
+Bez żadnego domu
+W brudnych okolicach
+Kto gdzie mieszka
+Osoby w więzieniu
+Nowi przestępcy (12 mies.)
+Uwięzieni (12 mies.)
+Uwięzieni ponownie (12 mies.)
+Wypuszczeni (12 mies.)
+Rok przed więzieniem
+Po więzieniu
+Nowe etaty (12 mies.)
+Utracone etaty (12 mies.)
+Znaleźli pracę (12 mies.)
+Otrzymali pomoc
+Znów w potrzebie
+Wyjechali lub zmarli w potrzebie
+Nowe i utracone miejsca pracy
+Nowi przestępcy
+{a}, {b}
+{a} ani {b}
+{a} i inne
+{name} {n}
+({percent}%)
+dom {n}
+praca {n}
+jedzenie {n}
+opieka zdrowotna {n}
+bezpieczeństwo {n}
+Pierwsze w tym roku liczenie odbędzie się pod koniec miesiąca.
+Liczenie zacznie się w przyszłym miesiącu.
+Obecnie brak wpisów.
+W potrzebie {n:jest|są|jest} {n} z {all} {all:osoby|osób|osób}, ponieważ {n:brakuje jej|brakuje im|brakuje im} domu albo pracy lub źle jest z {n:jej|ich|ich} jedzeniem, opieką zdrowotną czy bezpieczeństwem.
+Nikogo na wyspie nie zapisano jako osoby w potrzebie.
+Każdą osobę sprawdza się raz w miesiącu, a jedzenie, opiekę zdrowotną i bezpieczeństwo uznaje się za złe, gdy jej własne zadowolenie jest niższe niż {line}, czyli tam, gdzie liczby w grze robią się czerwone.
+Kliknij wiersz, aby zobaczyć, co kryje się za jego liczbą, lub zaznacz pole, aby narysować go na wykresie.
+Bez domu {n:jest|są|jest} {n} {n:osoba, która nie ma|osoby, które nie mają|osób, które nie mają} gdzie mieszkać albo {n:mieszka|mieszkają|mieszkają} w szałasie.
+Bez pracy {n:jest|są|jest} {n} {n:osoba|osoby|osób}.
+{n} {n:osoba jest źle odżywiona|osoby są źle odżywione|osób jest źle odżywionych}, ponieważ {n:jej|ich|ich} własne zadowolenie z jedzenia jest niższe niż {line}.
+{n} {n:osoba nie ma|osoby nie mają|osób nie ma} dobrej opieki zdrowotnej, ponieważ {n:jej|ich|ich} własne zadowolenie z niej jest niższe niż {line}.
+{n} {n:osoba nie czuje|osoby nie czują|osób nie czuje} się bezpiecznie, ponieważ {n:jej|ich|ich} własne zadowolenie z ochrony przed przestępczością jest niższe niż {line}.
+Nikomu nie brakuje domu.
+Nikomu nie brakuje pracy.
+Nikt nie jest źle odżywiony.
+Nikomu nie brakuje dobrej opieki zdrowotnej.
+Nikomu nie brakuje poczucia bezpieczeństwa.
+Najdłuższe zapisane czekanie to {months} {months:miesiąc|miesiące|miesięcy}.
+Najdłuższe zapisane czekanie to {years} {years:rok|lata|lat}.
+Najdłuższe zapisane czekanie to {years} {years:rok|lata|lat} i {months} {months:miesiąc|miesiące|miesięcy}.
+W tym roku pomoc {helped:otrzymała|otrzymały|otrzymało} {helped} {helped:osoba|osoby|osób}, w potrzebie po raz pierwszy {new:znalazła|znalazły|znalazło} się {new} {new:osoba|osoby|osób}, a {back} {back:wróciła|wróciły|wróciło} do niej mimo wcześniejszej pomocy.
+{n} {n:osoba już nie szuka|osoby już nie szukają|osób już nie szuka} pracy, ponieważ {n:uczy się, jest na emeryturze lub spodziewa|uczą się, są na emeryturze lub spodziewają|uczy się, jest na emeryturze lub spodziewa} się dziecka.
+{n} {n:osoba zeszła|osoby zeszły|osób zeszło} na drogę przestępstwa.
+Nie doczekawszy się pomocy, {died} {died:osoba zmarła|osoby zmarły|osób zmarło}, a {left} {left:opuściła|opuściły|opuściło} wyspę.
+W domach na wyspie jest jeszcze miejsce dla {n} {n:rodziny|rodzin|rodzin}.
+W żadnym domu na wyspie nie ma już miejsca dla kolejnej rodziny.
+Każda dorosła osoba bez domu zarabia dość, aby dostać miejsce w co najmniej jednym wolnym domu.
+Jedyna dorosła osoba bez domu zarabia za mało, aby dostać miejsce w którymkolwiek wolnym domu.
+Żadna z {adults} dorosłych osób bez domu nie zarabia dość, aby dostać miejsce w którymkolwiek wolnym domu.
+{n} z {adults} dorosłych osób bez domu {n:zarabia|zarabiają|zarabia} za mało, aby dostać miejsce w którymkolwiek wolnym domu.
+Dzieje się tak, ponieważ płaca gospodarstwa domowego musi być trzy razy wyższa niż czynsz.
+W tym roku ludzie wprowadzili się do tych domów: {list}.
+{n} {n:osoba urodziła się na wyspie lub przybyła|osoby urodziły się na wyspie lub przybyły|osób urodziło się na wyspie lub przybyło} na nią w tym roku.
+W samym almanachu w rubryce „Bez domu” jest obecnie {n}, ponieważ liczy się tam jedną osobę na gospodarstwo domowe, a w tym wierszu każdą osobę.
+{n:Wolne jest|Wolne są|Wolnych jest} {n} {n:miejsce|miejsca|miejsc} pracy, w tym {plain} bez wymaganego wykształcenia.
+Na wyspie nie ma ani jednego wolnego miejsca pracy.
+W tym roku {made:powstało|powstały|powstało} {made} {made:miejsce|miejsca|miejsc} pracy, a {lost} {lost:ubyło|ubyły|ubyło}.
+{n} {n:osoba żyje|osoby żyją|osób żyje} z przestępstw i nie {n:jest liczona|są liczone|jest liczonych} wśród osób bez pracy.
+W ostatnich dwunastu miesiącach ludziom zabrakło {n} {n:posiłku|posiłków|posiłków}.
+W tym czasie brak jedzenia przyczynił się do {n} {n:zgonu|zgonów|zgonów}.
+W ostatnich dwunastu miesiącach zła opieka zdrowotna przyczyniła się do {n} {n:zgonu|zgonów|zgonów}.
+{n} {n:osoba ma|osoby mają|osób ma} dom tam, gdzie bezpieczeństwo jest niższe niż {line}.
+W ostatnich dwunastu miesiącach przestępcy zastrzelili {n} {n:osobę|osoby|osób}.
+Rubryka „Otrzymali pomoc” obejmuje każdą osobę, która w zeszłym miesiącu była w potrzebie, a w tym już nie jest.
+Rubryka „Znów w potrzebie” obejmuje każdą osobę, której udzielono pomocy i która ponownie ma tę samą potrzebę.
+W ostatnich dwunastu miesiącach {n:była to|były to|było to} {n} {n:osoba|osoby|osób}.
+W tym roku {n:jest to|są to|jest to} jak dotąd {n} {n:osoba|osoby|osób}.
+Według potrzeb: {list}.
+W zeszłym roku {n:była to|były to|było to} {n} {n:osoba|osoby|osób}.
+Po udzieleniu pomocy ludzie pozostają w ewidencji.
+Osobę, której udzielono pomocy, obserwuje się przez dwanaście miesięcy, a pomoc uznaje się za trwałą, jeśli ta sama potrzeba w tym czasie nie wróci.
+Według tegorocznego liczenia pomoc wystarczyła na cały rok {n} z {all} {all:osoby|osób|osób}{share}.
+Pomoc wystarczyła na cały rok {n} z {all} {all:osoby|osób|osób}{share}.
+W tym roku nikomu nie minęło jeszcze dwanaście miesięcy od udzielenia pomocy i nikt przed ich upływem nie znalazł się znów w potrzebie.
+{n} {n:osoba znalazła|osoby znalazły|osób znalazło} się znów w potrzebie wcześniej, średnio po {months} {months:miesiącu|miesiącach|miesiącach}.
+Według zeszłorocznego liczenia pomoc wystarczyła na cały rok {n} z {all} {all:osoby|osób|osób}{share}.
+Rubryka „Wyjechali lub zmarli w potrzebie” obejmuje każdą osobę, która zmarła albo opuściła wyspę, gdy nadal była w potrzebie.
+W ostatnich dwunastu miesiącach {died} {died:osoba zmarła|osoby zmarły|osób zmarło}, a {left} {left:opuściła|opuściły|opuściło} wyspę.
+W tym roku {died} {died:osoba zmarła|osoby zmarły|osób zmarło}, a {left} {left:opuściła|opuściły|opuściło} wyspę.
+Czego brakowało zmarłym: {list}.
+Czego brakowało tym, którzy wyjechali: {list}.
+W zeszłym roku {died} {died:osoba zmarła|osoby zmarły|osób zmarło}, a {left} {left:opuściła|opuściły|opuściło} wyspę.
+Miejsce pracy powstaje, gdy otwiera się zakład albo przybywa w nim etatów, a ubywa go, gdy zakład się zamyka lub likwiduje etaty. Zakłady sprawdza się raz w miesiącu.
+W ostatnich dwunastu miesiącach {made:powstało|powstały|powstało} {made} {made:miejsce|miejsca|miejsc} pracy, a {lost} {lost:ubyło|ubyły|ubyło}, natomiast pracę {found:znalazła|znalazły|znalazło} {found} {found:osoba|osoby|osób}, a na drogę przestępstwa {crime:zeszła|zeszły|zeszło} {crime}.
+Nowe miejsca pracy: {list}.
+Ubyło miejsc pracy: {list}.
+W zeszłym roku {made:powstało|powstały|powstało} {made} {made:miejsce|miejsca|miejsc} pracy, a {lost} {lost:ubyło|ubyły|ubyło}.
+W tym roku pracę {found:znalazła|znalazły|znalazło} {found} {found:osoba|osoby|osób}, a na drogę przestępstwa {crime:zeszła|zeszły|zeszło} {crime}, natomiast bez pracy {n:jest|są|jest} obecnie {n}.
+Ludzi liczy się według terenu, na którym stoi ich dom.
+Groźne okolice: dom {n:ma|mają|ma} tam {n} {n:osoba|osoby|osób}{share}.
+Okolice pośrednie: dom {n:ma|mają|ma} tam {n} {n:osoba|osoby|osób}{share}.
+Spokojniejsze okolice: dom {n:ma|mają|ma} tam {n} {n:osoba|osoby|osób}{share}.
+Brudne okolice: dom {n:ma|mają|ma} tam {n} {n:osoba|osoby|osób}{share}.
+To {children} {children:dziecko|dzieci|dzieci}, {adults} {adults:osoba dorosła|osoby dorosłe|osób dorosłych} i {retired} {retired:osoba|osoby|osób} na emeryturze.
+Średnia płaca wynosi {pay}$.
+Z jednej trzeciej najsłabiej opłacanych pracowników {low_crime}% mieszka w groźnych okolicach, a {low_safe}% w spokojniejszych, natomiast wśród jednej trzeciej najlepiej opłacanych jest to {top_crime}% i {top_safe}%.
+{n} {n:osoba|osoby|osób}{share} {n:ma|mają|ma} dom tam, gdzie według gry bezpieczeństwo jest niższe niż {line}.
+{n} {n:osoba|osoby|osób}{share} {n:ma|mają|ma} dom tam, gdzie według gry bezpieczeństwo wynosi od {line} do {top}.
+{n} {n:osoba|osoby|osób}{share} {n:ma|mają|ma} dom tam, gdzie według gry bezpieczeństwo wynosi co najmniej {line}.
+{n} {n:osoba|osoby|osób}{share} {n:ma|mają|ma} dom tam, gdzie według gry zanieczyszczenie wynosi co najmniej {line}.
+Nikt nie ma domu tam, gdzie według gry bezpieczeństwo jest niższe niż {line}.
+Nikt nie ma domu tam, gdzie według gry bezpieczeństwo wynosi od {line} do {top}.
+Nikt nie ma domu tam, gdzie według gry bezpieczeństwo wynosi co najmniej {line}.
+Nikt nie ma domu tam, gdzie według gry zanieczyszczenie wynosi co najmniej {line}.
+Na całej wyspie jest to {pay}$.
+Ludzie według rodzaju domu: {list}.
+Z jednej trzeciej najsłabiej opłacanych pracowników mieszka tu {low}%, a z jednej trzeciej najlepiej opłacanych {top}%.
+W przeciętnym miesiącu zeszłego roku {n:była to|były to|było to} {n} {n:osoba|osoby|osób}.
+Rubryka „Więziennictwo” obejmuje ludzi w więzieniach, lochach i obozach pracy i nie liczy się ani jako potrzeba, ani jako pomoc.
+Obecnie nikt nie przebywa w więzieniu.
+W więzieniu {n:przebywa|przebywają|przebywa} obecnie {n} z {all} {all:osoby|osób|osób}{share}, w tym {crime} za przestępczość, a {other} z innych powodów.
+{n} {n:osoba została aresztowana i jest|osoby zostały aresztowane i są|osób zostało aresztowanych i jest} w drodze do więzienia.
+W ostatnich dwunastu miesiącach do więzienia {n:trafiła|trafiły|trafiło} {n} {n:osoba|osoby|osób}, a {released} {released:wyszła|wyszły|wyszło} na wolność. Z osób, które tam trafiły, {again} {again:była|były|było} w więzieniu już wcześniej.
+{n} {n:dziecko ma|dzieci mają|dzieci ma} rodzica w więzieniu.
+{n:Jest|Są|Jest} {n} {n:miejsce|miejsca|miejsc} ze strażnikiem na służbie, a {taken} {taken:jest zajęte|są zajęte|jest zajętych}.
+Wyrok dla osoby, która trafiłaby tam dzisiaj: {list}.
+W tym roku w więzieniu {n:zmarła|zmarły|zmarło} {n} {n:osoba|osoby|osób}.
+{name} {years} {years:rok|lata|lat}
+{name} ({mode}) {years} {years:rok|lata|lat}
+{name} dożywotnio
+Przestępczość zapisuje się jako rodzaj zajęcia, ponieważ to z niej ludzie żyją, gdy z pracą się nie udało. Ujmuje się ją osobno od pracy i nie liczy jako pomocy.
+Z przestępstw {n:żyje|żyją|żyje} obecnie {n} {n:osoba|osoby|osób}. W ostatnich dwunastu miesiącach na drogę przestępstwa {turned:zeszła|zeszły|zeszło} {turned} {turned:osoba|osoby|osób}, a {found} {found:znalazła|znalazły|znalazło} pracę.
+Obecnie {n:wolne jest|wolne są|wolnych jest} {n} {n:miejsce|miejsca|miejsc} pracy, w tym {plain} bez wymaganego wykształcenia.
+Bez pracy {n:jest|są|jest} {n} {n:osoba|osoby|osób}.
+Oto czego brakowało im w poprzedzających dwunastu miesiącach, w zestawieniu ze wszystkimi innymi dorosłymi:
+Zanim zeszli na drogę przestępstwa, byli bez pracy średnio przez {months} {months:miesiąc|miesiące|miesięcy}.
+Zanim zeszli na drogę przestępstwa, byli bez pracy średnio przez {years} {years:rok|lata|lat}.
+Zanim zeszli na drogę przestępstwa, byli bez pracy średnio przez {years} {years:rok|lata|lat} i {months} {months:miesiąc|miesiące|miesięcy}.
+Bez domu: {n} z {all}{share}, wśród innych dorosłych {others}%.
+Bez pracy: {n} z {all}{share}, wśród innych dorosłych {others}%.
+Złe jedzenie: {n} z {all}{share}, wśród innych dorosłych {others}%.
+Zła opieka zdrowotna: {n} z {all}{share}, wśród innych dorosłych {others}%.
+Brak bezpieczeństwa: {n} z {all}{share}, wśród innych dorosłych {others}%.
+Co najmniej dwa z tych braków: {n} z {all}{share}, wśród innych dorosłych {others}%.
+Bez wykształcenia: {n} z {all}{share}, wśród innych dorosłych {others}%.
+W ewidencji jest mniej niż {n} osób, a to za mało, aby porównywać.
+Osoby, które są teraz w więzieniu, trafiły tam przed rozpoczęciem tej ewidencji, więc ich wcześniejszy rok nie jest znany.
+Tego brakowało więźniom w którymkolwiek momencie dwunastu miesięcy przed zejściem na drogę przestępstwa, a jeśli aresztowano ich z innych powodów, przed uwięzieniem. U pozostałych dorosłych liczy się ostatnie dwanaście miesięcy.
+Wiadomo to o {n} z {all}.
+Na drogę przestępstwa schodzą tylko ludzie bez pracy, dlatego u aresztowanych za przestępczość liczba w wierszu „Bez pracy” jest wysoka.
+Różnica nie dowodzi przyczyny.
+Od początku tej ewidencji nikogo nie wypuszczono.
+Z wypuszczonych osób {n} {n:mieszka|mieszkają|mieszka} obecnie na wyspie.
+{n} z {all}{share} {n:ma pracę lub jest|mają pracę lub są|ma pracę lub jest} na emeryturze.
+{n} z {all}{share} {n:ma|mają|ma} dom.
+{n} z {all}{share} {n:ma|mają|ma} i jedno, i drugie.
+{n} {n:osoba trafiła|osoby trafiły|osób trafiło} do więzienia więcej niż raz.
+W tym roku pomoc {n:otrzymała|otrzymały|otrzymało} {n} {n:osoba|osoby|osób} ({list}).
+W ewidencji nie ma nikogo {list}.
+bez domu
+bez pracy
+źle odżywionego
+bez dobrej opieki zdrowotnej
+bez poczucia bezpieczeństwa
+W tym roku nikt z tych, którym udzielono pomocy, nie znalazł się znów w potrzebie.
+W tym roku nikt w potrzebie nie zmarł ani nie opuścił wyspy.
+{n:Wolne jest|Wolne są|Wolnych jest} {n} {n:miejsce|miejsca|miejsc} pracy bez wymaganego wykształcenia.
+Na razie nie ma o czym informować.
+Od zeszłego roku wzrosły te liczby: {list}.
+Od zeszłego roku spadły te liczby: {list}.
+W potrzebie {now:jest|są|jest} {now} {now:osoba|osoby|osób}, a w zeszłym roku było więcej: {last}.
+W potrzebie {now:jest|są|jest} {now} {now:osoba|osoby|osób}, a w zeszłym roku było mniej: {last}.
+bez domu {now} (było {last})
+bez pracy {now} (było {last})
+źle odżywieni {now} (było {last})
+bez dobrej opieki zdrowotnej {now} (było {last})
+bez poczucia bezpieczeństwa {now} (było {last})
+mieszkający w groźnych okolicach {now} (było {last})
+mieszkający w brudnych okolicach {now} (było {last})
+Mieszkania: bez domu {n:jest|są|jest} {n} {n:osoba|osoby|osób}, choć w domach jest jeszcze miejsce dla {rooms} {rooms:rodziny|rodzin|rodzin}.
+Mieszkania: bez domu {n:jest|są|jest} {n} {n:osoba|osoby|osób}.
+Praca: bez pracy {n:jest|są|jest} {n} {n:osoba|osoby|osób}, choć {jobs:jest|są|jest} {jobs} {jobs:wolne miejsce pracy, które wymaga|wolne miejsca pracy, a wszystkie wymagają|wolnych miejsc pracy, a wszystkie wymagają} wykształcenia.
+Praca: bez pracy {n:jest|są|jest} {n} {n:osoba|osoby|osób}, choć {jobs:jest|są|jest} {jobs} {jobs:wolne miejsce|wolne miejsca|wolnych miejsc} pracy bez wymaganego wykształcenia.
+Praca: bez pracy {n:jest|są|jest} {n} {n:osoba|osoby|osób}.
+Opieka zdrowotna: {n} {n:osoba nie ma|osoby nie mają|osób nie ma} dobrej opieki{share}.
+Jedzenie: {n} {n:osoba jest źle odżywiona|osoby są źle odżywione|osób jest źle odżywionych}{share}.
+Brak jedzenia przyczynił się do {n} {n:zgonu|zgonów|zgonów}.
+Bezpieczeństwo: {n} {n:osoba nie czuje|osoby nie czują|osób nie czuje} się bezpiecznie{share}.
+Znów w potrzebie: {n} {n:osoba, której udzielono pomocy, znów jej w tym roku potrzebowała|osoby, którym udzielono pomocy, znów jej w tym roku potrzebowały|osób, którym udzielono pomocy, znów jej w tym roku potrzebowało} ({list}).
+Wyjechali lub zmarli w potrzebie: w tym roku {died} {died:osoba zmarła|osoby zmarły|osób zmarło}.
+Wyjechali lub zmarli w potrzebie: w tym roku {left} {left:osoba opuściła|osoby opuściły|osób opuściło} wyspę.
+Wyjechali lub zmarli w potrzebie: w tym roku {died} {died:osoba zmarła|osoby zmarły|osób zmarło}, a {left} {left:osoba opuściła|osoby opuściły|osób opuściło} wyspę.
+Średnia płaca wynosi tam {pay}$, a na całej wyspie {all}$.
+Najdłuższe zapisane czekanie: {list}.
+Najdłuższe zapisane okresy czekania: {list}.
+bez domu od {months} {months:miesiąca|miesięcy|miesięcy}
+bez domu od {years} {years:roku|lat|lat}
+bez domu od {years} {years:roku|lat|lat} i {months} {months:miesiąca|miesięcy|miesięcy}
+bez pracy od {months} {months:miesiąca|miesięcy|miesięcy}
+bez pracy od {years} {years:roku|lat|lat}
+bez pracy od {years} {years:roku|lat|lat} i {months} {months:miesiąca|miesięcy|miesięcy}
+złe odżywianie od {months} {months:miesiąca|miesięcy|miesięcy}
+złe odżywianie od {years} {years:roku|lat|lat}
+złe odżywianie od {years} {years:roku|lat|lat} i {months} {months:miesiąca|miesięcy|miesięcy}
+bez dobrej opieki zdrowotnej od {months} {months:miesiąca|miesięcy|miesięcy}
+bez dobrej opieki zdrowotnej od {years} {years:roku|lat|lat}
+bez dobrej opieki zdrowotnej od {years} {years:roku|lat|lat} i {months} {months:miesiąca|miesięcy|miesięcy}
+brak bezpieczeństwa od {months} {months:miesiąca|miesięcy|miesięcy}
+brak bezpieczeństwa od {years} {years:roku|lat|lat}
+brak bezpieczeństwa od {years} {years:roku|lat|lat} i {months} {months:miesiąca|miesięcy|miesięcy}
+Wolność: {n} {n:osoba jest zadowolona|osoby są zadowolone|osób jest zadowolonych} ze swojej wolności{share}.
+Wolność: {n} {n:osoba jest niezadowolona|osoby są niezadowolone|osób jest niezadowolonych} ze swojej wolności{share}.
+Rozrywka: {n} {n:osoba jest zadowolona|osoby są zadowolone|osób jest zadowolonych} z rozrywki{share}.
+Rozrywka: {n} {n:osoba jest niezadowolona|osoby są niezadowolone|osób jest niezadowolonych} z rozrywki{share}.
+Religia: {n} {n:osoba jest zadowolona|osoby są zadowolone|osób jest zadowolonych} z religii{share}.
+Religia: {n} {n:osoba jest niezadowolona|osoby są niezadowolone|osób jest niezadowolonych} z religii{share}.
+Zatrudnienie: {n} {n:osoba jest zadowolona|osoby są zadowolone|osób jest zadowolonych} ze swojej pracy{share}.
+Zatrudnienie: {n} {n:osoba jest niezadowolona|osoby są niezadowolone|osób jest niezadowolonych} ze swojej pracy{share}.
+Środowisko: {n} {n:osoba jest zadowolona|osoby są zadowolone|osób jest zadowolonych} ze swojego otoczenia{share}.
+Środowisko: {n} {n:osoba jest niezadowolona|osoby są niezadowolone|osób jest niezadowolonych} ze swojego otoczenia{share}.
+Szacunek: {n} {n:osoba jest zadowolona|osoby są zadowolone|osób jest zadowolonych} z El Presidente{share}.
+Szacunek: {n} {n:osoba jest niezadowolona|osoby są niezadowolone|osób jest niezadowolonych} z El Presidente{share}.
+Luksus: {n} {n:osoba jest zadowolona|osoby są zadowolone|osób jest zadowolonych} z dóbr luksusowych{share}.
+Luksus: {n} {n:osoba jest niezadowolona|osoby są niezadowolone|osób jest niezadowolonych} z dóbr luksusowych{share}.
+W ostatnich dwunastu miesiącach wyeliminowano {n} {n:osobę|osoby|osób}.
+Żaden działający budynek nie zapewnia rozrywki.
+{n} z nich {n:zarabia|zarabiają|zarabia} mniej, niż kosztuje najtańszy wstęp, czyli {price}$.
+Nie działa żaden kościół.
+Jakość mieszkań: {n} {n:osoba mająca dom jest z niego niezadowolona|osoby mające dom są z niego niezadowolone|osób mających dom jest z niego niezadowolonych}{share}.
+W ostatnich dwunastu miesiącach {n:odbył|odbyły|odbyło} się {n} {n:protest|protesty|protestów}.
+Nie odnotowano żadnej niezaspokojonej potrzeby.
+Mieszkańcy
+Pojedynczy mieszkańcy
+Niektórzy mieszkańcy
+Liczni mieszkańcy
+Mieszkańcy w większości
+Prawie wszyscy mieszkańcy
+Wszyscy mieszkańcy
+{who} boją się policji.
+{who} boją się rządu.
+{who} boją się mówić otwarcie.
+{who} protestują w obronie swojej wolności.
+{who} protestują na ulicach.
+{who} nie czują się wolni.
+{who} uważają, że mają za mało wolności.
+{who} boją się mówić, co myślą.
+{who} uważają na słowa.
+{who} głodują.
+{who} umierają z głodu.
+{who} pracują, a mimo to chodzą głodni.
+{who} mają pracę, ale za mało jedzenia.
+{who} nie dostają dość jedzenia.
+{who} są źle odżywieni.
+{who} cierpią głód.
+{who} są pozostawiani bez jedzenia.
+{who} nie mogą sobie pozwolić na rozrywkę.
+{who} nie mogą sobie pozwolić na wieczorne wyjście.
+{who} zarabiają za mało, aby gdziekolwiek się zabawić.
+{who} nie mają gdzie się zabawić.
+{who} nie mają co robić po pracy.
+{who} są niezadowoleni z rozrywek.
+{who} nie bawią się najlepiej.
+{who} się nudzą.
+{who} w ogóle się nie bawią.
+{who} nie mają ani pracy, ani domu.
+{who} są bez pracy i bez dachu nad głową.
+{who} pracują, a mimo to nie mają domu.
+{who} mają pracę, ale nie mają domu.
+{who} nie mogą opłacić czynszu.
+{who} zarabiają za mało na domy, które stoją puste.
+{who} z powodu czynszu nie mogą zająć pustych domów.
+{who} nie mają gdzie mieszkać.
+{who} nie mają domu, do którego mogliby wrócić.
+{who} zostają bez dachu nad głową.
+{who} są bezdomni.
+{who} żyją w szałasach lub pod gołym niebem.
+{who} są niezadowoleni ze swoich domów.
+{who} żyją w domach złej jakości.
+{who} nie mogą znaleźć pracy.
+{who} nie mają pracy, do której mogliby chodzić.
+{who} nie mają wykształcenia wymaganego na wolnych stanowiskach.
+{who} są bez pracy, choć posady czekają na wykształconych.
+{who} są bezrobotni.
+{who} nie mają pracy.
+{who} zostali bez pracy.
+{who} są nieszczęśliwi w pracy.
+{who} nie lubią swojej pracy.
+{who} umierają z braku lekarza.
+{who} umierają na choroby, które lekarz mógłby wyleczyć.
+{who} nie mają lekarza, do którego mogliby pójść.
+{who} nie mają przychodni, do której mogliby pójść.
+{who} nie mają dobrej opieki zdrowotnej.
+{who} nie mogą uzyskać dobrej opieki zdrowotnej.
+{who} czekają na lekarza.
+{who} muszą zdrowieć na własną rękę.
+{who} giną od kul przestępców.
+{who} giną w napadach rabunkowych.
+{who} nie czują się bezpieczni przed przestępcami.
+{who} martwią się przestępczością.
+{who} boją się przestępców.
+{who} żyją w strachu przed przestępczością.
+{who} żyją tam, gdzie przestępczość jest wysoka.
+{who} mają domy w groźnych okolicach.
+{who} nie mają kościoła, do którego mogliby chodzić.
+{who} nie mają gdzie się modlić.
+{who} są niezadowoleni z kościołów.
+{who} oczekują od swoich kościołów czegoś więcej.
+{who} są niezadowoleni ze swojego otoczenia.
+{who} są niezadowoleni ze stanu wyspy.
+{who} żyją w brudnym otoczeniu.
+{who} mają domy w brudnych okolicach.
+{who} mają zanieczyszczenia tuż za progiem.
+{who} oddychają w domu złym powietrzem.
+{who} nie darzą El Presidente większym szacunkiem.
+{who} nie ufają El Presidente.
+{who} obywają się bez drobnych luksusów.
+{who} nie mogą sobie kupić nic ładnego.
+{who} umierają, czekając na pomoc.
+{who} umierają, nie doczekawszy się pomocy.
+{who} opuszczają wyspę, wciąż będąc w potrzebie.
+{who} tracą nadzieję i wyjeżdżają.
+{who} znów są w potrzebie, choć otrzymali pomoc.
+{who} ponownie znajdują się w potrzebie.
+Ludzie mają mniejszy wybór pracy.
+Ludzie widzą, jak znikają miejsca pracy.
+{who} otrzymali pomoc, a przed upływem roku znów są w potrzebie.
+{who} dostali pomoc, która nie wystarczyła na rok.
+Ludzie czekają od lat.
+Ludzie od lat czekają na pomoc.
+Ludzie czekają już ponad rok.
+Ludzie ponad rok czekają na pomoc.
+W potrzebie jest więcej ludzi niż w zeszłym roku.
+Ludziom powodzi się gorzej niż w zeszłym roku.
+Szybko przybywa ludzi w potrzebie.
+Nikt nie jest już w potrzebie.
+Wszyscy bez wyjątku mają to, czego im trzeba.
+{who} wprowadzają się do domów.
+{who} znajdują domy.
+{who} znajdują pracę.
+{who} dostają posady.
+{who} jedzą lepiej.
+{who} znów mają dość jedzenia.
+{who} otrzymują opiekę zdrowotną.
+{who} trafiają do lekarza.
+{who} są lepiej chronieni przed przestępczością.
+{who} czują się bezpieczniej.
+{who} otrzymali pomoc rok temu i nadal nie są w potrzebie.
+{who} od całego roku nie są w potrzebie.
+{who} mają większy wybór pracy.
+{who} widzą, jak powstają nowe miejsca pracy.
+{who} żyją tam, gdzie przestępczość jest niska.
+{who} mają domy w spokojniejszych okolicach.
+Ludzie, którym pomożono, nie są już w potrzebie.
+Nikt nie znalazł się ponownie w potrzebie.
+W potrzebie jest mniej ludzi niż w zeszłym roku.
+Ludziom powodzi się lepiej niż w zeszłym roku.
+Wszyscy mają dom.
+Wszyscy mają pracę.
+Wszyscy mają dość jedzenia.
+Wszyscy mają dobrą opiekę zdrowotną.
+Wszyscy czują się dość bezpiecznie.
+{who} są zadowoleni z rozrywek.
+{who} dobrze się bawią.
+{who} korzystają z życia.
+{who} są zadowoleni ze swojej wolności.
+{who} czują się wolni.
+{who} mówią, co myślą.
+{who} są szczęśliwi w pracy.
+{who} lubią swoją pracę.
+{who} są zadowoleni ze swoich domów.
+{who} lubią swoje domy.
+{who} są zadowoleni ze swoich kościołów.
+{who} są zadowoleni ze swojego otoczenia.
+{who} żyją na czystej wyspie.
+{who} szanują El Presidente.
+{who} ufają El Presidente.

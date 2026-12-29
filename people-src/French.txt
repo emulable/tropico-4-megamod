@@ -1,0 +1,392 @@
+Dans le besoin
+Sans logement
+Sans travail
+Mal nourris
+Mal soignés
+En insécurité
+Aidés (12 mois)
+Retour dans le besoin (12 mois)
+Partis ou morts (12 mois)
+Besoins satisfaits
+Besoins non satisfaits
+Où vivent les habitants
+Aide qui a tenu un an
+Incarcération
+{percent}%
+En quartier dangereux
+En quartier moyen
+En quartier plus sûr
+Sans aucun toit
+En zone polluée
+Qui habite où
+Détenus
+Passés au crime (12 mois)
+Incarcérés (12 mois)
+Récidivistes (12 mois)
+Libérés (12 mois)
+L'année avant la prison
+Après la prison
+Emplois créés (12 mois)
+Emplois perdus (12 mois)
+Embauchés (12 mois)
+Habitants aidés
+Retour dans le besoin
+Partis ou morts dans le besoin
+Emplois créés et perdus
+Passés au crime
+{a}, {b}
+{a} ou {b}
+{a}, et d'autres
+{name} ({n})
+({percent}%)
+logement {n}
+travail {n}
+nourriture {n}
+soins {n}
+sécurité {n}
+Le premier décompte de l'année est fait à la fin du mois.
+Le décompte commence le mois prochain.
+Aucune donnée pour le moment.
+{n} {n:habitant|habitants} sur {all} {n:est recensé|sont recensés} dans le besoin, faute de logement, de travail, de nourriture correcte, de soins ou de sécurité.
+Aucun habitant de l'île n'est recensé dans le besoin.
+La situation de chaque habitant est vérifiée une fois par mois, et la nourriture, les soins et la sécurité sont jugés insuffisants quand la satisfaction de la personne est inférieure à {line}, seuil sous lequel les chiffres du jeu passent au rouge.
+Cliquez sur une ligne pour voir le détail de son chiffre, et cochez une case pour la tracer sur le graphique.
+{n} {n:habitant est recensé|habitants sont recensés} sans logement, c'est-à-dire sans aucun toit ou dans une cabane.
+{n} {n:habitant est recensé|habitants sont recensés} sans travail.
+{n} {n:habitant est recensé comme mal nourri, car sa|habitants sont recensés comme mal nourris, car leur} propre satisfaction alimentaire est inférieure à {line}.
+{n} {n:habitant est recensé comme privé de bons soins, car sa|habitants sont recensés comme privés de bons soins, car leur} propre satisfaction en matière de santé est inférieure à {line}.
+{n} {n:habitant est recensé en insécurité, car sa|habitants sont recensés en insécurité, car leur} propre satisfaction quant à la protection contre la criminalité est inférieure à {line}.
+Aucun habitant n'est recensé sans logement.
+Aucun habitant n'est recensé sans travail.
+Aucun habitant n'est recensé comme mal nourri.
+Aucun habitant n'est recensé comme privé de bons soins.
+Aucun habitant n'est recensé en insécurité.
+La plus longue attente enregistrée est de {months} mois.
+La plus longue attente enregistrée est de {years} {years:an|ans}.
+La plus longue attente enregistrée est de {years} {years:an|ans} et {months} mois.
+Cette année, {helped} {helped:personne a été aidée|personnes ont été aidées}, {new} {new:est nouvellement tombée|sont nouvellement tombées} dans le besoin et {back} {back:y est retombée après avoir été aidée|y sont retombées après avoir été aidées}.
+{n} {n:personne ne cherche plus de travail, parce qu'elle est scolarisée, retraitée ou attend un enfant|personnes ne cherchent plus de travail, parce qu'elles sont scolarisées, retraitées ou attendent un enfant}.
+{n} {n:personne s'est tournée|personnes se sont tournées} vers la criminalité.
+{died} {died:personne est morte|personnes sont mortes} et {left} {left:a quitté|ont quitté} l'île pendant leur attente.
+Les logements de l'île peuvent encore accueillir {n} {n:famille|familles}.
+Aucun logement de l'île ne peut accueillir une famille de plus.
+Chaque adulte sans logement gagne assez pour être admis dans au moins un logement libre.
+Le seul adulte sans logement gagne trop peu pour être admis dans l'un des logements libres.
+Aucun des {adults} adultes sans logement ne gagne assez pour être admis dans un logement libre.
+{n} des {adults} adultes sans logement {n:gagne trop peu pour être admis|gagnent trop peu pour être admis} dans un logement libre.
+En effet, un ménage doit gagner trois fois le montant du loyer.
+Cette année, des habitants ont emménagé dans ces logements : {list}.
+{n} {n:habitant est né sur l'île ou y est arrivé|habitants sont nés sur l'île ou y sont arrivés} cette année.
+Le chiffre "Sans abris" de l'almanach est actuellement de {n}, car il compte une personne par ménage, alors que cette ligne compte tout le monde.
+{n} {n:emploi est vacant|emplois sont vacants}, dont {plain} {plain:n'exige|n'exigent} aucune scolarité.
+Aucun emploi n'est vacant sur l'île.
+Cette année, {made} {made:emploi a été créé|emplois ont été créés} et {lost} {lost:a été perdu|ont été perdus}.
+{n} {n:personne vit du crime et ne compte|personnes vivent du crime et ne comptent} pas parmi les sans-travail.
+Des habitants ont dû se passer de {n} repas au cours des douze derniers mois.
+Sur cette période, le manque de nourriture a contribué à {n} décès.
+L'insuffisance des soins a contribué à {n} décès au cours des douze derniers mois.
+{n} {n:personne habite|personnes habitent} là où la sécurité est inférieure à {line}.
+Des criminels ont abattu {n} {n:personne|personnes} au cours des douze derniers mois.
+Habitants aidés : on y inscrit toute personne qui était dans le besoin le mois dernier et qui ne l'est plus ce mois-ci.
+Retour dans le besoin : on y inscrit toute personne qui a été aidée et qui connaît de nouveau le même besoin.
+Au cours des douze derniers mois, le total a été de {n} {n:personne|personnes}.
+Cette année, le total est pour l'instant de {n} {n:personne|personnes}.
+Par besoin : {list}.
+L'année dernière, le total a été de {n} {n:personne|personnes}.
+Les personnes aidées restent inscrites au registre.
+Toute personne aidée est suivie pendant douze mois, et l'aide est jugée durable si le même besoin ne revient pas pendant ce temps.
+Bilan de cette année : l'aide a tenu un an entier pour {n} {n:personne|personnes} sur {all}{share}.
+L'aide a tenu un an entier pour {n} {n:personne|personnes} sur {all}{share}.
+Cette année, aucun délai de douze mois n'est encore arrivé à son terme, et personne n'est retombé dans le besoin avant cela.
+{n} {n:personne est retombée|personnes sont retombées} plus tôt dans le besoin, après {months} mois en moyenne.
+Bilan de l'année dernière : l'aide a tenu un an entier pour {n} {n:personne|personnes} sur {all}{share}.
+Partis ou morts dans le besoin : on y inscrit toute personne qui est morte, ou qui a quitté l'île, alors qu'elle était encore dans le besoin.
+Au cours des douze derniers mois, {died} {died:personne est morte|personnes sont mortes} et {left} {left:a quitté|ont quitté} l'île.
+Cette année, {died} {died:personne est morte|personnes sont mortes} et {left} {left:a quitté|ont quitté} l'île.
+Besoins des personnes mortes : {list}.
+Besoins des personnes parties : {list}.
+L'année dernière, {died} {died:personne est morte|personnes sont mortes} et {left} {left:a quitté|ont quitté} l'île.
+Un emploi est créé quand un lieu de travail ouvre ou ajoute des places, et perdu quand il ferme ou en supprime. Les lieux de travail sont vérifiés une fois par mois.
+Au cours des douze derniers mois, {made} {made:emploi a été créé|emplois ont été créés} et {lost} {lost:a été perdu|ont été perdus}, tandis que {found} {found:personne a trouvé|personnes ont trouvé} du travail et que {crime} {crime:s'est tournée|se sont tournées} vers la criminalité.
+Emplois créés : {list}.
+Emplois perdus : {list}.
+L'année dernière, {made} {made:emploi a été créé|emplois ont été créés} et {lost} {lost:a été perdu|ont été perdus}.
+Cette année, {found} {found:personne a trouvé|personnes ont trouvé} du travail et {crime} {crime:s'est tournée|se sont tournées} vers la criminalité, tandis que {n} {n:est|sont} actuellement sans travail.
+Les habitants sont comptés selon le terrain où se trouve leur logement.
+Quartiers dangereux : {n} {n:personne|personnes}{share} y {n:habite|habitent}.
+Quartiers moyens : {n} {n:personne|personnes}{share} y {n:habite|habitent}.
+Quartiers plus sûrs : {n} {n:personne|personnes}{share} y {n:habite|habitent}.
+Zones polluées : {n} {n:personne|personnes}{share} y {n:habite|habitent}.
+Cela représente {children} {children:enfant|enfants}, {adults} {adults:adulte|adultes} et {retired} {retired:retraité|retraités}.
+Le salaire moyen est de {pay} $.
+Parmi le tiers des travailleurs les moins payés, {low_crime}% habitent un quartier dangereux et {low_safe}% un quartier plus sûr, contre {top_crime}% et {top_safe}% dans le tiers le mieux payé.
+{n} {n:personne|personnes}{share} {n:habite|habitent} là où le chiffre du jeu pour la sécurité est inférieur à {line}.
+{n} {n:personne|personnes}{share} {n:habite|habitent} là où le chiffre du jeu pour la sécurité est compris entre {line} et {top}.
+{n} {n:personne|personnes}{share} {n:habite|habitent} là où le chiffre du jeu pour la sécurité est d'au moins {line}.
+{n} {n:personne|personnes}{share} {n:habite|habitent} là où le chiffre du jeu pour la pollution est d'au moins {line}.
+Personne n'habite là où le chiffre du jeu pour la sécurité est inférieur à {line}.
+Personne n'habite là où le chiffre du jeu pour la sécurité est compris entre {line} et {top}.
+Personne n'habite là où le chiffre du jeu pour la sécurité est d'au moins {line}.
+Personne n'habite là où le chiffre du jeu pour la pollution est d'au moins {line}.
+Sur l'ensemble de l'île, il est de {pay} $.
+Habitants par type de logement : {list}.
+Parmi le tiers des travailleurs les moins payés, {low}% habitent ici, contre {top}% dans le tiers le mieux payé.
+L'année dernière, la moyenne mensuelle était de {n} {n:personne|personnes}.
+La rubrique Incarcération recense les personnes détenues dans les prisons, les donjons et les camps de travail, et elle n'est comptée ni comme un besoin ni comme une aide.
+Personne n'est en prison actuellement.
+{n} {n:personne|personnes} sur {all}{share} {n:est|sont} actuellement en prison, {crime} pour des actes criminels et {other} pour d'autres motifs.
+{n} {n:personne est en état d'arrestation et en route|personnes sont en état d'arrestation et en route} vers la prison.
+Au cours des douze derniers mois, {n} {n:personne a été incarcérée|personnes ont été incarcérées} et {released} {released:a été libérée|ont été libérées}. Parmi les personnes incarcérées, {again} {again:avait|avaient} déjà fait de la prison.
+{n} {n:enfant a|enfants ont} un parent en prison.
+On compte {n} {n:place|places} avec un gardien en service, dont {taken} {taken:occupée|occupées}.
+Durée de la peine pour une incarcération aujourd'hui : {list}.
+{n} {n:personne est morte|personnes sont mortes} en prison cette année.
+{name} ({years} {years:an|ans})
+{name} ({mode}, {years} {years:an|ans})
+{name} (à vie)
+La criminalité est inscrite comme une activité, car c'est d'elle qu'on vit quand la recherche d'un emploi n'a rien donné. Elle est distinguée des emplois et n'est pas comptée comme une aide.
+{n} {n:personne vit|personnes vivent} actuellement du crime. Au cours des douze derniers mois, {turned} {turned:personne s'est tournée|personnes se sont tournées} vers la criminalité et {found} {found:a trouvé|ont trouvé} un emploi.
+{n} {n:emploi est actuellement vacant|emplois sont actuellement vacants}, dont {plain} {plain:n'exige|n'exigent} aucune scolarité.
+{n} {n:personne est|personnes sont} sans travail.
+Voici ce qui leur avait manqué au cours des douze mois précédents, par rapport à tous les autres adultes :
+Avant de se tourner vers la criminalité, ces personnes avaient été sans travail pendant {months} mois en moyenne.
+Avant de se tourner vers la criminalité, ces personnes avaient été sans travail pendant {years} {years:an|ans} en moyenne.
+Avant de se tourner vers la criminalité, ces personnes avaient été sans travail pendant {years} {years:an|ans} et {months} mois en moyenne.
+Sans logement : {n} sur {all}{share}, contre {others}% des autres adultes.
+Sans travail : {n} sur {all}{share}, contre {others}% des autres adultes.
+Mal nourris : {n} sur {all}{share}, contre {others}% des autres adultes.
+Mal soignés : {n} sur {all}{share}, contre {others}% des autres adultes.
+En insécurité : {n} sur {all}{share}, contre {others}% des autres adultes.
+Au moins deux de ces manques : {n} sur {all}{share}, contre {others}% des autres adultes.
+Aucune scolarité : {n} sur {all}{share}, contre {others}% des autres adultes.
+Le registre compte moins de {n} personnes, ce qui est trop peu pour comparer.
+Les personnes actuellement détenues sont entrées en prison avant le début de ce registre ; on ne sait donc rien de l'année qui a précédé.
+Voici ce qui avait manqué aux détenus, à un moment ou à un autre, au cours des douze mois avant qu'ils se tournent vers la criminalité, ou avant leur incarcération en cas d'arrestation pour un autre motif. Pour tous les autres adultes, le décompte porte sur les douze derniers mois.
+Ces renseignements sont connus pour {n} sur {all}.
+Seules les personnes sans emploi se tournent vers la criminalité ; le chiffre de la ligne "Sans travail" est donc élevé ici pour les personnes arrêtées pour des actes criminels.
+Une différence ne prouve pas une cause.
+Personne n'a été libéré depuis le début de ce registre.
+Parmi les personnes libérées, {n} {n:vit|vivent} actuellement sur l'île.
+{n} sur {all}{share} {n:a un emploi ou est à la retraite|ont un emploi ou sont à la retraite}.
+{n} sur {all}{share} {n:a|ont} un logement.
+{n} sur {all}{share} {n:a|ont} les deux.
+{n} {n:personne a été incarcérée|personnes ont été incarcérées} plus d'une fois.
+{n} {n:personne a été aidée|personnes ont été aidées} cette année ({list}).
+Aucun habitant n'est recensé {list}.
+sans logement
+sans travail
+mal nourri
+privé de bons soins
+en insécurité
+Aucune personne aidée n'est retombée dans le besoin cette année.
+Cette année, personne n'est mort ni n'a quitté l'île en étant dans le besoin.
+{n} {n:emploi n'exigeant aucune scolarité est vacant|emplois n'exigeant aucune scolarité sont vacants}.
+Rien à signaler pour le moment.
+Ces chiffres sont en hausse depuis l'année dernière : {list}.
+Ces chiffres sont en baisse depuis l'année dernière : {list}.
+Le nombre de personnes dans le besoin est tombé de {last} l'année dernière à {now}.
+Le nombre de personnes dans le besoin est passé de {last} l'année dernière à {now}.
+sans logement {now} (contre {last})
+sans travail {now} (contre {last})
+mal nourris {now} (contre {last})
+privés de bons soins {now} (contre {last})
+en insécurité {now} (contre {last})
+en quartier dangereux {now} (contre {last})
+en zone polluée {now} (contre {last})
+Logement : {n} {n:personne est|personnes sont} sans logement, alors qu'il reste de la place pour {rooms} {rooms:famille|familles}.
+Logement : {n} {n:personne est|personnes sont} sans logement.
+Travail : {n} {n:personne est|personnes sont} sans travail, alors que {jobs} {jobs:emploi est vacant, et il exige|emplois sont vacants, et tous exigent} une scolarité.
+Travail : {n} {n:personne est|personnes sont} sans travail, alors que {jobs} {jobs:emploi n'exigeant aucune scolarité est vacant|emplois n'exigeant aucune scolarité sont vacants}.
+Travail : {n} {n:personne est|personnes sont} sans travail.
+Santé : {n} {n:personne|personnes}{share} {n:est privée|sont privées} de bons soins.
+Nourriture : {n} {n:personne|personnes}{share} {n:est mal nourrie|sont mal nourries}.
+Le manque de nourriture a contribué à {n} décès.
+Sécurité : {n} {n:personne|personnes}{share} {n:est|sont} en insécurité.
+Retour dans le besoin : {n} {n:personne aidée y est retombée|personnes aidées y sont retombées} cette année ({list}).
+Partis ou morts dans le besoin : {died} {died:personne est morte|personnes sont mortes} cette année.
+Partis ou morts dans le besoin : {left} {left:personne a quitté|personnes ont quitté} l'île cette année.
+Partis ou morts dans le besoin : {died} {died:personne est morte|personnes sont mortes} et {left} {left:personne a quitté|personnes ont quitté} l'île cette année.
+Le salaire moyen y est de {pay} $, contre {all} $ sur l'ensemble de l'île.
+Plus longue attente enregistrée : {list}.
+Plus longues attentes enregistrées : {list}.
+sans logement depuis {months} mois
+sans logement depuis {years} {years:an|ans}
+sans logement depuis {years} {years:an|ans} et {months} mois
+sans travail depuis {months} mois
+sans travail depuis {years} {years:an|ans}
+sans travail depuis {years} {years:an|ans} et {months} mois
+mal nourri depuis {months} mois
+mal nourri depuis {years} {years:an|ans}
+mal nourri depuis {years} {years:an|ans} et {months} mois
+privé de bons soins depuis {months} mois
+privé de bons soins depuis {years} {years:an|ans}
+privé de bons soins depuis {years} {years:an|ans} et {months} mois
+en insécurité depuis {months} mois
+en insécurité depuis {years} {years:an|ans}
+en insécurité depuis {years} {years:an|ans} et {months} mois
+Liberté : {n} {n:personne|personnes}{share} {n:est satisfaite de sa|sont satisfaites de leur} liberté.
+Liberté : {n} {n:personne|personnes}{share} {n:est mécontente de sa|sont mécontentes de leur} liberté.
+Divertissements : {n} {n:personne|personnes}{share} {n:est satisfaite|sont satisfaites} des divertissements.
+Divertissements : {n} {n:personne|personnes}{share} {n:est mécontente|sont mécontentes} des divertissements.
+Religion : {n} {n:personne|personnes}{share} {n:est satisfaite|sont satisfaites} en matière de religion.
+Religion : {n} {n:personne|personnes}{share} {n:est mécontente|sont mécontentes} en matière de religion.
+Emploi : {n} {n:personne|personnes}{share} {n:est satisfaite de son|sont satisfaites de leur} travail.
+Emploi : {n} {n:personne|personnes}{share} {n:est mécontente de son|sont mécontentes de leur} travail.
+Environnement : {n} {n:personne|personnes}{share} {n:est satisfaite de son|sont satisfaites de leur} cadre de vie.
+Environnement : {n} {n:personne|personnes}{share} {n:est mécontente de son|sont mécontentes de leur} cadre de vie.
+Respect : {n} {n:personne|personnes}{share} {n:est satisfaite|sont satisfaites} d'El Presidente.
+Respect : {n} {n:personne|personnes}{share} {n:est mécontente|sont mécontentes} d'El Presidente.
+Luxe : {n} {n:personne|personnes}{share} {n:est satisfaite|sont satisfaites} des produits de luxe.
+Luxe : {n} {n:personne|personnes}{share} {n:est mécontente|sont mécontentes} des produits de luxe.
+{n} {n:personne a été éliminée|personnes ont été éliminées} au cours des douze derniers mois.
+Aucun bâtiment en service n'en propose.
+{n} d'entre elles {n:gagne|gagnent} moins que le prix d'entrée le plus bas, {price} $.
+Aucune église n'est en service.
+Qualité du logement : {n} {n:personne logée|personnes logées}{share} {n:est mécontente de son|sont mécontentes de leur} logement.
+Il y a eu {n} {n:manifestation|manifestations} au cours des douze derniers mois.
+Aucun besoin non satisfait n'est enregistré.
+Des habitants
+Quelques habitants
+Certains habitants
+Beaucoup d'habitants
+La plupart des habitants
+Presque tous les habitants
+Tous les habitants
+{who} ont peur de la police.
+{who} ont peur du gouvernement.
+{who} ont peur de parler librement.
+{who} manifestent pour leur liberté.
+{who} manifestent dans les rues.
+{who} se sentent privés de liberté.
+{who} trouvent qu'ils ont trop peu de liberté.
+{who} ont peur de dire ce qu'ils pensent.
+{who} surveillent leurs paroles.
+{who} sont affamés.
+{who} meurent de faim.
+{who} travaillent et ont pourtant faim.
+{who} ont du travail, mais trop peu à manger.
+{who} manquent de nourriture.
+{who} sont mal nourris.
+{who} souffrent de la faim.
+{who} sont abandonnés à la faim.
+{who} n'ont aucun argent pour les loisirs.
+{who} sont trop pauvres pour sortir le soir.
+{who} gagnent trop peu pour entrer dans un lieu de divertissement.
+{who} n'ont nulle part où se divertir.
+{who} n'ont rien à faire après le travail.
+{who} sont mécontents des divertissements.
+{who} s'amusent peu.
+{who} s'ennuient.
+{who} n'ont aucune distraction.
+{who} n'ont ni travail ni logement.
+{who} sont sans travail et à la rue.
+{who} travaillent et restent pourtant sans logement.
+{who} ont un emploi, mais aucun logement.
+{who} sont incapables de payer un loyer.
+{who} gagnent trop peu pour les logements restés vides.
+{who} restent à la porte de logements vides à cause du loyer.
+{who} n'ont nulle part où vivre.
+{who} n'ont aucun foyer où rentrer.
+{who} sont laissés sans toit.
+{who} sont sans logement.
+{who} vivent dans des cabanes ou dehors.
+{who} sont mécontents de leur logement.
+{who} sont mal logés.
+{who} cherchent en vain du travail.
+{who} n'ont aucun lieu de travail où aller.
+{who} manquent de l'instruction qu'exigent les emplois vacants.
+{who} restent sans travail alors que des emplois attendent des gens instruits.
+{who} sont au chômage.
+{who} sont sans travail.
+{who} ont été laissés sans travail.
+{who} sont malheureux au travail.
+{who} aiment peu leur travail.
+{who} meurent faute de médecin.
+{who} meurent de maux qu'un médecin pourrait soigner.
+{who} n'ont aucun médecin à consulter.
+{who} n'ont aucune clinique où aller.
+{who} manquent de bons soins médicaux.
+{who} restent privés de bons soins.
+{who} attendent un médecin.
+{who} doivent guérir par leurs propres moyens.
+{who} tombent sous les balles des criminels.
+{who} meurent dans des vols à main armée.
+{who} se sentent menacés par la criminalité.
+{who} s'inquiètent de la criminalité.
+{who} ont peur des criminels.
+{who} vivent dans la peur du crime.
+{who} vivent là où la criminalité est forte.
+{who} sont logés dans des quartiers dangereux.
+{who} n'ont aucune église où aller.
+{who} n'ont nulle part où prier.
+{who} sont mécontents des églises.
+{who} attendent davantage de leurs églises.
+{who} sont mécontents de leur cadre de vie.
+{who} sont mécontents de l'état de l'île.
+{who} vivent dans la saleté.
+{who} vivent dans des zones polluées.
+{who} ont la pollution à leur porte.
+{who} respirent chez eux un air malsain.
+{who} ont peu de respect pour El Presidente.
+{who} se méfient d'El Presidente.
+{who} vivent sans le moindre petit luxe.
+{who} ne peuvent rien s'offrir d'agréable.
+{who} meurent en attendant.
+{who} meurent avant d'être sortis du besoin.
+{who} quittent l'île sans être sortis du besoin.
+{who} renoncent et s'en vont.
+{who} retombent dans le besoin après avoir été aidés.
+{who} glissent à nouveau vers le besoin.
+Les habitants ont moins d'emplois au choix.
+Les habitants voient des emplois disparaître.
+{who} avaient été aidés et sont retombés dans le besoin dans l'année.
+{who} ont perdu en moins d'un an le bénéfice de l'aide reçue.
+Des habitants attendent depuis des années.
+Des habitants ont attendu une aide pendant des années.
+Des habitants attendent depuis plus d'un an.
+Des habitants ont attendu une aide plus d'un an.
+Les habitants dans le besoin sont plus nombreux que l'année dernière.
+Les habitants vivent moins bien que l'année dernière.
+Les habitants tombent vite dans le besoin.
+Plus personne n'est dans le besoin.
+Tous les habitants, sans exception, ont ce qu'il leur faut.
+{who} s'installent dans un logement.
+{who} trouvent à se loger.
+{who} trouvent du travail.
+{who} obtiennent un emploi.
+{who} mangent mieux.
+{who} mangent de nouveau à leur faim.
+{who} reçoivent des soins.
+{who} arrivent à voir un médecin.
+{who} sont mieux protégés contre la criminalité.
+{who} se sentent plus en sécurité.
+{who} ont été aidés il y a un an et restent à l'abri du besoin.
+{who} sont à l'abri du besoin depuis un an entier.
+{who} ont plus d'emplois au choix.
+{who} voient s'ouvrir de nouveaux emplois.
+{who} vivent là où la criminalité est faible.
+{who} sont logés dans des quartiers plus sûrs.
+Les habitants restent à l'abri du besoin.
+Les habitants ne retombent pas dans le besoin.
+Les habitants dans le besoin sont moins nombreux que l'année dernière.
+Les habitants vivent mieux que l'année dernière.
+Tout le monde a un logement.
+Tout le monde a du travail.
+Tout le monde mange à sa faim.
+Tout le monde est bien soigné.
+Tout le monde se sent assez en sécurité.
+{who} sont satisfaits des divertissements.
+{who} s'amusent.
+{who} prennent du bon temps.
+{who} sont satisfaits de leur liberté.
+{who} se sentent libres.
+{who} disent ce qu'ils pensent.
+{who} sont heureux au travail.
+{who} aiment leur travail.
+{who} sont satisfaits de leur logement.
+{who} se plaisent chez eux.
+{who} sont satisfaits de leurs églises.
+{who} sont satisfaits de leur cadre de vie.
+{who} vivent sur une île propre.
+{who} respectent El Presidente.
+{who} font confiance à El Presidente.

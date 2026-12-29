@@ -1,0 +1,153 @@
+Größere Oberfläche auf hochauflösenden Bildschirmen (neu: Optionen > Grafik > UI-Größe)
+Größerer Mauszeiger mit Schatten (neu: Optionen > Allgemein > Cursorgröße, Cursorschatten)
+Grafik: hohe Details ab dem ersten Start, größere Sichtweite, schärfere Schatten, sanftere und seltenere Blitze
+Spielstart: kein Wegklicken der Logos, weniger Ruckeln, startet in der Auflösung Ihres Bildschirms
+Straßen: seltener die Meldung "Gelände zum Bauen ungeeignet"
+Verkehr: Autos halten Kreuzungen frei, weniger Staus
+Journal: eine Seite "Menschen in Not", die zählt, wem Wohnung, Arbeit, Nahrung, Versorgung oder Sicherheit fehlt
+Bürger: weit mehr Gedanken, passend zu jeder Person, und mehr karibische Namen für Neuankömmlinge
+Pausenmenü: die Cheats des Spiels auf einer Seite, Mod-Optionen (Voreinstellungen, Regeln, Grafik, Musik, Korrekturen), Egoperspektive
+Korrektur am Spielprogramm: große Schrift ohne Abstürze, randloses Vollbild, Straßen durch eingezeichnete Sperrgebiete
+Gestrichene Wohnblöcke: jedes Gebäude bekommt eine eigene Wandfarbe (aus den Dateien Ihres Spiels erzeugt)
+Die Programmkorrektur aus Teil 10, ohne Tropico4.exe zu ändern: eine zusätzliche Datei, faultrep.dll (GOG und Steam)
+Ihre eigene Musik kommt in diesen Ordner: {0}
+Er wird jetzt geöffnet. Kopieren Sie die Lieder hinein, die Sie im Spiel hören wollen, und kommen Sie dann zu diesem Fenster zurück.
+.ogg und .wav sind so schon fertig. Von anderen Formaten (.mp3 .m4a .wma .flac) wird hier eine .wav-Kopie erstellt, von Windows selbst; sie braucht etwa 10 MB Speicherplatz pro Minute Musik.
+Wenn die Lieder im Ordner sind, drücken Sie die Eingabetaste
+nicht umgewandelt: {0}
+Fertige Lieder für das Spiel: {0} (gerade erstellt: {1})
+Nicht umgewandelt: {0}. Ein kostenloses Programm wie Audacity oder fre:ac kann diese Lieder als .ogg speichern; legen Sie die .ogg-Dateien in den Ordner.
+Lieder, die mit Kopierschutz gekauft wurden, lassen sich nicht umwandeln.
+Im Spiel: Esc > Mod-Optionen > Musik. Die Lieder laufen zusammen mit der Musik des Spiels oder allein.
+Um ein Lied wieder zu entfernen, löschen Sie es aus dem Ordner, und auch seine .wav-Kopie, falls eine erstellt wurde.
+Wo ist Tropico 4? Öffnen Sie den Ordner des Spiels und wählen Sie Tropico4.exe
+Zeigen Sie mir, wo das Spiel ist. Gehen Sie im Fenster, das sich jetzt öffnet, zu Ihrem Tropico-4-Ordner und wählen Sie Tropico4.exe.
+(Steam: Rechtsklick auf das Spiel in der Bibliothek, "Verwalten", "Lokale Dateien durchsuchen". GOG Galaxy: Einstellungsknopf des Spiels, "Installation verwalten", "Ordner anzeigen".)
+Das Fenster konnte nicht geöffnet werden.
+Sie können auch den Pfad des Ordners mit Tropico4.exe eintippen oder einfügen, oder den Ordner in dieses Fenster ziehen, und dann die Eingabetaste drücken. Eine leere Zeile beendet das Programm.
+Tropico-4-Ordner
+Nichts wurde geändert.
+Keine Tropico4.exe in: {0}
+Tropico 4 wurde nicht gefunden. Geben Sie den Ordner mit -Game an.
+Mehr als ein Tropico 4 wurde gefunden. Geben Sie das gemeinte mit -Game an:
+Mehr als ein Tropico 4 wurde gefunden:
+ein anderes
+Welches? Geben Sie die Nummer ein (eine leere Zeile beendet das Programm)
+Tropico 4 wurde nicht automatisch gefunden.
+In Packs\boot\persist liegt hier kein Skriptpaket, darum werden die Kopien für den Spielstart weggelassen. Dieses Spiel ist anders aufgebaut als das getestete.
+Im Ordner dlc wurde kein DLC-Paket gefunden, darum bekommt jeder DLC-Ordner, den das Spiel kennt, eine Kopie.
+NICHT HINZUGEFÜGT: faultrep.dll kennt diese Tropico4.exe nicht.
+an (faultrep.dll hinzugefügt; Tropico4.exe bleibt, wie sie ist)
+aus
+an (aus den Dateien dieses Spiels erzeugte Dateien: {0})
+NICHT GEÄNDERT: {0}
+aus (entfernte Dateien: {0})
+Tropico 4 Megamod, Version {0} - was in diesem Spielordner geändert wurde
+Geschrieben von Tropico 4 Megamod Setup am {0} nach: {1}
+Erstmals installiert: {0}
+Spielordner: {0}
+HINZUGEFÜGTE SKRIPTDATEIEN ({0})
+Das Spiel liest lose Skriptdateien aus diesen Ordnern. Jede Datei der Mod liegt dort mehrmals, weil das Spiel seine Skripte beim Start zweimal lädt, und für jedes DLC-Set aus einem anderen Ordner.
+keine
+VOM SETUP ANGELEGTE ORDNER ({0})
+GESTRICHENE WOHNBLÖCKE (aus den Dateien Ihres Spiels erzeugt; löschen Sie sie, um die Wände des Spiels zurückzubekommen)
+DAS SPIELPROGRAMM, Tropico4.exe
+Aktueller Zustand: {0} (SHA-256 {1})
+Sie ist so, wie das Installationsprogramm des Spiels sie hinterlassen hat, soweit dieses Werkzeug das erkennen kann.
+Bis zu sechzehn kleine Stellen darin sind geändert: sechs im Code, der Buchstaben zeichnet (seine Arbeitsfläche für einen Buchstaben ist 128 x 256 Punkte groß, nicht 64 x 64), eine im Straßenwerkzeug (ein Schalter für die eingezeichneten Sperrgebiete), drei im Code, der das Fenster öffnet (ein Schalter für randloses Vollbild), drei im Code, der das Bild der Straßen vorbereitet (damit sie nahe an der Kamera sichtbar bleiben), und drei im Code, der Shader lädt (damit das Spiel nicht abstürzt, wenn es mehr als 2 GB Speicher belegt).
+Sicherungskopie des Originals: keine in 4K UI Scaling\backup. (Das Setup legt eine an, wenn es eine originale exe ändert.)
+Sicherungskopie des Originals: {0} (SHA-256 {1})
+DIESELBE KORREKTUR IM ARBEITSSPEICHER, faultrep.dll
+faultrep.dll wurde im Spielordner hinzugefügt. Das Spiel lädt sie anstelle der Absturzmeldung von Windows, sie leitet an diese weiter und macht die Änderungen im Arbeitsspeicher. Neben sich schreibt sie exe-patch.log. Löschen Sie beide, um sie loszuwerden.
+BEISEITEGELEGTE DATEIEN
+Eine Datei, die das Setup überschreiben oder löschen wollte und die nicht mit seiner eigenen Kopie identisch war, wurde vorher aufbewahrt.
+NICHT ANGERÜHRT
+Ihre Spielstände und Einstellungen (%APPDATA%\Tropico 4), alle .hpk-Archive, alle anderen Spieldateien.
+Solange der Start-Teil an ist, behält die Mod selbst eine Reservekopie der gespeicherten Shader des Spiels: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. Die Deinstallation löscht sie.
+Solange der Mauszeiger-Teil an ist, erzeugt die Mod ihre vergrößerten Mauszeigerbilder aus denen des Spiels in %APPDATA%\Tropico 4\4K UI Scaling\*.tga. Die Deinstallation löscht sie.
+Solange der Grafik-Teil an ist und Schärfe oder Umgebungsverdeckung benutzt wird, legt die Mod ihre Bildeffekte in %APPDATA%\Tropico 4\4K UI Scaling\picture_*.fx ab. Die Deinstallation löscht sie.
+Eigene Musik liegt in %APPDATA%\Tropico 4\4K UI Scaling\Music. Das Setup löscht sie nie, die Deinstallation auch nicht.
+Eigene Schriften liegen in %APPDATA%\Tropico 4\4K UI Scaling\Fonts. Das Setup rührt sie nie an, die Deinstallation auch nicht.
+Das Spiel kann Schriften nur aus seinem eigenen Ordner lesen, darum legt die Mod dort von jeder eine Kopie an, Fonts\own-*.ttf, ebenso von den mitgelieferten freien Schriften (4K UI Scaling\fonts, jede mit ihrer Lizenz). Die Deinstallation löscht diese Kopien.
+Mods, die für diese Mod gemacht sind, liegen in %APPDATA%\Tropico 4\4K UI Scaling\Add-ons. Das Setup rührt sie nie an, die Deinstallation auch nicht.
+Solange der Teil mit den Menschen in Not an ist, enthält ein gespeicherter Spielstand die Zählung der Seite (eine kleine Tabelle im Spielstand). Ein solcher Spielstand lädt auch ohne die Mod; das Spiel liest die Tabelle dann nicht. Solange der Bürger-Teil an ist, bekommen Neuankömmlinge ihre Namen aus seinen Listen; sie behalten sie auch ohne die Mod.
+Solange der Regel-Teil an ist, werden die im Spiel gewählten Regeln in die Einstellungsdatei des Spiels (DeveloperStorage.lua) geschrieben, und Preisregeln, ein angehaltener Himmel und der Gottmodus in die währenddessen gespeicherten Spielstände, und zwar vom Spiel selbst. Bevor Sie diesen Teil entfernen: Spielstand laden, in den Mod-Optionen die Voreinstellung "Empfohlen" wählen, neu speichern.
+SO MACHEN SIE ALLES RÜCKGÄNGIG
+Der einfache Weg: Doppelklick auf "Tropico 4 Megamod Setup.cmd" in diesem Ordner und U wählen (deinstallieren).
+Von Hand:
+Beenden Sie das Spiel.
+Löschen Sie die oben aufgeführten Skriptdateien. Die Ordner aus der zweiten Liste können auch weg, sobald sie leer sind.
+Falls die exe geändert ist: Kopieren Sie 4K UI Scaling\backup\Tropico4.exe.original im Spielordner über Tropico4.exe. ("Überprüfen / Reparieren" in GOG Galaxy und "Spieldateien auf Fehler überprüfen" in Steam bringen die originale exe auch zurück.)
+Falls faultrep.dll hinzugefügt wurde (siehe oben): Löschen Sie sie und exe-patch.log aus dem Spielordner.
+Löschen Sie diesen Ordner 4K UI Scaling und den gleichnamigen Ordner in %APPDATA%\Tropico 4, falls er da ist.
+Wenn "Details" auf "Max" oder "Sichtweite" oder "Schatten" auf "Extrem" oder "Maximum" stand, wählen Sie danach unter Optionen > Grafik wieder eine Stufe: Ohne die Mod kennt das Spiel diese Namen nicht.
+Setup, Readme und die Dateien der Mod nach {0} kopiert
+an (geschriebene Kopien: {0} von {1}; die übrigen waren schon da)
+aus (entfernte Kopien: {0})
+an (war schon geändert)
+NICHT GEÄNDERT: Diese Tropico4.exe ist dem Werkzeug nicht bekannt, darum wurde sie in Ruhe gelassen.
+Die Mod funktioniert auch ohne diesen Teil; siehe README.txt, "Without part 10".
+NICHT GEÄNDERT: Das Patch-Werkzeug hat abgelehnt:
+an (jetzt geändert; Sicherung in 4K UI Scaling\backup)
+aus (es ist das Original)
+aus (dem Werkzeug nicht bekannt; in Ruhe gelassen)
+NICHT WIEDERHERGESTELLT: Das Patch-Werkzeug hat abgelehnt:
+aus (ursprüngliche Bytes wiederhergestellt)
+Vor dem Überschreiben oder Löschen beiseitegelegte Dateien: {0}, in {1}
+Ihre eigene Musik
+Eine Datei dieses Pakets fehlt: {0}
+(Vielleicht hat ein Virenscanner sie entfernt.)
+Version {0}, Setup
+HINWEIS: Die Mod wurde mit der GOG-Version gebaut; mit der Steam-Version wurde viel weniger gespielt. Deren Programmdatei lässt sich nicht ändern, darum macht Teil 12 dieselbe Korrektur im Arbeitsspeicher.
+HINWEIS: Diese Mod wurde nur mit der neuesten GOG-Version (1.06.345) getestet, Stand Dezember 2026. Ihr Spiel ist eine andere Version. Es wird wahrscheinlich funktionieren, aber das hat niemand geprüft. Das Spielprogramm wird nur geändert, wenn jede Stelle darin genau passt.
+Spielprogramm: {0}
+DLC-Skriptordner hier: {0}
+Hinweis: {0}
+an
+teils
+n. v.
+[{0}] = einige Kopien fehlen oder sind eine andere Version; "Anwenden" bringt das in Ordnung.
+[{0}] = diese Tropico4.exe lässt sich in der Datei nicht ändern. Teil 12 macht dasselbe, ohne sie zu ändern.
+[{0}] = diese Tropico4.exe ist dem Werkzeug nicht bekannt; sie wird in Ruhe gelassen. Die Mod funktioniert ohne diese Änderung.
+In diesem Spielordner ist nichts von Tropico 4 Megamod installiert. Nichts wurde geändert.
+Unbekannter Teil: {0}. Die Teile sind: {1}
+Von Tropico 4 Megamod ist noch nichts installiert. Die Pfeile zeigen, was eine erste Installation einschaltet.
+Geben Sie eine Nummer ein, um einen Teil ein- oder auszuschalten. Geändert wird erst etwas, wenn Sie A wählen.
+anwenden
+alles deinstallieren
+eigene Musik hinzufügen
+beenden, nichts ändern
+das ist das falsche Tropico 4, ich will den Ordner wählen
+Ihre Wahl
+Dieser Teil lässt sich mit dieser Tropico4.exe nicht verwenden.
+Alle Teile wieder entfernen und das Spielprogramm in den früheren Zustand zurückversetzen? (Y / N)
+Tropico 4 läuft. Beenden Sie zuerst das Spiel und führen Sie dies dann erneut aus. Nichts wurde geändert.
+Drücken Sie die Eingabetaste, um dieses Fenster zu schließen
+Windows lässt dieses Fenster nicht in den Spielordner schreiben:
+Schließen Sie es, klicken Sie mit der rechten Maustaste auf "Tropico 4 Megamod Setup.cmd" und wählen Sie "Als Administrator ausführen".
+Wenn auch das nicht hilft, sehen Sie unter Windows-Sicherheit > Viren- & Bedrohungsschutz > Ransomware-Schutz nach: Vielleicht schützt der "Überwachte Ordnerzugriff" den Ordner. Nichts wurde geändert.
+In einem neuen Fenster mit Administratorrechten weitermachen? Windows fragt Sie dann auch. (Y / N)
+Der Rest passiert im neuen Fenster. Dieses kann geschlossen werden.
+Das hat nicht geklappt: {0}
+Auf dem Laufwerk des Spiels sind nur {0} MB frei. Das Setup braucht etwa 200 MB für seine Sicherungen. Nichts wurde geändert.
+sie ist schreibgeschützt (Rechtsklick auf die Datei, "Eigenschaften", und den Haken bei "Schreibgeschützt" entfernen)
+Tropico4.exe kann gerade nicht geändert werden: {0}
+Wenn ein anderes Programm die Datei benutzt (ein Virenscanner, ein Debugger, GOG Galaxy oder Steam beim Reparieren des Spiels), warten Sie darauf oder schließen Sie es und führen Sie dies erneut aus. Oder lassen Sie Teil 10, wie er ist, und nehmen Sie Teil 12, der keine Datei ändert. Nichts wurde geändert.
+WEGEN EINES FEHLERS ABGEBROCHEN:
+Was vorher schon getan war, bleibt getan. Führen Sie das Setup erneut aus, um fertigzustellen oder zu deinstallieren; ersetzte Dateien, falls es welche gibt, liegen in 4K UI Scaling\backup im Spielordner.
+Eine Liste aller Änderungen, und wie man sie von Hand rückgängig macht: {0}
+Tropico 4 Megamod ist aus dem Spiel entfernt. Im Ordner 4K UI Scaling im Spielordner liegen jetzt nur noch die Liste der Änderungen, das Setup und die Sicherungen; löschen Sie ihn, wann Sie möchten.
+Wenn "Details" auf "Max" oder "Sichtweite" oder "Schatten" auf "Extrem" oder "Maximum" stand, wählen Sie unter Optionen > Grafik wieder eine Stufe.
+Ihre eigene Musik ist geblieben, wo sie ist: {0}
+Um später Teile zu ändern oder zu deinstallieren: "Tropico 4 Megamod Setup.cmd" in {0}
+Im Spiel: Optionen > Grafik > UI-Größe (100 % bis 160 %). Die Oberfläche wird bei mehr als 1200 Zeilen vergrößert.
+Im Spiel: Im Journal hat der Reiter "Bevölkerung" eine neue letzte Zeile mit einer Seite, "Menschen in Not".
+Im Spiel: Klicken Sie auf einen Bürger und öffnen Sie den Reiter "Gedanken"; die unterste Zeile zeigt, was die Person beschäftigt.
+Im Spiel: Drücken Sie Esc für "Cheats" und "Mod-Optionen" (probieren Sie die Voreinstellung "Gemütlich"). Eigene Musik: M in diesem Setup.
+GOG 1.06.345, die Version, mit der diese Mod getestet wurde
+GOG 1.06.345 mit dem exe-Teil dieser Mod, die Version, mit der diese Mod getestet wurde
+GOG 1.06.345 mit einem früheren exe-Teil dieser Mod, die Version, mit der diese Mod getestet wurde
+GOG 1.06.345 mit einer früheren Version des exe-Teils dieser Mod
+die Steam-Version
+nicht die getestete GOG-Version
+Dieses Fenster kann Ihre Sprache nicht anzeigen, darum erscheinen die Meldungen des Setups auf dem Bildschirm auf Englisch. Dieses Blatt erklärt sein Menü.

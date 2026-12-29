@@ -1,0 +1,386 @@
+1476|La vita è bella! Dov'è la fregatura?
+1477|Ho da mangiare, un tetto e un lavoro. Cos'altro mi serve?
+1478|Oggi non ho niente di cui lamentarmi. È la prima volta!
+1479|Viva il Presidente! Oggi lo dico sul serio.
+1480|Sono felice. Non ditelo al fisco, per favore.
+1481|Le cose mi vanno bene. Speriamo che duri.
+1482|Rum o caffè? Oggi il mio problema più grande è questo.
+1483|È uscito il sole, e sono uscit[o|a] anch'io.
+1484|Qualcuno ringrazi il Presidente da parte mia.
+1485|Ho dormito bene, ho mangiato bene e nessuno mi ha urlato contro.
+1486|Sto bene, e per una volta è vero.
+1487|Mi piace qui. Credo che resterò.
+1488|È fine mese e ho ancora dei soldi. È normale?
+1489|Oggi non è successo niente di brutto. Spero che domani sia uguale.
+1490|Canticchio la stessa canzone da stamattina. È proprio bella.
+1491|Il gallo ha cantato alle quattro e non me la sono nemmeno presa.
+1492|Ho tutto quello che mi serve.
+1493|Caffè caldo e pane fresco. Che bella mattinata!
+1494|Oggi non ho nessuna fretta.
+1495|Oggi ho detto buongiorno a tutti, anche ai soldati.
+1496|Ho passato un'ora a non fare niente. Che meraviglia!
+1497|Oggi sono tornat[o|a] a casa per la strada più lunga, solo perché mi andava.
+1498|Sto già facendo progetti per l'anno prossimo!
+1499|Mi è caduto un mango proprio davanti ai piedi. È il mio giorno fortunato!
+1500|Oggi ho riso così tanto che mi fa male la pancia.
+1501|Questa settimana non ho grosse preoccupazioni.
+1502|Ho fatto un lungo sonnellino sull'amaca. Che bella giornata!
+1503|Vorrei che questa giornata non finisse mai.
+1504|Ho dato una moneta a un poveretto al porto. Mi ha fatto stare bene.
+1505|Ieri è stata una bella giornata, e oggi pure!
+1506|È tutto il giorno che sorrido e non so perché.
+1507|La pioggia ha aspettato che il bucato fosse asciutto. Che fortuna!
+1508|La mia amaca, il mare e nessun pensiero!
+1509|Una volta pensavo di lasciare quest'isola. Adesso non più!
+1510|Che bella settimana! Spero che la prossima sia uguale.
+1511|Mamma dice che siamo in lista per una casa. Quando tocca a noi?
+1512|C'è un buco nel tetto e la pioggia cade sul mio letto.
+1513|Dal mio letto vedo le stelle. Papà dice che non va bene.
+1514|Papà ha fatto la nostra casa con delle vecchie assi.
+1515|Quando piove dormiamo tutti nell'angolo asciutto.
+1516|È venuto un signore a contarci, ma non ci ha dato nessuna casa.
+1517|Noi non abbiamo un indirizzo. Come fanno ad arrivarci le lettere?
+1518|Mamma, quando ce l'avremo una casa?
+1519|Il vento si è portato via di nuovo la porta. Papà è andato a prenderla.
+1520|La capra dei vicini ha un tetto più bello del nostro!
+1521|A casa del mio amico ci sono le scale! Le voglio anch'io.
+1522|Mamma dice che presto avremo una casa vera. Ma presto quando?
+1523|Ho fame. Mamma dice che domani si mangia.
+1524|Ho disegnato una cena grandissima. Adesso ho ancora più fame.
+1525|Ho chiesto a mamma se ce n'era ancora, ma era finito tutto.
+1526|Mamma dice che non ha fame, ma secondo me ce l'ha.
+1527|La zuppa è di nuovo quasi tutta acqua.
+1528|Io so dove sono tutti gli alberi di mango!
+1529|La mia pancia fa rumore. La sentono tutti?
+1530|Oggi papà ha tagliato il pane a pezzi piccolissimi.
+1531|Ho leccato tutto il piatto e ho ancora fame.
+1532|Tengo metà del pane per dopo.
+1533|Non riesco a dormire se ho fame.
+1534|Ho sempre la tosse. Quando arriva il dottore?
+1535|Nonna mi ha spalmato sul petto una cosa che puzza. Non funziona.
+1536|Mi fa male un dente, ma a papà non lo dico.
+1537|Ma un dottore com'è fatto? Non ne ho mai visto uno.
+1538|Mamma continua a toccarmi la fronte. Sembra preoccupata.
+1539|Ho trentuno puntini! Li ho contati.
+1540|Ho attaccato il raffreddore a tutti in casa. Scusate!
+1541|Mamma mi fa bere il tè con dentro le foglie. Che schifo!
+1542|Mamma prega per me tutte le sere. Spero di guarire.
+1543|Devo stare a letto finché non guarisco. Che noia!
+1544|Non posso uscire quando fa buio. Non è giusto!
+1545|Quando torniamo a casa mamma mi stringe forte la mano.
+1546|Mamma dice che col buio non si gioca fuori.
+1547|Quando fuori gridano ci mettiamo tutti per terra.
+1548|La notte papà mette il tavolo contro la porta.
+1549|Ho trovato un coltello per strada! Mamma me l'ha fatto lasciare lì.
+1550|Ho visto un signore uscire da una finestra con una radio!
+1551|I ragazzi grandi mi hanno preso le biglie! Le rivoglio.
+1552|Qualcuno ha rubato la nostra gallina. Mi manca.
+1553|Oggi ho preso un granchio e l'ho chiamato Generale!
+1554|Da grande farò il Presidente. O il pirata!
+1555|Oggi niente scuola! Il giorno più bello della mia vita!
+1556|Oggi ho mangiato cinque manghi, tutti io!
+1557|Nella mia via corro più veloce di tutti!
+1558|Mamma dice che cresco a vista d'occhio.
+1559|Ho trovato il bastone più bello del mondo!
+1560|Da grande voglio un cappello come quello del Presidente.
+1561|Oggi mi è caduto un dente! Vuoi vederlo?
+1562|Adesso il cane viene quando lo chiamo. Qualche volta.
+1563|Oggi ho scavato una buca grande. Domani la faccio ancora più grande!
+1564|Oggi mamma cantava. Mi piace quando canta.
+1565|Ho preso una lucertola! Poi l'ho lasciata andare.
+1566|Oggi a pesca con papà! Non abbiamo preso niente.
+1567|Ho un posto segreto. Non dirlo a nessuno!
+1568|Adesso so fischiare! Tutti vogliono che smetta.
+1569|Nonna mi ha raccontato di nuovo la storia dello squalo.
+1570|Ho giocato tutto il giorno sotto la pioggia!
+1571|È quasi il mio compleanno! Spero che mi regalino una bicicletta.
+1572|Ho fatto a gara con una barca lungo la spiaggia e quasi vincevo!
+1573|Ho undici tappi di bottiglia. Sono ricc[o|a]!
+1574|Ieri sera sono andat[o|a] a letto tardissimo!
+1575|Oggi non mi ha sgridat[o|a] nessuno.
+1576|Ho così tanti problemi che non so da dove cominciare.
+1577|Non riesco nemmeno a pensare a domani.
+1578|Perché le disgrazie arrivano tutte insieme?
+1579|Anche oggi è passata. Per ora basta così.
+1580|Ho dormito tutta la notte e sono ancora stanc[o|a].
+1581|Un problema dietro l'altro!
+1582|Sono troppo stanc[o|a] anche per preoccuparmi.
+1583|Dicono che potrebbe andare peggio. E come?
+1584|Mi basterebbe un problema in meno.
+1585|Ogni giorno è più duro di quello prima.
+1586|Mi serve aiuto per qualsiasi cosa!
+1587|Torno dal lavoro così sporc[o|a] che il cane mi abbaia.
+1588|Il mio pranzo è di nuovo pieno di polvere.
+1589|Il capo dice che se c'è puzza gli affari vanno bene.
+1590|Al lavoro mi copro la faccia con uno straccio. A mezzogiorno è già nero.
+1591|Dove lavoro io non vengono nemmeno gli uccelli.
+1592|Questo lavoro mi rovina i polmoni.
+1593|Al lavoro le pozzanghere sono verdi. È normale?
+1594|Torno dal lavoro e ho ancora in bocca il sapore del fumo.
+1595|Vivo su un'isola e non vedo neanche il mare!
+1596|L'unica cosa verde nella mia via è una persiana.
+1597|Avevamo un albero nella nostra via e l'hanno tagliato!
+1598|Ho una splendida vista su un muro.
+1599|Ho piantato un fiore. È l'unico della via.
+1600|Muri grigi, strada grigia, tutto grigio!
+1601|Ho visto una farfalla nella mia via! Secondo me si era persa.
+1602|Hanno asfaltato anche l'ultimo pezzetto d'erba.
+1603|Nelle cartoline ci sono le palme. E qui dove sono?
+1604|Ho la stessa saponetta da Natale.
+1605|Continuo a sognare quelle scarpe in vetrina.
+1606|Vorrei un sigaro comprato, non raccolto da terra.
+1607|La mia camicia buona è anche l'unica che ho.
+1608|Con {pay} $ al mese non posso comprare niente di bello.
+1609|La boccetta di profumo di mia sorella è vuota da anni.
+1610|Per una volta vorrei comprare qualcosa che non mi serve!
+1611|Vorrei avere una radio come i miei vicini.
+1612|Non ho potuto comprare neanche un nastro a mia nipote per il compleanno.
+1613|Sono stuf[o|a] di rammendare vestiti vecchi.
+1614|Il caffè con lo zucchero? Solo la domenica.
+1615|Basterebbe un po' di cioccolato per farmi felice.
+1616|Trattengo il respiro finché non esco di qui!
+1617|Questo fumo mi fa lacrimare gli occhi.
+1618|Quella è una nuvola o è fumo?
+1619|Qui si sente il sapore dell'aria. Che schifo!
+1620|Stamattina questa camicia era pulita. E adesso guarda!
+1621|Perché qui l'acqua è di tre colori diversi?
+1622|Qui mi tocca respirare attraverso la manica.
+1623|Cos'è questa puzza? È morto qualcosa qui?
+1624|C'è così tanto fumo che ho salutato un lampione.
+1625|Avrò questa puzza addosso tutto il giorno.
+1626|Sento dei passi dietro di me. Meglio accelerare!
+1627|Cammina e fai la faccia cattiva...
+1628|Perché quegli uomini mi guardano le scarpe?
+1629|Da queste parti è meglio tenere stretto il portafoglio.
+1630|Le persiane sono tutte chiuse. Brutto segno.
+1631|Questa strada non mi piace. Dovevo passare da un'altra parte.
+1632|Qualcuno ha fischiato. Io me ne vado!
+1633|Qui i lampioni sono tutti rotti.
+1634|Quell'uomo sul portone mi fa venire i brividi.
+1635|Qui è così bello. Me la prendo con calma.
+1636|Spero che qui non costruiscano mai niente.
+1637|Un po' di brezza e un po' d'ombra. Cosa voglio di più?
+1638|Sembra proprio una cartolina!
+1639|I turisti pagano per questa vista e io ce l'ho gratis!
+1640|Com'è bella la luce tra le palme.
+1641|Potrei restare qui a guardare tutto il giorno.
+1642|Per un minuto ho dimenticato tutti i miei problemi.
+1643|Qui c'è profumo di fiori e di mare.
+1644|C'è il Presidente! Come sto?
+1645|Il cappello del Presidente è ancora più grande che sui manifesti!
+1646|Il Presidente ha salutato con la mano, e io con tutte e due!
+1647|Da qui vedo le medaglie del Presidente!
+1648|Ho visto il Presidente! Non vedo l'ora di dirlo a tutti.
+1649|Quando passa il Presidente mi metto sempre sull'attenti.
+1650|Viva il Presidente! Viva!
+1651|Ecco il Presidente. Io guardo dall'altra parte.
+1652|Sorrido al Presidente, ma per finta.
+1653|Ho fatto l'inchino solo perché le guardie guardavano.
+1654|Avrei tante cose da dire al Presidente, ma non ho il coraggio.
+1655|Quelle guardie del corpo mi guardano. Calma!
+1656|Oh no, il Presidente! Presto, facciamo finta di lavorare!
+1657|Ho dovuto gridare "Viva il Presidente". Spero che sia sembrato sincero.
+1658|Il Presidente mi è passato proprio accanto!
+1659|Ehi, ma quello laggiù non è il Presidente?
+1660|Ecco perché hanno pulito la strada! C'è il Presidente.
+1661|E se chiedessi al Presidente delle buche nella mia via?
+1662|Le guardie del corpo del Presidente hanno proprio delle belle scarpe.
+1663|Chissà cosa mangia a pranzo il Presidente.
+1664|Tutta questa confusione per una persona sola!
+1665|Ho visto il Presidente, ma i vicini non mi crederanno.
+1666|Resto sotto il tavolo finché non smette questo vento.
+1667|Si sono sdraiate anche le palme!
+1668|La radio ha detto di restare in casa. Poi si è spenta.
+1669|Ho appena visto una gallina portata via dal vento!
+1670|Spero che dopo l'uragano resti in piedi qualcosa.
+1671|Quel tornado viene da questa parte!
+1672|Il tornado si è portato via la mia carriola!
+1673|Il tornado ha preso una casa e ha lasciato quella accanto. Perché?
+1674|Resto in questo fosso finché il tornado non se ne va.
+1675|Nel mio cortile c'è il tetto dei vicini. E il mio dov'è?
+1676|Il mare si è appena ritirato dalla spiaggia. Non è un buon segno.
+1677|Arriva un'onda enorme! Correte tutti verso le colline!
+1678|C'è un peschereccio in mezzo alla strada!
+1679|L'acqua è entrata fin dentro le case.
+1680|Non sapevo di poter salire su una palma così in fretta.
+1681|Il vulcano fuma. È normale?
+1682|Ho cenere nei capelli, nella zuppa e nelle scarpe.
+1683|Sento la terra calda sotto i piedi. Non mi piace.
+1684|Anche le capre scappano dal vulcano.
+1685|Lava! Non resto certo qui a guardarla.
+1686|Trema tutto! Dove vado?
+1687|Prima hanno abbaiato tutti i cani, poi ha tremato tutto.
+1688|Ho una crepa nel muro. Da lì vedo i vicini.
+1689|Resto in mezzo alla strada, dove non mi può cadere niente in testa.
+1690|Non ho mai pregato così tanto in un minuto.
+1691|Quest'anno il granturco mi arriva appena alle caviglie.
+1692|Una nuvola in tutto il giorno, e neanche una goccia di pioggia.
+1693|Lo stagno ormai è solo fango. Povere anatre.
+1694|Tutti pregano per la pioggia, anche chi non prega mai.
+1695|Per lavarmi ho una tazza d'acqua. Una sola!
+1696|Polvere, polvere, polvere. Quando pioverà?
+1697|Ci servono altri secchi! Il fuoco si allarga!
+1698|Quanto fumo! Di chi è la casa che brucia?
+1699|La gente porta i mobili in strada.
+1700|Il calore del fuoco si sente fin qui.
+1701|Sono corsi tutti all'incendio. Qualcuno ha anche aiutato.
+1702|Tutta la spiaggia è nera di petrolio.
+1703|Il mare puzza di benzina.
+1704|Poveri uccelli, con tutto quel petrolio addosso non possono volare.
+1705|Chi comprerà del pesce che sa di petrolio?
+1706|Torno dalla spiaggia con i piedi tutti neri.
+1707|Dicono che il petrolio vale una fortuna. Non sulla mia spiaggia!
+1708|Sparano per strada! Mi nascondo sotto il letto.
+1709|Dicono tutti di combattere per me. Non possono farlo da un'altra parte?
+1710|Non m'importa chi vince. Voglio solo che smettano di sparare.
+1711|Un uomo col fucile mi ha chiesto da che parte sto. Dalla tua, ho detto.
+1712|Mi serve il pane, ma là fuori sparano.
+1713|Ho messo il materasso contro la finestra, per sicurezza.
+1714|Mi hanno detto che non avevano più bisogno di me. Fa ancora male.
+1715|Per una settimana ho insegnato il lavoro a uno nuovo. Poi hanno tenuto lui!
+1716|Dico a tutti che me ne sono andat[o|a] io. Non è vero.
+1717|Ancora non ci credo che mi hanno licenziat[o|a].
+1718|Il capo mi ha stretto la mano e poi mi ha licenziat[o|a].
+1719|Mi hanno licenziat[o|a], ma mi sveglio ancora alle cinque.
+1720|Mi hanno licenziat[o|a]! Dopo tutto quello che ho fatto per loro!
+1721|Hanno messo il mio letto in mezzo alla strada!
+1722|Ci hanno messo dieci minuti a buttarmi fuori di casa.
+1723|Hanno detto che la mia casa gli serviva. Serviva anche a me!
+1724|Ogni tanto passo ancora davanti alla mia vecchia casa.
+1725|Mi hanno sfrattat[o|a], ma almeno non mi hanno rotto i mobili.
+1726|Un'ora! Mi hanno dato solo un'ora per fare i bagagli.
+1727|Ho tenuto la chiave della vecchia casa, e non so perché.
+1728|Mi hanno arrestat[o|a] e poi rilasciat[o|a]. Non mi hanno mai detto perché.
+1729|Adesso la polizia sa come mi chiamo. Non mi piace.
+1730|La polizia mi ha fatto domande per due giorni. Non ne potevo più.
+1731|La polizia mi ha ridato la cintura, ma non l'orologio.
+1732|Non voglio mai più vedere una cella.
+1733|Per uscire di prigione ho firmato un foglio. Chissà cosa c'era scritto.
+1734|Quando mi chiedono dov'ero, della prigione non parlo.
+1735|Mi hanno fatto uscire per buona condotta. Continuare così è dura!
+1736|Adesso rubo per vivere. Almeno non ho un capo.
+1737|Nessuno mi dava un lavoro, così ho cominciato a rubare.
+1738|Smetterò di rubare quando qualcuno mi darà un lavoro.
+1739|Rubo solo quello che mi serve. Beh, quasi.
+1740|A mia madre ho detto che lavoro al porto.
+1741|Tutti quelli che derubo sono poveri come me!
+1742|Ruba e scappa, ruba e scappa! Mi fanno male le ginocchia.
+1743|Non importavo a nessuno, finché non ho cominciato a rubare.
+1744|Dico sempre buonasera prima di derubare qualcuno.
+1745|Non sono una cattiva persona. È che non ho un lavoro.
+1746|Almeno in prigione mi danno da mangiare.
+1747|Ho un tetto, un letto e una porta chiusa a chiave.
+1748|Le guardie ci contano ogni mattina. Dove vuoi che andiamo?
+1749|Continuano a dirmi che uscirò presto.
+1750|Nessuno mi dice cos'ho fatto!
+1751|Le guardie si annoiano quanto me.
+1752|Segno i giorni sul muro.
+1753|La mia finestra dà su un muro.
+1754|Qui dentro qualcuno russa tutta la notte.
+1755|Finalmente un tetto da cui non entra la pioggia.
+1756|Oggi mi ha fatto visita {spouse}. Mi manca casa.
+1757|{spouse} mi scrive, ma le guardie leggono prima di me.
+1758|Oggi è passato il prete. Non è rimasto molto.
+1759|Qualcuno ha scritto "Sono innocente" sul muro. Anch'io!
+1760|Abbiamo un'ora d'aria al giorno. Cammino in tondo.
+1761|Qui dentro devo guardare il ritratto del Presidente tutto il giorno.
+1762|All'entrata mi hanno preso l'orologio. Che ore sono?
+1763|Ho sognato di essere di nuovo a casa.
+1764|-
+1765|C'è un uomo col fucile che mi guarda lavorare.
+1766|Lavoro dall'alba al tramonto e nessuno mi paga.
+1767|Dicono che questo lavoro mi fa bene. A me stanca e basta.
+1768|Ho sempre voluto un lavoro fisso, ma non così!
+1769|Vorrei potermi sedere come la guardia.
+1770|Di notte vedo le luci della città. Voglio tornare a casa.
+1771|Vengo, vengo! Non c'è bisogno di spingere.
+1772|Lasciami il braccio! Mica scappo.
+1773|Mi arrestano e mi tocca pure andarci a piedi!
+1774|Dev'esserci un errore!
+1775|Mi guardano tutti! Che vergogna.
+1776|Aspettate! Ho lasciato una pentola sul fuoco!
+1777|Cos'ho fatto? Qualcuno me lo dica!
+1778|Sono venuti di notte e hanno arrestato uno di noi.
+1779|Dicevano che era solo per qualche domanda.
+1780|Porto da mangiare in prigione. Spero che le guardie lo consegnino.
+1781|Perché hanno arrestato uno dei miei? Nessuno me lo dice.
+1782|Dopo l'arresto i vicini non ci parlano più.
+1783|Vorrei che ci facessero fare più visite in prigione.
+1784|Alla nostra tavola c'è una sedia vuota.
+1785|Abbiamo sepolto uno di noi. Tutti sanno com'è andata.
+1786|Non riesco a dare via i vestiti di chi non c'è più.
+1787|Hanno ucciso uno dei miei e ho paura di parlarne.
+1788|Nessun processo. Non hanno mandato nemmeno una lettera.
+1789|Vado al cimitero ogni domenica.
+1790|A casa non diciamo più quel nome. Fa troppo male.
+1791|Certe notti aspetto ancora chi non tornerà più.
+1792|Mi hanno detto che è stato un incidente. Ho avuto paura di chiedere altro.
+1793|Non ho visto niente. Non c'ero neanche!
+1794|Ho sentito gli spari e non ho aperto la porta.
+1795|Hanno ucciso una persona che conoscevo, e nessuno ne parla.
+1796|Non passo più da quell'angolo. Lì è morto qualcuno.
+1797|Non chiedermi cos'è successo nella nostra via.
+1798|Non riesco a dimenticare quello che ho visto quel giorno.
+1799|Dovevo aiutare. Ho avuto troppa paura.
+1800|Il Presidente mi ha mandato dei soldi. Che grande leader!
+1801|Ho preso la mazzetta. Chi non l'avrebbe fatto?
+1802|Il Presidente ha comprato la mia fedeltà. Dovevo chiedere di più!
+1803|Mi pagano per non parlare, quindi non parlo.
+1804|Mi sentivo in colpa per la mazzetta, finché non l'ho contata.
+1805|Con i soldi del Presidente ho comprato delle scarpe nuove.
+1806|Qualcuno in famiglia ha preso una mazzetta. Adesso si mangia meglio.
+1807|Da quando sono arrivati i soldi, a casa nessuno si lamenta del Presidente.
+1808|Abbiamo una radio nuova. So chi l'ha pagata.
+1809|Sono soldi sporchi, ma ci si mangia bene.
+1810|Dove ha preso tutti questi soldi la mia famiglia? Meglio non chiedere.
+1811|Mi hanno dato una medaglia! Cos'ho fatto?
+1812|Porto la medaglia tutti i giorni, così nessuno se ne dimentica.
+1813|Mi hanno appuntato la medaglia dritta nel petto. Ahi!
+1814|Con una medaglia non ci compro il pane.
+1815|Guardo la mia medaglia ogni sera. Che orgoglio!
+1816|Il prete ci ha chiamati eretici davanti a tutti!
+1817|Quando mi vedono, i vicini si fanno il segno della croce.
+1818|Il prete dice che andrò all'inferno.
+1819|Ma quale eresia! Ho solo saltato qualche domenica.
+1820|La chiesa non mi vuole più. Spero che Dio mi voglia ancora.
+1821|Ero alla protesta, ma con la faccia nascosta dietro il cartello.
+1822|Abbiamo gridato tutto il giorno davanti al Palazzo. Non è uscito nessuno.
+1823|Alla protesta stavo in fondo, vicino alla via di fuga.
+1824|Alla protesta ho perso la voce e non è cambiato niente.
+1825|Alla protesta un poliziotto si è segnato il mio nome. Ahia.
+1826|Quanta gente alla protesta! Non ci sono solo io.
+1827|Nel film il Presidente vinceva la guerra da solo!
+1828|Al cinema il Presidente è molto più alto.
+1829|Dopo il film hanno applaudito tutti. Per paura l'ho fatto anch'io.
+1830|Nel film l'isola era bellissima. Dov'è quel posto?
+1831|Al cinema c'è un bel fresco. Di cosa parlava il film?
+1832|Due ore sotto il sole per un discorso!
+1833|Il Presidente ci ha promesso tutto. Quando arriva?
+1834|Il discorso parlava solo del futuro. E oggi?
+1835|Non ho sentito una parola del discorso, ma ho applaudito.
+1836|Durante il discorso qualcuno è svenuto. Che fortuna!
+1837|Il Presidente dice che siamo una grande famiglia. Ecco perché litighiamo.
+1838|Volevo andarmene a metà discorso, ma i soldati guardavano.
+1839|Un poliziotto mi ha dato una mano a votare per il Presidente. Che gentile!
+1840|Ho votato per il Presidente. C'era qualcun altro sulla lista?
+1841|Ho votato per il Presidente, e spero che la polizia lo sappia!
+1842|Ho votato per il Presidente e abbiamo vinto!
+1843|Ho votato per il Presidente. Spero di non pentirmene.
+1844|Mi hanno dato del riso gratis per il mio voto. Adoro le elezioni!
+1845|Niente più rum? Cos'abbiamo fatto di male?
+1846|Di questi tempi il caffè del bar sa tanto di rum.
+1847|Da quando è vietato non bevo più. Almeno in pubblico.
+1848|Il rum lo facciamo noi, ma non possiamo berlo!
+1849|La polizia ha versato tutto il rum in mare. Quasi piangevo.
+1850|C'è un soldato a ogni angolo. Cerco di sorridere.
+1851|Devo essere a casa per le nove. Non ho mica dieci anni!
+1852|Niente elezioni finché non torna la calma. E quando torna?
+1853|I soldati mi hanno controllato i documenti due volte, e compravo solo il pane.
+1854|I soldati sono qui per proteggermi. Allora perché ho paura?
+1855|Con l'esercito per le strade c'è un gran silenzio. Troppo.
+1856|Ho nascosto i libri sotto il letto. Non dirlo a nessuno!
+1857|Leggere non mi è mai piaciuto, finché non hanno bruciato i libri.
+1858|Non avevo mai visto bruciare dei libri. Che tristezza.
+1859|Un soldato mi ha chiesto se avevo dei libri. Ho detto che non so leggere.
+1860|Oggi bruciano i libri. E domani?
+1861|Tutta la città puzza di carta bruciata.

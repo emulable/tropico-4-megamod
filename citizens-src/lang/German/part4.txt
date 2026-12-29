@@ -1,0 +1,375 @@
+1101|Mir war auf der ganzen Reise schlecht, aber jetzt geht es mir gut.
+1102|Wow, echte Palmen! Darf ich auf eine klettern?
+1103|Mami sagt, hier gibt es keine Haie. Ich wollte aber einen sehen!
+1104|Von meinem Zimmer aus sehe ich das Meer, wenn ich mich aufs Bett stelle.
+1105|Nach der langen Reise gehe ich gleich ins Bett.
+1106|An der Decke hängt ein Ventilator. Hoffentlich bleibt er da oben.
+1107|Ich wollte ein ruhiges Zimmer und habe eins neben dem Generator bekommen.
+1108|An unserer Decke sitzt eine Eidechse! Sie heißt jetzt Paco.
+1109|Ich bin schon auf beiden Betten gehüpft. Das hier ist meins!
+1110|Papi hat dem Mann Trinkgeld für die Koffer gegeben. Ich will auch Trinkgeld!
+1111|Ich bin krebsrot, und das Sitzen tut weh.
+1112|Ich habe $3 für diesen Hut bezahlt. Im nächsten Laden kostet er $1!
+1113|Ich glaube, auf allen meinen Fotos ist mein Daumen drauf.
+1114|Ich habe zwei Mahlzeiten am Tag gebucht. Wann gibt es die nächste?
+1115|Heute habe ich schon neun Vogelarten gesehen!
+1116|Ich habe einen Mann gefragt, wie der Baum da heißt. "Baum", hat er gesagt.
+1117|Dieser Weg ist nicht auf meiner Karte, also habe ich mich wohl verlaufen.
+1118|Ich habe eine schöne Muschel aufgehoben, aber da wohnt ein Krebs drin.
+1119|Ich habe bis mittags geschlafen. So lässt es sich leben!
+1120|Ich bin in der Sonne eingeschlafen. Jetzt bin ich nur auf einer Seite rot.
+1121|Unser ganzes Geld ist weg, und es ist erst Mittwoch.
+1122|Wo sind meine Freunde? Die haben den Zimmerschlüssel!
+1123|Kann es so schwer sein, mir Eis ins Getränk zu tun?
+1124|Ich wollte eine Limousine, und sie haben einen Esel geschickt.
+1125|Es ist viel zu heiß. Dagegen muss doch jemand etwas tun!
+1126|Was für winzige Häuser! Wohnen da wirklich Leute drin?
+1127|Ein Junge hier kann barfuß auf eine Palme klettern!
+1128|Papis Nase schält sich, und ich darf nicht helfen.
+1129|Es gibt nur Kokoseis. Ich hasse Kokos!
+1130|Ich habe Mami eine Krabbe in die Tasche gesteckt. Nicht verraten!
+1131|Ich habe zwölf Filme vollgeknipst!
+1132|Ich würde gern noch eine Woche bleiben, aber ich bin pleite.
+1133|So nette Leute! Ich werde diese Insel vermissen.
+1134|Ich will nicht nach Hause! Papi musste mich tragen.
+1135|Ich nehme vierzig Muscheln im Koffer mit nach Hause.
+1136|Ich habe hier schwimmen gelernt! Das muss ich meinen Freunden zeigen.
+1137|Es war ganz nett. Meinen Freunden sage ich, es war toll.
+1138|Die Sonne war schön. Der Rest war so lala.
+1139|Die Woche war schön, aber viel zu teuer.
+1140|Der Strand war schön, aber der Fernseher hat mir gefehlt.
+1141|Die Eidechsen waren toll. Alles andere war für Erwachsene.
+1142|Das Beste war die Reise hierher. Und die machen wir jetzt noch mal!
+1143|Ich fahre früher nach Hause, und sie geben mir mein Geld nicht zurück!
+1144|Im Prospekt war alles gelogen!
+1145|Das Beste an dieser Insel ist meine Rückfahrkarte.
+1146|Endlich fahren wir! Mein Koffer ist schon seit Tagen gepackt.
+1147|Hier konnte man nichts machen außer Tagebuch schreiben.
+1148|Papi sagt, irgendwann lachen wir darüber. Ich nicht!
+1149|Ich habe gefragt, was man sich hier ansehen kann. Keiner wusste es.
+1150|In meinem Reiseführer steht nur eine Seite über diese Insel.
+1151|Es gibt nichts zu sehen, also habe ich eine Ziege fotografiert.
+1152|Der Mann am Eingang kennt mich schon beim Namen.
+1153|Das kenne ich schon, und es hat sich nichts geändert.
+1154|Schon wieder hier? Gibt es auf dieser Insel sonst nichts?
+1155|Das hat mir besser gefallen, als ich dachte.
+1156|Bravo! Ich habe geklatscht, bis mir die Hände wehtaten.
+1157|Das war jeden Dollar wert!
+1158|Das war das Beste, was ich je gesehen habe!
+1159|Ich habe so gelacht, dass mir die Limonade runtergefallen ist.
+1160|Das will ich auch machen, wenn ich groß bin!
+1161|Und dafür habe ich Geld bezahlt?
+1162|Das Schild draußen war das Beste daran.
+1163|Ich habe ein Foto gemacht, nur aus Höflichkeit.
+1164|So, das habe ich gesehen. Können wir jetzt gehen?
+1165|Mami sagt, hier lernt man etwas. Also ist es langweilig.
+1166|Ich durfte überhaupt nichts anfassen!
+1167|Papi hat gesagt, wir gehen gleich. Das war vor einer Ewigkeit!
+1168|Ich liege hier seit dem Frühstück, und ich bleibe auch liegen.
+1169|Ich bin unter meinem Buch eingeschlafen. Jetzt habe ich ein weißes Viereck im Gesicht.
+1170|Sand in den Schuhen und Sand im Brot!
+1171|Ich könnte den ganzen Tag den Fischerbooten zusehen.
+1172|Ich grabe ein Loch bis zur anderen Seite der Welt!
+1173|Eine Welle hat meinen Eimer geklaut! Gib ihn wieder her!
+1174|Ich darf nur bis zu den Knien ins Wasser. Das ist gemein!
+1175|Der Reiseleiter sagt, hier haben früher Piraten gewohnt. Wo ist das Gold?
+1176|Ich höre den Reiseleiter nicht. Hat da jemand Schlange gesagt?
+1177|Ich habe es fotografiert. Ich habe keine Ahnung, was es war.
+1178|Alle laufen so langsam! Ich will ganz vorn sein.
+1179|Der Reiseleiter hat gesagt, hier gibt es Affen. Wo sind die Affen?
+1180|Warum laufen wir zu einer Aussicht? Wir haben doch eine im Hotel!
+1181|Ich habe einen großen Stein gefunden, und Mami muss ihn tragen.
+1182|Wir haben das Hotel, den Strand und den Palast gesehen. War das alles?
+1183|Hier machen alle dasselbe Foto. Ich auch.
+1184|Was für eine Aussicht! Aber vom Aufstieg hat keiner etwas gesagt.
+1185|Von hier oben sieht unser Hotel ganz winzig aus!
+1186|Ich will einen Stein runterwerfen!
+1187|Mami sagt, das soll ich nie vergessen. Ich habe Hunger.
+1188|Auf zum Hafen! Gerade ist ein Schiff angekommen.
+1189|Auf zum Hafen. Noch mehr Kisten schleppen!
+1190|Raus aufs Meer. Hoffentlich beißen die Fische!
+1191|Ich gehe fischen. Leider beruflich.
+1192|Einer muss den Müll ja wegbringen.
+1193|Auf zur Arbeit. Nase zuhalten.
+1194|Auf zur Zeitung. Nur gute Nachrichten, versteht sich.
+1195|Ab in die Redaktion. Was darf ich heute wohl schreiben?
+1196|Auf zur Bank. Wäre es doch mein Geld!
+1197|Ab zur Arbeit. Ich liebe den Geruch von Geld!
+1198|Auf in die Bar. Die Leute haben Durst!
+1199|Und wieder schenke ich die ganze Nacht Getränke ein.
+1200|Auf in die Kathedrale. Die Seelen retten sich nicht von selbst.
+1201|Auf zur Arbeit. Mein Chef sieht alles.
+1202|Auf in die Kirche. Die Seelen retten sich nicht von selbst.
+1203|Auf zur Arbeit. Mein Chef sieht alles.
+1204|Ab ins Büro. So viele Formulare zum Stempeln!
+1205|Neuer Tag, neuer Stempel.
+1206|Auf in die Küche! Was koche ich heute?
+1207|Ab in die Küche. Ich darf alles probieren!
+1208|Auf ins Kraftwerk. Hoffentlich drücke ich die richtigen Knöpfe.
+1209|Ab zur Arbeit, sonst geht das Licht aus.
+1210|Auf ins Hotel. So viele Betten!
+1211|Ab zur Arbeit. Touristen sind so unordentlich!
+1212|Auf ins Kasino. Die Bank gewinnt immer!
+1213|Mal sehen, wer heute sein Geld verliert.
+1214|Auf in den Laden. Hoffentlich kauft heute jemand etwas.
+1215|Zeit, den Laden aufzumachen!
+1216|Auf die Bühne! Wo sind meine Federn?
+1217|Ab zur Arbeit. Mir tun jetzt schon die Füße weh.
+1218|Auf ins Stadion. Heute gewinnen wir!
+1219|Ab zum Training. Ohne Fleiß kein Preis!
+1220|Ab zur Arbeit. Immer schön lächeln!
+1221|Auf zu den Touristen. Die verlaufen sich ständig.
+1222|Auf zur Arbeit. Wohin, darf ich nicht sagen.
+1223|Ich gehe zur Arbeit. Mehr darf ich nicht sagen.
+1224|Danach zurück in meine Hütte.
+1225|Ein Dach über dem Kopf wäre schön.
+1226|Hätte ich doch ein richtiges Zuhause.
+1227|Ein Zuhause habe ich ja nicht.
+1228|Ich hasse das Leben in der Hütte.
+1229|Auf mich wartet ja keiner.
+1230|Zeit habe ich ja genug.
+1231|Ich habe sonst nichts vor.
+1232|Arbeit habe ich ja keine.
+1233|Ich habe Hunger, wie immer.
+1234|Ich denke nur noch ans Essen.
+1235|Mir knurrt der Magen.
+1236|Dieser Husten geht nicht weg.
+1237|Ich bräuchte mal einen Arzt.
+1238|Mir tut alles weh.
+1239|Mir tun die Knie weh.
+1240|Hoffentlich raubt mich unterwegs keiner aus.
+1241|Ich passe besser auf meine Brieftasche auf.
+1242|Ich gehe nicht gern allein.
+1243|Ich will zu Hause sein, bevor es dunkel wird.
+1244|Das Leben ist schön.
+1245|Lang lebe Tropico!
+1246|Ich kann nicht klagen!
+1247|Was für ein Tag!
+1248|Mein Dach hat mehr Löcher als Dach.
+1249|Ich stehe auf einer Liste für eine Wohnung. Wie lang ist die denn?
+1250|Dauernd zählen sie die Obdachlosen. Warum bauen sie keine Häuser?
+1251|In meine Hütte regnet es rein, aber wenigstens kostet sie keine Miete.
+1252|Die Hütte habe ich selbst gebaut. Das sieht man.
+1253|Wenn es draußen regnet, regnet es drinnen auch.
+1254|Ich will doch nur vier Wände und ein Dach.
+1255|Ich will nur eine Tür, die ich nachts abschließen kann.
+1256|Ich habe es satt, so zu leben.
+1257|Wie soll ich Post bekommen, wenn ich keine Adresse habe?
+1258|Der Wind hat mir letzte Nacht eine Wand weggerissen.
+1259|Ich möchte einmal unter einem richtigen Dach schlafen.
+1260|Letzte Nacht kam eine Ziege in meine Hütte. Ich brauche eine Tür!
+1261|Wenn es regnet, klingt mein Blechdach wie eine Trommel.
+1262|Meine Schwester will mich besuchen, aber wo soll sie schlafen?
+1263|Ich hätte gern einen Platz für meine Sachen.
+1264|Meine Kleider sind wieder im Regen nass geworden.
+1265|Ich würde ja selbst ein Haus bauen, aber ich kann die Ziegel nicht bezahlen.
+1266|Sie sagen, hier darf ich nicht wohnen. Wo soll ich denn hin?
+1267|Ich bin heute an einem schönen Haus vorbeigegangen. Wäre es doch meins.
+1268|Sogar meine Großmutter hatte ein besseres Haus als ich.
+1269|Nachts höre ich jeden Hund und jeden Hahn. Ich kann nicht schlafen!
+1270|Ich bin nicht faul! Es gibt einfach keine Arbeit.
+1271|Überall wollen sie ein Diplom, und ich habe keins!
+1272|Ich arbeite gut. Es muss mich nur jemand einstellen!
+1273|Meine Mutter fragt ständig, ob ich schon Arbeit habe.
+1274|Ich habe es satt, den ganzen Tag herumzusitzen.
+1275|Jeden Tag suche ich Arbeit, und nie finde ich welche.
+1276|Inzwischen würde ich jede Arbeit nehmen!
+1277|Kaum jemand ist arbeitslos, sagen sie. Bei mir zu Hause sind es hundert Prozent.
+1278|Der Chef sagt, ich soll morgen wiederkommen. Schon wieder!
+1279|Ich putze jeden Morgen meine Schuhe, falls ich Arbeit finde.
+1280|Ich schaue den ganzen Tag den Schiffen zu. Was soll ich sonst tun?
+1281|Ich bin schon so lange ohne Arbeit, dass meine Hände weich sind.
+1282|Den Job hat der Cousin vom Vorarbeiter bekommen!
+1283|Ich stehe immer noch früh auf, aber ich muss nirgends hin.
+1284|Ich wollte sogar umsonst arbeiten. Sie haben trotzdem Nein gesagt!
+1285|Ich habe alle, die ich kenne, nach Arbeit gefragt.
+1286|Sogar der Esel am Hafen hat Arbeit!
+1287|Die Leute schimpfen über ihre Arbeit. Hätte ich doch welche!
+1288|Ich bin schon so lange arbeitslos, dass mir die Montage fehlen.
+1289|Ich bin hungrig ins Bett gegangen und hungrig aufgewacht.
+1290|Vor Hunger schaffe ich heute gar nichts.
+1291|Ich träume ständig von einem großen Teller Ananas.
+1292|Gestern Abend gab es nur eine halbe Banane.
+1293|Ich bin so dünn, man kann meine Rippen zählen.
+1294|Auf dieser Insel essen alle gut, heißt es. Ich nicht!
+1295|Wann gibt es auf dieser Insel mal richtiges Essen?
+1296|Ich habe wieder Suppe aus demselben alten Knochen gekocht.
+1297|Hoffentlich werden die Mangos bald reif. Ich habe Hunger!
+1298|Zum Frühstück gab es nur ein Glas Wasser.
+1299|Das Huhn vom Nachbarn sieht langsam richtig lecker aus.
+1300|Schon wieder Mais! Gibt es denn nichts anderes?
+1301|Ich war auf dem Markt, aber ich konnte nichts kaufen.
+1302|Überall riecht es nach Abendessen, nur bei mir nicht.
+1303|Ich habe den ganzen Morgen geangelt und nichts gefangen.
+1304|Was gäbe ich für ein schönes Stück Fleisch!
+1305|-
+1306|Ich habe Unkraut vom Straßenrand gegessen, und jetzt tut mir der Bauch weh.
+1307|Diesen Husten habe ich schon, seit ich denken kann.
+1308|Ich habe den ganzen Morgen gewartet, und der Arzt kam nicht.
+1309|Ich habe schon alle Hausmittel ausprobiert.
+1310|Es ist nichts. Ich muss mich nur kurz hinlegen.
+1311|Wenn ich nicht daran denke, geht es vielleicht weg.
+1312|Der nächste gute Arzt ist auf einer anderen Insel.
+1313|Schlaf ist die einzige Medizin, die ich habe.
+1314|Diesen Ausschlag sollte sich mal jemand ansehen.
+1315|Der Friseur hat mir einen Zahn gezogen. Es war der falsche!
+1316|Ich finde keinen Arzt, also kaue ich ein paar Kräuter.
+1317|Mir tut seit Wochen der Rücken weh.
+1318|Ich habe Rum über die Wunde gegossen, aber sie tut immer noch weh.
+1319|Auf meiner Medizin klebt kein Etikett. Hoffentlich ist es Medizin!
+1320|Gegen das Fieber habe ich Zwiebeln probiert. Jetzt bin ich krank und stinke!
+1321|Mein Onkel wurde krank, und es gab keinen Arzt. Er fehlt mir.
+1322|Diese Schmerzen hören nicht auf. Ich brauche einen Arzt.
+1323|Es gibt keinen Arzt, also war ich beim Tierarzt.
+1324|Ich schlafe mit einem offenen Auge.
+1325|Raubt mich ruhig aus! Ich habe nichts mehr.
+1326|Nach Hause nehme ich immer den langen Weg. Der ist sicherer.
+1327|Ich kenne jeden Dieb in meinem Viertel beim Namen.
+1328|Ich prüfe jede Nacht dreimal, ob die Tür abgeschlossen ist.
+1329|Wo ist die Polizei, wenn man sie braucht?
+1330|Es gibt weniger Verbrechen, heißt es. Wo denn?
+1331|Im Dunkeln traue ich mich nicht mehr raus.
+1332|Jemand hat meinen Hahn gestohlen, und ich weiß auch, wer!
+1333|Für die Räuber habe ich immer eine zweite Brieftasche dabei.
+1334|Ich habe das Fenster vergittert. Jemand hat die Gitter geklaut.
+1335|Das war nur Feuerwerk letzte Nacht, sagen sie. Das glaube ich nicht.
+1336|Zu den Männern an der Ecke bin ich immer höflich, weil ich Angst vor ihnen habe.
+1337|Meinem Nachbarn wurde der Wachhund gestohlen!
+1338|Ich habe gesehen, was an der Ecke passiert ist, aber ich sage nichts.
+1339|Ich möchte abends einfach draußen sitzen und keine Angst haben.
+1340|Ich habe den Diebstahl gemeldet, aber keiner hat etwas getan.
+1341|Meine Meinung behalte ich zurzeit lieber für mich.
+1342|Ich liebe El Presidente! Hat die Polizei das gehört?
+1343|Bei uns darf jeder seine Meinung sagen. Einmal.
+1344|Ich habe mich erst umgeschaut, bevor ich das gedacht habe.
+1345|Ich flüstere nur noch, sogar wenn ich allein bin.
+1346|Alle meine Briefe liest jemand, bevor ich sie bekomme.
+1347|Wozu wählen gehen? Wir wissen doch alle, wer gewinnt.
+1348|Mit den Nachbarn rede ich nie über die Regierung.
+1349|In der Zeitung steht, alle sind glücklich. Ich nicht!
+1350|Der Mann mit der Zeitung beobachtet mich schon seit Tagen.
+1351|Im Radio laufen nur noch Reden von El Presidente.
+1352|Ich habe einen Witz über die Regierung erzählt. Keiner hat sich getraut zu lachen.
+1353|Mein Cousin hat sich laut beschwert, und seitdem haben wir ihn nicht mehr gesehen.
+1354|Ich habe nichts zu verbergen, aber ich verberge es trotzdem.
+1355|Zu Hause reden wir nur übers Wetter. Das ist sicherer.
+1356|Ich weiß nie, wem ich trauen kann.
+1357|Passt auf, was ihr sagt! Die Nachbarn hören mit.
+1358|Ich musste mich wieder freiwillig für die Parade melden.
+1359|Das Buch, das ich lesen will, ist verboten.
+1360|Sie wollten meine Meinung wissen. Ich habe gesagt, ich habe keine!
+1361|Hoffentlich rede ich nicht im Schlaf.
+1362|${price} Eintritt? Ich verdiene nur ${pay}!
+1363|Ich höre mir die Musik von draußen an. Das kostet nichts.
+1364|Für einen Abend ${price}? Das kann ich nicht bezahlen!
+1365|Alle gehen aus und haben Spaß, und ich kann es mir nicht leisten.
+1366|Der Spaß fängt bei ${price} an. Ich höre bei ${pay} auf.
+1367|Auf dieser Insel haben nur die Reichen Spaß!
+1368|Der Türsteher hat gelacht, als er mein Geld gesehen hat.
+1369|${price} nur für den Eintritt? Das ist Wucher!
+1370|Ich wollte nur mal reinschauen, aber sie haben den Vorhang zugezogen.
+1371|Ich höre die Musik, aber für den Eintritt reicht mein Geld nicht.
+1372|Gibt es für Leute wie mich nichts Billigeres?
+1373|Ich bin zu arm, um Spaß zu haben.
+1374|Hier kann man nur arbeiten und schlafen.
+1375|Ich habe zugesehen, wie die Flut kam. Das war mein ganzer Abend.
+1376|Zum Vergnügen sitze ich. Manchmal stehe ich auch.
+1377|Warum macht auf dieser Insel keiner eine Bar auf?
+1378|Auf dieser Insel passiert nie etwas Aufregendes!
+1379|Gestern Abend haben wir einer Motte an der Lampe zugesehen. So öde!
+1380|Das Ereignis der Woche war eine Ziege auf einem Dach.
+1381|Samstagabend, und man kann nirgends hin!
+1382|Die Geschichten von meinem Nachbarn habe ich schon hundertmal gehört.
+1383|Wir spielen jeden Abend Karten. Die Hälfte der Karten fehlt.
+1384|Ich gehe früh ins Bett. Sonst gibt es ja nichts zu tun.
+1385|Ich hatte schon ewig keinen Spaß mehr.
+1386|Mir ist so langweilig, dass ich schon mit den Hühnern rede.
+1387|Ich müsste mal wieder tanzen oder wenigstens etwas trinken.
+1388|Ein Tourist hat mich gefragt, was man hier machen kann. Mir fiel nichts ein.
+1389|Gestern Abend bin ich ausgegangen. Um acht war ich wieder zu Hause.
+1390|Jeden Abend dieselben Lieder und dieselben Leute!
+1391|Ich lebe auf einer Urlaubsinsel und brauche trotzdem Urlaub!
+1392|Ich wollte Spaß haben, aber es war langweilig.
+1393|Auf dieser Insel habe ich schon alles gemacht, was es gibt!
+1394|Ich wollte neue Leute kennenlernen, aber es waren wieder nur die alten da!
+1395|-
+1396|Es gibt keine Kirche, also bete ich einfach zu Hause.
+1397|Meine Sünden häufen sich, und es gibt keinen Priester!
+1398|Eine Kirche wäre schön. Ich würde sogar vorne sitzen.
+1399|Ich bete laut. Die Leute denken, ich rede mit mir selbst.
+1400|Wie kann es auf einer ganzen Insel keine Kirche geben?
+1401|Es gibt keinen Priester, also betet eine alte Frau mit uns.
+1402|Meine Cousine musste ohne Priester heiraten.
+1403|Sonntags ziehe ich meine guten Sachen an, aber es gibt keine Kirche.
+1404|Ich bete zu Hause. Hoffentlich hört Gott mich.
+1405|Wir haben meinen Onkel ohne Priester beerdigt. Hoffentlich ruht er in Frieden.
+1406|Die Kirche war wieder voll, also habe ich draußen gebetet.
+1407|Wir brauchen eine größere Kirche, weil ich nie einen Sitzplatz bekomme.
+1408|Ich kam zu spät zur Kirche und musste die ganze Zeit stehen.
+1409|Ich habe seit Monaten nicht gebeichtet. Das wird eine lange Liste.
+1410|Die Messe ist immer schon vorbei, bis ich da bin.
+1411|Ich nehme mir immer vor, in die Kirche zu gehen, aber ich schaffe es nie.
+1412|Die Kirche ist so weit weg, dass ich immer die halbe Messe verpasse.
+1413|Ich habe eine Kerze für meinen Heiligen, aber ich komme nicht zur Kirche.
+1414|Ein neuer Priester? Ich war schon so lange nicht mehr in der Kirche!
+1415|Ich habe viele Sonntage verpasst. Hoffentlich verzeiht mir Gott.
+1416|Mein Nachbar geht in die Kirche und betet für mich mit.
+1417|Bei der Arbeit träume ich den ganzen Tag vom Strand.
+1418|Meine Arbeit ist langweilig, und mein Chef ist noch schlimmer.
+1419|${pay} kann man doch auch leichter verdienen!
+1420|Ich dachte, meine Schicht geht heute nie zu Ende.
+1421|Ich bin gut in meiner Arbeit. Das ist ja das Traurige.
+1422|Montag früh fange ich an, auf Freitag zu warten.
+1423|Ich wollte mehr Lohn und habe mehr Arbeit bekommen!
+1424|Einer muss meine Arbeit ja machen, aber warum ich?
+1425|Ich arbeite für zwei und werde für einen bezahlt.
+1426|Ich habe die ganze Nacht von der Arbeit geträumt. Dafür sollten sie mich bezahlen!
+1427|Das Beste an meiner Arbeit ist der Feierabend.
+1428|Wenn der Chef vorbeikommt, tue ich beschäftigt. Das ist anstrengend!
+1429|Zur Arbeit gehe ich so langsam wie möglich.
+1430|Die Luft hier kann man schmecken. Das kann nicht gut sein.
+1431|Ich habe weiße Laken rausgehängt, und jetzt sind sie grau!
+1432|Früher konnte man von hier die Berge sehen.
+1433|Irgendetwas brennt hier immer.
+1434|Der Fisch schmeckt jetzt nach Fabrik.
+1435|Von dem Rauch huste ich die ganze Nacht.
+1436|Jeden Tag fege ich den Ruß weg, und gleich ist er wieder da.
+1437|Ich lasse die Fenster zu, aber der Gestank kommt trotzdem rein.
+1438|Das Wasser vor meinem Haus ist orange. Ist das normal?
+1439|Die Tomaten vor meiner Tür sehen komisch aus. Die esse ich nicht!
+1440|Hier wollen nicht mal die Mücken wohnen!
+1441|In meiner Straße husten alle, sogar der Hahn.
+1442|Jeden Morgen wache ich mit Ruß in der Nase auf.
+1443|Besucher fragen immer nach dem Geruch. Welcher Geruch?
+1444|Rauch bedeutet Fortschritt, sagen sie. Ich kriege keine Luft!
+1445|Ich habe El Presidente gewinkt, und es kam nichts zurück.
+1446|Ich würde El Presidente gern mal die Meinung sagen!
+1447|Mein Bild von El Presidente verdeckt ein Loch in der Wand.
+1448|Ich hätte da ein paar Vorschläge für El Presidente. Ziemlich viele!
+1449|Bei den Reden klatsche ich nur, weil alle klatschen.
+1450|El Presidente kann viel versprechen, aber sonst nichts.
+1451|Wer hat eigentlich bestimmt, dass El Presidente regiert?
+1452|Sie haben eine Straße nach El Presidente benannt. Sie ist voller Löcher.
+1453|Noch eine Rede von El Presidente, und ich schreie!
+1454|Auf jedem neuen Bild sieht El Presidente jünger aus.
+1455|Ich habe vor El Presidente den Hut abgenommen, aber nur, weil mir heiß war.
+1456|Über El Presidente fällt mir nichts Nettes ein.
+1457|Woher hat El Presidente die ganzen Orden?
+1458|El Presidente liebt das Volk? Davon habe ich nichts gemerkt.
+1459|Wenn El Presidente von Opfern spricht, verstecke ich mein Geld.
+1460|Der Wind bläst direkt durch meine Wände.
+1461|Eines Tages fällt mir das Dach noch auf den Kopf!
+1462|Wir wohnen zu elft in zwei Zimmern!
+1463|Ich habe ein Zuhause, aber kein gutes.
+1464|Der Vermieter sagt, die Feuchtigkeit ist in der Miete enthalten.
+1465|Meine Wohnung ist so klein, dass ich nicht aufrecht stehen kann.
+1466|In meinem Boden ist ein Loch. Passt auf, wo ihr hintretet!
+1467|Durch die Wand höre ich meinen Nachbarn niesen.
+1468|Meine Wände sind feucht, und mein Bett auch.
+1469|Mein Cousin wollte eine Woche bleiben. Das war vor zwei Jahren!
+1470|Über meiner Zimmerdecke wohnt etwas. Ich traue mich nicht nachzusehen.
+1471|Neben meinem Bett wächst ein Pilz!
+1472|Der Vermieter hat sich den Riss in der Wand angesehen und ist gegangen.
+1473|Von meinem Fenster aus sehe ich nur ein anderes Fenster.
+1474|Ich hätte so gern ein Zimmer ganz für mich allein.
+1475|Meine Wand hält nur noch wegen der Farbe.

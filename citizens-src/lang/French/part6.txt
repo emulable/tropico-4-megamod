@@ -1,0 +1,381 @@
+1862|Encore un bébé en route chez les voisins. Ca fera six !
+1863|Le gouvernement veut plus de bébés. Qui va les nourrir ?
+1864|Que de bébés ! Plus personne ne dort dans notre rue.
+1865|La sage-femme n'a plus un seul jour de repos.
+1866|Combien d'enfants on doit avoir pour plaire à El Presidente ?
+1867|Le fils des voisins est soldat, maintenant. Il est si jeune !
+1868|L'armée cherche des jeunes hommes, alors ils se cachent tous.
+1869|Maintenant, tous les garçons portent l'uniforme.
+1870|Mon cousin a été appelé à l'armée. Il dit que ça crie toute la journée.
+1871|Qui va travailler aux champs si l'armée prend tous les hommes ?
+1872|Il n'y a pas de services secrets. Ce sont les services secrets qui me l'ont dit !
+1873|Je suis gentil[|le] avec tout le monde. N'importe qui peut être un espion.
+1874|Mon voisin a disparu une semaine, et il ne veut pas dire où il était.
+1875|Cet homme aux lunettes noires me suit encore !
+1876|Cette voiture est garée dans ma rue depuis trois jours.
+1877|C'est quoi, ce petit bruit dans mon téléphone ?
+1878|Au téléphone, on ne parle plus que de la pluie et du beau temps.
+1879|J'espère que la police s'amuse bien à écouter ma tante au téléphone.
+1880|Une mauvaise nouvelle ? Pas au téléphone !
+1881|Je me suis plaint[|e] au téléphone, et la police est venue.
+1882|Ils ne peuvent pas écouter mon téléphone. Je n'en ai pas !
+1883|Je ne manque plus jamais la messe. Ils vérifient !
+1884|Un prêtre m'a posé des questions sur mes voisins. Je n'ai rien dit.
+1885|Je me confesse toutes les semaines, maintenant. C'est plus prudent.
+1886|Je ne suis pas hérétique ! Enfin, je ne crois pas.
+1887|L'église était pleine dimanche. Tout le monde a peur.
+1888|J'ai enterré mes porte-bonheur avant que les prêtres les trouvent.
+1889|Double ration ! Je ne peux plus rien avaler.
+1890|Il y avait des restes après le dîner ! Ca n'arrive jamais.
+1891|Deux assiettes pour tout le monde ! Longue vie à El Presidente !
+1892|On m'a donné le double au marché. J'ai cru à une erreur.
+1893|Avec les doubles rations, même le chien grossit.
+1894|On mange deux fois plus, maintenant. J'espère que les réserves tiendront.
+1895|La vieille dame d'à côté touche enfin une retraite.
+1896|On paie les gens parce qu'ils sont vieux, maintenant !
+1897|Mon vieil oncle touche une retraite. Depuis, tout le monde va le voir.
+1898|Les vieux ont de l'argent, maintenant. Ils se plaignent quand même.
+1899|Maintenant, on paie même les étudiants pour étudier !
+1900|Bientôt, tout le monde saura lire sur cette île !
+1901|La grand-mère de mon voisin apprend à lire à soixante-dix ans !
+1902|Mon voisin sait enfin écrire son nom.
+1903|Tout le monde sait lire, maintenant, alors je cache mes lettres.
+1904|Le premier mot du livre de lecture, c'est "Presidente".
+1905|J'ai dansé avec quelqu'un de masqué. C'était qui ?
+1906|Trois jours de tambours ! J'adore le carnaval !
+1907|Un trompettiste dort devant ma porte.
+1908|J'ai tellement dansé au carnaval que j'ai mal aux pieds.
+1909|Au carnaval, même les grincheux dansent.
+1910|Ils ont baissé mes impôts. Je peux m'acheter une mangue de plus !
+1911|Les impôts ont baissé. Et les prix, alors ?
+1912|Même le percepteur souriait aujourd'hui.
+1913|Moins d'impôts ! Je pourrais m'y habituer.
+1914|Le gouvernement me prend moins d'argent. Où est le piège ?
+1915|Plus de loyer à payer ! Je n'arrive pas à y croire.
+1916|Plus personne ne vient réclamer le loyer. Tant mieux !
+1917|Si les maisons sont gratuites, j'en veux une plus grande !
+1918|Tous les mois, je mets encore de l'argent de côté pour le loyer. L'habitude.
+1919|Des maisons gratuites pour tout le monde ! On fait la queue où ?
+1920|Le pain coûte plus cher chaque fois que j'en achète !
+1921|Je n'ai jamais eu autant d'argent, et je ne peux rien acheter !
+1922|El Presidente est très bien sur les nouveaux billets. Dommage qu'ils ne valent rien.
+1923|Une mangue coûtait un dollar la semaine dernière. Maintenant, c'est trois !
+1924|Mes économies valent chaque jour un peu moins.
+1925|L'encre des nouveaux billets me reste sur les doigts !
+1926|C'était quoi, ce grand éclair au large ?
+1927|Ils testent des bombes près de notre île ? Qui a dit oui à ça ?
+1928|Cette bombe a fait trembler toute l'île !
+1929|On nous a dit de ne pas regarder la bombe. J'ai regardé.
+1930|Quelqu'un a été payé pour cet essai. Pas moi.
+1931|J'ai eu une amende pour avoir jeté une peau de mangue !
+1932|Où est-ce que je peux jeter cette peau de banane ? Je ne veux pas d'amende.
+1933|Les rues sont si propres, maintenant !
+1934|Mon chapeau est tombé par terre, et j'ai eu une amende !
+1935|On nous met des amendes si on salit les rues. Et les chèvres, alors ?
+1936|Le policier m'a demandé comment je me sentais. C'était bizarre.
+1937|Les policiers disent "s'il vous plaît", maintenant. Ils vous arrêtent quand même.
+1938|Un policier m'a demandé pardon aujourd'hui ! J'ai failli m'évanouir.
+1939|La police est si polie, maintenant. Je me méfie.
+1940|J'aime bien regarder les policiers essayer d'être gentils.
+1941|Mon cousin a épousé l'homme qu'il aime. J'ai pleuré de joie toute la journée !
+1942|Deux femmes de notre rue se sont mariées. Toute la rue a dansé !
+1943|Deux hommes se sont mariés aujourd'hui. Quelle fête !
+1944|Un mariage avec deux mariées, et le meilleur gâteau de ma vie !
+1945|Les deux hommes d'à côté se sont mariés. Ils ont l'air si heureux.
+1946|J'ai vu le Pape ! Enfin, j'ai vu son chapeau.
+1947|Le Pape nous a tous bénis ! Je me sens déjà mieux.
+1948|Ils ont réparé la route pour le Pape. Il devrait venir tous les ans !
+1949|J'étais si près du Pape ! Je ne l'oublierai jamais.
+1950|Le Pape m'a fait signe ! El Presidente aussi.
+1951|On nous a dit de faire la fête, alors je fais la fête !
+1952|Un jour de congé pour tout le monde ! J'adore cette fête.
+1953|On m'a donné un drapeau, et on m'a dit quand l'agiter.
+1954|J'ai chanté l'hymne, mais je ne connais que le début.
+1955|On fête quoi, déjà ?
+1956|J'adore les feux d'artifice ! Mon chien les déteste.
+1957|La leçon du jour : tout va bien.
+1958|On m'a appris les bonnes opinions aujourd'hui. J'ai pris des notes.
+1959|A l'examen, toutes les réponses étaient "El Presidente". J'ai réussi !
+1960|En cours de politique, personne ne pose de questions. C'est plus prudent.
+1961|Je m'endors toujours en cours de politique.
+1962|Il y a de belles photos dans le livre d'El Presidente. Toutes d'El Presidente.
+1963|Je dis à tout le monde que j'ai fini le livre d'El Presidente. C'est faux.
+1964|Deux cents pages de pensées d'El Presidente ! Je suis vraiment obligé[|e] ?
+1965|Il y aura un examen sur le livre d'El Presidente ?
+1966|Je laisse le livre d'El Presidente bien en vue pour les visiteurs.
+1967|Mon voisin est rentré de prison, et il est tellement maigre.
+1968|Les rebelles sont descendus des collines. Ils sont comme nous.
+1969|Ils ont libéré les prisonniers. Leurs mères sont si heureuses.
+1970|Ils ont pardonné à tout le monde ! Même aux rebelles ?
+1971|Mon nouveau voisin est un ancien rebelle. Il est très gentil.
+1972|Les patrons d'usine sont furieux contre les nouvelles règles. Tant mieux !
+1973|L'usine a enfin des ennuis à cause de sa fumée.
+1974|Je sens à nouveau la mer ! Et aussi le marché aux poissons.
+1975|L'air est si pur aujourd'hui. Je vois toute la rue !
+1976|Mon linge reste blanc en séchant !
+1977|Ma paie, je peux la compter sur les doigts d'une main.
+1978|Ma paie est si petite que j'ai cru que l'enveloppe était vide.
+1979|Je gagne {pay} $ par mois. Au bout d'une semaine, il n'y a plus rien.
+1980|C'est ça, le salaire moyen sur cette île ? Ce n'est pas le mien !
+1981|J'ai demandé une augmentation, et le patron en rit encore.
+1982|Tout ce travail pour si peu d'argent !
+1983|J'ai un travail, et je suis toujours pauvre.
+1984|Quelqu'un est riche sur cette île. Ce n'est pas moi.
+1985|Je vais au marché juste pour regarder.
+1986|Je dis à ma famille que je gagne plus de {pay} $.
+1987|Jour de paie ! Je suis riche jusqu'à demain.
+1988|On m'a promis une augmentation. J'attends toujours.
+1989|Avec cette paie, je prendrai ma retraite à cent dix ans.
+1990|Qui voudrait me voler ? Je ne gagne que {pay} $ par mois.
+1991|Mes chaussures sont trouées. J'en achèterai peut-être des neuves l'an prochain.
+1992|{pay} $ par mois ! Je le dis à tout le monde.
+1993|Je gagne bien ma vie. Ne le dites pas aux voisins !
+1994|Depuis que je gagne bien ma vie, j'ai beaucoup de cousins.
+1995|Je peux m'acheter du bon rhum toutes les semaines !
+1996|Je gagne plus que la plupart des gens ici, et ça fait du bien !
+1997|L'argent ne fait pas le bonheur, mais il aide bien.
+1998|Les fermiers travaillent plus que moi et gagnent moins. Ca me gêne.
+1999|J'ai acheté des chaussures neuves, et les vieilles sont encore bonnes !
+2000|Je gagne {pay} $ par mois ! Il vaut mieux que les voisins ne le sachent pas.
+2001|Le marchand est très gentil avec moi depuis que j'ai de l'argent.
+2002|J'ai payé à boire à tout le monde la semaine dernière. Je peux me le permettre !
+2003|Je gagne {pay} $ par mois, alors j'ai même des économies.
+2004|Je gagne plus que mon père n'a jamais gagné.
+2005|J'ai mon propre tailleur, maintenant !
+2006|J'ai l'impression de ne travailler que pour payer le loyer.
+2007|J'ai eu ma paie aujourd'hui, et le loyer a déjà tout pris.
+2008|J'ai {rent} $ de loyer et je gagne {pay} $. Comment je fais pour manger ?
+2009|Le loyer a encore augmenté. Pas ma paie.
+2010|Je pourrais trouver moins cher, mais ce serait une cabane.
+2011|Ce toit me coûte une fortune !
+2012|Une fois le loyer payé, il me reste juste de quoi acheter du riz.
+2013|C'est encore le jour du loyer ! Ils vont peut-être m'oublier.
+2014|Je devrais chercher un travail plus près de chez moi.
+2015|Quand je pars, il fait nuit, et quand je rentre aussi.
+2016|Je suis déjà fatigué[|e] avant d'arriver au travail !
+2017|Pour aller au travail, je dois me lever avant le coq.
+2018|J'ai encore mangé mon déjeuner en allant au travail.
+2019|J'ai encore usé mes chaussures, tellement le travail est loin à pied !
+2020|Je traverse toute l'île chaque jour pour aller travailler.
+2021|Chaque matin, j'ai envie de faire demi-tour et de rentrer.
+2022|J'habite à côté de mon travail, et j'arrive quand même en retard !
+2023|Je peux rentrer déjeuner chez moi tous les jours !
+2024|Pas de longue marche pour moi. Je travaille au coin de la rue.
+2025|J'habite si près du travail que le patron vient me réveiller.
+2026|{spouse} ronfle comme une locomotive, mais ça me manquerait.
+2027|{spouse} me donne toujours la plus grosse moitié de la mangue.
+2028|{spouse} s'inquiète trop pour moi.
+2029|{spouse} raconte notre mariage de travers à chaque fois.
+2030|{spouse} chante toujours dans la cuisine. J'adore ça.
+2031|On se dispute tout le temps, mais si c'était à refaire, je dirais encore oui.
+2032|Chez moi, quelqu'un sait exactement comment j'aime mon café.
+2033|Je suis marié[|e], alors je n'ai jamais raison.
+2034|On n'a qu'une bonne chaise à la maison, alors c'est chacun son tour.
+2035|Une seule mangue pour {kids} enfants. Ca va mal finir.
+2036|J'ai {kids} enfants et seulement deux mains !
+2037|Je compte les enfants tous les soirs. Ils sont tous là !
+2038|C'est toujours le plus petit qui a les vieux vêtements.
+2039|Les enfants sont trop calmes. Qu'est-ce qu'ils ont cassé ?
+2040|Lequel de mes {kids} enfants m'a pris mon chapeau ?
+2041|J'ai dit aux enfants que l'argent ne pousse pas sur les arbres. Ils sont allés voir.
+2042|Mes enfants se battent toute la journée et dorment comme des anges.
+2043|Mes enfants mangent comme des ogres !
+2044|Avant, je dormais tard. Et puis j'ai eu des enfants.
+2045|Je n'ai qu'un enfant, et je m'inquiète toute la journée.
+2046|Mon enfant veut un petit frère ou une petite sœur. On verra.
+2047|Pour mon enfant, personne n'est plus fort que moi sur cette île !
+2048|Mon enfant a fait mon portrait. Je ressemble vraiment à ça ?
+2049|Comment un seul enfant peut-il mettre un tel désordre ?
+2050|Encore un dîner pour une personne.
+2051|Tout le monde me demande quand je vais me marier.
+2052|Personne ne m'attend à la maison.
+2053|Aux mariages, on me met toujours à côté du prêtre.
+2054|J'aimerais me marier, mais je connais déjà tout le monde ici.
+2055|J'ai le hamac pour moi tou[t seul|te seule] !
+2056|Le bébé a encore donné un coup de pied ! J'ai hâte de le voir.
+2057|Au marché, tout le monde essaie de deviner si c'est un garçon ou une fille.
+2058|Je mange pour deux, et on veut tous les deux de la goyave.
+2059|Je ne vois plus mes pieds ! Ils sont encore là ?
+2060|J'espère que mon bébé sera heureux sur cette île.
+2061|J'ai {age} ans et je sais tout !
+2062|J'ai l'âge de voter, maintenant. Je me sens important[|e].
+2063|Les vieux disent toujours que c'était mieux avant.
+2064|Un jour, je quitterai peut-être cette île. Ou alors, je la dirigerai !
+2065|A {age} ans, mon père avait son propre bateau. Moi, je ne sais même pas nager.
+2066|Je suis adulte, maintenant, mais on me parle encore comme à un enfant !
+2067|J'ai de grands projets. Il me faut juste un peu d'argent d'abord.
+2068|Pourquoi tous les gens plus vieux que moi me donnent des conseils ?
+2069|J'espère que le professeur ne va pas m'interroger aujourd'hui.
+2070|Je suis trop grand[|e] pour ces pupitres.
+2071|J'espère que ce diplôme me donnera un meilleur travail.
+2072|J'ai lu toute la nuit et je ne me souviens de rien.
+2073|Tous ces livres à lire ! J'ai mal à la tête.
+2074|Les examens sont la semaine prochaine. J'ai commencé à prier.
+2075|Je signe avec une croix. C'est une très belle croix.
+2076|Il y a une nouvelle affiche sur le mur, et j'aimerais bien savoir la lire.
+2077|Je compte sur mes doigts. Jusqu'à dix, ça marche très bien.
+2078|Je n'ai jamais pu aller à l'école. Je me demande comment c'est.
+2079|Je ne suis jamais allé[|e] à l'école, mais je sais quand il va pleuvoir.
+2080|Les travaux faciles, c'est pour ceux qui savent lire.
+2081|Je ne sais pas lire le journal, mais j'aime bien les photos.
+2082|Mon diplôme est en latin. Je ne sais pas le lire.
+2083|Toute la rue m'apporte ses lettres à lire.
+2084|Je suis allé[|e] à l'université, mais ma famille ne m'écoute toujours pas.
+2085|Ma mère dit à tout le monde que je suis allé[|e] à l'université.
+2086|Je connais toutes les capitales du monde ! Personne ne me les demande jamais.
+2087|J'ai vraiment fait toutes ces études pour ça ?
+2088|Je suis venu[|e] {country} pour le soleil.
+2089|Je viens {country}. Je n'aurais jamais cru que mon pays me manquerait.
+2090|Je viens {country}, et ici, personne ne retient mon nom.
+2091|Ma famille m'écrit {country} pour savoir si je mange assez.
+2092|Je viens {country}, mais ici, personne ne sait où c'est.
+2093|On me demande toujours d'où je viens.
+2094|Je suis arrivé[|e] ici avec une valise et un grand rêve.
+2095|Cette nuit, j'ai rêvé de mon pays.
+2096|Je connais enfin toutes les paroles de l'hymne !
+2097|La cuisine d'ici est bizarre, mais je m'y habitue.
+2098|Je suis à la retraite, mais je me réveille toujours avant l'aube.
+2099|Ma retraite est arrivée aujourd'hui ! Je vais m'acheter quelque chose de joli.
+2100|J'ai travaillé toute ma vie. Maintenant, je peux m'asseoir.
+2101|La retraite n'est pas grosse, mais elle arrive toujours.
+2102|J'aime bien regarder les jeunes partir au travail.
+2103|J'ai tellement de temps libre, maintenant. Qu'est-ce que j'en fais ?
+2104|Je suis à la retraite, mais personne ne l'a dit à mon estomac.
+2105|Quarante ans de travail, et tout ce que j'ai eu, c'est une poignée de main.
+2106|Je ne touche pas de retraite, alors ce sont les voisins qui me nourrissent.
+2107|Je n'ai plus l'âge de travailler. Qui va me nourrir, maintenant ?
+2108|Mes économies ne dureront plus longtemps. Et après ?
+2109|Je passe la journée assis[|e] à l'ombre. Au moins, c'est gratuit.
+2110|Quand est-ce qu'El Presidente donnera une retraite aux vieux ?
+2111|On me dit que je réfléchis trop. Il faut que j'y réfléchisse.
+2112|Personne ne veut jouer aux dominos avec moi, parce que je gagne toujours.
+2113|Tout le monde vient me voir avec ses problèmes.
+2114|Je ne crois pas tout ce que je lis dans le journal.
+2115|Est-ce que quelqu'un d'autre réfléchit, sur cette île ?
+2116|Il faut toujours tout m'expliquer deux fois.
+2117|Je suis un peu lent[|e], mais je finis par comprendre.
+2118|J'ai encore perdu aux dominos. J'aime bien jouer quand même.
+2119|Je ne me fais pas beaucoup de soucis. Je dors comme un bébé.
+2120|Je n'ai pas compris un mot, mais j'ai hoché la tête.
+2121|Les livres, ce n'est pas mon fort. Les poules, si !
+2122|Quand ça fait boum, je vais voir.
+2123|J'ai dit à un soldat qu'il me marchait sur le pied !
+2124|Tout le monde a peur de ce gros chien. Moi, je le caresse tous les jours.
+2125|Je n'ai peur de rien ! Enfin, peut-être des serpents.
+2126|Pourquoi tout le monde a toujours peur ?
+2127|J'ai entendu un bruit cette nuit. Je me suis caché[|e] sous la couverture.
+2128|Je me plaindrais bien, mais on pourrait m'entendre.
+2129|Quand je vois un chien, je change toujours de trottoir.
+2130|Ce coq me fait peur tous les matins.
+2131|On s'est trompé en me rendant la monnaie. Je n'ai pas osé le dire.
+2132|Quelqu'un me suit ? Je ferais mieux de marcher plus vite.
+2133|Il faut bien que quelqu'un commande. En général, c'est moi.
+2134|Pourquoi tout le monde me suit toujours ?
+2135|Si vous voulez du travail bien fait, demandez-moi.
+2136|Toute la rue veut que ce soit moi qui parle au propriétaire.
+2137|Je donne des ordres à tout le monde depuis mes six ans.
+2138|Quelqu'un d'autre peut décider. Moi, je donnerai un coup de main.
+2139|J'ai vu une file d'attente, alors je m'y suis mis[|e]. C'est pour quoi ?
+2140|Ne me demandez pas. Qu'en pensent les autres ?
+2141|Allez-y d'abord. Je vous suis.
+2142|A la réunion, j'étais d'accord avec tout le monde. C'est plus simple.
+2143|Un jour, j'aurai ma propre affaire !
+2144|Je regarde le prix du sucre tous les matins.
+2145|Je veux une usine à moi. Deux, ce serait encore mieux !
+2146|Si c'est gratuit, ça ne vaut rien.
+2147|J'appelle tout le monde "camarade", même le boulanger.
+2148|Nos réunions du parti sont si longues ! Tout le monde doit faire un discours.
+2149|On devrait tout partager ! Mon voisin peut commencer.
+2150|On est quatre au club de lecture, et il n'y a qu'un livre.
+2151|J'ai écrit une lettre au journal. Ils ne l'ont pas publiée.
+2152|On a discuté politique jusqu'à minuit.
+2153|Il faut plus de bibliothèques et moins de défilés sur cette île !
+2154|Ce matin, je suis arrivé[|e] à l'église avant le prêtre !
+2155|Je prie pour toute l'île tous les soirs.
+2156|On danse trop sur cette île.
+2157|Je ne manque jamais la fête d'un saint, et il y en a beaucoup.
+2158|Je cire mes bottes tous les dimanches.
+2159|J'adore les défilés ! Tout le monde au pas !
+2160|On se tient droit quand le drapeau passe !
+2161|J'ai planté un arbre aujourd'hui. J'espère que les chèvres ne vont pas le manger.
+2162|Il y a moins de pélicans chaque année. Est-ce que ça intéresse quelqu'un ?
+2163|Je ramasse les ordures sur la plage, mais il y en a toujours d'autres.
+2164|Moi, je dis : Tropico aux Tropiquiens !
+2165|Je n'achète que des chaussures faites à Tropico, même si elles font mal.
+2166|Les touristes peuvent visiter, mais après, qu'ils rentrent chez eux.
+2167|J'ai le plus grand drapeau de toute la rue !
+2168|El Presidente a toujours raison !
+2169|J'ai un portrait d'El Presidente dans chaque pièce.
+2170|Pourquoi les gens se plaignent ? C'est El Presidente qui a construit cette ville !
+2171|J'ai donné le nom d'El Presidente à ma chèvre. Je l'adore, cette chèvre.
+2172|Mon toit ne fuit pas ! Pas une goutte.
+2173|J'ai une porte qui ferme et des fenêtres qui s'ouvrent. Je suis content[|e].
+2174|Les murs sont si épais que je n'entends pas les voisins.
+2175|J'ai un vrai plancher ! Je le balaie tous les jours.
+2176|Ma maison est assez belle pour inviter le prêtre à dîner.
+2177|On a une pièce entière juste pour s'asseoir !
+2178|J'ai posé une étagère aujourd'hui, et maintenant il me faut des choses à mettre dessus.
+2179|J'aime rentrer chez moi à la fin de la journée.
+2180|Même ma mère n'a rien trouvé à redire à ma maison.
+2181|J'ai de la place pour des invités, maintenant. Pourvu qu'ils ne viennent pas tous !
+2182|Le vent a soufflé toute la nuit, et ma maison est toujours debout.
+2183|J'ai peint ma porte en bleu. C'est magnifique !
+2184|Il fait bien frais dans ma maison.
+2185|J'avais tellement mangé que je n'ai pas pu finir mon assiette !
+2186|De la viande le dimanche, du poisson le vendredi. Je mange comme [un roi|une reine] !
+2187|Je ne me souviens plus de la dernière fois que j'ai eu faim.
+2188|Ma chemise commence à me serrer, parce que la cuisine est trop bonne.
+2189|Du poisson, un fruit, et puis la sieste. C'est la belle vie !
+2190|Qu'est-ce que je vais manger aujourd'hui ? Il y a tellement de choix.
+2191|Je sais ce qu'on mange ce soir, et j'ai hâte !
+2192|On a fait griller du porc avec les voisins aujourd'hui. Un délice !
+2193|Il y avait du fromage à midi. Du fromage !
+2194|J'ai mangé de la papaye fraîche au petit déjeuner.
+2195|J'ai tellement mangé qu'il me faut une sieste.
+2196|Je ne m'inquiète plus pour la nourriture.
+2197|Il y avait trop de poivre dans la soupe, mais j'ai tout mangé.
+2198|Je mange trois fois par jour, maintenant !
+2199|Ma ceinture devient trop petite. La vie est belle !
+2200|Je suis allé[|e] à la clinique avec une toux, et ils m'ont guéri[|e] !
+2201|Ce médicament a un goût affreux, mais il marche.
+2202|Le médecin m'a dit de me reposer davantage. Quel bon médecin !
+2203|Mon médecin connaît mon nom.
+2204|Je n'ai presque pas attendu à la clinique aujourd'hui.
+2205|Le médecin dit que je suis en pleine forme !
+2206|Le médecin a écouté mon cœur et a dit que tout allait bien.
+2207|Ici, les médecins se lavent même les mains !
+2208|Les pilules ont fait effet ! Je revis.
+2209|J'ai eu un bonbon après ma piqûre, comme les enfants.
+2210|Cette fois, le médecin a arraché la bonne dent !
+2211|L'infirmière est si gentille que j'aime presque être malade.
+2212|C'est rassurant d'avoir un médecin tout près.
+2213|Le médecin m'interdit le rhum. Je veux un autre médecin !
+2214|J'ai oublié de fermer ma porte à clé, et on ne m'a rien volé !
+2215|Le policier de ma rue a l'air de s'ennuyer. C'est bon signe !
+2216|Je suis rentré[|e] à pied dans le noir, et je n'ai pas eu peur du tout.
+2217|Quelqu'un a volé un vélo ici, une fois. Il l'a rapporté.
+2218|J'ai prêté une échelle à mon voisin, et il me l'a rendue !
+2219|C'est si calme dans notre rue, la nuit.
+2220|J'ai perdu la clé de ma porte, et ça ne m'inquiète même pas.
+2221|Notre chien de garde dort toute la nuit. Moi aussi.
+2222|Dans notre rue, les enfants peuvent jouer dehors une fois la nuit tombée.
+2223|Le seul crime dans notre rue, c'est la trompette du voisin.
+2224|Quand on frappe la nuit, j'ouvre la porte, tout simplement.
+2225|La police ne vient dans notre rue que quand elle s'est perdue.
+2226|Je me suis endormi[|e] sur un banc, et on ne m'a pas volé mon portefeuille !
+2227|Je dors les fenêtres grandes ouvertes.
+2228|Le journal s'est moqué d'El Presidente, et personne n'a été arrêté !
+2229|J'ai dit ce que je pense du gouvernement, et je suis toujours là !
+2230|Je me suis plaint[|e] du gouvernement à un policier, et il était d'accord !
+2231|Je peux écouter la radio que je veux.
+2232|Je peux lire les livres que je veux. Personne ne vérifie.
+2233|Ca fait du bien de dire tout haut ce que je pense.
+2234|Mon voisin et moi, on se chamaille sur la politique toute la journée.
+2235|J'ai écrit une réclamation, et je l'ai signée de mon vrai nom !
+2236|Je peux voter pour qui je veux.
+2237|J'ai raconté une blague sur El Presidente, et tout le monde a ri !
+2238|Personne n'ouvre mes lettres avant moi.
+2239|J'ai dit que le gouvernement avait tort, et il ne m'est rien arrivé !
+2240|Ici, je peux dire ce que je pense.
+2241|Je ne crois pas que quelqu'un m'espionne.
+2242|Je dis ce que je pense, et je dors bien la nuit.

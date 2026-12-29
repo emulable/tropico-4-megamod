@@ -1,0 +1,268 @@
+2989|il mio lavoro non mi piace
+2990|il mio lavoro è noioso
+2991|odio andare al lavoro
+2992|il mio lavoro mi sfinisce
+2993|ogni giorno non vedo l'ora di staccare
+2994|il mio lavoro non fa per me
+2995|in casa mia si sta stretti
+2996|in casa ho i muri umidi
+2997|la mia casa cade a pezzi
+2998|casa mia è una topaia
+2999|in casa mia è tutto rotto
+3000|in casa mia non c'è spazio
+3001|a casa mia l'aria è sporca
+3002|casa mia è piena di fumo
+3003|il mio quartiere puzza
+3004|respiro fumo tutta la notte
+3005|il mio bucato sa di fumo
+3006|a casa non posso aprire le finestre
+3007|non ho una grande opinione del Presidente
+3008|il Presidente non mi piace
+3009|il Presidente non mi convince
+3010|non mi fido del Presidente
+3011|il Presidente mi ha delus[o|a]
+3012|non voterei per il Presidente
+3013|non posso comprare niente di bello
+3014|nei negozi non c'è niente di bello
+3015|non posso mai togliermi uno sfizio
+3016|non riesco a comprare una camicia nuova
+3017|non ho mai niente di bello
+3018|tutte le mie cose sono vecchie
+3019|la paga è scarsa
+3020|la mia paga è troppo bassa
+3021|guadagno pochissimo
+3022|gli stipendi sono pessimi
+3023|la mia paga non basta mai
+3024|mi pagano una miseria
+3025|a fine mese resto sempre senza soldi
+3026|non riesco a risparmiare
+3027|l'affitto è troppo alto
+3028|l'affitto si prende un terzo della mia paga
+3029|pago troppo d'affitto
+3030|quasi tutti i miei soldi vanno nell'affitto
+3031|il padrone di casa si prende un terzo della mia paga
+3032|riesco a malapena a pagare l'affitto
+3033|il mio lavoro è lontano
+3034|abito troppo lontano dal lavoro
+3035|la strada per il lavoro è lunga
+3036|lavoro dall'altra parte dell'isola
+3037|ci metto tutta la mattina ad arrivare al lavoro
+3038|tra casa e lavoro c'è tanta strada
+3039|cammino per ore per andare al lavoro
+3040|ogni giorno perdo ore per strada
+3041|passo tutto il giorno in macchina
+3042|arrivo tardi tutti i giorni per colpa del traffico
+3043|qui il traffico è terribile
+3044|mi ritrovo sempre in un ingorgo
+3045|passo le serate nel traffico
+3046|da un po' non mangio {gone}
+3047|non trovo più {gone}
+3048|al mercato non hanno più {gone}
+3049|ho tanta voglia di {gone}
+3050|nessuno vende più {gone}
+3051|non mangio {gone} da mesi
+3052|non trovo {gone} da nessuna parte
+3053|mi fanno male le ginocchia
+3054|non sono più giovane
+3055|comincio a perdere la memoria
+3056|le salite non le faccio più come una volta
+3057|ogni mattina mi fa male la schiena
+3058|dimentico sempre le cose
+3059|non sono sposat[o|a]
+3060|mi sento sol[o|a]
+3061|a casa non mi aspetta nessuno
+3062|dormo da sol[o|a]
+3063|la sera nessuno sta in pensiero per me
+3064|non mi sono ancora sposat[o|a]
+3065|la mia è una buona casa
+3066|vivo in una bella casa
+3067|casa mia è comoda
+3068|la casa dove vivo mi piace
+3069|ho una bella casa
+3070|casa mia è il mio orgoglio
+3071|la mia casa è a posto
+3072|la mia casa è calda e asciutta
+3073|ho un vero tetto sulla testa
+3074|non vivo in una baracca
+3075|dormo sotto un tetto come si deve
+3076|ho quattro muri veri
+3077|ho una vera casa dove tornare
+3078|ho una porta di casa tutta mia
+3079|ho un lavoro
+3080|il lavoro non mi manca
+3081|per me c'è sempre lavoro
+3082|non sto con le mani in mano
+3083|ogni mattina vado al lavoro
+3084|non sono disoccupat[o|a]
+3085|mangio bene
+3086|sulla mia tavola c'è sempre da mangiare
+3087|non vado mai a letto con la fame
+3088|il mio piatto è sempre pieno
+3089|mangio tre volte al giorno
+3090|ho da mangiare in abbondanza
+3091|mangio qualcosa di diverso ogni giorno
+3092|il cibo è buono
+3093|ho un bravo dottore
+3094|il dottore mi visita quando sto male
+3095|qui vicino c'è una buona clinica
+3096|sono in buona salute
+3097|quando mi serve un dottore lo trovo
+3098|in clinica mi curano bene
+3099|la mia via è tranquilla
+3100|la notte mi sento al sicuro
+3101|nella mia via non derubano nessuno
+3102|la sera torno a casa senza paura
+3103|posso lasciare la porta aperta
+3104|qui i ladri quasi non esistono
+3105|posso dire quello che penso
+3106|posso parlare liberamente
+3107|nessuno mi dice cosa pensare
+3108|posso leggere quello che voglio
+3109|nessuno mi spia
+3110|posso lamentarmi quanto voglio
+3111|la sera c'è tanto da fare
+3112|qui mi diverto molto
+3113|qui le serate sono divertenti
+3114|c'è sempre musica da qualche parte
+3115|adoro uscire la sera
+3116|il sabato so dove andare
+3117|vado in chiesa ogni domenica
+3118|in chiesa c'è sempre posto per me
+3119|adoro la mia chiesa
+3120|nella mia chiesa mi trovo bene
+3121|la chiesa c'è sempre per me
+3122|non salto mai una messa
+3123|il mio lavoro mi piace
+3124|mi piace andare al lavoro
+3125|lavoro volentieri
+3126|il mio lavoro fa per me
+3127|al lavoro sto bene
+3128|il lunedì non mi pesa
+3129|al lavoro il tempo vola
+3130|non cambierei lavoro
+3131|faccio un lavoro che mi piace
+3132|vivo in un bel posto
+3133|ho una vista splendida
+3134|la mia zona dell'isola è bella
+3135|dove vivo io l'aria è buona
+3136|intorno a me ci sono tanti alberi
+3137|la mattina mi svegliano gli uccellini
+3138|ho rispetto per il Presidente
+3139|mi fido del Presidente
+3140|il Presidente fa un buon lavoro
+3141|il Presidente mi piace
+3142|il mio voto va al Presidente
+3143|ho fiducia nel Presidente
+3144|la paga è buona
+3145|mi pagano bene
+3146|guadagno bene
+3147|i soldi non mi mancano
+3148|la mia paga è ottima
+3149|guadagno più di tanti altri
+3150|ogni mese mi avanzano dei soldi
+3151|mi danno un bello stipendio
+3152|non devo contare ogni centesimo
+3153|abito proprio accanto al lavoro
+3154|la strada per il lavoro è corta
+3155|il lavoro è a due passi
+3156|in un minuto sono al lavoro
+3157|per andare al lavoro cammino poco
+3158|lavoro qui dietro l'angolo
+3159|la metro mi porta dall'altra parte della città
+3160|c'è la metro
+3161|la metro è veloce
+3162|la metro mi risparmia una lunga camminata
+3163|posso prendere la metro
+3164|trovo sempre {food}
+3165|al mercato hanno sempre {food}
+3166|posso comprare {food} tutti i giorni
+3167|a casa abbiamo sempre {food}
+3168|trovo {food} su ogni bancarella
+3169|quest'isola ci dà sempre {food}
+3170|posso mangiare {food} quando voglio
+3171|ho {spouse} al mio fianco
+3172|{spouse} mi rende felice
+3173|{spouse} c'è sempre per me
+3174|a casa mi aspetta {spouse}
+3175|{spouse} mi ama ancora
+3176|divido la vita con {spouse}
+3177|ho i miei figli
+3178|i miei figli sono felici di vedermi
+3179|i miei figli mi fanno ridere
+3180|sono orgoglios[o|a] dei miei figli
+3181|i miei figli crescono bene
+3182|ho una famiglia
+3183|a casa c'è chi mi chiama [papà|mamma]
+3184|a casa mi aspetta un abbraccio
+3185|a casa c'è chi mi fa ridere
+3186|sono [un padre orgoglioso|una madre orgogliosa]
+3187|-
+3188|ho una famiglia
+3189|ho la pensione
+3190|la pensione arriva ogni mese
+3191|la pensione arriva sempre
+3192|il governo mi paga la pensione
+3193|sono in pensione
+3194|non devo più lavorare
+3195|Non si può avere tutto.
+3196|Potrebbe andare peggio.
+3197|In fondo non posso lamentarmi.
+3198|È la vita.
+3199|Pazienza.
+3200|Me la caverò.
+3201|Cerco di non pensarci.
+3202|A Tropico va così.
+3203|Bisogna accontentarsi.
+3204|Cerco di vedere il lato positivo.
+3205|Le cose stanno così.
+3206|Ce n'è sempre una.
+3207|Non mi lamento!
+3208|Chiedimelo di nuovo domani.
+3209|La vita è bella!
+3210|Cosa voglio di più?
+3211|Che fortuna!
+3212|Lunga vita a Tropico!
+3213|Spero che resti così!
+3214|Le cose si mettono bene!
+3215|Non ci posso credere!
+3216|Adoro quest'isola!
+3217|Niente male!
+3218|Non ho niente di cui lamentarmi.
+3219|Che vita!
+3220|Potrei farci l'abitudine!
+3221|I vicini mi invidiano!
+3222|Sono [un tropicano|una tropicana] felice!
+3223|Niente da mangiare, ormai {times} di fila.
+3224|Di nuovo niente cibo. Che fame!
+3225|Ancora niente da mangiare. Quanto può durare?
+3226|È la {nth} volta di fila che salto il pasto!
+3227|Di nuovo nessun posto dove andare. Sono {times} di fila.
+3228|È la {nth} sera senza niente da fare!
+3229|Di nuovo niente. E io che mi ero pettinat[o|a]!
+3230|In chiesa ancora non c'è posto per me. Sono {times} di fila.
+3231|Mi è toccato di nuovo pregare fuori.
+3232|È la {nth} volta che non riesco a entrare in chiesa.
+3233|Di nuovo niente dottore. Sono {times} di fila.
+3234|Ho chiesto un dottore per la {nth} volta. Niente!
+3235|Di nuovo nessuno ha potuto visitarmi. Cosa devo fare?
+3236|Ancora niente che io possa comprare. Ho cercato {times}.
+3237|Ho guardato di nuovo le vetrine. Guardare è gratis.
+3238|Di nuovo niente lavoro. Sono {times} di fila.
+3239|Ho chiesto lavoro per la {nth} volta. Mi hanno detto di no.
+3240|Ancora niente lavoro. Non so più dove chiedere.
+3241|Ancora niente casa. Ho cercato {times}.
+3242|È la {nth} volta che cerco casa. Niente!
+3243|Anche oggi niente casa. Riprovo domani.
+3244|Mi hanno derubat[o|a] di nuovo. E siamo a {times}.
+3245|Derubat[o|a] per la {nth} volta! Dov'è la polizia?
+3246|Un altro furto! Cosa mi resta da rubare?
+3247|Mi hanno licenziat[o|a] di nuovo. E siamo a {times}.
+3248|Licenziat[o|a] per la {nth} volta! Dove sbaglio?
+3249|Licenziat[o|a] di nuovo. Mi stavo appena abituando.
+3250|Mi hanno arrestat[o|a] di nuovo. E siamo a {times}.
+3251|Arrestat[o|a] per la {nth} volta! Cos'ho fatto adesso?
+3252|Arrestat[o|a] di nuovo. Ormai mi conoscono per nome.
+3253|Un altro aumento, {times} di fila! Si vede che sono brav[o|a].
+3254|Mi hanno aumentato di nuovo la paga! Mi sento ricc[o|a].
+3255|Un altro taglio alla paga, {times} di fila. Adesso basta!
+3256|Mi hanno ridotto la paga per la {nth} volta. Come farò a vivere?

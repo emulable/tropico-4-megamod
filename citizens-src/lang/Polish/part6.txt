@@ -1,0 +1,381 @@
+1862|U sąsiadów znowu dziecko w drodze. To już szóste!
+1863|Rząd chce więcej dzieci. A kto je wykarmi?
+1864|Tyle niemowląt! Nikt na naszej ulicy nie może spać.
+1865|Położna nie ma teraz ani jednego wolnego dnia.
+1866|Ile dzieci El Presidente każe nam mieć?
+1867|Chłopak z sąsiedztwa poszedł do wojska. Taki młody!
+1868|Wojsko szuka młodych mężczyzn, więc wszyscy się pochowali.
+1869|Gdzie spojrzeć, tam czyjś syn w mundurze.
+1870|Kuzyna wzięli do wojska. Mówi, że cały dzień tylko krzyczą.
+1871|Kto będzie pracował w polu, jeśli wojsko zabierze wszystkich mężczyzn?
+1872|Nie ma żadnej tajnej policji. Powiedziała mi to tajna policja!
+1873|Dla wszystkich jestem teraz mił[y|a], bo każdy może być szpiegiem.
+1874|Sąsiada nie było przez tydzień. Nie chce powiedzieć, gdzie był.
+1875|Znowu śledzi mnie ten typ w ciemnych okularach!
+1876|Ten samochód stoi na mojej ulicy już trzy dni.
+1877|Co to za stuki w słuchawce?
+1878|Przez telefon rozmawiamy już tylko o pogodzie.
+1879|Policja słucha, jak moja ciotka gada przez telefon. Życzę im miłej zabawy!
+1880|Złe wieści? Tylko nie przez telefon!
+1881|Ponarzekał[em|am] przez telefon i zaraz przyszła policja.
+1882|Mojego telefonu nie podsłuchają, bo go nie mam!
+1883|Nie opuszczam już żadnej mszy. Sprawdzają!
+1884|Ksiądz wypytywał mnie o sąsiadów. Nic nie powiedział[em|am].
+1885|Na wszelki wypadek spowiadam się teraz co tydzień.
+1886|Nie jestem [heretykiem|heretyczką]! A przynajmniej tak mi się wydaje.
+1887|W niedzielę kościół był pełny. Wszyscy się boją.
+1888|Zakopał[em|am] swoje amulety, zanim znaleźli je księża.
+1889|Podwójne porcje! Już nic więcej nie zmieszczę.
+1890|Zostało nam jedzenie po obiedzie! To się nigdy nie zdarza.
+1891|Dwa talerze dla każdego! Niech żyje El Presidente!
+1892|Na targu dali mi podwójną porcję. Myślał[em|am], że to pomyłka.
+1893|Od tych podwójnych porcji nawet pies przytył.
+1894|Jemy teraz dwa razy więcej. Oby nie zabrakło jedzenia.
+1895|Staruszka z sąsiedztwa wreszcie dostaje emeryturę.
+1896|Teraz płacą ludziom za to, że są starzy!
+1897|Stary wujek dostał emeryturę i teraz wszyscy go odwiedzają.
+1898|Staruszkowie mają teraz pieniądze. I dalej narzekają.
+1899|Teraz nawet studentom płacą za naukę!
+1900|Niedługo wszyscy na wyspie będą umieli czytać!
+1901|Babcia sąsiadów ma siedemdziesiąt lat i uczy się czytać!
+1902|Sąsiad nareszcie umie się podpisać.
+1903|Teraz każdy umie czytać, więc chowam swoje listy.
+1904|Pierwsze słowo w elementarzu to "Presidente".
+1905|Tańczył[em|am] z kimś w masce. Kto to był?
+1906|Trzy dni bębnów! Uwielbiam karnawał!
+1907|Na moim progu śpi trębacz.
+1908|Tyle się natańczył[em|am] w karnawale, że bolą mnie stopy.
+1909|W karnawale tańczą nawet ponuracy.
+1910|Obniżyli mi podatki. Teraz stać mnie na jedno mango więcej!
+1911|Podatki spadły. Dlaczego ceny nie?
+1912|Nawet poborca podatkowy się dziś uśmiechał.
+1913|Niższe podatki! Do tego mogę się przyzwyczaić.
+1914|Rząd zabiera mi mniej pieniędzy. Gdzie tu haczyk?
+1915|Koniec z czynszem! Nie mogę w to uwierzyć.
+1916|Poborca czynszu nie ma teraz co robić. I dobrze!
+1917|Skoro domy są za darmo, to ja chcę większy!
+1918|Dalej co miesiąc odkładam na czynsz. Z przyzwyczajenia.
+1919|Darmowe domy dla wszystkich! Gdzie jest koniec kolejki?
+1920|Chleb jest droższy za każdym razem, gdy go kupuję!
+1921|Nigdy nie miał[em|am] tylu pieniędzy i nic nie mogę za nie kupić!
+1922|El Presidente ładnie wygląda na nowych banknotach. Szkoda, że są nic niewarte.
+1923|W zeszłym tygodniu mango kosztowało dolara. Teraz trzy!
+1924|Moje oszczędności są warte coraz mniej.
+1925|Nowe pieniądze farbują mi palce!
+1926|Co to był za błysk na morzu?
+1927|Testują bomby koło naszej wyspy? Kto się na to zgodził?
+1928|Od tej bomby zatrzęsła się cała wyspa!
+1929|Mówili, żeby nie patrzeć na bombę, a ja popatrzył[em|am].
+1930|Ktoś dostał pieniądze za ten test. Na pewno nie ja.
+1931|Dostał[em|am] mandat za wyrzucenie skórki od mango!
+1932|Gdzie wyrzucić tę skórkę od banana? Nie chcę mandatu.
+1933|Ulice są teraz takie czyste!
+1934|Spadł mi kapelusz i dostał[em|am] mandat za śmiecenie!
+1935|Dają nam mandaty za śmiecenie. A kto wlepi mandat kozom?
+1936|Policjant pytał o moje uczucia. Dziwne to było.
+1937|Policja mówi teraz "proszę". I dalej aresztuje.
+1938|Policjant mnie dziś przeprosił! Mało nie zemdlał[em|am].
+1939|Policja jest teraz taka uprzejma. Coś mi tu nie gra.
+1940|Lubię patrzeć, jak policjanci próbują być mili.
+1941|Mój kuzyn wziął ślub ze swoim ukochanym. Cały dzień płakał[em|am] ze wzruszenia!
+1942|Dwie kobiety z naszej ulicy wzięły ślub. Tańczyła cała ulica!
+1943|Był dziś ślub z dwoma panami młodymi. Co za zabawa!
+1944|Dwie panny młode na jednym weselu i najlepszy tort w moim życiu!
+1945|Dwaj panowie z sąsiedztwa wzięli ślub. Są tacy szczęśliwi.
+1946|Widział[em|am] papieża! No, przynajmniej jego czapkę.
+1947|Papież nas wszystkich pobłogosławił! Już mi lepiej.
+1948|Na przyjazd papieża naprawili drogę. Niech przyjeżdża co roku!
+1949|Papież był tak blisko! Nigdy tego nie zapomnę.
+1950|Papież mi pomachał! El Presidente też.
+1951|Kazali świętować, więc świętuję!
+1952|Wszyscy mają dziś wolne! Uwielbiam to święto.
+1953|Dali mi chorągiewkę i powiedzieli, kiedy machać.
+1954|Śpiewał[em|am] hymn, ale znam tylko pierwszą zwrotkę.
+1955|A co my właściwie świętujemy?
+1956|Uwielbiam fajerwerki! Mój pies ich nie znosi.
+1957|Dziś uczyli nas, że wszystko jest w porządku.
+1958|Uczyli mnie dziś właściwych poglądów. Zrobił[em|am] notatki.
+1959|Każda odpowiedź na teście brzmiała "El Presidente". Zdał[em|am]!
+1960|Na szkoleniu politycznym nikt nie zadaje pytań. Tak jest bezpieczniej.
+1961|Na szkoleniu politycznym zawsze zasypiam.
+1962|W książce El Presidente są ładne zdjęcia. Na wszystkich jest El Presidente.
+1963|Wszystkim mówię, że znam całą książkę El Presidente, a wcale nie znam.
+1964|Dwieście stron myśli El Presidente! Czy to obowiązkowe?
+1965|Czy z książki El Presidente będzie sprawdzian?
+1966|Książkę El Presidente trzymam tam, gdzie widzą ją goście.
+1967|Sąsiad wrócił z więzienia. Strasznie schudł.
+1968|Buntownicy zeszli ze wzgórz. Wyglądają tak samo jak my.
+1969|Wypuścili więźniów. Ich matki są takie szczęśliwe.
+1970|Wszystkim przebaczyli! Nawet buntownikom?
+1971|Mój nowy sąsiad był kiedyś buntownikiem. Bardzo miły człowiek.
+1972|Właściciele fabryk są źli na nowe przepisy. I dobrze!
+1973|Wreszcie ukarali fabrykę za ten dym.
+1974|Znowu czuję zapach morza! I targu rybnego też.
+1975|Powietrze jest dziś takie czyste. Widzę całą ulicę!
+1976|Pranie wyschło i dalej jest białe!
+1977|Moją wypłatę można policzyć na palcach jednej ręki.
+1978|Wypłata tak mała, że koperta wyglądała na pustą.
+1979|Zarabiam {pay}$ miesięcznie. Po tygodniu nic z tego nie zostaje.
+1980|To jest średnia pensja na tej wyspie? Na pewno nie moja!
+1981|Poprosił[em|am] o podwyżkę. Szef wciąż się śmieje.
+1982|Tyle pracy za tak marne pieniądze!
+1983|Mam pracę i dalej klepię biedę.
+1984|Ktoś na tej wyspie jest bogaty. Ale nie ja.
+1985|Na targ chodzę tylko popatrzeć.
+1986|Rodzinie mówię, że zarabiam więcej niż {pay}$.
+1987|Dzień wypłaty! Do jutra jestem bogat[y|a].
+1988|Obiecali mi podwyżkę. Wciąż czekam.
+1989|Przy tej pensji pójdę na emeryturę w wieku stu dziesięciu lat.
+1990|Kto by mnie okradał? Zarabiam tylko {pay}$ miesięcznie.
+1991|Mam dziury w butach. Może za rok kupię nowe.
+1992|{pay}$ miesięcznie! Wszystkim o tym opowiadam.
+1993|Dobrze zarabiam. Tylko nie mówcie sąsiadom!
+1994|Odkąd dobrze zarabiam, mam mnóstwo kuzynów.
+1995|Co tydzień mogę sobie kupić dobry rum!
+1996|Zarabiam więcej niż większość ludzi tutaj i bardzo mi z tym dobrze!
+1997|Pieniądze to nie wszystko, ale na pewno pomagają.
+1998|Farmerzy pracują ciężej ode mnie, a zarabiają mniej. Głupio mi.
+1999|Kupił[em|am] nowe buty, a stare są jeszcze całkiem dobre!
+2000|Zarabiam {pay}$ miesięcznie! Lepiej nie mówić sąsiadom.
+2001|Odkąd mam pieniądze, sprzedawca jest dla mnie bardzo miły.
+2002|W zeszłym tygodniu postawił[em|am] wszystkim kolejkę. Stać mnie!
+2003|Zarabiam {pay}$ miesięcznie, więc nawet trochę odkładam.
+2004|Zarabiam więcej, niż kiedykolwiek zarabiał mój ojciec.
+2005|Mam teraz własnego krawca!
+2006|Mam wrażenie, że pracuję tylko na czynsz.
+2007|Dostał[em|am] dziś wypłatę, a czynsz już ją zjadł.
+2008|Czynsz to {rent}$, a zarabiam {pay}$. Za co mam jeść?
+2009|Czynsz znowu wzrósł. Moja pensja nie.
+2010|Tańsze mieszkanie by się znalazło, ale to byłaby rudera.
+2011|Ten dach nad głową kosztuje mnie majątek!
+2012|Po zapłaceniu czynszu starcza mi tylko na ryż.
+2013|Znowu trzeba płacić czynsz! Może o mnie zapomną.
+2014|Przydałaby mi się praca bliżej domu.
+2015|Wychodzę z domu po ciemku i wracam po ciemku.
+2016|Jestem zmęczon[y|a], zanim jeszcze dotrę do pracy!
+2017|Żeby zdążyć do pracy, muszę wstawać przed kogutem.
+2018|Znowu zjadł[em|am] drugie śniadanie w drodze do pracy.
+2019|Znowu potrzebuję nowych butów. Do pracy mam kawał drogi.
+2020|Do pracy mam codziennie drogę przez całą wyspę.
+2021|Co rano mam ochotę zawrócić i iść do domu.
+2022|Mieszkam obok pracy, a i tak się spóźniam!
+2023|Codziennie mogę jeść obiad w domu!
+2024|Nie muszę daleko chodzić. Pracuję tuż za rogiem.
+2025|Mieszkam tak blisko pracy, że szef przychodzi mnie budzić.
+2026|{spouse} chrapie jak tartak, ale brakowałoby mi tego.
+2027|{spouse} zawsze daje mi większą połowę mango.
+2028|{spouse} za bardzo się o mnie martwi.
+2029|{spouse} za każdym razem przekręca historię naszego ślubu.
+2030|{spouse} zawsze śpiewa w kuchni. Uwielbiam to.
+2031|Ciągle się kłócimy, ale drugi raz wybrał[bym|abym] tak samo.
+2032|Ktoś w domu dobrze wie, jaką kawę lubię.
+2033|Jestem po ślubie, więc przegrywam każdą kłótnię.
+2034|Mamy w domu tylko jedno dobre krzesło, więc siadamy na zmianę.
+2035|Jedno mango na {kids} dzieci. To się źle skończy.
+2036|Mam {kids} dzieci i tylko dwie ręce!
+2037|Co wieczór liczę dzieci. Wszystkie są!
+2038|Najmłodsze zawsze chodzi w ubraniach po starszych.
+2039|Dzieci są za cicho. Co tym razem popsuły?
+2040|Które z moich {kids} dzieci zabrało mi kapelusz?
+2041|Powiedział[em|am] dzieciom, że pieniądze nie rosną na drzewach. Poszły sprawdzić.
+2042|Moje dzieci cały dzień się biją, a śpią jak aniołki.
+2043|Moje dzieci jedzą za dziesięciu!
+2044|Kiedyś lubił[em|am] długo spać. Potem pojawiły się dzieci.
+2045|Mam tylko jedno dziecko i cały dzień się o nie martwię.
+2046|Moje dziecko chce mieć rodzeństwo. Zobaczymy.
+2047|Moje dziecko myśli, że nikt na wyspie nie jest silniejszy ode mnie!
+2048|Dziecko narysowało mój portret. Czy ja tak wyglądam?
+2049|Jak jedno dziecko może zrobić taki bałagan?
+2050|Znowu kolacja dla jednej osoby.
+2051|Wszyscy ciągle pytają, kiedy wezmę ślub.
+2052|W domu nikt na mnie nie czeka.
+2053|Na weselach zawsze sadzają mnie obok księdza.
+2054|Ślub? Chętnie, ale znam tu już wszystkich.
+2055|Mam cały hamak dla siebie!
+2056|Dziecko znowu kopnęło! Nie mogę się go doczekać.
+2057|Wszyscy na targu zgadują, czy to chłopiec, czy dziewczynka.
+2058|Jem teraz za dwoje i oboje mamy ochotę na gujawę.
+2059|Nie widzę już swoich stóp! Czy one tam jeszcze są?
+2060|Oby moje dziecko było szczęśliwe na tej wyspie.
+2061|Mam {age} i wiem wszystko!
+2062|Mogę już głosować. Jestem kimś!
+2063|Starsi ciągle mówią, że kiedyś wszystko było lepsze.
+2064|Może kiedyś wyjadę z tej wyspy. A może będę nią rządzić!
+2065|Mam {age} i nie umiem pływać. Ojciec w moim wieku miał już łódź.
+2066|Jestem już dorosł[y|a], a wszyscy dalej mają mnie za dziecko!
+2067|Mam wielkie plany. Potrzebuję tylko trochę pieniędzy.
+2068|Dlaczego wszyscy starsi dają mi rady?
+2069|Oby nauczyciel mnie dziś nie pytał.
+2070|Nie mieszczę się w tych szkolnych ławkach.
+2071|Oby z tym dyplomem udało się znaleźć lepszą pracę.
+2072|Czytał[em|am] całą noc i nic nie pamiętam.
+2073|Tyle książek do przeczytania! Głowa mnie boli.
+2074|Za tydzień egzaminy. Już się modlę.
+2075|Podpisuję się krzyżykiem. To bardzo ładny krzyżyk.
+2076|Na ścianie wisi nowe ogłoszenie. Szkoda, że nie umiem czytać.
+2077|Liczę na palcach. Do dziesięciu idzie mi świetnie.
+2078|Nigdy nie chodził[em|am] do szkoły. Ciekawe, jak tam jest.
+2079|Do szkoły nie chodził[em|am], ale wiem, kiedy spadnie deszcz.
+2080|Kto umie czytać, ten dostaje lekką pracę.
+2081|Nie umiem czytać gazet, ale lubię oglądać zdjęcia.
+2082|Mam dyplom po łacinie. Nie umiem go przeczytać.
+2083|Cała ulica przynosi mi swoje listy do czytania.
+2084|Mam studia, a rodzina i tak mnie nie słucha.
+2085|Mama opowiada wszystkim, że skończył[em|am] studia.
+2086|Znam wszystkie stolice świata! Tylko nikt o nie nie pyta.
+2087|I po co mi było tyle lat nauki?
+2088|Przyjechał[em|am] tu {country} dla słońca.
+2089|Tęsknię za ojczyzną. Nie sądził[em|am], że to powiem.
+2090|Wszyscy mówią tu na mnie "[ten|ta] {country}".
+2091|Rodzina w listach ciągle pyta, czy dobrze jem.
+2092|Mówię, że jestem {country}. Nikt tu nie wie, gdzie to jest.
+2093|Wszyscy ciągle pytają mnie, skąd jestem.
+2094|Przyjechał[em|am] tu z jedną walizką i wielkim marzeniem.
+2095|W nocy śniły mi się rodzinne strony.
+2096|Wreszcie znam cały hymn na pamięć!
+2097|Jedzenie jest tu dziwne, ale zaczynam się przyzwyczajać.
+2098|Jestem na emeryturze, a i tak budzę się przed świtem.
+2099|Przyszła dziś emerytura! Kupię sobie coś ładnego.
+2100|Całe życie pracował[em|am]. Teraz mogę sobie usiąść.
+2101|Emerytura nie jest duża, ale zawsze przychodzi.
+2102|Lubię patrzeć, jak młodzi idą do pracy.
+2103|Mam teraz tyle wolnego czasu. Co ja mam z nim robić?
+2104|Już nie pracuję, ale mój żołądek o tym nie wie.
+2105|Czterdzieści lat pracy, a na koniec tylko uścisk dłoni.
+2106|Nie mam emerytury, więc żyję z tego, co dadzą sąsiedzi.
+2107|Jestem za star[y|a] na pracę, to kto mnie teraz wyżywi?
+2108|Oszczędności niedługo się skończą. I co wtedy?
+2109|Cały dzień siedzę w cieniu. Przynajmniej to jest za darmo.
+2110|Kiedy my, starzy, dostaniemy od El Presidente emerytury?
+2111|Mówią, że za dużo myślę. Muszę to przemyśleć.
+2112|Nikt nie chce grać ze mną w domino, bo zawsze wygrywam.
+2113|Wszyscy przychodzą do mnie ze swoimi problemami.
+2114|Nie wierzę we wszystko, co piszą w gazecie.
+2115|Czy na tej wyspie ktoś jeszcze myśli?
+2116|Zawsze trzeba mi wszystko tłumaczyć dwa razy.
+2117|Wolno myślę, ale w końcu zawsze załapię.
+2118|Znowu przegrał[em|am] w domino. I tak lubię grać.
+2119|Mało czym się martwię. Śpię jak dziecko.
+2120|Nic z tego nie zrozumiał[em|am], ale pokiwał[em|am] głową.
+2121|Do książek nie mam głowy, ale na kurach się znam.
+2122|Kiedy coś wybucha, idę popatrzeć.
+2123|Powiedział[em|am] żołnierzowi, żeby zszedł mi z nogi!
+2124|Wszyscy boją się tego wielkiego psa. A ja codziennie go głaszczę.
+2125|Niczego się nie boję! No, może węży.
+2126|Dlaczego wszyscy ciągle się czegoś boją?
+2127|W nocy coś hałasowało, więc schował[em|am] się pod koc.
+2128|Ponarzekał[bym|abym], ale ktoś może usłyszeć.
+2129|Kiedy widzę psa, zawsze przechodzę na drugą stronę ulicy.
+2130|Ten kogut przeraża mnie każdego ranka.
+2131|Źle wydali mi resztę. Nie miał[em|am] odwagi nic powiedzieć.
+2132|Czy ktoś za mną idzie? Lepiej przyspieszę.
+2133|Ktoś musi się tym zająć. Zwykle wypada na mnie.
+2134|Dlaczego wszyscy zawsze idą za mną?
+2135|Jak ma być zrobione porządnie, to przyjdźcie do mnie.
+2136|Cała ulica chce, żebym to ja porozmawiał[|a] z właścicielem domu.
+2137|Rządzę innymi, odkąd skończył[em|am] sześć lat.
+2138|Niech zdecyduje ktoś inny. Ja pomogę.
+2139|Zobaczył[em|am] kolejkę, więc stoję. Co tu dają?
+2140|Mnie nie pytajcie. A co myślą inni?
+2141|Wy idźcie przodem. Ja pójdę za wami.
+2142|Na zebraniu ze wszystkimi się zgadzał[em|am]. Tak jest prościej.
+2143|Kiedyś założę własny interes!
+2144|Co rano sprawdzam cenę cukru.
+2145|Chcę mieć fabrykę. Najlepiej dwie!
+2146|Jak coś jest za darmo, to nie może być dobre.
+2147|Do wszystkich mówię "towarzyszu", nawet do piekarza.
+2148|Zebrania naszej partii są takie długie! Każdy musi wygłosić przemówienie.
+2149|Powinniśmy się wszystkim dzielić! Niech zacznie sąsiad.
+2150|W klubie książki jest nas czworo, a książka tylko jedna.
+2151|Napisał[em|am] list do gazety, ale go nie wydrukowali.
+2152|Do północy kłóciliśmy się o politykę.
+2153|Tej wyspie trzeba więcej bibliotek, a mniej parad!
+2154|Dziś rano był[em|am] w kościele przed księdzem!
+2155|Co wieczór modlę się za całą wyspę.
+2156|Za dużo się na tej wyspie tańczy.
+2157|Obchodzę każde święto kościelne, a jest ich sporo.
+2158|W każdą niedzielę czyszczę buty na błysk.
+2159|Uwielbiam porządną paradę! Wszyscy równym krokiem!
+2160|Kiedy niosą flagę, staje się na baczność!
+2161|Posadził[em|am] dziś drzewo. Oby kozy go nie zjadły.
+2162|Co roku jest mniej pelikanów. Czy kogoś to obchodzi?
+2163|Zbieram śmieci na plaży, ale ciągle są nowe.
+2164|Tropico dla Tropikańczyków, i tyle!
+2165|Kupuję tylko buty z Tropico, nawet jeśli cisną.
+2166|Turyści mogą się rozejrzeć, a potem niech wracają do domu.
+2167|Mam największą flagę na całej ulicy!
+2168|El Presidente wie najlepiej!
+2169|W każdym pokoju mam portret El Presidente.
+2170|Czemu ludzie narzekają? Bez El Presidente nie byłoby tego miasta!
+2171|Nazwał[em|am] kozę na cześć El Presidente. Kocham tę kozę.
+2172|Dach mi nie przecieka! Ani trochę.
+2173|Mam drzwi, które się zamykają, i okna, które się otwierają. To mi wystarczy.
+2174|Ściany są tak grube, że nie słyszę sąsiadów.
+2175|Mam prawdziwą podłogę! Codziennie ją zamiatam.
+2176|Mam tak ładny dom, że mogę zaprosić księdza na obiad.
+2177|Mamy cały pokój tylko do siedzenia!
+2178|Powiesił[em|am] dziś półkę. Teraz trzeba coś na niej postawić.
+2179|Uwielbiam wracać do domu pod koniec dnia.
+2180|Nawet matka nie miała się w moim domu do czego przyczepić.
+2181|Mam teraz miejsce dla gości. Oby nie przyjechali wszyscy naraz!
+2182|Całą noc wiało, a mój dom dalej stoi.
+2183|Pomalował[em|am] drzwi na niebiesko. Wyglądają pięknie!
+2184|W moim domu jest tak przyjemnie chłodno.
+2185|Nie dał[em|am] rady zjeść wszystkiego, tyle tego było!
+2186|W niedzielę mięso, w piątek ryba. Jem jak król!
+2187|Nie pamiętam, kiedy ostatnio był[em|am] głodn[y|a].
+2188|Koszula robi się ciasna. Jedzenie jest po prostu za dobre.
+2189|Ryba, owoce, a potem drzemka. To jest życie!
+2190|Co by tu dziś zjeść? Jest w czym wybierać.
+2191|Wiem, co będzie na kolację, i nie mogę się doczekać!
+2192|Upiekliśmy dziś z sąsiadami prosiaka. Pycha!
+2193|Dziś na obiad był ser. Ser!
+2194|Na śniadanie zjadł[em|am] świeżą papaję.
+2195|Tyle zjadł[em|am], że muszę się zdrzemnąć.
+2196|Nie martwię się już o jedzenie.
+2197|W zupie było za dużo pieprzu, ale i tak zjadł[em|am] całą.
+2198|Jem teraz trzy razy dziennie!
+2199|Pasek robi się za krótki. Dobrze się żyje!
+2200|Miał[em|am] kaszel, a w przychodni mnie wyleczyli!
+2201|To lekarstwo jest ohydne, ale działa.
+2202|Lekarz kazał mi więcej odpoczywać. Co za wspaniały lekarz!
+2203|Mój lekarz zna mnie z imienia.
+2204|Prawie nie musiał[em|am] dziś czekać w przychodni.
+2205|Lekarz mówi, że jestem w świetnej formie!
+2206|Lekarz mnie osłuchał i mówi, że wszystko w porządku.
+2207|Tutejsi lekarze nawet myją ręce!
+2208|Pigułki pomogły! Czuję się jak nowo narodzon[y|a].
+2209|Po zastrzyku dostał[em|am] cukierka, zupełnie jak dzieci.
+2210|Tym razem lekarz wyrwał właściwy ząb!
+2211|Pielęgniarka jest taka miła, że prawie lubię chorować.
+2212|Dobrze wiedzieć, że lekarz jest blisko.
+2213|Lekarz mówi, że koniec z rumem. Chcę innego lekarza!
+2214|Zapomniał[em|am] zamknąć drzwi i nic nie zginęło!
+2215|Policjant na mojej ulicy wygląda na znudzonego. I bardzo dobrze!
+2216|Wracał[em|am] do domu po ciemku i wcale się nie bał[em|am].
+2217|Raz ktoś tu ukradł rower, ale potem go oddał.
+2218|Pożyczył[em|am] sąsiadowi drabinę i nawet ją oddał!
+2219|Na naszej ulicy jest w nocy tak cicho.
+2220|Zgubił[em|am] klucz do domu i nawet się nie martwię.
+2221|Nasz pies stróżujący śpi całą noc. Ja też.
+2222|Dzieci z naszej ulicy mogą się bawić na dworze po zmroku.
+2223|Jedyne przestępstwo na naszej ulicy to trąbka mojego sąsiada.
+2224|Gdy ktoś puka w nocy, po prostu otwieram.
+2225|Policja trafia na naszą ulicę tylko wtedy, gdy się zgubi.
+2226|Zasn[ąłem|ęłam] na ławce i nikt nie ukradł mi portfela!
+2227|Śpię przy otwartych oknach.
+2228|Gazeta wyśmiała El Presidente i nikogo nie aresztowali!
+2229|Powiedział[em|am], co myślę o rządzie, i nadal tu jestem!
+2230|Ponarzekał[em|am] policjantowi na rząd. Przyznał mi rację!
+2231|Mogę słuchać każdej stacji radiowej.
+2232|Mogę czytać, co chcę. Nikt tego nie sprawdza.
+2233|Dobrze jest mówić głośno, co się myśli.
+2234|Całymi dniami kłócimy się z sąsiadem o politykę.
+2235|Napisał[em|am] skargę i podpisał[em|am] się prawdziwym nazwiskiem!
+2236|Mogę głosować, na kogo chcę.
+2237|Opowiedział[em|am] kawał o El Presidente i wszyscy się śmiali!
+2238|Nikt nie otwiera moich listów przede mną.
+2239|Powiedział[em|am], że rząd nie ma racji, i nic mi się nie stało!
+2240|Mogę tu mówić, co myślę.
+2241|Chyba nikt mnie tu nie szpieguje.
+2242|Mówię, co myślę, i dobrze sypiam.

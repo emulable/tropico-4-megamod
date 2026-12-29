@@ -1,0 +1,153 @@
+Bigger interface on high-resolution screens (adds Options > Visuals > UI Size)
+Bigger mouse cursor, with a shadow (adds Options > General > Cursor Size, Cursor Shadow)
+Graphics: high detail from the first start, longer view distance, sharper shadows, softer and rarer lightning
+Start-up: no clicking through the logos, less stutter, starts at your screen's resolution
+Roads: fewer 'terrain is unsuitable' refusals
+Traffic: cars keep junctions clear, fewer jams
+Almanac: a People in Need page that counts who is without a home, work, food, care, safety
+Citizens: far more thoughts, fitted to each person, and more Caribbean names for new arrivals
+Pause menu: the game's cheats on one page, Mod Options (presets, rules, graphics, music, fixes), First Person
+Game program fix: large text without crashes, borderless full screen, roads across painted no-go areas
+Painted apartments: each building gets its own wall color (made from your game's own files)
+The game program fix of part 10 without changing Tropico4.exe: one added file, faultrep.dll (GOG and Steam)
+Your own music goes into this folder: {0}
+It opens now. Copy the songs into it that you want to hear in the game, then come back to this window.
+.ogg and .wav are ready as they are. From other kinds (.mp3 .m4a .wma .flac) a .wav copy is made here, by Windows itself; it takes about 10 MB of disk space for each minute of music.
+When the songs are in the folder, press Enter
+not converted: {0}
+Songs ready for the game: {0} (made just now: {1})
+Not converted: {0}. A free program such as Audacity or fre:ac can save them as .ogg; put the .ogg in the folder.
+Songs bought with copy protection cannot be converted.
+In the game: Escape > Mod Options > Music. They play along with the game's songs, or alone.
+To take a song out again, delete it from the folder, and its .wav copy too if one was made.
+Where is Tropico 4? Open its folder and pick Tropico4.exe
+Show me where the game is. In the window that opens now, go to your Tropico 4 folder and pick Tropico4.exe.
+(Steam: right-click the game in your library, Manage, Browse local files. GOG Galaxy: the game's settings button, Manage installation, Show folder.)
+The window could not be opened.
+You can also type or paste the path of the folder that holds Tropico4.exe, or drag the folder into this window, and press Enter. An empty line quits.
+Tropico 4 folder
+Nothing was changed.
+There is no Tropico4.exe in: {0}
+Tropico 4 was not found. Name its folder with -Game.
+More than one Tropico 4 was found. Name the one you mean with -Game:
+More than one Tropico 4 was found:
+another one
+Which one? Type its number (an empty line quits)
+Tropico 4 was not found by itself.
+Packs\boot\persist holds no script pack here, so the start-up copies are left out. This game is laid out differently from the tested one.
+No DLC pack was found in the dlc folder, so every DLC folder the game knows gets a copy.
+NOT ADDED: faultrep.dll does not know this Tropico4.exe.
+on (faultrep.dll added; Tropico4.exe stays as it is)
+off
+on (files made from this game's own: {0})
+NOT CHANGED: {0}
+off (files removed: {0})
+Tropico 4 Megamod, version {0} - what was changed in this game folder
+Written by Tropico 4 Megamod Setup on {0} after: {1}
+First installed: {0}
+Game folder: {0}
+SCRIPT FILES ADDED ({0})
+The game reads loose script files from these folders. Each of the mod's files is there several times because the game loads its scripts twice at start-up, and from a different folder for each DLC set.
+none
+FOLDERS MADE BY SETUP ({0})
+PAINTED APARTMENTS (files made from your game's own; delete them to have the game's walls back)
+THE GAME PROGRAM, Tropico4.exe
+State now: {0} (SHA-256 {1})
+It is as the game's installer left it, as far as this tool can tell.
+Up to sixteen small places in it are changed: six in the code that draws letters (its work space for one letter is 128 x 256 dots, not 64 x 64), one in the road tool (a switch for the painted no-go areas), three in the code that opens the window (a switch for borderless full screen), three in the code that prepares the picture of the roads (so that they stay visible close to the camera) and three in the code that loads shaders (so that the game does not crash when it uses more than 2 GB of memory).
+Backup copy of the original: none in 4K UI Scaling\backup. (Setup makes one when it changes an original exe.)
+Backup copy of the original: {0} (SHA-256 {1})
+THE SAME FIX IN MEMORY, faultrep.dll
+faultrep.dll in the game folder was added. The game loads it in place of Windows' crash reporter, passes that on, and makes the changes in memory. It writes exe-patch.log beside itself. Delete both to be rid of it.
+FILES KEPT ASIDE
+A file Setup was about to overwrite or delete that was not identical to its own copy was kept first.
+NOT TOUCHED
+Your saved games and settings (%APPDATA%\Tropico 4), every .hpk archive, every other game file.
+While the start-up part is on, the mod itself keeps one spare copy of the game's saved shaders: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. Uninstall deletes it.
+While the cursor part is on, the mod makes its enlarged cursor pictures in %APPDATA%\Tropico 4\4K UI Scaling\*.tga, from the game's own. Uninstall deletes them.
+While the graphics part is on and sharpening or ambient occlusion is used, the mod keeps its picture effects in %APPDATA%\Tropico 4\4K UI Scaling\picture_*.fx. Uninstall deletes them.
+Music of your own is in %APPDATA%\Tropico 4\4K UI Scaling\Music. Setup never deletes it, Uninstall neither.
+Fonts of your own are in %APPDATA%\Tropico 4\4K UI Scaling\Fonts. Setup never touches them, Uninstall neither.
+The game can only read fonts from its own folder, so the mod puts a copy of each there, Fonts\own-*.ttf, and of the free fonts that come with it (4K UI Scaling\fonts, each with its licence). Uninstall deletes those copies.
+Mods made for this one are in %APPDATA%\Tropico 4\4K UI Scaling\Add-ons. Setup never touches them, Uninstall neither.
+While the people part is on, a game you save carries the page's count (one small table inside the save). Such a save loads without the mod; the game does not read the table then. While the citizens part is on, new arrivals get their names from its lists; they keep them without the mod.
+While the rules part is on, the rules picked in the game are written into the game's settings file (DeveloperStorage.lua), and price rules, a held sky and god mode into the games saved meanwhile, by the game itself. Before taking that part out: load the save, choose the preset Recommended in Mod Options, save it again.
+HOW TO PUT IT ALL BACK
+The easy way: double-click "Tropico 4 Megamod Setup.cmd" in this folder and choose U (uninstall).
+By hand:
+Quit the game.
+Delete the script files listed above. Folders in the second list can go too once they are empty.
+If the exe is changed: copy 4K UI Scaling\backup\Tropico4.exe.original over Tropico4.exe in the game folder. (GOG Galaxy's "Verify / Repair" and Steam's "Verify integrity of game files" also bring the original exe back.)
+If faultrep.dll was added (see above): delete it and exe-patch.log from the game folder.
+Delete this 4K UI Scaling folder, and the folder of the same name in %APPDATA%\Tropico 4 if it is there.
+If Detail was set to Max, or Visibility Distance or Shadows to Extreme or Maximum, choose a level again in Options > Visuals afterwards: the game does not know those names without the mod.
+Setup, readme and the mod's files copied to {0}
+on (copies written: {0} of {1}; the others were there already)
+off (copies removed: {0})
+on (it was changed already)
+NOT CHANGED: this Tropico4.exe is not one the tool knows, so it was left alone.
+The mod works without this part; see README.txt, "Without part 10".
+NOT CHANGED: the patch tool refused:
+on (changed now; backup in 4K UI Scaling\backup)
+off (it is the original)
+off (not one the tool knows; left alone)
+NOT RESTORED: the patch tool refused:
+off (original bytes put back)
+Files kept aside before overwriting or deleting: {0}, in {1}
+your own music
+A file of this package is missing: {0}
+(A virus scanner may have taken it away.)
+version {0}, setup
+NOTE: The mod was made on the GOG version; the Steam version has had much less play. Its program file cannot be changed, so part 12 makes the same fix in memory.
+NOTE: This mod has only been tested on the latest GOG version (1.06.345), as of December 2026. Your game is a different version. It will probably work, but nobody has checked. The game program is only changed if every spot in it matches exactly.
+Game program: {0}
+DLC script folders here: {0}
+Note: {0}
+on
+part
+n/a
+[{0}] = some copies are missing or are another version; Apply puts that right.
+[{0}] = this Tropico4.exe cannot be changed in the file. Part 12 does the same without changing it.
+[{0}] = this Tropico4.exe is not one the tool knows; it is left alone. The mod works without it.
+Nothing of Tropico 4 Megamod is installed in this game folder. Nothing was changed.
+Unknown part: {0}. The parts are: {1}
+Nothing of Tropico 4 Megamod is installed yet. The arrows show what a first install switches on.
+Type a number to switch a part on or off. Nothing is changed until you choose A.
+apply
+uninstall everything
+add your own music
+quit, change nothing
+this is the wrong Tropico 4, let me choose the folder
+Your choice
+That part cannot be used with this Tropico4.exe.
+Take every part out again and put the game program back as it was? (Y / N)
+Tropico 4 is running. Quit the game first, then run this again. Nothing was changed.
+Press Enter to close this window
+Windows does not let this window write to the game folder:
+Close it, right-click "Tropico 4 Megamod Setup.cmd" and choose "Run as administrator".
+If that does not help either, look in Windows Security > Virus & threat protection > Ransomware protection: "Controlled folder access" may be guarding the folder. Nothing was changed.
+Go on in a new window with administrator rights? Windows will ask you too. (Y / N)
+The rest happens in the new window. This one can be closed.
+That did not work: {0}
+There are only {0} MB free on the drive of the game. Setup needs about 200 MB for its backups. Nothing was changed.
+it is marked read-only (right-click it, Properties, and take the tick at Read-only away)
+Tropico4.exe cannot be changed right now: {0}
+If another program is using it (a virus scanner, a debugger, GOG Galaxy or Steam repairing the game), wait for it or close it, and run this again. Or leave part 10 the way it is and use part 12, which changes no file. Nothing was changed.
+STOPPED on an error:
+What had been done before it stays done. Run Setup again to finish or to uninstall; files that were replaced, if any, are in 4K UI Scaling\backup in the game folder.
+A record of every change, and how to undo it by hand: {0}
+Tropico 4 Megamod is out of the game. The 4K UI Scaling folder in the game folder holds only the record, the setup and the backups now; delete it when you like.
+If Detail was on Max, or Visibility Distance or Shadows on Extreme or Maximum, choose a level again in Options > Visuals.
+Your own music was left where it is: {0}
+To change parts or uninstall later: "Tropico 4 Megamod Setup.cmd" in {0}
+In the game: Options > Visuals > UI Size (100% to 160%). The interface is scaled above 1200 lines.
+In the game: the almanac's People tab has a new last row and page, People in Need.
+In the game: click a citizen and open the thoughts tab; the bottom line is what is on their mind.
+In the game: press Escape for Cheats and Mod Options (try the preset Cozy). Your own music: M in this Setup.
+GOG 1.06.345, the build this mod was tested on
+GOG 1.06.345 with this mod's exe part, the build this mod was tested on
+GOG 1.06.345 with an earlier exe part of this mod, the build this mod was tested on
+GOG 1.06.345 with an earlier version of this mod's exe part
+the Steam version
+not the tested GOG version
+This window cannot show your language, so Setup's messages on screen are in English. This sheet explains its menu.

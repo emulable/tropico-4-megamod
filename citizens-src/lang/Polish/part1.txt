@@ -1,0 +1,402 @@
+0001|Dostał[em|am] podwyżkę! Od razu wszystko wydam.
+0002|Podwyżka! Rodzina już ją wydała.
+0003|Podwyżka! Aż dwa razy przeliczył[em|am] pieniądze.
+0004|Podnieśli mi pensję. Ciekawe, czym na to zasłużył[em|am].
+0005|Więcej pieniędzy! Rum dla wszystkich!
+0006|Zarabiam teraz {pay}$! Już się czuję bogat[y|a].
+0007|Nareszcie dostał[em|am] podwyżkę, o którą tyle prosił[em|am]!
+0008|Jestem bogat[y|a]! No, może mniej biedn[y|a].
+0009|Dali mi podwyżkę, a nawet o nią nie prosił[em|am]!
+0010|Pensja wzrosła, ale cena ryżu też.
+0011|Mała ta podwyżka, ale dobre i to.
+0012|Podwyżka! Wreszcie kupię sobie nowe buty.
+0013|Wreszcie dali mi podwyżkę. Najwyższy czas!
+0014|Nie mogę się doczekać, aż wszystkim powiem o podwyżce!
+0015|Dostał[em|am] podwyżkę. A jednak ktoś dobrze rządzi tą wyspą!
+0016|Podwyżka! Dziś wieczorem ja stawiam!
+0017|Z tą podwyżką będę bogat[y|a] za jakieś czterdzieści lat.
+0018|Dostał[em|am] podwyżkę. Oby teraz nie podnieśli mi czynszu!
+0019|Obcięli mi pensję? To ja będę mniej pracować.
+0020|Mniej pieniędzy za tę samą pracę? Nie, dziękuję!
+0021|Pensję mi obcięli, ale czynszu jakoś nie.
+0022|Jak ja powiem rodzinie, że obcięli mi pensję?
+0023|Pasa już bardziej zacisnąć nie mogę!
+0024|Zarabiam już tylko {pay}$. Oddajcie mi dawną pensję!
+0025|Szef mówi, że jesteśmy jak rodzina, a potem obcina mi pensję!
+0026|Oszczędzają na mojej pensji. A na czym ja mam oszczędzać?
+0027|Mówią, że ta obniżka jest tymczasowa. Poprzednia też miała być.
+0028|Z taką pensją nie stać mnie nawet na rum!
+0029|Obcięli mi pensję i podziękowali za zrozumienie!
+0030|Przy tej pensji mięso będzie tylko w niedziele.
+0031|Obcięli mi pensję. Ciekawe, czy szefowi też?
+0032|Ta sama praca za mniejsze pieniądze. Gdzie tu sprawiedliwość?
+0033|W tym miesiącu koperta z wypłatą jest jakaś cienka.
+0034|Zwolnili mnie, a właśnie zaczynało mi dobrze iść!
+0035|Stracił[em|am] dziś pracę. Co ja powiem rodzinie?
+0036|Muszę znaleźć nową pracę, zanim skończą się pieniądze.
+0037|Zwolnili mnie dzisiaj. Przynajmniej jutro się wyśpię.
+0038|Mówili, że to nic osobistego. Akurat!
+0039|Tak ciężko dla nich pracował[em|am], a i tak mnie zwolnili!
+0040|Tyle się napracował[em|am], a oni mnie wyrzucili!
+0041|Szef nawet nie spojrzał mi w oczy, kiedy mnie zwalniał.
+0042|Stracił[em|am] pracę, a sąsiedzi już plotkują.
+0043|Zwolnili mnie. Czyżbym powiedział[|a] coś nie tak?
+0044|Zwolnili mnie i nikt się nawet nie pożegnał.
+0045|Nie mam już pracy. Co ja mam teraz ze sobą zrobić?
+0046|Podziękowali mi za ciężką pracę, a potem mnie zwolnili!
+0047|Jak ja powiem w domu, że nie mam już pracy?
+0048|Zwolnili mnie w piątek. I po weekendzie!
+0049|Mówią, że nie ma dla mnie pracy, a przecież jest jej pełno!
+0050|Zwolnili mnie, a ostatnia wypłata nie starczy nawet na tydzień.
+0051|Nie ma lekarza, więc zapytam babcię.
+0052|Czekał[em|am] na lekarza, aż z nudów wyzdrowiał[em|am].
+0053|Przychodnia jest zawsze albo pełna, albo za daleko.
+0054|Nie ma lekarza, więc musi wystarczyć coś mocniejszego.
+0055|Dziś bez lekarza. To pewnie nic takiego, prawda?
+0056|Jeśli umrę na to przeziębienie, to się naprawdę wścieknę!
+0057|Czy na tej wyspie w ogóle jest jakiś lekarz?
+0058|Ksiądz pomodlił się za moje kolano, ale dalej boli.
+0059|Musiał[em|am] sam[|a] się zabandażować. Gdzie są lekarze?
+0060|Jestem zbyt chor[y|a], żeby stać w kolejce do przychodni!
+0061|Kaszlał[em|am] im pod drzwiami przychodni, a i tak odesłali mnie do domu!
+0062|Babcia mówi, że rum leczy wszystko. Zobaczymy.
+0063|W przychodni kazali mi przyjść za tydzień, a ja jestem chor[y|a] teraz!
+0064|Ząb mnie strasznie boli i nie ma go kto wyrwać!
+0065|Boli mnie w piersi i nie ma mnie kto zbadać.
+0066|Za dużo chorych, a za mało lekarzy!
+0067|Dalej chor[y|a]. Dalej bez lekarza.
+0068|Nie ma tu kościoła, więc pomodlił[em|am] się na podwórku.
+0069|Nie było księdza, więc wyspowiadał[em|am] się barmanowi.
+0070|Gdzie tu się można pomodlić?
+0071|Chciał[em|am] dostać się do kościoła, ale się nie udało.
+0072|Zapalę świeczkę w domu i tam się pomodlę.
+0073|Mam nadzieję, że Bóg usłyszy mnie i bez kościoła.
+0074|Nie udało mi się znaleźć kościoła, więc modlę się na plaży.
+0075|Tyle mam grzechów, a nie ma mnie kto wyspowiadać!
+0076|Znowu nie był[em|am] na mszy. Ciocia będzie wściekła.
+0077|Nie dotarł[em|am] do kościoła. Mam nadzieję, że Bóg zrozumie.
+0078|Na tej wyspie jest za mało księży!
+0079|Kościół był pełny, więc słuchał[em|am] przy oknie.
+0080|Dziś bez kościoła. Wieczorem pomodlę się w domu.
+0081|Do kościoła mogę iść nawet kilka godzin. Byle tylko jakiś był!
+0082|Modlę się o nowy kościół i ciągle czekam.
+0083|Nie ma co robić wieczorem. Znowu.
+0084|Wszędzie szukał[em|am] jakiejś rozrywki i nic.
+0085|Ani muzyki, ani tańców, ani drinków. Co to za wyspa?
+0086|Z nudów o mało nie wrócił[em|am] do pracy.
+0087|Dziś wieczorem znowu pogapię się w ścianę.
+0088|Gdzie dziś impreza? Nie słyszę żadnej muzyki!
+0089|Na tej wyspie tylko się pracuje i śpi.
+0090|Tak bym sobie potańczył[|a], ale nie ma gdzie.
+0091|Z nudów poprzestawiał[em|am] dziś wszystkie meble.
+0092|Cały wieczór patrzył[em|am] na fale. Znowu.
+0093|Żadnej muzyki, żadnych tańców, nic!
+0094|Wystroił[em|am] się, a nie ma dokąd pójść.
+0095|Posz[edłem|łam] wcześnie spać, bo nie było co robić.
+0096|Grał[em|am] w domino sam[|a] ze sobą i przegrał[em|am].
+0097|Na tej wyspie każdy wieczór wygląda tak samo!
+0098|Nie ma jedzenia, to napiję się jeszcze wody.
+0099|Na targu znowu nic nie zostało!
+0100|Z głodu nie mogę już myśleć.
+0101|Wszędzie szukał[em|am] czegoś do jedzenia i nic.
+0102|Chyba znowu nie będzie kolacji.
+0103|Przecież nie chciał[em|am] przechodzić na dietę!
+0104|Od wczoraj nic nie jadł[em|am].
+0105|Dzisiejsza zupa to sama gorąca woda.
+0106|Znowu posz[edłem|łam] spać bez kolacji.
+0107|Przez cały dzień zjadł[em|am] tylko skórkę od mango.
+0108|Czuję, że ktoś gotuje. Ale jestem głodn[y|a]!
+0109|Posz[edłem|łam] na targ, ale stragany są puste.
+0110|Cały dzień nic nie jadł[em|am] i trzęsą mi się nogi.
+0111|Cały dzień żuję trzcinę cukrową i dalej chce mi się jeść.
+0112|W domu nie zostało nic oprócz soli.
+0113|Podobno zbiory były dobre. To gdzie jest jedzenie?
+0114|Całą noc śniły mi się smażone banany.
+0115|Dziś nie ma pracy i wczoraj też nie było.
+0116|Pytał[em|am] wszędzie, ale nikt nie szuka ludzi do pracy.
+0117|Nikt nie zatrudnia. Ja bym siebie zatrudnił[|a]!
+0118|Dlaczego na tej wyspie tak trudno o pracę?
+0119|Poniosę, co trzeba i komu trzeba. Byle mieć pracę!
+0120|Cały ranek czekał[em|am] w porcie i nikt mnie nie zatrudnił.
+0121|Brygadzista kazał mi przyjść za tydzień. Znowu!
+0122|Nie cierpię, gdy ktoś pyta, czym się zajmuję.
+0123|Umiem dźwigać, umiem kopać, a nikt mnie nie chce!
+0124|Cały dzień chodził[em|am] za pracą, aż mnie nogi bolą!
+0125|Tak mi brakuje pracy, że dwa razy zamiotł[em|am] dziś podłogę!
+0126|Lista szukających pracy jest bardzo długa.
+0127|Ręce mi delikatnieją. Muszę iść do roboty!
+0128|Naprawił[em|am] dziś sąsiadom sieć za miskę ryżu.
+0129|Budują na całej wyspie, to czemu mnie nie zatrudnią?
+0130|Założył[em|am] porządną koszulę. Może dziś mnie zatrudnią!
+0131|Wszystkie dobre domy są już zajęte.
+0132|Na nic lepszego mnie nie stać.
+0133|Znowu nic, więc chyba zostanę tu, gdzie mieszkam.
+0134|Obejrzał[em|am] już chyba wszystkie domy na tej wyspie!
+0135|Nie stać mnie na żaden dom, który mi się podoba.
+0136|Znowu mijał[em|am] te ładne domy. Też taki chcę!
+0137|Na tej wyspie nie ma już dobrych domów!
+0138|Posz[edłem|łam] obejrzeć dom. Czterdzieści innych osób też!
+0139|Chcę tylko domu z prawdziwą podłogą.
+0140|Podobno budują nowe domy. Niby gdzie?
+0141|Znalazł[em|am] ładny dom, ale już ktoś w nim mieszka.
+0142|Właściciel spojrzał na moje stare buty i odmówił.
+0143|Lepszego domu nie znajdę, więc znowu połatam dach.
+0144|Poprosił[em|am] o nowy dom, a oni wpisali mnie na listę.
+0145|Chcę tylko domu z oknem, które się zamyka!
+0146|Nawet kraby na plaży mają swój dom!
+0147|Tylko spaceruję. Nie zwracajcie na mnie uwagi.
+0148|Tak sobie idę, nigdzie konkretnie.
+0149|Przynajmniej spacery są jeszcze za darmo.
+0150|Zobaczmy, co porabiają sąsiedzi.
+0151|Naprawdę musiał[em|am] rozprostować nogi.
+0152|Pójdę dziś dłuższą drogą.
+0153|Ładnie stąd widać morze.
+0154|Gdyby ktoś pytał, jestem bardzo zajęt[y|a].
+0155|Na tak małej wyspie nie da się zgubić.
+0156|Trzeci raz mijam tę samą palmę. Już się kolegujemy.
+0157|Pomachał[em|am] pelikanowi. Nawet nie spojrzał.
+0158|Ciekawe, dokąd prowadzi ta droga.
+0159|Ciekawe, co jest na końcu tej drogi.
+0160|Nigdzie mi się dziś nie spieszy, więc trochę pochodzę.
+0161|Drugi raz mijam fryzjera. Chyba się zgubił[em|am].
+0162|Co to za hałas? Pójdę sprawdzić.
+0163|Pora na sjestę. Należy mi się!
+0164|Idę do domu spać. Obudźcie mnie na kolację.
+0165|Na dziś wystarczy. Czas na hamak.
+0166|Muszę się położyć, zanim coś jeszcze pójdzie nie tak.
+0167|Oczy same mi się zamykają.
+0168|Oby przyśnił mi się dzień wolny.
+0169|Teraz spać. Problemy później.
+0170|Zaraz zasnę na stojąco.
+0171|Dobranoc, Tropico! I proszę o ciszę.
+0172|Zamknę oczy tylko na minutkę. Albo na dziesięć godzin.
+0173|Nogi mi odpadają. Idę do łóżka.
+0174|Nareszcie łóżko! Niech mi nikt nie przeszkadza!
+0175|Ziewam już od południa.
+0176|Jeśli ten kogut obudzi mnie o świcie, to go zjem!
+0177|Oby komary dały mi dziś spokój.
+0178|Co za długi dzień! Gdzie moja poduszka?
+0179|Cała rodzina głodna. Muszę się pospieszyć!
+0180|Oby na targu zostało coś dobrego.
+0181|W domu nie ma nic do jedzenia. Idę na targ!
+0182|Co ja dziś wszystkim ugotuję?
+0183|Idę na targ i kupię, co będzie.
+0184|Każdy chciał co innego. Wszyscy dostaną ryż!
+0185|Jeśli ryby są świeże, będzie dziś uczta!
+0186|Jeśli ja nie pójdę po jedzenie, to nikt nie pójdzie!
+0187|Zawsze znajduję na targu najtańsze mango.
+0188|Sprzedawca ryb zawsze próbuje mnie oszukać!
+0189|Garnek w domu pusty, więc trzeba się pospieszyć!
+0190|Zaraz... ryż, fasola i co jeszcze?
+0191|Po drodze do domu tylko trochę spróbuję.
+0192|Mam nadzieję, że na targu jest jeszcze chleb.
+0193|Obiad to najlepsza część dnia!
+0194|Idę jeść. Z drogi!
+0195|Od śniadania myślę o jedzeniu.
+0196|Najpierw jedzenie. Reszta może poczekać.
+0197|Mmm, coś tu ładnie pachnie!
+0198|Jestem tak głodn[y|a], że zjem wszystko.
+0199|Będę jeść, dopóki ktoś mnie nie powstrzyma.
+0200|Czy to już pora obiadu?
+0201|Zjadł[bym|abym] konia z kopytami!
+0202|Znowu ryż z fasolą! Mnie to nie przeszkadza.
+0203|Chcę zjeść w spokoju. Nic do mnie nie mówcie!
+0204|Oby został jeszcze gulasz z kozy!
+0205|Dziś biorę dokładkę. Może nawet dwie!
+0206|Na obiad nigdy się nie spóźniam!
+0207|Oby w kuchni mieli dziś dobry humor.
+0208|Wszystko jedno, co zjem, byle było gorące.
+0209|Tyle mam dziś do powiedzenia lekarzowi.
+0210|Oby dziś nie było kolejki do lekarza.
+0211|Ciotka mówi, że to nic, ale wolę iść do lekarza.
+0212|Idę do lekarza. Oby igła była mała.
+0213|Ten kaszel nie chce przejść.
+0214|Mam nadzieję, że lekarz będzie wiedział, co to jest.
+0215|Kolano boli mnie zawsze, gdy pada.
+0216|Nawet się wykąpał[em|am] przed wizytą u lekarza!
+0217|Boli mnie ząb, ale boję się wyrywania!
+0218|Trzeba było iść do lekarza parę tygodni temu.
+0219|Mam nadzieję, że tym razem trafię na dobrego lekarza.
+0220|Po babcinym lekarstwie jest gorzej. Potrzebny mi lekarz!
+0221|Boli mnie brzuch. To pewnie przez tę rybę.
+0222|Nie cierpię, gdy lekarz ma zimne ręce!
+0223|W poczekalni zawsze jest pełno kaszlących ludzi.
+0224|Lepiej pójdę do lekarza, póki jeszcze chodzę.
+0225|Od niedzieli mam gorączkę. Dosyć tego!
+0226|Po kościele zawsze czuję się lepiej.
+0227|Pomodlę się o dobre zbiory.
+0228|Idę do kościoła. Mam za co dziękować.
+0229|Pora się wyspowiadać. To może trochę potrwać.
+0230|Idę dziś do kościoła w najlepszej koszuli.
+0231|Zapalę świeczkę za mamę.
+0232|W tym tygodniu mam się o co modlić.
+0233|Biją dzwony! Spóźnię się na mszę!
+0234|W kościele zawsze jest miło i chłodno.
+0235|Oby kazanie było dziś krótkie.
+0236|Boże, słyszysz mnie? Już idę!
+0237|Uwielbiam śpiewać w kościele, nawet jeśli fałszuję.
+0238|Zawsze zabieram do kościoła różaniec babci.
+0239|Lubię chodzić do kościoła, bo są tam wszyscy znajomi.
+0240|Ciekawe, na co idą pieniądze z tacy.
+0241|Koniec pracy. Gdzie ta muzyka?
+0242|Dziś będę tańczyć, aż padnę!
+0243|Czekał[em|am] na to cały tydzień!
+0244|Trzeba mi zimnego drinka i dobrego towarzystwa.
+0245|Wychodzę wieczorem. Nie czekajcie na mnie!
+0246|Dziś tylko jeden drink. No, może dwa.
+0247|Włosy uczesane, można się bawić!
+0248|Zespół zna tylko trzy piosenki, ale wszystkie uwielbiam.
+0249|W domino nikt mnie nie pokona!
+0250|Po takim dniu potrzebuję muzyki.
+0251|Słyszę, jak się tam śmieją. Zaczekajcie na mnie!
+0252|Kiedy ja się ostatnio dobrze bawił[em|am]?
+0253|Rum rozcieńczają wodą, ale co tam!
+0254|Muszę się dziś porządnie pośmiać.
+0255|Ktoś musi pracować i zawsze pada na mnie.
+0256|Pora iść do pracy i udawać, że jestem zajęt[y|a].
+0257|Jeśli się spóźnię, zwalę winę na korki.
+0258|Pora zarobić moje {pay}$.
+0259|Już po wolnym dniu?
+0260|Jeśli znowu się spóźnię, szef mnie zabije!
+0261|Strasznie nie chce mi się dziś pracować.
+0262|Ta czysta koszula długo czysta nie będzie.
+0263|Dziś będę w pracy przed czasem! To mi się nie zdarza.
+0264|Tyle roboty za {pay}$ miesięcznie...
+0265|Gdyby szef pytał, przysz[edłem|łam] na czas!
+0266|Codziennie ta sama droga do tej samej pracy.
+0267|Zrobię dziś swoje, ale ani trochę więcej!
+0268|Wsiadam na pierwszy statek i już mnie nie ma!
+0269|Żegnaj, Tropico! Nie będę tęsknić.
+0270|Walizki spakowane. Już tu nie wrócę!
+0271|Musi gdzieś być lepsza wyspa niż ta.
+0272|Wyjeżdżam z tej wyspy i nigdy nie wrócę!
+0273|Sprzedał[em|am] wszystko, żeby zapłacić za tę podróż.
+0274|Odpływam najbliższym statkiem. Żegnajcie, sąsiedzi!
+0275|Oddał[em|am] tej wyspie najlepsze lata, i po co?
+0276|Nie takiego życia chciał[em|am].
+0277|Miewał[em|am] złe lata, ale ten rok jest najgorszy.
+0278|Wszystkim mówię, że jest dobrze, ale nie jest.
+0279|Jeśli będzie jeszcze gorzej, zacznę krzyczeć!
+0280|Żeby tak można było zacząć wszystko od nowa...
+0281|Proszę, nie pytajcie, co u mnie.
+0282|Dobrze, że ten dzień już się skończył.
+0283|Po co narzekać? I tak nikt nie słucha.
+0284|Próbował[em|am] pomyśleć o czymś miłym, ale nie wyszło.
+0285|Chcę tylko usiąść i popatrzeć na morze.
+0286|Mama mówiła, że będzie lepiej. Tylko kiedy?
+0287|Przespał[em|am] całą niedzielę i dalej nie mam siły.
+0288|Czasem mam ochotę wsiąść na statek i nigdy nie wrócić.
+0289|Co się stało? Od czego mam zacząć?
+0290|Nie pamiętam, kiedy się ostatnio śmiał[em|am].
+0291|Podobno wyspie dobrze się wiedzie. Jakoś tego nie widzę.
+0292|Cały dzień sobie pogwizduję!
+0293|Dobre jedzenie, dobrzy przyjaciele, dobre życie!
+0294|Jeśli to sen, to mnie nie budźcie!
+0295|Choć raz nie mam na co narzekać!
+0296|Życie na tej wyspie jest słodkie.
+0297|Złapał[em|am] się dziś na tym, że śpiewam!
+0298|Mam wszystko, o czym marzył[em|am]!
+0299|Tak dobrze mi się układa. Odpukać!
+0300|Napisał[em|am] do kuzynki. Same dobre wiadomości!
+0301|Czemu się uśmiecham? Bo mi dobrze!
+0302|Od rana mam dobry humor, nawet bez kawy!
+0303|Mama zawsze życzyła mi takiego życia.
+0304|Dziś nawet policjant powiedział mi dzień dobry!
+0305|Kawa o wschodzie słońca. Cudownie!
+0306|Wszystko mi się dziś udało. Absolutnie wszystko!
+0307|Niczego bym tu nie zmienił[|a]. Może tylko te komary.
+0308|Mam dość twarzy El Presidente na każdym kroku.
+0309|Ja rządził[bym|abym] tą wyspą lepiej niż El Presidente!
+0310|Podobno El Presidente kocha lud. Jakoś tego nie czuję.
+0311|Kolejna przemowa, kolejne puste obietnice.
+0312|El Presidente nie dostanie mojego głosu!
+0313|Limuzyna El Presidente znowu tylko nas minęła.
+0314|Pałac ma nową fontannę, a my nie mamy studni!
+0315|Po co nam kolejny pomnik El Presidente?
+0316|El Presidente wszystko obiecuje i nic nie robi.
+0317|W pałacu co noc jest przyjęcie. Kto za to płaci?
+0318|El Presidente nawet nie wie, jak się nazywam.
+0319|Skąd El Presidente ma te medale? Przecież nie z wojny!
+0320|Babcia mówi, że El Presidente kradnie. Ma rację!
+0321|Niech El Presidente spróbuje pożyć o ryżu i fasoli!
+0322|Co dobrego mamy z rządów El Presidente?
+0323|El Presidente zawsze wie, co dla nas najlepsze.
+0324|El Presidente to wielki przywódca. I ten kapelusz!
+0325|El Presidente to najlepsze, co nas spotkało!
+0326|Przemów El Presidente mogę słuchać cały dzień!
+0327|El Presidente to człowiek mądry i dobry. I pewnie słucha.
+0328|Nad łóżkiem wisi u mnie portret El Presidente.
+0329|Uścisn[ąłem|ęłam] kiedyś dłoń El Presidente. Od tamtej pory nie myję ręki!
+0330|To wszystko mamy dzięki El Presidente!
+0331|Za El Presidente pójdę wszędzie!
+0332|Nie zawsze rozumiem El Presidente, ale się zgadzam!
+0333|W przemowie El Presidente było o naszym mieście!
+0334|Niczym się nie martwię. El Presidente o wszystko zadba.
+0335|U mnie w domu nikt nie powie złego słowa o El Presidente!
+0336|Zawsze salutuję, gdy mijam pałac.
+0337|El Presidente ma mój głos, teraz i zawsze!
+0338|Moja papuga umie już mówić "Niech żyje El Presidente"!
+0339|Moim zdaniem El Presidente należy się podwyżka!
+0340|El Presidente tak ciężko dla nas pracuje. Czasem się martwię.
+0341|Mój nowy dom ma nawet prawdziwe drzwi!
+0342|Dziś przeprowadzka. Będzie mi brakować starych sąsiadów.
+0343|Ledwo się wprowadził[em|am], a już zgubił[em|am] klucze!
+0344|Podoba mi się nowy dom. Dach nawet nie przecieka!
+0345|Nowy dom, nowe życie!
+0346|Przeniosł[em|am] cały dobytek za jednym razem.
+0347|Mam nowy dom! Już trzy razy ob[szedłem|eszłam] go dookoła.
+0348|W nocy padało, a u mnie sucho. Kocham ten dom!
+0349|Dalej nie wierzę, że to mój dom.
+0350|Nowi sąsiedzi się na mnie gapią.
+0351|W moim nowym domu podłoga jest naprawdę równa!
+0352|W moim nowym domu okna naprawdę się otwierają!
+0353|W nowym domu jest tak cicho, że nie mogę spać!
+0354|Obrazek już wisi. Teraz czuję się jak w domu.
+0355|W nowym domu mam półkę! Co na niej postawić?
+0356|Stary dom może się już zawalić. Nic mnie to nie obchodzi!
+0357|Ciotka przyszła obejrzeć mój nowy dom. Nie podoba jej się.
+0358|Mój nowy dom ma zamek w drzwiach. Ale luksus!
+0359|Już po ślubie! Ciągle się uśmiecham.
+0360|Już po ślubie! Na weselu była cała ulica.
+0361|Jestem po ślubie, więc czas nauczyć się gotować.
+0362|Nikt się nie sprzeciwił, więc jesteśmy po ślubie!
+0363|Jesteśmy małżeństwem! Mamy dwa krzesła i łóżko.
+0364|Mam obrączkę! Nie mogę przestać na nią patrzeć.
+0365|Ślub w pożyczonych butach, ale ile szczęścia!
+0366|Dziecko w drodze, a nic nie jest gotowe!
+0367|Będę mieć dziecko! Oby spało w nocy.
+0368|Będzie dziecko! Potrzebujemy więcej miejsca.
+0369|Spodziewam się dziecka i każdy ma dla mnie radę.
+0370|Będę mieć dziecko! Komu powiedzieć najpierw?
+0371|Chłopiec czy dziewczynka? Nie mogę się doczekać!
+0372|Dziecko już jest! Głośne, głodne i wspaniałe.
+0373|Dziecko jest już na świecie! Koniec ze spaniem.
+0374|Dziecko już jest! Dziesięć palców u rąk i dziesięć u nóg!
+0375|Moje dziecko wygląda zupełnie jak moja babcia!
+0376|Mam dziecko! I co ja mam teraz robić?
+0377|Mogę trzymać moje dziecko na rękach bez końca.
+0378|Jestem już doros[ły|ła]. Kiedy zacznie się zabawa?
+0379|Teraz mogę wracać do domu, o której chcę!
+0380|Jestem już doros[ły|ła], ale nie czuję różnicy.
+0381|Ledwo dorosł[em|am], a już dali mi łopatę!
+0382|Już mam pracować? A tak dobrze się bawił[em|am]!
+0383|Sąsiad podał mi dziś rękę jak komuś dorosłemu!
+0384|Nareszcie nowa praca! Oby dobrze płacili.
+0385|Oby ta nowa praca była lepsza od poprzedniej.
+0386|Dziś zaczynam nową pracę. Oby szef był miły.
+0387|Mówił[em|am] im, że szybko się uczę, więc teraz muszę!
+0388|Pierwszy dzień w nowej pracy. Trochę się denerwuję.
+0389|Nowa praca nie może być gorsza od starej.
+0390|Mam dyplom! Mama będzie płakać cały dzień.
+0391|Dostał[em|am] dyplom! Od razu idzie na ścianę.
+0392|Nareszcie koniec szkoły! I co ja mam teraz robić?
+0393|Skończył[em|am] szkołę i cała rodzina płakała!
+0394|-
+0395|Podrzucił[em|am] czapkę tak wysoko, że już jej nie znalazł[em|am].
+0396|Szkoła skończona! I co teraz?
+0397|O nie, zapomniał[em|am] o zadaniu domowym!
+0398|Znowu szkoła? Przecież był[em|am] tam wczoraj!
+0399|Oby nauczyciel o nic mnie dziś nie pytał.
+0400|Ledwo się mieszczę w tych małych ławkach.
+0401|Wreszcie uczę się porządnie czytać.
+0402|Pora do szkoły. Dziś podniosę rękę!

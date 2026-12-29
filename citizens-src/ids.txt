@@ -1,0 +1,1190 @@
+ID: salary increase
+   game: (Salary increase) Hooray! I got a raise.
+   game: (Salary increase) The boss finally rewarded my efforts and raised my salary.
+   game: (Salary increase) I am getting more money now! Soon I will become as rich as El Presidente!
+   ours: A raise! I will spend it all at once.
+   ours: More pay! My family has already spent it.
+   ours: I got a raise. I checked the envelope twice.
+   ours: They raised my pay. I wonder what I did right.
+   ours: More money! Rum for everyone. Well, for me.
+   ours: A raise. Now I earn ${pay} and I intend to act like it.
+   ours: The boss raised my pay and shook my hand. I counted my fingers afterwards.
+   ours: I am rich! Slightly richer. Less poor.
+
+ID: salary decrease
+   game: (Salary decrease) Dang! They decreased my salary.
+   game: (Salary decrease) They cut my salary! How am I going to make a living now?
+   game: (Salary decrease) My salary got decreased! Is there an economic crisis or something?
+   ours: They cut my pay. I will cut my effort to match.
+   ours: Less pay for the same work. Somebody is good at arithmetic.
+   ours: My pay went down. My rent did not get the message.
+   ours: A pay cut. I will tell the family at dinner. A smaller dinner.
+   ours: They say everyone must tighten their belts. Mine has no holes left.
+   ours: Now I earn ${pay}. I liked the old number better.
+
+ID: fired
+   game: (Fired) The economy is going to hell! They fired me.
+   game: (Fired) Why did I get fired? I have the feeling that someone in the government is behind this!
+   game: (Fired) I got laid off! Why did it have to be me?
+   ours: Fired! And I had just learned where the broom was.
+   ours: They let me go. I did not want to go.
+   ours: No job. I will tell everyone I am between opportunities.
+   ours: I was fired today. Tomorrow I sleep in.
+   ours: They said it was not personal. It felt personal.
+   ours: Laid off. The good news is I have time for my hobbies. The bad news is my hobby was eating.
+
+ID: no service: Health
+   game: (Can't Satisfy: Health) I can't find a doctor! I'm going to take a rest and hope my illness goes away.
+   game: (Can't Satisfy: Health) I need a healer! I guess I'll just have to visit my local witch doctor.
+   game: (Can't Satisfy: Health) Who needs doctors anyway? No healthcare is the best healthcare.
+   ours: No doctor again. I will ask my grandmother what to rub on it.
+   ours: I waited for a doctor. Then I got better out of boredom.
+   ours: The clinic is full, or far, or imaginary.
+   ours: I need a doctor. I will settle for a strong drink.
+   ours: Still no doctor. I am diagnosing myself with 'probably fine'.
+   ours: If I die of this cold, I will be very annoyed.
+   ours: The doctor is out. Out of the country, I think.
+   ours: I asked the priest to look at my knee. He prayed for it.
+
+ID: no service: Faith
+   game: (Can't Satisfy: Faith) This island needs more churches!
+   game: (Can't Satisfy: Faith) I need to confess my sins, but there is no church!
+   game: (Can't Satisfy: Faith) I want to speak with God, but there is no church!
+   game: (Can't Satisfy: Faith) I will pray to God so that He will build a church on this island.
+   ours: No church to go to. I prayed in the yard. A goat watched.
+   ours: I wanted to confess. I told the bartender instead.
+   ours: Nowhere to pray. God will have to come to me.
+   ours: The church is too far, too full, or not built.
+   ours: I lit a candle at home. It was also my only light.
+   ours: No room in the church. Even God has a waiting list.
+   ours: I tried to pray on the hill. The wind took my hat.
+
+ID: no service: Fun
+   game: (Can't Satisfy: Fun) This place is boring. I can't find anything fun to do.
+   game: (Can't Satisfy: Fun) I am bored out of my mind with this island!
+   game: (Can't Satisfy: Fun) Zzz... There is nothing fun to do here.
+   game: (Can't Satisfy: Fun) This island blows! There's no entertainment here!
+   ours: Nothing to do tonight. Again.
+   ours: I looked for fun. Fun was not in.
+   ours: I will sit on the step and watch the road. Premium entertainment.
+   ours: No cabaret, no cantina, no cinema. I counted clouds.
+   ours: Bored. I am so bored I thought about work.
+   ours: Tonight's program: the wall. Tomorrow: the other wall.
+   ours: I went looking for a party. I found a chicken.
+   ours: This island has two speeds: work and sleep.
+   ours: I would dance, but there is no floor for it.
+
+ID: no food
+   game: (No Food) I'm hungry, but there is no food!
+   game: (No Food) My stomach is growling from hunger!
+   game: (No Food) There is nothing left to eat!
+   game: (No Food) The hunger is making me dizzy!
+   game: (No Food) I am feeling weak from hunger!
+   ours: No food. I will have water, and pretend.
+   ours: The market had nothing. I had the same.
+   ours: Hungry again. My stomach and I are not speaking.
+   ours: There was no food. I checked under the table as well.
+   ours: Dinner is cancelled until further notice.
+   ours: I am on a diet. Nobody asked me if I wanted to be.
+   ours: I ate yesterday. I remember it fondly.
+   ours: The soup tonight is hot water with a rumor of onion.
+   ours: I looked in the pot. The pot looked back, empty.
+
+ID: no work
+   game: (No Work) I can't find work!
+   game: (No Work) Still looking for my dream job.
+   game: (No Work) Being without a job is tough...
+   game: (No Work) I'll be forced to make a living somehow without a job.
+   ours: No work today. No work yesterday. I see a trend.
+   ours: I asked everywhere. Everywhere said no.
+   ours: Nobody is hiring. I would hire me.
+   ours: Still looking for work. Work is hiding well.
+
+ID: can not find home
+   game: I'm searching for a new home but I can't find anything better.
+   game: I really need a new home...
+   game: I am searching for my dream home.
+   ours: I looked for a better home. The better homes looked the other way.
+   ours: Every home I can afford is the one I already have.
+   ours: No luck finding a new place. My old place and I are stuck with each other.
+   ours: House hunting again. The houses are winning.
+
+ID: no service: Lux
+   game: (No Luxury goods) I wish I could buy something nice on this forsaken island.
+   ours: I have money and nothing to spend it on. A new kind of poverty.
+   ours: I wanted something nice. The shop had something. It was not nice.
+   ours: No luxuries on this island. I polished my only spoon.
+   ours: I would like one fancy thing. Just one. A hat, perhaps.
+
+ID: wander
+   game: I'm going to look around.
+   game: What's over there?
+   game: Left foot, right foot, left foot, right foot...
+   game: I'm not sure where I'm supposed to go.
+   game: I like walking.
+   game: I'm playing single-player hide and seek.
+   game: I'm walking and walking and walking...
+   game: I thought I saw a three-headed llama.
+   ours: Just walking. Do not mind me.
+   ours: I am going nowhere in particular, slowly.
+   ours: A little walk. It is free, so far.
+   ours: I thought I would see what the neighbors are up to.
+   ours: Stretching my legs. They were getting ideas.
+   ours: I am taking the scenic route. It is all scenic. It is an island.
+   ours: Looking at the sea. It is still there.
+   ours: Wandering. If anyone asks, I am on an errand.
+   ours: I am out for a stroll. The island is small, so I will be back soon.
+   ours: I passed the same palm tree three times. We are friends now.
+   ours: Nowhere to be. I am early for it.
+   ours: I am walking off lunch. Or looking for one.
+   ours: I waved at a pelican. It ignored me.
+   ours: The road goes somewhere. I am curious where.
+
+ID: going to rest
+   game: (Satisfying: Rest) Going to catch some z's.
+   game: (Satisfying: Rest) My bed beckons.
+   game: (Satisfying: Rest) So sleepy...
+   game: (Satisfying: Rest) Time to go to bed.
+   ours: Time for a siesta. I have earned it. Roughly.
+   ours: Home to sleep. Wake me for dinner.
+   ours: My bed is calling. It has a loud voice.
+   ours: Enough for today. The hammock awaits.
+   ours: I am going to lie down before something else happens.
+   ours: Bedtime. Tomorrow can wait its turn.
+   ours: To bed. I will dream of a day off.
+   ours: Sleep now. Problems later.
+   ours: I am so tired I could sleep standing. I will try lying down first.
+   ours: Good night, Tropico. Keep it down.
+
+ID: suppling food
+   game: (Supplying Household Meals) Time to get some meals for my family.
+   game: (Supplying Household Meals) I hope these meals will be enough for the whole family.
+   game: (Supplying Household Meals) Time to get some fresh food for my family.
+   ours: Off to fetch food for the family.
+   ours: Shopping for dinner. I hope there is dinner to shop for.
+   ours: The cupboard is bare. To the market!
+   ours: Fetching meals. I am the family's supply ship.
+
+ID: going to satisfy need: Food
+   game: (Satisfying: Food) I'm going to find some food.
+   game: (Satisfying: Food) Chow time.
+   game: (Satisfying: Food) I will end global starvation locally.
+   game: (Satisfying: Food) My stomach is growling. It's about time I get something to eat
+   ours: Lunch! The best part of the day.
+   ours: I am going to eat. Do not get between us.
+   ours: Time to eat. I have been thinking about it since breakfast.
+   ours: Food first. Everything else second.
+   ours: My stomach is making speeches. Off to eat.
+   ours: I smell cooking. I am following my nose.
+   ours: Time for a plate of something. Anything.
+   ours: I am going to eat until somebody stops me.
+   ours: Is it lunch yet? It is lunch somewhere.
+
+ID: going to work
+   game: (Going to work) Today I'll work extra hard!
+   game: (Going to work) I deserve a raise for all my hard work!
+   game: (Going to work) Work, work...
+   game: (Going to work) Back to work.
+   game: (Going to work) I hate Mondays!
+   game: (Going to work) So much work, so little time.
+   ours: Off to the {work}. It will not run itself. I have checked.
+   ours: Another day at the {work}.
+   ours: To work! Somebody has to, and it is always me.
+   ours: On my way to the {work}. Slowly, but on my way.
+   ours: Work time. I will be busy looking busy.
+   ours: Back to the {work}. We meet again.
+   ours: Going to work. If I am late, blame the donkey.
+   ours: The {work} awaits. It always does.
+   ours: Time to earn my ${pay}.
+   ours: Work again. I was just getting good at resting.
+
+ID: going to satisfy need: Health
+   game: (Satisfying: Health) I need a medic!
+   game: (Satisfying: Health) I have the sniffles - time to go to doctor.
+   game: (Satisfying: Health) My back hurts - I need to go to the doctor.
+   game: (Satisfying: Health) I'm feeling strange today - I'd better go to the doctor.
+   ours: Off to the doctor. I have a list.
+   ours: To the clinic! I will try to look sicker.
+   ours: Going to see the doctor about this thing. It is probably nothing. It is probably everything.
+   ours: A visit to the doctor. I hope the needle is small.
+
+ID: going to satisfy need: Faith
+   game: (Satisfying: Faith) Time to go to church.
+   game: (Satisfying: Faith) The priest said that my sins would go away if I pray every day.
+   ours: To church. I have some explaining to do.
+   ours: Off to pray. I will put in a word for the harvest.
+   ours: Church time. I will sit at the back, as usual.
+   ours: Going to confession. I have made notes.
+
+ID: going to satisfy need: Fun
+   game: (Satisfying: Fun) Enough work for today - it is time for fiesta!
+   game: (Satisfying: Fun) All work and no play makes Juan a dull boy.
+   game: (Satisfying: Fun) I think it's time for a cool refreshing drink... of coconut juice.
+   ours: Work is over. Where is the music?
+   ours: Tonight I dance. Badly, but with feeling.
+   ours: Off to have some fun. I have been saving up for it.
+   ours: Time for a drink and a story.
+   ours: I am going out. Do not wait up.
+
+ID: going to satisfy need: Lux
+   game: (Satisfying: Lux) 
+
+ID: going to emigrate
+   game: (Leaving the island) I've had it with this island! I'm leaving for Hawaii!
+   game: (Leaving the island) I can't take it anymore - I'm getting out of here!
+   ours: I am leaving. The boat does not care where I am from, only that I pay.
+   ours: Goodbye, Tropico. It was... it was something.
+   ours: I packed my bag. It did not take long.
+   ours: Somewhere there is an island with jobs and roofs. I am going to look for it.
+
+ID: low happiness
+   game: My life is miserable...
+   game: Get me out of this town!
+   game: I'm miserable - every day is a living hell for me!
+   ours: This is not the life they showed on the poster.
+   ours: I have had better years. I am trying to remember when.
+   ours: Everything is fine. That was sarcasm.
+   ours: If things get any worse, I will write a strongly worded letter. To whom, I do not know.
+   ours: I woke up tired and it went downhill from there.
+
+ID: high happiness
+   game: My life is a dream come true.
+   game: I'm so happy, I could cry!
+   game: I have never been happier.
+   ours: I whistled on the way to work today. People stared.
+   ours: Good food, good roof, good day.
+   ours: If this is a dream, let me sleep.
+   ours: I have nothing to complain about. It is unsettling.
+   ours: Life is sweet. Like sugar, which we also have.
+
+ID: low respect
+   game: I doubt that El Presidente actually cares about the good of the nation.
+   game: El Presidente only thinks about himself! He does not even care about the people!
+   game: I have no respect for El Presidente - he is a terrible leader.
+   ours: El Presidente's portrait watches me eat. I have lost my appetite.
+   ours: I could run this island better. I could not run it worse.
+   ours: They say El Presidente loves the people. It is well hidden.
+   ours: Another speech, another promise. I am collecting them.
+   ours: I voted. I wonder who for.
+
+ID: high respect
+   game: Long live El Presidente!
+   game: El Presidente is the most honorable person who has ever lived!
+   game: I respect El Presidente! His deeds have made the island a better place.
+   ours: El Presidente knows what to do. Somebody should.
+   ours: A fine leader. And such a hat.
+   ours: I named my goat after El Presidente. With respect.
+   ours: Viva El Presidente! Long may the speeches be short.
+   ours: Our leader is wise, generous, and possibly listening.
+
+ID: new house
+   game: (New home) I've moved to another house. I hope the new one will be better.
+   game: (New home) I'm changing my home. I hope they have smaller cockroaches here.
+   game: (New home) I've moved to a new house.
+   ours: A new home! It has a door and everything.
+   ours: I moved. My old neighbors will miss my singing.
+   ours: New house. I have already lost my keys in it.
+   ours: We moved in today. The roof is where it should be.
+   ours: A new place! The walls go all the way up.
+
+ID: got married
+   game: Today is the happiest day of my life! I am getting married!
+   game: I got married!!!
+   game: I got married! This is either the smartest or the dumbest thing I have ever done in my life.
+   game: I got married! I hope I made the right choice...
+   ours: Married! I said yes before anyone could change their mind.
+   ours: We are married. The whole street came, mostly for the food.
+   ours: I am married now. I already agree with everything.
+
+ID: got pregnant
+   game: I am expecting a baby! The little toddler will bring much joy to me and my family.
+   game: Happy day! I am expecting a baby.
+   game: I am expecting a baby! I wonder if I will be able to take good care of it?
+   ours: A baby is coming! I am happy and terrified in equal parts.
+   ours: We are expecting. I have started knitting. Badly.
+
+ID: gave birth
+   game: I have given birth to a new life!
+   game: I am blessed with a beautiful baby.
+   game: I have given birth to a beautiful baby!
+   ours: The baby is here! Loud, hungry and perfect.
+   ours: I am a mother again. Sleep was nice while it lasted.
+
+ID: grew up
+   game: Mama said I am old enough to go to work now.
+   game: I am old enough to go to work. Should I continue my education, or start working now?
+   game: I feel grown up now. I think I should become more responsible.
+   ours: I am grown up now. When does the fun part start?
+   ours: No more school for me. Now it is work forever, they say.
+
+ID: new job
+   game: (New Job) Time for a career change
+   ours: A new job. A new boss to disappoint.
+   ours: Career change! My mother will be confused.
+   ours: First day at the {work}. I will try not to break anything.
+
+ID: become Constructor
+   game: (New Job) I've always wanted to be in the construction business.
+   ours: I am a builder now. Somebody hand me a hammer and stand back.
+   ours: From today I build things. Straight things, I hope.
+   ours: become Teamster
+   ours: I haul things now. My back has been informed.
+   ours: They gave me a wheelbarrow. I have named it.
+   ours: become Soldier
+   ours: I joined the army. They gave me a rifle and a haircut.
+   ours: I am a soldier now. I salute everything, to be safe.
+   ours: become Cadet
+   ours: I am a cadet. So far I have learned to march and to peel.
+   ours: become Policeman
+   ours: I am the law now. Mother is proud. The neighbors are nervous.
+   ours: become Teacher
+   ours: I am a teacher now. Thirty children against one of me.
+   ours: From today I teach. First lesson: sit down.
+   ours: become Professor
+   ours: Professor! I will need a pipe and elbow patches.
+   ours: become Doctor
+   ours: I am a doctor now. Please be patient. That is a joke we have.
+   ours: become General
+   ours: General! The medals are heavy, but I will manage.
+   ours: become Lumberjack
+   ours: I chop wood for a living now. The trees have been warned.
+   ours: become Miner
+   ours: I am a miner now. Goodbye, sunshine.
+   ours: They handed me a pick and pointed at a hole. Career day.
+   ours: become Native
+   ours: They pay me to wear feathers and look mysterious. I can do mysterious.
+   ours: become Farmer
+   ours: I am a farmer now. The dirt and I will get along.
+   ours: From today I grow things. Or I watch them not grow.
+   ours: become Rebel
+   ours: I have gone to the hills. Tell my mother I am at a friend's.
+   ours: El Presidente will hear from me. From a distance, at first.
+   ours: become Fireman
+   ours: I am a fireman now. I look good in the hat.
+   ours: become CustomsOfficer
+   ours: I am a customs officer. Open the suitcase, please. Slowly.
+   ours: become Ranger
+   ours: I guard the trees now. They are easy company.
+   ours: become StockBroker
+   ours: I trade stocks now. I do not know what they are either.
+   ours: become SWAT Member
+   ours: I am SWAT now. The armor itches, but it is worth it.
+   ours: become Office Worker Male
+   ours: I have a desk! And a chair that spins!
+   ours: become Office Worker Female
+   ours: I have a desk! And a chair that spins!
+   ours: become Minister Economy
+   ours: I am Minister of the Economy. First question: where is it?
+   ours: become Minister Education
+   ours: Minister of Education. I will start by learning what it does.
+   ours: become Minister Defence
+   ours: Minister of Defense. I have already picked my uniform.
+   ours: become Minister Interior
+   ours: Minister of the Interior. I am told it is the inside part.
+   ours: become Minister ForeignAffairs
+   ours: Minister of Foreign Affairs. I own a map. I am qualified.
+   ours: work Minister Economy
+   ours: I moved some numbers from one column to another. The economy is saved.
+   ours: work Minister Education
+   ours: Today I banned a book. Tomorrow I will read it.
+   ours: work Minister Defense
+   ours: I inspected the troops. Both of them.
+   ours: work Minister Interior
+   ours: I signed forty papers today. I read one.
+   ours: work Minister ForeignAffairs
+   ours: I wrote a firm letter to a foreign power. Then a softer one.
+   ours: capitalists supporter
+   ours: I believe in free markets. And in being paid.
+   ours: communists supporter
+   ours: What is mine is ours. What is yours is also ours.
+   ours: intellectuals supporter
+   ours: I read a book. Now I have opinions.
+   ours: religious supporter
+   ours: God first. Then lunch.
+   ours: militarists supporter
+   ours: A strong army keeps the peace. And the parades are nice.
+   ours: environmentalists supporter
+   ours: I hugged a tree today. It did not hug back, but it listened.
+   ours: nationalists supporter
+   ours: Tropico for Tropicans! The tourists may stay if they tip.
+   ours: work Constructor
+   ours: Measure twice, cut once, blame the plans.
+   ours: This wall is straight. Mostly.
+   ours: We will finish on time. I did not say which time.
+
+ID: become Teamster
+   game: (New Job) I'm a teamster now - it's a tough job for a tough guy.
+   game: (New Job) I'm a teamster now - Ma always said I would go far in life.
+
+ID: become Soldier
+   game: (New Job) I'm now a soldier in the service of El Presidente.
+   game: (New Job) I now serve El Presidente as a soldier.
+
+ID: become Cadet
+   game: (New Job)I hope I become part of the Great Tropican Army someday
+
+ID: become Policeman
+   game: (New Job) Ever since I was a kid, I wanted to become a policeman.
+   game: (New Job) From now on, I will uphold law and order on the island as a policeman.
+   game: I am the law!
+
+ID: become Teacher
+   game: (New Job) From now on, I will be teaching the youth of Tropico.
+
+ID: become Professor
+   game: (New Job) I never though I would become a professor one day.
+
+ID: become Doctor
+   game: (New Job) I'm starting my job as a doctor today. The only problem is, I'm scared of blood!
+
+ID: become General
+   game: (New Job) It's an honor for me to serve El Presidente as his loyal General.
+
+ID: become Lumberjack
+   game: (New Job) All my life, I've wanted to chop wood!
+   game: (New Job) Enough with my stressful life - I want to become a simple lumberjack!
+
+ID: become Miner
+   game: (New Job) The life of a miner is the life for me.
+
+ID: become Native
+   game: (New Job) It's come to this - working as a make-believe native. I can't believe I've stooped this low.
+   game: (New Job) I will become the best professional make-believe native in history!
+
+ID: become Farmer
+   game: (New Job) I am now a farmer just like my father and my father's father.
+
+ID: become Rebel
+   game: (Rebel) Down with the oppressor, El Presidente! Long live Tropico!
+   game: (Rebel) I will free Tropico from the oppression of El Presidente, even if it costs me my life!
+   game: (Rebel) I will become a rebel if I have to! The tyranny of El Presidente must be stopped!
+
+ID: become Fireman
+   game: (New Job) I'm going to fight fires and handle delicate kitten-in-tree situations.
+
+ID: become CustomsOfficer
+   game: (New Job) Have your wallets and baggage ready - I'm now a customs officer.
+
+ID: become Ranger
+   game: (New Job) How boring - now I'm going to watch trees grow all day.
+   game: (New Job) As a forest ranger, I'm going to work on cool projects like the runaway papaya.
+
+ID: become Minister
+
+ID: become StockBroker
+   game: (New Job) I'm going to create complicated financial reviews that nobody understands as a stock broker.
+
+ID: become Minister Economy
+   game: (New Job) Math was my worst subject in school. Why did I become the Minister of Economics?
+   game: (New Job) I've always wanted to become the Minister of Economics and be able to swim in Presidente's Treasury.
+
+ID: become Minister Education
+   game: (New Job) Finally I've been hired as the Minister of Education. Now I can fire all the teachers who pestered me as a kid!
+   game: (New Job) I'm happy that I don't have to deal with dumb children anymore. Now I have to deal with dumb Tropicans.
+
+ID: become Minister Defence
+   game: (New Job) Today I am just a Minister of Defense, but tomorrow! Tomorrow I will become Presidente!
+   game: (New Job) The first thing I will do as the new Minister of Defense is to ask Presidente for a bigger budget for our glorious army.
+
+ID: become Minister Interior
+   game: (New Job) I am the new Minister of the Interior. Someone has to show El Presidente how it's done!
+   game: (New Job) I was a game designer in my previous job, so being Minister of the Interior should be a piece of cake.
+
+ID: become Minister ForeignAffairs
+   game: (New Job) I went abroad once. I think I can manage being Minister of Foreign Affairs.
+   game: (New Job) All the foreign movies I watched as a kid should have prepared me for the position of Minister of Foreign Affairs.
+
+ID: become SWAT Member
+   game: (New Job) The best thing about becoming a SWAT Member is that I get to play with all the nifty gadgets.
+
+ID: become Office Worker Male
+   game: (New Job) Finally I got a desk job as an Office Worker! Now I can stand around and do nothing all day long.
+
+ID: become Office Worker Female
+   game: (New Job) My mother had always dreamed of becoming a pencil pusher. Now I am living her dream as an Office Worker.
+
+ID: work Constructor
+   game: Building the future of Tropico one house at a time.
+   game: We built this town!
+   game: We built this city on pachanga!
+
+ID: work Teamster
+   game: Carrying the load, so you don't have to.
+   game: The heavier the load, the sweeter the job.
+   ours: My back does the work. My donkey does the complaining.
+   ours: Deliveries do not deliver themselves.
+   ours: Heavy load today. Heavy load every day.
+
+ID: work Soldier
+   game: I love standing still all day.
+   game: I wish there was some action.
+   game: Always on guard, always vigilant.
+   ours: Guarding. Still guarding. Nothing to report.
+   ours: I polished my boots. Now I can see my boredom in them.
+   ours: Standing at attention. My legs have fallen asleep at attention.
+
+ID: work Cadet
+   game: I wish there was some action.
+   game: I will become the greatest military leader of Tropico.
+   ours: One day I will be a real soldier. Today I peel things.
+   ours: Left, right, left. I think.
+
+ID: work Policeman
+   game: Time to go on my daily patrol.
+   game: I wonder why we don't have donut shops on the island?
+   game: I intend to clean up this town.
+   game: I must go to work. Crime never sleeps!
+   ours: Keeping the peace. The peace is behaving, for now.
+   ours: I am watching you. And you. Especially you.
+   ours: Nothing to see here. Move along, please.
+
+ID: work Teacher
+   game: The class is so noisy today.
+   game: I love all my students.
+   game: My students are like children to me.
+   ours: Today we learn the alphabet. Again.
+   ours: One of them asked a good question today. I nearly fell over.
+   ours: Teaching is a calling. Mostly I am calling for quiet.
+
+ID: work Professor
+   game: If these students are the future of Tropico, we are in big trouble.
+   game: I wonder if I could start a Quantum Physics class next semester...
+   game: E = mc2
+   ours: I gave a brilliant lecture. Two students were awake for it.
+   ours: Publish or perish. I am looking a little pale.
+
+ID: work Doctor
+   game: I'm running out of aspirin.
+   game: I'm using a miracle medicine, called aspirin, to cure my patients.
+   game: The man who invented aspirin was a genius!
+   ours: Take two of these and do not call me in the morning.
+   ours: Next patient! Please describe the problem, briefly.
+   ours: I wash my hands so much they have started to complain.
+
+ID: work General
+   game: I am devising the perfect world domination plan!
+   game: Hmm... Where should I hide the nuclear warheads?
+   game: Drop down and give me 50, soldier!
+   ours: I have a plan. It involves more medals.
+   ours: The troops love me. I ordered them to.
+
+ID: work Lumberjack
+   game: Chop, chop, chop...
+   game: Thou shalt fall, smited by my mighty axe!
+   game: Another day, another tree.
+   game: I'm a lumberjack and I'm OK.
+   ours: Timber! I love saying that.
+   ours: One more tree. The forest will not mind. Probably.
+   ours: My axe and I had a productive morning.
+
+ID: work Miner
+   game: Dig all night, dig all day...
+   game: I'm feeling lucky today - maybe I'll find a gold vein.
+   game: Time to swing the old pickax!
+   ours: Down the hole again. See you at sunset.
+   ours: I found a rock. It looks like all the other rocks.
+   ours: It is dark, it is dusty, it is a living.
+
+ID: work Native
+   game: Oh snap - I think I forgot to take off my watch. I hope nobody saw that.
+   game: I have to sit in a shabby hut and get photographed by noisy tourists all day long - the joy...
+   ours: I am authentic from nine to five.
+   ours: The tourists took my picture. I hope they got my good side.
+
+ID: work Farmer
+   game: Working the fields brings me joy.
+   game: I love the smell of nature in the morning!
+   ours: The soil is good and my back is sore. A normal day.
+   ours: Plants grow slowly. I have learned patience. I had no choice.
+   ours: Rain would be nice. Not too much. I am not greedy.
+
+ID: work Fireman
+   game: Nice kitty. Come down from the tree.
+   game: I wish there were fewer fires so that I would be able to work less.
+   ours: No fires today. I am almost disappointed.
+   ours: I polished the truck. It is the shiniest thing on the island.
+
+ID: work CustomsOfficer
+   game: I hoped there would be more bribes when I started this job.
+   game: Decisions, decisions... A Swiss Bank Account to store my money, or an offshore account?
+   ours: Anything to declare? Anything at all? Please, I am bored.
+   ours: Stamp, stamp, stamp. I dream in stamps.
+
+ID: work Ranger
+   game: Ughh... The papaya bit me twice this week. I hope its baby teeth fall out soon.
+   game: I'm tired of running after the papaya all day.
+   ours: I counted the parrots. One is missing. I suspect the cat.
+   ours: Nature is beautiful. It is also full of mosquitoes.
+
+ID: work Minister
+
+ID: work StockBroker
+   game: Today I am going to start a brand new Ponzi scheme.
+   game: Hedge funds sound so rad! I love how cool my job is.
+   ours: Buy low, sell high. Or was it the other way?
+   ours: The market is up! Or down. I will know after lunch.
+
+ID: work Minister Economy
+   game: I am going to count the money in Presidente's Treasury again and make sure every bill is there.
+   game: So much money I can... appropriate, so little time.
+
+ID: work Minister Education
+   game: I am devising a new school schedule. I think it should be based on the numbers from the bingo game I played last night.
+   game: I have designed a new type of school uniform. I modeled it after my favorite bird - the toucan!
+
+ID: work Minister Defense
+   game: I wonder if I should make the soldiers practice my favorite cheerleading routine again.
+   game: I wonder how to arrange a little accident so that I can get to blow stuff up again.
+
+ID: work Minister Interior
+   game: Another day at the office - another day of signing boring documents.
+   game: Tropicans lack discipline. Some things will have to change while I am a minister.
+
+ID: work Minister ForeignAffairs
+   game: I wish I had paid more attention during my foreign language classes. I can't understand what these foreigners are saying at all!
+   game: And so another day of communicating with strange individuals and learning bizarre customs begins.
+
+ID: work SWAT Member
+   game: I am silent and deadly! I am silent and deadly! I am silent and deadly!
+   game: Another day, another hostage situation...
+   game: Hey! Who has been using my night vision goggles?
+   ours: Ready for action. Any action. Hello?
+   ours: My helmet is too tight to think. That may be the point.
+
+ID: work Office Worker Male
+   game: Oh no! Here comes another boring water cooler talk about cars.
+   game: I got a hostile sticky note today. I guess a new office war is starting...
+   game: Zzz...Zzz...Zzz...
+   ours: I moved a paper from one tray to the other. Progress.
+   ours: The meeting about the meeting went well.
+
+ID: work Office Worker Female
+   game: Oh no! Here comes another boring water cooler talk about makeup.
+   game: Everyone hates me! They are stealing my pencils and leave gum on my chair.
+   game: I will charm my boss into giving me a raise. He will not be able to resist me!
+   ours: I moved a paper from one tray to the other. Progress.
+   ours: The meeting about the meeting went well.
+
+ID: need satisfied: Health
+   game: The doctor said I'm as healthy as a bull.
+   game: The doctor gave me some aspirin and said I am good to go.
+   game: The doctor prescribed me a bunch of pills, but I forgot in what order to take them.
+   game: The doctor gave me a bunch of colorful pills. I wonder what they do?
+   ours: The doctor says I will live. I asked for a second opinion. Same.
+   ours: All patched up. Good as new, or good as before.
+   ours: I feel better. The medicine tasted like regret, but it worked.
+
+ID: need satisfied: Faith
+   game: I hope my prayers are answered.
+   game: I prayed that tomorrow I would become Presidente!
+   game: I feel closer to God after praying.
+   ours: I prayed. I feel lighter. So does my wallet, after the collection.
+   ours: A good sermon. I stayed awake for nearly all of it.
+   ours: My soul is clean again. Let us see how long it lasts.
+
+ID: need satisfied: Fun
+   game: I had a great time. I feel invigorated
+   game: I think I had enough fun for today. It's time to get back to my daily tasks.
+   game: That was a wild party! Oh well, back to my boring life now.
+   game: I had a real blast! I wish I had this much fun every day.
+   ours: What a night. I will regret it at work tomorrow.
+   ours: I danced until my feet filed a complaint.
+   ours: That was fun. I had forgotten what fun was like.
+   ours: Good music, good company. I should do this every year.
+
+ID: need satisfied: Lux
+   game: I finally got that fancy thing that I've always wanted but might not actually need!
+   ours: I bought something shiny. I do not know what it does. I love it.
+   ours: A little luxury. I will hide it from the neighbors, then show everyone.
+   ours: I treated myself. I deserved it. I decided.
+
+ID: can't protest
+   game: (Afraid to protest) I want to protest, but I'm afraid of the government.
+   game: (Afraid to protest) I feel oppressed, but I'm too afraid to protest.
+   game: (Afraid to protest) I'm afraid that if I protest openly, the government will make me disappear.
+   ours: I have a sign. It stays under the bed.
+   ours: I would protest, but I am fond of my kneecaps.
+   ours: I am very angry, very quietly.
+
+ID: start protest
+   game: (Protesting) I am unhappy! I will protest to make my voice heard!
+   game: (Protesting) El Presidente doesn't care about our happiness! We must stand together in protest!
+   ours: Enough! I am going to stand in the street and say so.
+   ours: I made a sign. It has two spelling mistakes and a lot of feeling.
+
+ID: end protest
+   game: I should end my protest. El Presidente promised that my demands would be met.
+   game: I'm feeling tired from protesting all day. I'm going home.
+   ours: I shouted all day. My throat is sore but my point was made. I think.
+   ours: Protest over. Nothing changed, but I feel taller.
+
+ID: watch protest
+   game: (Watching a protest) Why does this guy protest so loud? He is disturbing me.
+   game: (Watching a protest) This protester may have a point! Have I been being deceived by El Presidente this whole time?
+   game: (Watching a protest) I feel sympathy for this protester. Who knows - maybe I will soon be forced to start protesting as well.
+   ours: Someone is protesting. I am watching from a safe distance.
+   ours: I agree with the protester. I am just not going to say so out loud.
+
+ID: watch speech
+   game: Oh wow! El Presidente is giving a speech!
+   game: El Presidente is so charismatic!
+   game: It looks like El Presidente really does care about the island!
+   ours: A speech! I clapped at the right places. I think.
+   ours: El Presidente is speaking. I am nodding. It seems safest.
+
+ID: start students protest
+   game: (Protesting) What was I protesting for again...?
+   game: (Protesting) Protests are great! No more boring lessons!
+   game: (Protesting) Who needs education? I can make a living as a professional protester!
+
+ID: end students protest
+   game: Enough protesting for today. It's time to go to a party!
+   game: This protesting stuff is boring. I'm going home.
+
+ID: start environmentalists protest
+   game: (Protesting) Flower power!
+   game: (Protesting) Love will save the world! Free your mind!
+   game: (Protesting) Down with the tyranny of industrialization!
+   game: (Protesting) I am the chosen defender of Mother Earth! I will defend her with my life!
+
+ID: end environmentalists protest
+   game: Aw... look at the time. I have to go water my begonias!
+
+ID: start teacher protest
+   game: I won't stand for this any longer! I will not live in a country full of illiterate idiots!
+   game: Education is the foundation of every prosperous nation! El Presidente must realize this - one way or another!
+   game: Proper education or death!
+
+ID: end teacher protest
+   game: Now that the protest is over, I can give my students that ten hour-long test I was planning.
+   game: I'm actually glad the protest is over - I missed my students.
+   game: Too bad the protest is over. It was like a vacation away from my noisy students.
+
+ID: arrested
+   game: Help! I am innocent!
+   game: Get your dirty hands off me you dirty cop!
+   ours: I did nothing! Recently.
+   ours: Arrested! There must be a mistake. There usually is.
+
+ID: family member arrested
+   game: A member of my family got arrested!
+   ours: They took one of my family away. Nobody will say where.
+   ours: One of my family was arrested. Tonight we set the table for one less.
+
+ID: fighting Person
+   game: I shall smite you!
+   game: Here, have some rocks!
+   game: I'm doing pretty good for someone without a gun!
+
+ID: fighting Soldier
+   game: You can't scare me!
+   game: You are no match for me!
+   game: You won't get away with this!
+
+ID: fighting Rebel
+   game: Eat lead!
+   game: Here, have a grenade!
+   game: Freedom or Death!
+
+ID: killed in battle
+   game: Argh...
+   game: No! I... can...still...fight...
+   game: No! This cannot be the end!
+
+ID: run away
+   game: As they say - live to fight another day!
+   game: I am not running away! This is tactical retreat...
+   game: Ah, I think I left the stove turned on! I have to go!
+
+ID: fight against coup
+   game: The military is stronger then El Presidente! We shall prevail!
+   game: El Presidente lacks discipline! That is why the military must assume leadership.
+   game: Military power is of the utmost important. Without power there is no control!
+
+ID: fight for coup
+   game: I must protect El Presidente with my life!
+   game: No one can harm El Presidente while I am around!
+   game: I will protect the future of this island!
+
+ID: fight against uprising
+   game: It has come to this... Brother against brother, neighbor against neighbor!
+   game: This day will be remembered in history!
+   game: The fate of the nation will be decided in this battle!
+
+ID: fight for uprising
+   game: It has come to this... Brother against brother, neighbor against neighbor!
+   game: This day will be remembered in history!
+   game: The fate of the nation will be decided in this battle!
+
+ID: defend palace
+   game: I must protect El Presidente with my life!
+   game: No one can harm El Presidente while I am around!
+   game: I will protect the future of this island!
+   game: I will defend the Palace to my last breath!
+
+ID: attack palace
+   game: This will be the day that El Presidente's rulership falls!
+   game: If I win, I will become Presidente!
+   game: The dictator will fall for sure today!
+   game: The Palace will fall!
+   game: I will raise the banner of liberty atop the dictator's Palace.
+
+ID: attack building
+   game: This building is going down!
+   game: El Presidente's tyranny will collapse, one building at a time!
+   game: I will destroy all the symbols of El Presidente's corruption!
+
+ID: street riots native
+   game: Filthy foreigners! Get off of our island!
+   game: You have taken our jobs but you will not take our national pride!
+   game: Death to the outsiders!
+
+ID: street riots foreigners
+   game: Why did I come to this island in the first place? People here are so unfriendly to foreigners!
+   game: Why do these people hate us so much? We just want to live in peace!
+   game: I will fight if I have to!
+
+ID: capitalists supporter
+   game: It is evident that capital is the driving force of every nation - so I want to become a Capitalist.
+   game: Money is the most important thing in life!
+   game: In order to get far in life you must acquire money.
+
+ID: communists supporter
+   game: I will support my brothers from the Communist Party.
+   game: Father said that hard work is all I need to advance in life.
+   game: From each according to his ability, to each according to his need!
+
+ID: intellectuals supporter
+   game: I have decided to pursue the intellectual path in life.
+   game: Education is the foundation of a modern society.
+   game: Any problem can be solved with the power of thought. That's my motto in life!
+
+ID: religious supporter
+   game: I now know that the spiritual world is much more important than the physical.
+   game: I must lead a virtuous life in order to preserve the pureness of my soul.
+   game:  I have seen the light! From now on I will live my life according to the teachings of my religion.
+
+ID: militarists supporter
+   game: A strong nation requires a strong military.
+   game: Our glorious military will lead the nation to a brighter future!
+   game: There is nothing more reliable than a military man.
+
+ID: environmentalists supporter
+   game: I will protect the Environment so that my children can have a brighter future.
+   game: I have decided to live a greener life.
+   game: I must help to preserve the ecological balance on the island.
+
+ID: nationalists supporter
+   game: Every day is a fight to preserve the traditions of Tropico.
+   game: Our way of life must be preserved from all the meddling outsiders!
+   game: Foreigners will lead the island to ruin. I must not allow that!
+
+ID: arrival slob
+   game: I hope this vacation will be fun!
+   game: I spent all my money on this vacation! I hope it was worth it.
+   game: I can't believe that I won this vacation in a bingo tournament!
+   game: I'm taking a vacation for the first time in 20 years - I hope it's good.
+
+ID: arrival eco
+   game: I hope this vacation will be fun.
+   game: I wonder if there are tall mountains I can climb here?
+   game: Tropical islands are my favorite vacation spots.
+   game: I love to travel. Meeting different people from different cultures is an enriching experience.
+
+ID: arrival spring
+   game: I hope this vacation will be fun!
+   game: Hello Tropico! I am ready to party, party, party!
+   game: I hope they throw wild parties around here.
+   game: I have heard that Tropico is a land of unlimited possibilities - I want to find out if it's true!
+
+ID: arrival wealthy
+   game: I hope this vacation will be fun!
+   game: I finally arrived! Traveling with all these commoners was awful!
+   game: I hope the shops around here take platinum credit cards.
+
+ID: arrival child
+   game: Going on vacation, tra-la-la. We are going on vacation!
+   game: I hope this is better than our last family vacation. That was so boring.
+   game: The sea is so beautiful. When I grow up I want to be a pirate.
+
+ID: check in hotel
+   game: (Check in) I'm checking in at the hotel - I hope the service is good.
+   game: (Check in) I'm checking in at the hotel - I wonder if they have clean towels.
+
+ID: check in hotel child
+   game: (Check in) Why does our room smell funny?
+   game: (Check in) I found a big mousy in our hotel room. Will mommy let me keep it?
+   game: (Check in) Mommy started cleaning the room as soon as we arrived. It feels just like home.
+
+ID: idle slob
+   game: Hmm... Where should I go next?
+   game: I'm getting sweaty from all this walking.
+   game: I'm feeling tired. Maybe I should exercise more.
+   game: I need a hamburger!
+
+ID: idle eco
+   game: Hmm... Where should I go next?
+   game: Being close to nature makes me feel alive!
+   game: I can walk for miles and not get tired.
+   game: Mother Nature is all around, holding us in her embrace.
+   game: All I need is the wind in my hair and the sunlight in my eyes.
+
+ID: idle spring
+   game: Hmm... Where should I go next?
+   game: Live for the moment! That's my motto in life.
+   game: Although I'm on vacation, I'm still thinking about my exams.
+   game: This place is groovy.
+
+ID: idle wealthy
+   game: Hmm... Where should I go next?
+   game: These locals seem suspicious. Maybe they are after my money!
+   game: I can't believe I'm stuck on such a backwards island.
+   game: My clothes will get dirty from all this dust.
+   game: I hope this island has refined entertainment, suitable for my taste.
+
+ID: idle child
+   game: I want an ice cream! I want a red fire truck! I want a pink pony!
+   game: Hey, is that a toucan? I love toucans!
+   game: I hope I will get taller when I grow up.
+
+ID: leave island happy
+   game: (Leaving the island) This was the best vacation of my life!
+   game: (Leaving the island) Too bad I'm leaving this paradise island. I will always remember my time here!
+
+ID: leave island happy child
+   game: (Leaving the island) This was the best vacation ever!
+   game: (Leaving the island) Tropico is the coolest place on Earth. I am going to tell all my friends about it!
+   game: (Leaving the island) I had a blast! Daddy better take us here next year as well.
+
+ID: leave island average
+   game: (Leaving the island) My vacation wasn't bad, but it wasn't anything special.
+   game: (Leaving the island) The entertainment on this island was really mediocre.
+   game: (Leaving the island) My vacation wasn't bad, but I'm not impressed overall.
+
+ID: leave island average child
+   game: (Leaving the island) It could have been worse. At least I got to see El Presidente and some dolphins.
+   game: (Leaving the island) I was bored at first but then I made some new friends.
+
+ID: leave island unhappy
+   game: (Leaving the island) This was the worst vacation of my life!
+   game: (Leaving the island) I can't wait to get out of this hellhole!
+   game: (Leaving the island) After this experience, I'll need a vacation to recover from this vacation.
+
+ID: leave island unhappy child
+   game: (Leaving the island) I had to tell mommy that my tummy hurts so that we could leave this boring place sooner.
+   game: (Leaving the island) If my parents take me on another boring vacation, I'll run away from home!
+   game: (Leaving the island) I am so happy we are leaving! I don't want to see this stinky island again!
+
+ID: no attractions
+   game: (No attractions) This island is so boring! There's not a single attraction around!
+   game: (No attractions) I'm dying of boredom! There's not even a single attraction here!
+
+ID: visit attraction twice
+   game: (Visited same attraction) I've already been to this attraction - this is getting boring.
+   game: (Visited same attraction) Am I going in circles? It seems like I've been here before.
+
+ID: visit attraction happy
+   game: (Visited attraction: Pleased) This attraction is very good and suits my taste.
+   game: (Visited attraction: Pleased) I am very pleased with the entertainment value of this attraction.
+   game: (Visited attraction: Pleased) I am having a wonderful time!
+
+ID: visit attraction happy child
+   game: (Visited attraction: Pleased) Wheeeeeee this is fun!
+   game: (Visited attraction: Pleased) I want to go again! I want to go again!
+   game: (Visited attraction: Pleased) This is great! I wish all my friends were here as well.
+
+ID: visit attraction unhappy
+   game: (Visited attraction: Disappointed) This attraction is kind of boring.
+   game: (Visited attraction: Disappointed) I have no interest in this kind of entertainment.
+   game: (Visited attraction: Disappointed) Boring! I can hear the crickets chirping!
+
+ID: visit attraction unhappy child
+   game: (Visited attraction: Disappointed) This is boring! I want to go home!
+   game: (Visited attraction: Disappointed) Yawn... This is worse than watching paint dry.
+   game: (Visited attraction: Disappointed) Boooring... This vacation is the worst.
+
+ID: on beach
+   game: It's great to sit under the sun and idle around.
+   game: It's so relaxing to sit under the hot sun and hear the sound of the ocean.
+   game: I feel the rays of the sun warming my skin. It's so invigorating!
+   game: Boy, it sure is hot here!
+
+ID: on beach child
+   game: I will make the biggest sand castle ever created!
+   game: I want a beach ball! Why won't mommy buy me a beach ball?
+   game: I want to burry daddy in the sand.
+
+ID: guided tour
+   game: Wow, this island sure is beautiful!
+   game: I've never seen this kind of nature back home.
+   game: Hmm... This tour guide is kind of suspicious. I wonder if the locals can be trusted?
+
+ID: guided tour child
+   game: Are we there yet? Are we there yet? Are we there yet?
+   game: My feet hurt from all this walking! I want to eat some cake!
+   game: Mommy and daddy are too slow. Growing up sure makes you lazy.
+
+ID: guided tour visit
+   game: The view here is breathtaking!
+   game: Wow this is incredible! I can't wait to tell the folks back home.
+   game: It's not bad here, but it can't compare to my trip to the Himalayas.
+   game: Is this it? What kind of guided tour is this? I want my money back!
+
+ID: guided tour visit child
+   game: Wow, this sure is pretty!
+   game: So this is the beauty of nature mommy was talking about.
+   game: Wow, I can see the whole island from here!
+
+ID: Going to Relaxing
+
+ID: Going to Sightseeing
+
+ID: Going to Shopping
+
+ID: Going to Sports
+
+ID: Going to Banking
+
+ID: Going to EatingOut
+
+ID: Going to Drinking
+
+ID: Going to Gambling
+
+ID: Going to Cabarets
+
+ID: Death: Tsunami
+   game: That's one killer wave!
+
+ID: Death: Hurricane
+   game: I feel like dancing in the rain.
+
+ID: Death: Tornado
+   game: I have the feeling that I am not in Kansas anymore...
+
+ID: Death: Heart attack
+   game: Arg... can't breathe... chest hurts...
+
+ID: Death: Cancer
+   game: Why must I die so young...
+
+ID: Death: Stroke
+   game: This can't be the end. I have so much more to do...
+
+ID: Death: Old age
+   game: If I see the Grim Reaper, I'll invite him to tea...
+
+ID: Death: Diabetes
+   game: I guess all that sugar did me in...
+
+ID: Death: Boring Speech
+   game: God, promise me I won't have to listen to more election speeches in heaven!
+
+ID: Death: Pneumonia
+   game: Cough... Cough... Can't... stop... coughing...
+
+ID: Death: Flu
+   game: Is it just me or is it getting hot in here...
+
+ID: Death: Hepatitis
+   game: I don't feel so good...
+
+ID: Death: Wrong medication
+   game: Hmm... should I take the red or the blue pill?
+
+ID: Death: Malnutrition
+   game: I'm feeling dizzy. Maybe it's because of that shoe I ate for dinner.
+
+ID: Death: Eliminated
+   game: I knew I was right, the government really is out to get me.
+
+ID: Death: Suicide
+   game: Farewell cruel world...
+
+ID: Death: Industrial accident
+   game: I should have stayed in bed today...
+
+ID: Death: Flu (health care)
+   game: I can't believe I'm going to die from the flu! Where is that doctor!
+
+ID: Death: Pneumonia (health care)
+   game: I feel sick. I really need a doctor...
+
+ID: Death: Hepatitis (health care)
+   game: I'm done for. Maybe a doctor could have helped me...
+
+ID: Death: Wrong medication (health care)
+   game: It turns out the doctor gave me laxatives for my heart condition. I don't think that's funny...
+
+ID: Death: Killed during a special mission
+   game: At least I gave my life for my country!
+
+ID: Death: killed in robbery
+   game: Gah! I'm shot.
+
+ID: Death: Mission Event
+   game: No luck in life, no luck in death...
+
+ID: Death: Army Drill
+   game: Look what I can do! Oh, snap, my safety was off
+
+ID: spouse death
+   game: My spouse has died. Maybe I should follow my darling into the afterlife?
+   game: How will I continue living without my loved one by my side?
+   game: My spouse has died! Who will do the cooking now?
+   ours: My darling is gone. The house is too quiet now.
+   ours: I set out two plates again, out of habit.
+
+ID: child death
+   game: My child has passed away. This is the saddest day in my life.
+   game: My heart is empty. My child has passed away before me.
+
+ID: parent death
+   game: Today is a sad day for me. I am mourning the death of my parent.
+   game: My dear parent has died. This loss has shocked me deeply.
+   ours: My parent has died. I keep expecting to hear that voice.
+
+ID: graduate
+   game: (Graduated) Finally, I have finished my education.
+   game: (Graduated) I can't believe I managed to graduate with my grades.
+   game: (Graduated) No more exams for me! I finally graduated!
+   ours: I graduated! Nobody can call me ignorant now. Well, they can.
+   ours: A diploma! It will look good on the wall, when I have a wall.
+   ours: School is over. Now I know things. Many of them useless.
+
+ID: high school: study
+   game: (Going to school) I'll make a lot of new friends in school.
+   game: (Going to school) There's still so much I have to learn!
+   game: (Going to school) I have to go to school now. Next they'll want me to go to work...
+   ours: To school. I did the homework. Most of it. Some.
+   ours: School again. Today we learn why.
+   ours: I am going to class. The teacher says I have potential. For what, she did not say.
+
+ID: college: study
+   game: (Going to school) College life is so much fun!
+   game: (Going to school) I'm gonna get wild tonight with my college friends.
+   game: (Going to school) The professor said I was dumb as a door knob.
+   game: (Going to school) I'm studying hard for my next exam.
+   ours: Off to a lecture. I will sit where the professor cannot see me sleep.
+   ours: I am feeling excited about university! And about the cafeteria.
+   ours: Studying hard. Or hardly. One of those.
+   ours: To the library. That is where the quiet people are.
+
+ID: robbing
+   game: I hope the person I am robbing is rich!
+   ours: Nothing personal. It is strictly business.
+   ours: Your wallet or... no, just your wallet.
+
+ID: am robbed
+   game: He's taking away all my money. How am I going to buy adult fiction now?
+   ours: Robbed! They even took the bag I keep my other bags in.
+   ours: A thief took my money. The joke is on the thief. There was hardly any.
+
+ID: run_away
+   game: No money is worth getting shot for. I'm out of here!
+
+ID: shootout
+   game: I'm not going down without a fight!
+
+ID: shootoutP
+   game: Here I come to save the day!

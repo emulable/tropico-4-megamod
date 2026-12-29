@@ -1,0 +1,346 @@
+Preajustes
+Construcción
+Economía
+Reglas del juego
+Música
+Clima
+Comodidad
+Todo
+Cambiadas
+Mantenimiento de edificios
+Lo que cuestan los edificios cada mes.
+Coste de los edificios
+Lo que cuestan los edificios nuevos.
+Coste de los planos
+Lo que cuestan los planos.
+Velocidad máxima
+Aumenta la velocidad máxima del juego.
+Por defecto (4x)
+Modo dios
+Sin elecciones, rebeldes ni golpes de Estado. Dinero cada mes. Sin logros.
+Por defecto
+Activado
+Conservar puntos con trucos
+Normalmente, usar un truco deja la puntuación de la misión en 0.
+Desactivado
+Pendiente de carreteras
+Lo empinada que puede ser una carretera.
+Más empinada
+Muy empinada
+Sin límite
+Dónde puedes construir
+Construye en zonas bloqueadas y en terreno más empinado.
+Más terreno
+Todavía más
+Casi todo
+Colocar edificios
+Mueve los edificios con más precisión.
+Más preciso
+Muy preciso
+Policía y ladrones
+Lo que hace la policía cuando atrapa a un ladrón.
+Detener
+Disparar
+Potencia de las turbinas
+La electricidad que produce cada turbina de viento.
+Clima y hora del día
+Elige uno, o ajústalo a tu gusto con las tres opciones de abajo.
+Lluvia matinal
+Época de lluvias
+Lluvia todo el día
+Lluvia de noche
+Sonido de lluvia
+Mañana eterna
+Día eterno
+Atardecer eterno
+Noche eterna
+Personalizado
+Mañana
+Día
+Nublado
+Atardecer
+Noche
+Lluvia
+Hora del día
+Detiene el reloj a una hora del día.
+Mantiene el mismo clima a cualquier hora.
+Despejado
+Lluvia ligera
+Lluvia intensa
+Tormenta
+Más truenos, y llueve también durante los desastres.
+Sin gotas
+Ver y oír la lluvia, o quitar una parte.
+No tiene efecto si hay una hora del día fijada.
+0:00
+2:00
+4:00
+6:00
+8:00
+10:00
+12:00
+14:00
+16:00
+18:00
+20:00
+22:00
+Efectos de lluvia
+Solo sonido
+Solo imagen
+Brillo
+Lo clara que se ve la isla.
+Contraste
+La diferencia entre lo claro y lo oscuro.
+Color
+La intensidad de los colores.
+Blanco y negro
+Noches coloridas
+Menos gris por la noche. Sigue igual de oscuro.
+Bloom
+El resplandor alrededor de lo que brilla.
+Bajo
+Medio
+Máximo
+Gamma
+Brillo de toda la pantalla, menús incluidos. Solo pantalla completa.
+Neblina
+La neblina a lo lejos.
+Alejar la cámara
+Cuánto se puede alejar la cámara.
+Nitidez
+Texturas y bordes más nítidos.
+Oclusión ambiental
+Sombras suaves en esquinas y bajo los salientes.
+Alto
+Muy alto
+Temblor de cámara
+La cámara tiembla con terremotos, erupciones y explosiones.
+Relámpagos
+Relámpagos más tenues y menos frecuentes.
+Suave
+Brillo suave
+Duración de mensajes
+Cuánto tiempo permanecen los mensajes en pantalla.
+El doble
+El triple
+Estilo automático de edificios
+Elige un estilo distinto para cada bloque de apartamentos nuevo.
+Color automático de edificios
+Pinta los edificios de distintos colores por ti. Repintar cambia el color.
+Aleatorio
+Aleatorio sin gris
+Polución
+Cuánto contamina tu isla. Tarda unos meses en notarse.
+Coches privados
+La gente va a pie si está cerca y usa más el metro. Las estaciones son más baratas y están disponibles desde el principio.
+Felicidad
+Hace a todos más felices o menos felices.
+Desastres aleatorios
+Tormentas, terremotos, incendios, epidemias y recesiones.
+Banda sonora
+"Tranquila" se salta las dos canciones más intensas.
+Todas
+Tranquila
+Solo mi música
+Correcciones del tráfico
+Los coches dejan libres los cruces y evitan los atascos.
+Carreteras en más sitios
+Construye carreteras en zonas que el mapa bloquea y en laderas más empinadas.
+Correcciones de gráficas
+Corrige líneas y años en las gráficas del almanaque, y hace que los colores se distingan mejor.
+El terreno extra sigue abierto en esta ciudad, porque has construido en él.
+Tu propia mezcla de las opciones de abajo.
+Solo en pantalla completa. Ahora el juego está en una ventana.
+Ahora está en Bajo: "Calidad" está en "Máximo" en Opciones.
+El cielo se aclara y se apaga despacio. Sin destellos.
+Sin destellos.
+Destellos blancos y fuertes, como en el juego original.
+Solo suenan las canciones que has añadido.
+Todavía no has añadido canciones, así que sigue sonando la música del juego. Mira abajo cómo añadirlas.
+Acogedor
+Una partida relajada. Sin desastres ni apuros de dinero, con aire más limpio, casas de colores y música tranquila. Desactiva los logros.
+Recomendado
+Todas las correcciones, mejores gráficos y colocación de edificios más precisa. Las reglas del juego no cambian. Es el ajuste inicial.
+Todo como en el juego original, errores incluidos. Solo se mantiene la interfaz más grande.
+Construcción libre
+Los edificios y los planos son gratis y caben casi en cualquier sitio. No cambia nada más.
+Descanso para la vista
+Sin temblores ni relámpagos, con menos neblina y mensajes que duran más. No cambia nada más.
+Siempre por la mañana, siempre con lluvia.
+Siempre nublado, siempre con lluvia.
+Siempre con lluvia. La hora del día sigue cambiando.
+Siempre de noche, siempre con lluvia.
+El sonido de la lluvia, con el clima normal.
+Siempre por la mañana, sin lluvia.
+Siempre de día, sin lluvia.
+Siempre al atardecer, sin lluvia.
+Siempre de noche, sin lluvia.
+Opciones del mod
+Deshacer
+Haz clic en una canción para oírla. Solo suenan las canciones marcadas. Para añadir las tuyas, pon archivos .ogg o .wav en %APPDATA%\Tropico 4\4K UI Scaling\Music. El instalador del mod (Setup) también puede añadir .mp3 y otros archivos.
+No has cambiado nada.
+EN USO
+USAR
+Sonando:
+Ahora no suena ninguna canción.
+Escala de interfaz
+Escala del cursor
+Sombra del cursor
+Original
+Extremo
+Máximo+
+Recarga la partida
+Pensamientos detallados
+La gente tiene más cosas en la cabeza, según su propia vida.
+Más nombres
+Añade nombres caribeños para los nuevos ciudadanos.
+Coste de los decretos
+Lo que cuesta promulgar un decreto.
+Tiempo de construcción
+Lo que se tarda en construir un edificio.
+Precios de exportación
+Lo que ganas al exportar. También cambian las importaciones.
+Ayuda extranjera
+El dinero que recibes cada año de EE. UU. y la URSS.
+Gasto de los turistas
+Cuánto dinero gastan los turistas.
+Inmigración
+Cuánta gente se muda a tu isla.
+Apoyo en las elecciones
+La gente te vota con más o menos ganas.
+Ataques rebeldes
+Con qué frecuencia atacan los rebeldes, si los hay.
+La mitad
+El doble
+Los cambios se ven al momento.
+Rotar edificios
+Cuánto gira un edificio cada vez.
+La mitad
+5 grados
+Sin bordes
+Iluminación de edificios
+Ilumina los edificios desde abajo al atardecer y de noche.
+Transparencia de edificios
+A qué distancia un edificio se vuelve transparente.
+Más cerca
+Más lejos
+Nunca
+Primera persona
+Menú
+W A S D: andar, Mayús: correr, ratón: mirar
+Salir
+Sin interrupciones
+Desactiva por completo la interfaz. Los mensajes esperan hasta que salgas. Pulsa Esc o Atrás para salir.
+La partida se guarda automáticamente.
+Guarda antes la partida.
+¿Quieres salir de la primera persona?
+No mientras esté dentro de un edificio.
+Más suave
+Solo atracciones
+Todos los edificios
+Atracciones, hoteles, restaurantes, pubs, monumentos y aeropuertos.
+Brillo de las luces
+El brillo de la iluminación de los edificios.
+La iluminación de edificios está desactivada.
+Noches
+Qué parte de cada día es de noche. Combina bien con la iluminación de edificios.
+Modo táctil
+Arrastra para mover el mapa, usa botones grandes y toca una segunda vez para construir.
+Cuánto usa el coche la gente.
+Menos
+Ninguno
+Solo circulan camiones, policía y otros vehículos de trabajo. La gente va a pie o en metro: construye suficientes estaciones.
+Otros mods
+Subir
+Los cambios en esta lista se aplican la próxima vez que inicies el juego.
+Este archivo tiene un error y no se ha leído.
+Faros
+Los coches iluminan la calle al atardecer y de noche.
+Fuentes
+Fuente
+Para todos los textos del juego.
+Tamaño de fuente
+Para otras fuentes. Los menús se dibujaron para una fuente estrecha, así que las letras más grandes pueden no caber.
+Según los menús
+Más grande
+Tamaño real
+Haz clic en una fuente para usarla. Para añadir las tuyas, pon archivos .ttf en %APPDATA%\Tropico 4\4K UI Scaling\Fonts y reinicia el juego.
+Las demás fuentes no se han probado en todos los menús, así que algunos textos pueden no caber.
+no se pudo copiar en la carpeta del juego
+no es una fuente TrueType
+varias fuentes en un archivo
+no se puede leer
+faltan algunas letras
+aún comprimido
+demasiado grande
+demasiado ancha
+demasiado alta
+Esta no es una fuente TrueType, y el juego no puede mostrar de otro tipo. Muchas fuentes existen en los dos formatos, así que busca el archivo .ttf de esta.
+Este archivo contiene varias fuentes, y el juego solo lee archivos con una.
+Este archivo aún está comprimido. Descomprímelo aquí y el juego encontrará las fuentes que contiene.
+Este archivo está dañado o incompleto y podría cerrar el juego. Descárgalo de nuevo o consigue la fuente en otro sitio.
+El juego se cerró mientras leía esta fuente. Para que lo intente otra vez, cambia el nombre del archivo.
+Este archivo es demasiado grande para la memoria del juego.
+Faltan estas letras, números o signos, o están vacíos:
+Las letras son demasiado anchas para los menús. Incluso en el tamaño más pequeño, las líneas largas perderían el final.
+Algunos trazos suben o bajan tanto que las propias letras serían demasiado pequeñas para leerlas.
+Por eso la fuente no se usa, pero el archivo no se ha modificado.
+Informar de un fallo
+Abre GitHub en el navegador con un informe para que lo completes. No se envía nada hasta que lo publiques allí. Necesitas una cuenta gratuita de GitHub.
+El informe incluirá:
+ABRIR GITHUB
+COPIAR TEXTO
+Todos los gastos
+Todo lo que paga el gobierno.
+Todos los ingresos
+Todo lo que gana el gobierno.
+Nuevos rebeldes
+Con qué facilidad la gente se rebela.
+Delincuencia
+Con qué facilidad la gente delinque.
+Riesgo de invasión
+Una superpotencia con la que te llevas mal.
+Doble de rápido
+Más difícil con los años
+Sube con cada año de juego.
++2% al año
++5% al año
+Lento y luego rápido
++10% al año
+Más difícil con los ingresos
+Sube con los ingresos del año pasado.
++4% por 100k $
++10% por 100k $
++20% por 100k $
+Más difícil con el tesoro
+Sube con el dinero que tienes.
+También disturbios
+Los tres de arriba suben también rebeldes y delincuencia.
+Pueblo y política
+Aspecto
+Hora y clima
+Arreglos y extras
+Decretos a la vez
+Cuántos decretos pueden estar activos, sin contar los de un solo uso.
+Límite de decretos alcanzado. Desactiva uno o espera a que termine uno.
+Apartamentos
+Casas y públicos
+Repintar
+Buscar opciones
+No hay resultados.
+Oscuridad de la noche
+Lo oscuras que son las noches. Cuanto más oscuras, más destacan las luces de la ciudad.
+Oscura
+La más oscura
+Ligera
+Un nombre en naranja, marcado con (!), puede cortar palabras o letras en tu idioma.
+Idioma
+Para todos los textos del juego. Se aplica en el próximo inicio.
+Chino
+Ruso
+Árabe
+Más oscura
+Idioma y fuentes
+Errores del juego corregidos
+Los transportistas hábiles cargan más, el crimen surge donde no hay seguridad y una detención afecta a la familia del detenido.
+Un policía detendrá y encarcelará al objetivo. La duración depende de la prisión. Esta acción disminuirá el respeto del objetivo y de su familia.

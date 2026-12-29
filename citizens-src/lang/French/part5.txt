@@ -1,0 +1,386 @@
+1476|La vie est belle ! Où est le piège ?
+1477|J'ai à manger, un toit et du travail. Que demander de plus ?
+1478|Je n'ai pas à me plaindre aujourd'hui. C'est bien la première fois !
+1479|Viva El Presidente ! Et aujourd'hui, je le pense vraiment.
+1480|Je suis heureu[x|se]. Surtout, ne le dites pas au fisc !
+1481|Tout va bien pour moi en ce moment. Pourvu que ça dure !
+1482|Rhum ou café ? C'est mon plus gros problème de la journée.
+1483|Il fait beau, et je suis de sortie !
+1484|Quelqu'un devrait remercier El Presidente de ma part.
+1485|J'ai bien dormi, bien mangé, et personne ne m'a crié dessus.
+1486|Je vais bien, et pour une fois c'est vrai.
+1487|Je me plais ici. Je crois que je vais rester.
+1488|Il me reste de l'argent ce mois-ci. C'est normal ?
+1489|Rien de grave aujourd'hui. J'espère que demain sera pareil.
+1490|Je fredonne la même chanson depuis ce matin. Je l'aime bien.
+1491|Le coq m'a réveillé[|e] à quatre heures, et je ne lui en veux même pas.
+1492|J'ai tout ce qu'il me faut.
+1493|Du café chaud et du pain frais. Quelle belle matinée !
+1494|J'ai tout mon temps aujourd'hui.
+1495|J'ai dit bonjour à tout le monde aujourd'hui, même aux soldats.
+1496|Je suis resté[|e] une heure sans rien faire. C'était génial !
+1497|J'ai pris le chemin le plus long pour rentrer, juste pour le plaisir.
+1498|Je fais déjà des projets pour l'année prochaine !
+1499|Une mangue est tombée juste à mes pieds. C'est mon jour de chance !
+1500|J'ai tellement ri aujourd'hui que j'en ai mal au ventre.
+1501|Pas de gros soucis cette semaine.
+1502|J'ai fait une longue sieste dans mon hamac. Quelle belle journée !
+1503|Je voudrais que cette journée ne finisse jamais.
+1504|J'ai donné une pièce à un pauvre sur le port, et ça m'a fait du bien.
+1505|Hier, c'était une bonne journée, et aujourd'hui aussi !
+1506|Je souris depuis ce matin et je ne sais pas pourquoi.
+1507|La pluie a attendu que mon linge soit sec. Quelle chance !
+1508|Mon hamac, la mer et pas de soucis !
+1509|Avant, je pensais à quitter cette île. Plus maintenant !
+1510|Quelle bonne semaine ! J'espère que la prochaine sera aussi bonne.
+1511|Maman dit qu'on est sur une liste pour avoir une maison. C'est quand, notre tour ?
+1512|Il y a un trou dans le toit et la pluie tombe sur mon lit.
+1513|Je vois les étoiles de mon lit. Papa dit que ce n'est pas bien.
+1514|Papa a fait notre maison avec de vieilles planches.
+1515|Quand il pleut, on dort tous dans le coin sec.
+1516|Un monsieur est venu nous compter, mais il ne nous a pas donné de maison.
+1517|On n'a pas d'adresse. Comment on fait pour avoir des lettres ?
+1518|Maman, quand est-ce qu'on aura une maison ?
+1519|Le vent a encore emporté notre porte, alors papa est parti la chercher.
+1520|La chèvre d'à côté a un meilleur toit que nous !
+1521|Chez [mon copain|ma copine], il y a un escalier ! J'en veux un aussi.
+1522|Maman dit qu'on aura bientôt une vraie maison. C'est quand, bientôt ?
+1523|J'ai faim. Maman dit qu'il y aura à manger demain.
+1524|J'ai dessiné un grand repas, et maintenant j'ai encore plus faim.
+1525|J'en ai redemandé à maman, mais il n'y en avait plus.
+1526|Maman dit qu'elle n'a pas faim, mais je crois que si.
+1527|La soupe, c'est encore surtout de l'eau.
+1528|Je sais où sont tous les manguiers !
+1529|Mon ventre fait du bruit. Tout le monde l'entend ?
+1530|Papa a coupé le pain en tout petits morceaux aujourd'hui.
+1531|J'ai léché mon assiette et j'ai encore faim.
+1532|Je garde la moitié de mon pain pour plus tard.
+1533|C'est dur de dormir quand on a faim.
+1534|Je n'arrête pas de tousser. Il vient quand, le docteur ?
+1535|Mamie m'a mis un truc qui pue sur la poitrine. Ca n'a rien fait.
+1536|J'ai mal à une dent, mais je ne le dis pas à papa.
+1537|Ca ressemble à quoi, un docteur ? Je n'en ai jamais vu.
+1538|Maman me touche tout le temps le front. Elle a l'air inquiète.
+1539|J'ai trente et un boutons ! Je les ai comptés.
+1540|J'ai donné mon rhume à toute la maison. Pardon !
+1541|Maman me fait boire une tisane avec des feuilles dedans. Beurk !
+1542|Maman prie pour moi tous les soirs. J'espère que je vais guérir.
+1543|Je dois rester au lit tant que je suis malade. Je m'ennuie !
+1544|Je n'ai pas le droit de sortir quand il fait nuit. C'est pas juste !
+1545|Maman me serre très fort la main quand on rentre à pied.
+1546|Maman ne veut pas que je joue dehors quand il fait noir.
+1547|Quand ça crie dehors, on se couche par terre.
+1548|Le soir, papa met la table contre la porte.
+1549|J'ai trouvé un couteau sur la route ! Maman m'a dit de ne pas y toucher.
+1550|J'ai vu un monsieur sortir par une fenêtre avec une radio !
+1551|Les grands m'ont pris mes billes ! Je veux qu'ils me les rendent.
+1552|On nous a volé notre poule. Elle me manque.
+1553|J'ai attrapé un crabe aujourd'hui, et je l'ai appelé Général !
+1554|Quand je serai grand[|e], je serai El Presidente. Ou pirate !
+1555|Pas d'école aujourd'hui ! C'est le plus beau jour de ma vie !
+1556|J'ai mangé cinq mangues aujourd'hui, tou[t seul|te seule] !
+1557|C'est moi qui cours le plus vite de toute la rue !
+1558|Maman dit que je pousse comme un champignon.
+1559|J'ai trouvé le plus beau bâton du monde !
+1560|Quand je serai grand[|e], je veux un chapeau comme celui d'El Presidente.
+1561|J'ai perdu une dent aujourd'hui ! Tu veux la voir ?
+1562|Le chien vient quand je l'appelle, maintenant. Des fois.
+1563|J'ai creusé un grand trou aujourd'hui. Demain, je le ferai encore plus grand !
+1564|Maman chantait aujourd'hui. J'aime bien quand elle chante.
+1565|J'ai attrapé un lézard ! Et puis je l'ai relâché.
+1566|Papa m'a emmené[|e] à la pêche ! On n'a rien attrapé.
+1567|J'ai une cachette secrète. Ne le dis à personne !
+1568|Je sais siffler maintenant ! Tout le monde veut que j'arrête.
+1569|Mamie m'a encore raconté l'histoire du requin.
+1570|J'ai joué sous la pluie toute la journée !
+1571|C'est bientôt mon anniversaire ! J'espère que j'aurai un vélo.
+1572|J'ai fait la course avec un bateau sur la plage, et j'ai failli gagner !
+1573|J'ai onze capsules de bouteille. Je suis riche !
+1574|Hier soir, j'ai eu le droit de me coucher tard !
+1575|Personne ne m'a grondé[|e] aujourd'hui.
+1576|J'ai tellement de problèmes que je ne sais pas par où commencer.
+1577|Je n'arrive même pas à penser à demain.
+1578|Pourquoi faut-il que tout arrive en même temps ?
+1579|J'ai tenu jusqu'à ce soir. C'est déjà ça.
+1580|J'ai dormi toute la nuit et je suis encore fatigué[|e].
+1581|C'est un problème après l'autre !
+1582|Je n'ai même plus la force de m'inquiéter.
+1583|On me dit que ça pourrait être pire. Comment ?
+1584|Un seul problème en moins, et je serais content[|e].
+1585|Chaque jour est plus dur que le précédent.
+1586|J'ai besoin d'aide pour tout !
+1587|Je rentre du travail tellement sale que mon chien m'aboie dessus.
+1588|Il y a encore de la poussière plein mon déjeuner.
+1589|Le patron dit que si ça sent mauvais, c'est que les affaires vont bien.
+1590|Au travail, je mets un chiffon sur mon visage. A midi, il est noir.
+1591|Même les oiseaux évitent l'endroit où je travaille.
+1592|Ce travail est mauvais pour mes poumons.
+1593|A mon travail, les flaques sont vertes. C'est normal ?
+1594|Quand je rentre du travail, j'ai encore le goût de la fumée dans la bouche.
+1595|J'habite sur une île et je ne vois même pas la mer !
+1596|La seule chose verte dans ma rue, c'est un volet.
+1597|On avait un arbre dans notre rue, et ils l'ont coupé !
+1598|J'ai une très belle vue sur un mur.
+1599|J'ai planté une fleur. C'est la seule de la rue.
+1600|Des murs gris, une route grise, du gris partout !
+1601|J'ai vu un papillon dans ma rue ! Il devait être perdu.
+1602|Ils ont goudronné le dernier bout de pelouse.
+1603|Sur les cartes postales, il y a des palmiers. Où sont-ils ?
+1604|J'ai le même savon depuis Noël.
+1605|Je rêve encore de ces chaussures dans la vitrine.
+1606|J'aimerais un vrai cigare, pas un mégot ramassé par terre.
+1607|Ma belle chemise est aussi ma seule chemise.
+1608|Avec {pay} $ par mois, je ne peux rien m'offrir de beau.
+1609|Le flacon de parfum de ma sœur est vide depuis des années.
+1610|Pour une fois, j'aimerais acheter quelque chose d'inutile !
+1611|J'aimerais avoir une radio, comme mes voisins.
+1612|Je n'ai même pas pu offrir un ruban à ma nièce pour son anniversaire.
+1613|J'en ai assez de repriser mes vieux vêtements.
+1614|Du sucre dans le café ? Seulement le dimanche.
+1615|Un peu de chocolat me ferait tellement plaisir.
+1616|Je retiens ma respiration tant que je suis ici !
+1617|Cette fumée me pique les yeux.
+1618|C'est un nuage ou de la fumée ?
+1619|L'air a un goût, ici. Beurk !
+1620|J'ai mis une chemise propre ce matin. Regardez-moi ça !
+1621|Pourquoi l'eau a trois couleurs différentes, ici ?
+1622|Ici, je dois respirer à travers ma manche.
+1623|C'est quoi, cette odeur ? Il y a une bête morte ?
+1624|La fumée est si épaisse que j'ai dit bonjour à un lampadaire.
+1625|Je vais garder cette odeur sur moi toute la journée.
+1626|J'entends des pas derrière moi. Je ferais mieux d'accélérer !
+1627|Je continue à marcher et je prends un air méchant...
+1628|Pourquoi ces hommes regardent-ils mes chaussures ?
+1629|Par ici, je ferais mieux de surveiller mon portefeuille.
+1630|Tous les volets sont fermés. C'est mauvais signe.
+1631|Je n'aime pas cette rue. J'aurais dû passer ailleurs.
+1632|Quelqu'un vient de siffler. Je file !
+1633|Tous les lampadaires sont cassés par ici.
+1634|Cet homme sous le porche me fait froid dans le dos.
+1635|C'est si joli ici. Je vais prendre mon temps.
+1636|J'espère que personne ne construira jamais rien ici.
+1637|Une petite brise et un peu d'ombre. Que demander de plus ?
+1638|On se croirait sur une carte postale !
+1639|Les touristes paient pour cette vue, et moi, je l'ai pour rien !
+1640|La lumière est si belle à travers les palmiers.
+1641|Je pourrais rester ici à regarder toute la journée.
+1642|J'ai oublié tous mes soucis pendant une minute.
+1643|Ca sent les fleurs et la mer, ici.
+1644|El Presidente est juste là ! De quoi j'ai l'air ?
+1645|Le chapeau d'El Presidente est encore plus grand que sur les affiches !
+1646|El Presidente m'a fait signe, et j'ai répondu des deux mains !
+1647|D'ici, je vois les médailles d'El Presidente !
+1648|J'ai vu El Presidente ! J'ai hâte de le raconter à tout le monde !
+1649|Je me tiens toujours bien droit[|e] quand El Presidente passe.
+1650|Viva El Presidente ! Viva !
+1651|Voilà El Presidente. Je vais regarder ailleurs.
+1652|Je souris à El Presidente, mais le cœur n'y est pas.
+1653|Je me suis incliné[|e] seulement parce que les gardes regardaient.
+1654|J'aurais beaucoup de choses à dire à El Presidente, mais je n'ose pas.
+1655|Les gardes du corps me regardent. Du calme !
+1656|Oh non, c'est El Presidente ! Vite, faisons semblant de travailler !
+1657|J'ai dû acclamer El Presidente. J'espère que ça sonnait vrai.
+1658|El Presidente vient de passer juste devant moi !
+1659|Hé, ce n'est pas El Presidente, là-bas ?
+1660|Voilà pourquoi ils ont nettoyé la rue ! El Presidente est là.
+1661|Et si je parlais à El Presidente des trous dans ma rue ?
+1662|Les gardes du corps d'El Presidente ont de très belles chaussures.
+1663|Je me demande ce que mange El Presidente à midi.
+1664|Tout ce remue-ménage pour une seule personne !
+1665|J'ai vu El Presidente ! Mon voisin ne va jamais me croire.
+1666|Je reste sous la table tant que ça souffle comme ça.
+1667|Même les palmiers sont couchés !
+1668|La radio a dit de ne pas sortir. Et puis plus de radio.
+1669|Je viens de voir une poule emportée par le vent !
+1670|J'espère qu'il restera quelque chose debout après cet ouragan.
+1671|Cette tornade vient par ici !
+1672|La tornade a emporté ma brouette !
+1673|La tornade a pris une maison et laissé celle d'à côté. Pourquoi ?
+1674|Je reste dans ce fossé jusqu'à ce que la tornade soit passée.
+1675|Le toit du voisin est dans mon jardin. Où est le mien ?
+1676|La mer vient de se retirer d'un coup. Ce n'est pas bon signe.
+1677|Une grosse vague arrive ! Courez tous vers les hauteurs !
+1678|Il y a un bateau de pêche au milieu de la rue !
+1679|L'eau est entrée jusque dans les maisons.
+1680|Je ne savais pas que je pouvais grimper si vite à un palmier.
+1681|Le volcan fume. C'est normal, ça ?
+1682|J'ai de la cendre dans les cheveux, dans ma soupe et dans mes chaussures.
+1683|Le sol est chaud sous mes pieds. Je n'aime pas ça.
+1684|Même les chèvres fuient le volcan.
+1685|De la lave ! Je ne reste pas là à regarder.
+1686|Le sol tremble ! Où est-ce que je me mets ?
+1687|Tous les chiens ont aboyé, et puis tout a tremblé.
+1688|Il y a une fissure dans mon mur. Je vois les voisins à travers.
+1689|Je reste au milieu de la route, là où rien ne peut me tomber dessus.
+1690|Je n'ai jamais autant prié en une minute.
+1691|Cette année, le maïs m'arrive à peine aux chevilles.
+1692|Un seul nuage de la journée, et pas une goutte de pluie.
+1693|Il n'y a plus que de la boue dans la mare. Pauvres canards.
+1694|Tout le monde prie pour qu'il pleuve, même ceux qui ne prient jamais.
+1695|J'ai droit à une tasse d'eau pour me laver. Une seule !
+1696|De la poussière, encore de la poussière. Quand va-t-il pleuvoir ?
+1697|Il nous faut plus de seaux ! Le feu s'étend !
+1698|Quelle fumée ! Ca brûle chez qui ?
+1699|Les gens sortent leurs meubles dans la rue.
+1700|Je sens la chaleur du feu jusqu'ici.
+1701|Tout le monde a couru voir l'incendie. Certains ont même aidé.
+1702|Toute la plage est noire de pétrole.
+1703|La mer sent la station-service.
+1704|Avec tout ce pétrole, les pauvres oiseaux ne peuvent plus voler.
+1705|Qui va acheter du poisson qui a un goût de pétrole ?
+1706|Je suis allé[|e] à la plage, et maintenant mes pieds sont tout noirs.
+1707|Il paraît que le pétrole vaut cher. Pas sur ma plage !
+1708|Ca tire dans la rue ! Je me cache sous le lit.
+1709|Les deux camps disent se battre pour moi. Ils ne peuvent pas faire ça ailleurs ?
+1710|Peu importe qui gagne. Je veux juste que les tirs s'arrêtent.
+1711|Un homme armé m'a demandé dans quel camp je suis. J'ai dit : le vôtre.
+1712|Il me faut du pain, mais ça tire dehors.
+1713|J'ai mis mon matelas contre la fenêtre, au cas où.
+1714|Ils ont dit qu'ils n'avaient plus besoin de moi. Ca fait encore mal.
+1715|J'ai formé un nouveau pendant une semaine. Et il a pris ma place !
+1716|Je dis à tout le monde que j'ai démissionné. C'est faux.
+1717|Je n'arrive toujours pas à croire qu'ils m'ont viré[|e].
+1718|Le patron m'a serré la main, et puis il m'a viré[|e].
+1719|Je n'ai plus de travail, mais je me réveille toujours à cinq heures.
+1720|Ils m'ont viré[|e] ! Après tout ce que j'ai fait pour eux !
+1721|Ils ont mis mon lit dans la rue !
+1722|Il leur a fallu dix minutes pour me jeter dehors.
+1723|Ils ont dit qu'ils avaient besoin de ma maison. Moi aussi !
+1724|Je passe encore devant mon ancienne maison, parfois.
+1725|Ils m'ont expulsé[|e], mais au moins ils n'ont pas cassé mes meubles.
+1726|Une heure ! C'est tout ce qu'ils m'ont laissé pour faire mes valises.
+1727|J'ai gardé la clé de mon ancienne maison. Je ne sais pas pourquoi.
+1728|Ils m'ont arrêté[|e], puis relâché[|e]. Ils n'ont jamais dit pourquoi.
+1729|La police connaît mon nom, maintenant. Je n'aime pas ça.
+1730|La police m'a interrogé[|e] pendant deux jours, et je n'en pouvais plus.
+1731|La police m'a rendu ma ceinture, mais pas ma montre.
+1732|Je ne veux plus jamais voir l'intérieur d'une cellule.
+1733|J'ai signé un papier pour sortir de prison. Qu'est-ce qu'il disait ?
+1734|Quand on me demande où j'étais, je ne parle pas de la prison.
+1735|Ils m'ont libéré[|e] pour bonne conduite. C'est dur de rester sage !
+1736|Je suis [voleur|voleuse], maintenant. Au moins, je n'ai pas de patron.
+1737|Personne ne voulait m'embaucher, alors je me suis mis[|e] à voler.
+1738|J'arrêterai de voler quand on me donnera du travail.
+1739|Je ne vole que ce qu'il me faut. Enfin, presque.
+1740|J'ai dit à ma mère que je travaille au port.
+1741|Tous les gens que je vole sont aussi pauvres que moi !
+1742|Voler, courir, voler, courir ! J'ai mal aux genoux.
+1743|Personne ne s'intéressait à moi avant que je me mette à voler.
+1744|Je dis toujours bonsoir avant de voler quelqu'un.
+1745|Je ne suis pas méchant[|e]. Je suis juste au chômage.
+1746|En prison, au moins, on me donne à manger.
+1747|J'ai un toit, un lit et une porte fermée à clé.
+1748|Les gardiens nous comptent tous les matins. Où veulent-ils qu'on aille ?
+1749|Ils disent toujours que je vais bientôt sortir.
+1750|Personne ne veut me dire ce que j'ai fait !
+1751|Les gardiens ont l'air de s'ennuyer autant que moi.
+1752|Je compte les jours sur le mur.
+1753|Ma fenêtre donne sur un mur.
+1754|Il y a quelqu'un ici qui ronfle toute la nuit.
+1755|C'est la première fois que j'ai un toit qui ne fuit pas.
+1756|{spouse} m'a rendu visite aujourd'hui. Ma maison me manque.
+1757|{spouse} m'écrit, mais les gardiens lisent tout avant moi.
+1758|Le prêtre est venu nous voir aujourd'hui. Il n'est pas resté longtemps.
+1759|Quelqu'un a écrit "Je suis innocent" sur le mur. Moi aussi !
+1760|On a une heure par jour dans la cour. Je tourne en rond.
+1761|Ici, je dois regarder le portrait d'El Presidente toute la journée.
+1762|Ils m'ont pris ma montre à l'entrée. Quelle heure est-il ?
+1763|J'ai rêvé que j'étais de retour à la maison.
+1764|Ils appellent ça un camp. Où sont les hamacs ?
+1765|Un homme avec un fusil me regarde travailler.
+1766|Je travaille du matin au soir, et personne ne me paie.
+1767|Ils disent que ce travail me fait du bien. Moi, ça me fatigue.
+1768|J'ai toujours voulu un travail stable, mais pas comme ça !
+1769|J'aimerais pouvoir m'asseoir, comme le gardien.
+1770|La nuit, je vois les lumières de la ville. Je veux rentrer chez moi.
+1771|J'arrive, j'arrive ! Pas la peine de pousser.
+1772|Lâchez-moi le bras ! Je ne vais pas me sauver.
+1773|On m'arrête, et en plus il faut y aller à pied !
+1774|Il doit y avoir une erreur !
+1775|Tout le monde me regarde ! Quelle honte !
+1776|Attendez ! J'ai laissé une casserole sur le feu !
+1777|Qu'est-ce que j'ai fait ? Dites-le-moi !
+1778|Ils sont venus la nuit et ont arrêté quelqu'un de ma famille.
+1779|Ils ont dit que c'était juste pour quelques questions.
+1780|J'apporte à manger à la prison. J'espère que ça arrive à destination.
+1781|Pourquoi ont-ils arrêté quelqu'un de ma famille ? Personne ne veut le dire.
+1782|Les voisins ne nous parlent plus depuis l'arrestation.
+1783|J'aimerais qu'on nous autorise plus de visites à la prison.
+1784|Il y a une chaise vide à notre table.
+1785|On a enterré quelqu'un de la famille. Tout le monde sait ce qui s'est passé.
+1786|On a perdu un proche, et je n'arrive pas à donner ses vêtements.
+1787|Ils ont tué quelqu'un de ma famille, et j'ai peur d'en parler.
+1788|Il n'y a pas eu de procès. Ils n'ont même pas envoyé de lettre.
+1789|Je vais sur la tombe tous les dimanches.
+1790|A la maison, on ne dit plus son nom. Ca fait trop mal.
+1791|Certains soirs, j'attends encore quelqu'un qui ne rentrera pas.
+1792|On m'a dit que c'était un accident. J'ai eu peur d'en demander plus.
+1793|Je n'ai rien vu. Je n'étais même pas là !
+1794|J'ai entendu les coups de feu et je ne suis pas sorti[|e].
+1795|Quelqu'un que je connaissais a été tué, et personne n'en parle.
+1796|Je ne passe plus par ce coin de rue. Quelqu'un y est mort.
+1797|Ne me demandez pas ce qui s'est passé dans notre rue.
+1798|Je n'arrive pas à oublier ce que j'ai vu ce jour-là.
+1799|J'aurais dû aider, mais j'avais trop peur.
+1800|El Presidente m'a envoyé un peu d'argent. Quel grand dirigeant !
+1801|J'ai accepté le pot-de-vin. Qui aurait refusé ?
+1802|El Presidente a acheté ma loyauté. J'aurais dû demander plus !
+1803|Ils m'ont payé[|e] pour me taire, alors je me tais.
+1804|J'avais honte de ce pot-de-vin. Et puis j'ai compté les billets.
+1805|J'ai acheté des chaussures neuves avec l'argent d'El Presidente.
+1806|Quelqu'un de ma famille a touché un pot-de-vin. On mange mieux, maintenant.
+1807|Depuis que l'argent est arrivé, plus personne ne critique El Presidente à la maison.
+1808|On a une nouvelle radio. Je sais qui l'a payée.
+1809|C'est de l'argent sale, mais il paie de bons repas.
+1810|D'où vient tout cet argent dans ma famille ? Mieux vaut ne pas demander.
+1811|On m'a donné une médaille ! Qu'est-ce que j'ai fait ?
+1812|Je porte ma médaille tous les jours pour que personne n'oublie.
+1813|Ils m'ont planté la médaille dans la poitrine. Aïe !
+1814|On n'achète pas de pain avec une médaille.
+1815|Je regarde ma médaille tous les soirs. Quelle fierté !
+1816|Le prêtre nous a traités d'hérétiques devant tout le monde !
+1817|Les voisins font le signe de croix quand ils me voient.
+1818|Le prêtre dit que j'irai en enfer.
+1819|Je ne suis pas hérétique ! J'ai juste manqué quelques dimanches.
+1820|On ne me laisse plus entrer à l'église. J'espère que Dieu veut encore de moi.
+1821|Je suis allé[|e] à la manifestation, mais je me suis caché[|e] derrière ma pancarte.
+1822|On a crié toute la journée devant le palais. Personne n'est sorti.
+1823|A la manifestation, je suis resté[|e] derrière, pour pouvoir filer.
+1824|J'ai perdu ma voix à la manifestation, et rien n'a changé.
+1825|Un policier a noté mon nom à la manifestation. Aïe...
+1826|Il y avait tellement de monde à la manifestation ! Je ne suis pas seul[|e].
+1827|Dans le film, El Presidente gagne la guerre sans l'aide de personne !
+1828|Au cinéma, El Presidente a l'air bien plus grand.
+1829|Tout le monde a applaudi après le film. Moi aussi, par prudence.
+1830|L'île était si belle dans le film. C'est où, cet endroit ?
+1831|Il fait bien frais au cinéma. De quoi parlait le film, déjà ?
+1832|Deux heures en plein soleil pour un discours !
+1833|El Presidente nous a tout promis. C'est pour quand ?
+1834|Le discours ne parlait que de l'avenir. Et aujourd'hui, alors ?
+1835|Je n'ai rien entendu du discours, mais j'ai applaudi.
+1836|Quelqu'un s'est évanoui pendant le discours. Quelle chance !
+1837|El Presidente dit qu'on est une grande famille. C'est pour ça qu'on se dispute.
+1838|Je voulais partir avant la fin du discours, mais les soldats regardaient.
+1839|Un policier m'a aidé[|e] à voter pour El Presidente. Comme c'est gentil !
+1840|J'ai voté pour El Presidente. Il y avait quelqu'un d'autre sur la liste ?
+1841|J'ai voté pour El Presidente, et j'espère que la police le sait !
+1842|J'ai voté pour El Presidente, et on a gagné !
+1843|J'ai voté pour El Presidente. J'espère ne pas le regretter.
+1844|Ils m'ont donné du riz pour mon vote. J'adore les élections !
+1845|Fini, le rhum ? Qu'est-ce qu'on a fait pour mériter ça ?
+1846|En ce moment, le café du bar a un drôle de goût de rhum.
+1847|Je n'ai pas bu un verre depuis l'interdiction. Pas en public, en tout cas.
+1848|On fabrique le rhum, mais on n'a pas le droit de le boire !
+1849|La police a jeté tout le rhum à la mer. J'ai failli pleurer.
+1850|Il y a un soldat à chaque coin de rue. J'essaie de sourire.
+1851|Je dois être à la maison avant neuf heures. Je n'ai plus dix ans !
+1852|Pas d'élections tant qu'il y a du danger. Ca va durer combien de temps ?
+1853|Les soldats ont contrôlé mes papiers deux fois, et j'allais juste acheter du pain.
+1854|Les soldats sont là pour me protéger. Alors pourquoi j'ai peur ?
+1855|C'est très calme, avec l'armée dans les rues. Trop calme.
+1856|J'ai caché mes livres sous le lit. Ne le dites à personne !
+1857|Les livres ne m'intéressaient pas, jusqu'à ce qu'ils les brûlent.
+1858|Je n'avais jamais vu brûler des livres. Ca m'a fait de la peine.
+1859|Un soldat m'a demandé si j'avais des livres. J'ai dit que je ne savais pas lire.
+1860|Aujourd'hui, ils brûlent les livres. Et demain ?
+1861|Toute la ville sent le papier brûlé.

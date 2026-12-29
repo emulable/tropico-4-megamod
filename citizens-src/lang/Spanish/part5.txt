@@ -1,0 +1,386 @@
+1476|¡Qué bien me va la vida! ¿Dónde está el truco?
+1477|Tengo comida, techo y trabajo. ¿Qué más necesito?
+1478|Hoy no tengo ninguna queja. ¡Es la primera vez!
+1479|¡Viva su Excelencia! Hoy lo digo de verdad.
+1480|Soy feliz. Que no se entere Hacienda.
+1481|Las cosas me van bien. Espero que dure.
+1482|¿Ron o café? Ese es mi mayor problema hoy.
+1483|Ha salido el sol, y yo también.
+1484|Alguien debería darle las gracias a su Excelencia de mi parte.
+1485|He dormido bien, he comido bien y nadie me ha gritado.
+1486|Estoy bien, y por una vez es verdad.
+1487|Me gusta esto. Creo que me quedo.
+1488|Aún me queda dinero este mes. ¿Eso es normal?
+1489|Hoy no ha pasado nada malo. Ojalá mañana sea igual.
+1490|Llevo todo el día tarareando la misma canción. Es que me gusta.
+1491|El gallo me ha despertado a las cuatro y ni me he enfadado.
+1492|Tengo todo lo que necesito.
+1493|Café caliente y pan recién hecho. ¡Así da gusto empezar el día!
+1494|Hoy no tengo ninguna prisa.
+1495|Hoy he dado los buenos días a todo el mundo, hasta a los soldados.
+1496|Me he pasado una hora sin hacer nada. ¡Qué maravilla!
+1497|Hoy he vuelto a casa por el camino largo, porque sí.
+1498|¡Ya estoy haciendo planes para el año que viene!
+1499|Me ha caído un mango justo a los pies. ¡Es mi día de suerte!
+1500|Hoy me he reído tanto que me duele la barriga.
+1501|Esta semana no tengo grandes preocupaciones.
+1502|Me he echado una buena siesta en la hamaca. ¡Qué buen día!
+1503|Ojalá este día no se acabara nunca.
+1504|Le he dado una moneda a un pobre en el muelle. Me ha sentado bien.
+1505|Ayer fue un buen día, ¡y hoy también!
+1506|Llevo todo el día sonriendo y no sé por qué.
+1507|La lluvia ha esperado a que se secara mi ropa. ¡Qué suerte!
+1508|¡Mi hamaca, el mar y ninguna preocupación!
+1509|Antes pensaba en irme de esta isla. ¡Ya no!
+1510|¡Qué buena semana! Espero que la próxima sea igual.
+1511|Mamá dice que estamos en una lista para una casa. ¿Cuándo nos toca?
+1512|Hay un agujero en el techo y la lluvia me moja la cama.
+1513|Desde mi cama veo las estrellas. Papá dice que eso es malo.
+1514|Papá hizo nuestra casa con tablas viejas.
+1515|Cuando llueve, dormimos todos en el rincón seco.
+1516|Vino un señor a contarnos, pero no nos dio ninguna casa.
+1517|No tenemos dirección. ¿Cómo nos llegan las cartas?
+1518|Mamá, ¿cuándo vamos a tener casa?
+1519|El viento se ha vuelto a llevar la puerta. Papá ha ido a buscarla.
+1520|¡La cabra de al lado tiene mejor techo que nosotros!
+1521|¡La casa de mi amigo tiene escaleras! Yo también quiero.
+1522|Mamá dice que pronto tendremos una casa de verdad. ¿Cuánto es pronto?
+1523|Tengo hambre. Mamá dice que mañana habrá comida.
+1524|He dibujado una cena enorme. Ahora tengo más hambre.
+1525|Le he pedido más a mamá, pero no quedaba.
+1526|Mamá dice que no tiene hambre, pero yo creo que sí.
+1527|Otra vez la sopa es casi todo agua.
+1528|¡Yo sé dónde están todos los árboles de mango!
+1529|Me suena la tripa. ¿La oye todo el mundo?
+1530|Hoy papá ha cortado el pan en trocitos muy pequeños.
+1531|He dejado el plato limpio y sigo con hambre.
+1532|Me guardo la mitad del pan para luego.
+1533|Cuesta dormirse con hambre.
+1534|No paro de toser. ¿Cuándo viene el médico?
+1535|La abuela me ha untado el pecho con algo que apesta, pero no ha servido de nada.
+1536|Me duele una muela, pero no se lo digo a papá.
+1537|¿Cómo son los médicos? Nunca he visto ninguno.
+1538|Mamá me toca la frente todo el rato. Parece preocupada.
+1539|¡Tengo treinta y un granitos! Los he contado.
+1540|Le he pegado el resfriado a toda la casa. ¡Perdón!
+1541|Mamá me hace beber un té con hojas. ¡Puaj!
+1542|Mamá reza por mí todas las noches. Espero curarme.
+1543|Tengo que quedarme en la cama hasta que me cure. ¡Qué aburrimiento!
+1544|No me dejan salir de noche. ¡No es justo!
+1545|Mamá me agarra muy fuerte de la mano cuando volvemos a casa.
+1546|Mamá dice que no puedo jugar en la calle cuando oscurece.
+1547|Cuando hay gritos en la calle, nos tumbamos en el suelo.
+1548|Por la noche papá pone la mesa contra la puerta.
+1549|¡Encontré un cuchillo en la calle! Mamá me hizo dejarlo allí.
+1550|¡He visto a un hombre salir por una ventana con una radio!
+1551|¡Los mayores me han quitado las canicas! Quiero que me las devuelvan.
+1552|Alguien nos ha robado la gallina. La echo de menos.
+1553|¡Hoy he atrapado un cangrejo y lo he llamado General!
+1554|De mayor voy a ser Presidente. ¡O pirata!
+1555|¡Hoy no hay cole! ¡El mejor día de mi vida!
+1556|¡Hoy me he comido cinco mangos yo solit[o|a]!
+1557|¡Corro más que nadie en mi calle!
+1558|Mamá dice que he pegado un buen estirón.
+1559|¡He encontrado el mejor palo del mundo!
+1560|De mayor quiero un sombrero como el de su Excelencia.
+1561|¡Hoy se me ha caído un diente! ¿Quieres verlo?
+1562|El perro ya viene cuando lo llamo. A veces.
+1563|Hoy he hecho un agujero muy grande. ¡Mañana lo haré más grande!
+1564|Hoy mamá estaba cantando. Me gusta cuando canta.
+1565|¡He atrapado una lagartija! Luego la he soltado.
+1566|¡Papá me ha llevado a pescar! No hemos pescado nada.
+1567|Tengo un escondite secreto. ¡No se lo digas a nadie!
+1568|¡Ya sé silbar! Todos quieren que pare.
+1569|La abuela me ha contado otra vez la historia del tiburón.
+1570|¡He jugado todo el día bajo la lluvia!
+1571|¡Ya casi es mi cumpleaños! Espero que me regalen una bici.
+1572|¡He echado una carrera con un barco por la playa y casi gano!
+1573|Tengo once chapas de botella. ¡Soy ric[o|a]!
+1574|¡Anoche me dejaron acostarme tarde!
+1575|Hoy nadie me ha gritado.
+1576|Tengo tantos problemas que no sé por dónde empezar.
+1577|No puedo ni pensar en el día de mañana.
+1578|¿Por qué pasa todo lo malo a la vez?
+1579|He aguantado hasta el final del día. Por ahora me basta.
+1580|He dormido toda la noche y sigo cansad[o|a].
+1581|¡Es un problema detrás de otro!
+1582|Ya no me quedan fuerzas ni para preocuparme.
+1583|Dicen que podría ser peor. ¿Cómo?
+1584|Me conformaría con un problema menos.
+1585|Cada día es más duro que el anterior.
+1586|¡Necesito ayuda con todo!
+1587|Vuelvo del trabajo tan suci[o|a] que mi perro me ladra.
+1588|Otra vez tengo la comida llena de polvo.
+1589|Según los jefes, si huele mal es que el negocio va bien.
+1590|En el trabajo me tapo la cara con un trapo. A mediodía ya está negro.
+1591|Donde yo trabajo no se acercan ni los pájaros.
+1592|Este trabajo es malo para mis pulmones.
+1593|En el trabajo los charcos son verdes. ¿Eso es normal?
+1594|Llego a casa del trabajo y aún me sabe la boca a humo.
+1595|¡Vivo en una isla y ni siquiera veo el mar!
+1596|Lo único verde de mi calle es una persiana.
+1597|¡Teníamos un árbol en la calle y lo han cortado!
+1598|Tengo unas vistas estupendas a una pared.
+1599|He plantado una flor. Es la única de la calle.
+1600|Paredes grises, calle gris, ¡todo gris!
+1601|¡He visto una mariposa en mi calle! Creo que se había perdido.
+1602|Han asfaltado el último trozo de hierba que quedaba.
+1603|En las postales salen palmeras. ¿Dónde están?
+1604|Llevo con la misma pastilla de jabón desde Navidad.
+1605|No dejo de soñar con esos zapatos del escaparate.
+1606|Me gustaría fumarme un puro que no haya recogido del suelo.
+1607|Mi camisa buena es también mi única camisa.
+1608|Con {pay} $ al mes no puedo comprarme nada bonito.
+1609|El frasco de perfume de mi hermana lleva años vacío.
+1610|¡Por una vez me gustaría comprar algo que no necesite!
+1611|Ojalá tuviera una radio como mis vecinos.
+1612|No he podido comprarle ni un lazo a mi sobrina por su cumpleaños.
+1613|Estoy hart[o|a] de remendar la ropa vieja.
+1614|¿Café con azúcar? Solo los domingos.
+1615|Un poco de chocolate me haría muy feliz.
+1616|¡Voy a aguantar la respiración hasta salir de aquí!
+1617|Con este humo me lloran los ojos.
+1618|¿Eso es una nube o es humo?
+1619|Aquí hasta el aire tiene sabor. ¡Puaj!
+1620|Esta mañana me he puesto una camisa limpia. ¡Mira cómo está ahora!
+1621|¿Por qué aquí el agua es de tres colores?
+1622|Aquí tengo que respirar a través de la manga.
+1623|¿A qué huele? ¿Se ha muerto algo aquí?
+1624|Hay tanto humo que he saludado a una farola.
+1625|Voy a oler así todo el día.
+1626|Oigo pasos detrás de mí. ¡Mejor acelero!
+1627|Sigue andando y pon cara de dur[o|a]...
+1628|¿Por qué esos hombres me miran los zapatos?
+1629|Por aquí más vale agarrar bien la cartera.
+1630|Todas las persianas están cerradas. Mala señal.
+1631|No me gusta esta calle. Debería haber ido por otro sitio.
+1632|Alguien acaba de silbar. ¡Me largo de aquí!
+1633|Aquí todas las farolas están rotas.
+1634|Ese hombre del portal me da escalofríos.
+1635|Qué bonito es esto. Voy a ir sin prisa.
+1636|Espero que nunca construyan nada aquí.
+1637|Una brisa agradable y un poco de sombra. ¿Qué más puedo pedir?
+1638|¡Parece una postal!
+1639|¡Los turistas pagan por estas vistas y yo las tengo gratis!
+1640|Qué bonita es la luz entre las palmeras.
+1641|Podría quedarme aquí mirando todo el día.
+1642|Por un momento he olvidado todas mis preocupaciones.
+1643|Aquí huele a flores y a mar.
+1644|¡Su Excelencia está ahí mismo! ¿Qué tal estoy?
+1645|¡El sombrero de su Excelencia es aún más grande que en los carteles!
+1646|¡Su Excelencia me ha saludado y le he devuelto el saludo con las dos manos!
+1647|¡Desde aquí veo las medallas de su Excelencia!
+1648|¡Estoy deseando contar que he visto a su Excelencia!
+1649|Siempre me pongo firme cuando pasa su Excelencia.
+1650|¡Viva su Excelencia! ¡Viva!
+1651|Ahí está su Excelencia. Miraré hacia otro lado.
+1652|Le sonrío a su Excelencia, pero sin ganas.
+1653|Solo me he inclinado porque miraban los guardias.
+1654|Tengo mucho que decirle a su Excelencia, pero no me atrevo.
+1655|Esos guardaespaldas me están mirando. ¡Calma!
+1656|¡Ay, no, su Excelencia! ¡Rápido, a hacer como que trabajo!
+1657|He tenido que vitorear a su Excelencia. Espero que haya sonado sincero.
+1658|¡Su Excelencia acaba de pasar a mi lado!
+1659|Eh, ¿no es su Excelencia?
+1660|¡Por eso han limpiado la calle! Ha venido su Excelencia.
+1661|¿Le pregunto a su Excelencia por los baches de mi calle?
+1662|Los guardaespaldas de su Excelencia llevan unos zapatos muy buenos.
+1663|¿Qué comerá hoy su Excelencia?
+1664|¡Tanto jaleo por una sola persona!
+1665|Mis vecinos no se van a creer que he visto a su Excelencia.
+1666|Me quedo debajo de la mesa hasta que pare este viento.
+1667|¡Hasta las palmeras se han tumbado!
+1668|La radio ha dicho que no salgamos. Y luego se ha cortado.
+1669|¡Acabo de ver pasar volando una gallina!
+1670|Espero que quede algo en pie después de este huracán.
+1671|¡Ese tornado viene hacia aquí!
+1672|¡El tornado se ha llevado mi carretilla!
+1673|El tornado se ha llevado una casa y ha dejado la de al lado. ¿Por qué?
+1674|No salgo de esta zanja hasta que se vaya el tornado.
+1675|El tejado de los vecinos está en mi patio. ¿Y el mío?
+1676|El mar se ha retirado de la playa. Eso no puede ser bueno.
+1677|¡Viene una ola enorme! ¡Todos a la colina!
+1678|¡Hay un barco de pesca en medio de la calle!
+1679|El agua se ha metido en las casas.
+1680|No sabía que podía trepar tan rápido a una palmera.
+1681|El volcán echa humo. ¿Eso es normal?
+1682|Tengo ceniza en el pelo, en la sopa y en los zapatos.
+1683|Noto el suelo caliente bajo los pies. No me gusta nada.
+1684|Hasta las cabras huyen del volcán.
+1685|¡Lava! No pienso quedarme a mirarla.
+1686|¡El suelo tiembla! ¿Adónde voy?
+1687|Han ladrado todos los perros y luego ha temblado todo.
+1688|Hay una grieta en mi pared. Por ella veo a los vecinos.
+1689|Me quedo en medio de la calle, donde no me puede caer nada encima.
+1690|Nunca había rezado tanto en un minuto.
+1691|Este año el maíz solo me llega a los tobillos.
+1692|Una sola nube en todo el día y ni una gota de lluvia.
+1693|La charca ya es todo barro. Pobres patos.
+1694|Todo el mundo reza para que llueva, hasta quienes no rezan nunca.
+1695|Para lavarme me dan un vaso de agua. ¡Un vaso!
+1696|Polvo, polvo y más polvo. ¿Cuándo va a llover?
+1697|¡Hacen falta más cubos! ¡El fuego se extiende!
+1698|¡Cuánto humo! ¿De quién es la casa que arde?
+1699|La gente está sacando los muebles a la calle.
+1700|Desde aquí se nota el calor del incendio.
+1701|Todos han corrido hacia el fuego. Algunos hasta han ayudado.
+1702|Toda la playa está negra de petróleo.
+1703|El mar huele a gasolinera.
+1704|Los pobres pájaros no pueden volar con tanto petróleo encima.
+1705|¿Quién va a comprar pescado con sabor a petróleo?
+1706|He ido a la playa y ahora tengo los pies negros.
+1707|Dicen que el petróleo vale mucho. ¡En mi playa no!
+1708|¡Están disparando en la calle! Me escondo debajo de la cama.
+1709|Los dos bandos dicen que luchan por mí. ¿No pueden hacerlo en otro sitio?
+1710|Me da igual quién gane. Solo quiero que dejen de disparar.
+1711|Un hombre con un fusil me preguntó de qué lado estaba. "Del tuyo", le dije.
+1712|Necesito pan, pero fuera hay tiros.
+1713|He puesto el colchón contra la ventana, por si acaso.
+1714|Me dijeron que ya no me necesitaban. Todavía me duele.
+1715|Le enseñé el trabajo a uno nuevo durante una semana. ¡Y se quedó con mi puesto!
+1716|Digo a todo el mundo que lo dejé yo. No es verdad.
+1717|Todavía no me creo que me hayan despedido.
+1718|Primero me dieron la mano y luego me despidieron.
+1719|Me han despedido, pero sigo despertándome a las cinco.
+1720|¡Me han despedido! ¡Con todo lo que he hecho por ellos!
+1721|¡Me han sacado la cama a la calle!
+1722|Tardaron diez minutos en echarme de mi casa.
+1723|Dijeron que necesitaban mi casa. ¡Yo también!
+1724|A veces todavía paso por delante de mi antigua casa.
+1725|Al menos no me rompieron los muebles cuando me desahuciaron.
+1726|¡Una hora! Eso me dieron para hacer las maletas.
+1727|Me quedé con la llave de mi antigua casa. No sé por qué.
+1728|Me arrestaron y me soltaron, pero nunca me dijeron por qué.
+1729|Ahora la policía sabe cómo me llamo. No me gusta.
+1730|La policía me hizo preguntas durante dos días. Acabé agotad[o|a].
+1731|La policía me devolvió el cinturón, pero no el reloj.
+1732|No quiero volver a ver una celda por dentro en mi vida.
+1733|Firmé un papel para salir de la cárcel. ¿Qué pondría?
+1734|Cuando me preguntan dónde estaba, no digo que en la cárcel.
+1735|Me soltaron por buena conducta. ¡Cuesta mantenerla!
+1736|Ahora soy [ladrón|ladrona]. Al menos no tengo jefe.
+1737|Nadie me daba trabajo, así que me puse a robar.
+1738|Dejaré de robar cuando alguien me dé trabajo.
+1739|Solo robo lo que necesito. Bueno, casi.
+1740|Le he dicho a mi madre que trabajo en el puerto.
+1741|¡Toda la gente a la que robo es tan pobre como yo!
+1742|¡Tanto robar y correr! Me duelen las rodillas.
+1743|No le importé a nadie hasta que empecé a robar.
+1744|Siempre doy las buenas noches antes de robarle a alguien.
+1745|No soy mala persona. Es que no tengo trabajo.
+1746|Al menos en la cárcel me dan de comer.
+1747|Tengo techo, cama y una puerta cerrada con llave.
+1748|Los guardias nos cuentan cada mañana. ¿Adónde íbamos a ir?
+1749|Siempre me dicen que saldré pronto.
+1750|¡Nadie me dice qué he hecho!
+1751|Los guardias se aburren tanto como yo.
+1752|Cuento los días en la pared.
+1753|Mi ventana da a un muro.
+1754|Aquí hay alguien que ronca toda la noche.
+1755|Es el primer techo sin goteras que he tenido.
+1756|{spouse} ha venido hoy a verme. Echo de menos mi casa.
+1757|{spouse} me escribe, pero los guardias leen antes las cartas.
+1758|Hoy ha venido a vernos el sacerdote. No se ha quedado mucho.
+1759|Alguien ha escrito "Soy inocente" en la pared. ¡Yo también!
+1760|Nos dan una hora de patio al día. La paso dando vueltas.
+1761|Aquí tengo que ver el retrato de su Excelencia todo el día.
+1762|Me quitaron el reloj en la entrada. ¿Qué hora es?
+1763|He soñado que estaba otra vez en casa.
+1764|Dicen que esto es un campamento. ¿Y las hamacas?
+1765|Un hombre con un fusil me vigila mientras trabajo.
+1766|Trabajo de sol a sol y nadie me paga.
+1767|Dicen que este trabajo es bueno para mí. A mí solo me cansa.
+1768|Siempre quise un trabajo fijo, ¡pero no así!
+1769|Ojalá pudiera sentarme como el guardia.
+1770|Por la noche veo las luces de la ciudad. Quiero irme a casa.
+1771|¡Ya voy, ya voy! No hace falta empujar.
+1772|¡Suéltame el brazo! No voy a escaparme.
+1773|¡Me arrestan y encima tengo que ir andando!
+1774|¡Tiene que haber un error!
+1775|¡Todo el mundo me mira! Qué vergüenza.
+1776|¡Espera! ¡Me he dejado una olla en el fuego!
+1777|¿Qué he hecho? ¡Que alguien me lo diga!
+1778|Vinieron de noche y arrestaron a alguien de mi familia.
+1779|Dijeron que solo eran unas preguntas.
+1780|Llevo comida a la cárcel. Espero que los guardias la entreguen.
+1781|¿Por qué arrestaron a uno de los míos? Nadie me lo dice.
+1782|Desde el arresto, los vecinos no nos hablan.
+1783|Ojalá nos dejaran ir más a menudo de visita a la cárcel.
+1784|Hay una silla vacía en nuestra mesa.
+1785|Hemos enterrado a uno de los nuestros. Todos saben cómo pasó.
+1786|Todavía no soy capaz de deshacerme de su ropa.
+1787|Mataron a alguien de mi familia y me da miedo hablar de ello.
+1788|No hubo juicio. Ni siquiera mandaron una carta.
+1789|Voy a la tumba todos los domingos.
+1790|En casa ya no decimos su nombre. Duele demasiado.
+1791|Algunas noches todavía espero a quien no va a volver.
+1792|Me dijeron que fue un accidente y me dio miedo preguntar más.
+1793|Yo no he visto nada. ¡Ni siquiera estaba allí!
+1794|Oí los disparos y me quedé en casa.
+1795|Mataron a alguien que yo conocía y nadie habla de ello.
+1796|Ya no paso por esa esquina. Allí murió alguien.
+1797|No me preguntes qué pasó en nuestra calle.
+1798|No puedo olvidar lo que vi aquel día.
+1799|Debería haber ayudado, pero tuve demasiado miedo.
+1800|Su Excelencia me ha mandado dinero. ¡Qué gran líder!
+1801|Acepté el soborno. ¿Quién no lo haría?
+1802|Su Excelencia compró mi lealtad. ¡Tendría que haber pedido más!
+1803|Me han pagado para que me calle, así que me callo.
+1804|El soborno me daba remordimientos hasta que conté el dinero.
+1805|Me he comprado zapatos nuevos con el dinero de su Excelencia.
+1806|Alguien de mi familia aceptó un soborno. Ahora cenamos mejor.
+1807|Desde que llegó el dinero, en casa nadie se queja de su Excelencia.
+1808|Tenemos una radio nueva. Sé quién la ha pagado.
+1809|Es dinero sucio, pero con él se come bien.
+1810|¿De dónde ha sacado mi familia tanto dinero? Mejor no pregunto.
+1811|¡Me han dado una medalla! ¿Qué he hecho?
+1812|Llevo la medalla todos los días para que nadie lo olvide.
+1813|Me han clavado la medalla en el pecho. ¡Ay!
+1814|Con una medalla no se compra pan.
+1815|Miro mi medalla todas las noches. ¡Qué orgullo!
+1816|¡El sacerdote nos ha llamado herejes delante de todos!
+1817|Los vecinos se santiguan cuando me ven.
+1818|El sacerdote dice que voy a ir al infierno.
+1819|¡Yo no soy hereje! Solo he faltado unos cuantos domingos.
+1820|En la iglesia no me dejan entrar. Espero que Dios sí.
+1821|Fui a la manifestación, pero me tapé la cara con la pancarta.
+1822|Nos pasamos el día gritando ante el palacio y no salió nadie.
+1823|En la manifestación me quedé atrás del todo, por si había que correr.
+1824|Me quedé sin voz en la manifestación y no ha cambiado nada.
+1825|En la manifestación un policía apuntó mi nombre. Mala cosa.
+1826|¡Cuánta gente vino a la manifestación! No estoy sol[o|a].
+1827|¡En la película, su Excelencia ganaba la guerra sin ayuda de nadie!
+1828|En las películas su Excelencia mide mucho más.
+1829|Después de la película todos aplaudieron. Me dio miedo no hacerlo.
+1830|Qué bonita salía la isla en la película. ¿Dónde está ese sitio?
+1831|En el cine se está muy fresquito. ¿De qué iba la película?
+1832|¡Dos horas al sol para oír un discurso!
+1833|Su Excelencia nos lo ha prometido todo. ¿Cuándo nos lo dan?
+1834|Todo el discurso ha sido sobre el futuro. ¿Y qué pasa con hoy?
+1835|No he oído ni una palabra del discurso, pero he aplaudido.
+1836|Alguien se ha desmayado en el discurso. ¡Qué suerte!
+1837|Su Excelencia dice que somos una gran familia. Por eso discutimos.
+1838|Quería irme del discurso, pero los soldados estaban mirando.
+1839|Un policía me ha ayudado a votar a su Excelencia. ¡Qué amable!
+1840|He votado a su Excelencia. ¿Había alguien más en la lista?
+1841|He votado a su Excelencia, ¡y espero que la policía lo sepa!
+1842|¡He votado a su Excelencia y hemos ganado!
+1843|He votado a su Excelencia. Espero no arrepentirme.
+1844|Me han dado arroz gratis por mi voto. ¡Me encantan las elecciones!
+1845|¿Se acabó el ron? ¿Qué hemos hecho para merecer esto?
+1846|Últimamente el café del bar sabe mucho a ron.
+1847|Desde la ley seca no pruebo el ron. Al menos en público.
+1848|¡Hacemos el ron, pero no podemos beberlo!
+1849|La policía ha tirado todo el ron al mar. Casi lloro.
+1850|Hay un soldado en cada esquina. Procuro sonreír.
+1851|Tengo que estar en casa a las nueve. ¡Ni que tuviera diez años!
+1852|No habrá elecciones hasta que sea seguro. ¿Y eso cuándo será?
+1853|Los soldados me han pedido los papeles dos veces, y solo iba a por pan.
+1854|Los soldados están aquí para protegerme. Entonces, ¿por qué tengo miedo?
+1855|Qué silencio, con el ejército en las calles. Demasiado silencio.
+1856|He escondido mis libros debajo de la cama. ¡No se lo digas a nadie!
+1857|Nunca me gustó leer hasta que quemaron los libros.
+1858|Nunca había visto arder libros. Me ha dado pena.
+1859|Un soldado me preguntó si tenía libros. Le dije que no sé leer.
+1860|Hoy queman los libros. ¿Qué será lo siguiente?
+1861|Toda la ciudad huele a papel quemado.

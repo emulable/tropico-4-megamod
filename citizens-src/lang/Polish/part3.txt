@@ -1,0 +1,344 @@
+0757|Jeśli dziś protestujemy, to ominie nas egzamin!
+0758|Cała klasa wyszła z lekcji! Nawet nauczyciel!
+0759|Całą noc malował[em|am] ten transparent.
+0760|Chcemy lepszych szkół i dłuższych wakacji!
+0761|Już po proteście. Teraz muszę odrobić lekcje.
+0762|Cały dzień maszerował[em|am], ale to i tak lepsze niż matematyka.
+0763|Krzyczał[em|am] tak głośno, że zupełnie ochrypł[em|am].
+0764|Zatrzymajcie ten dym! Nie mamy czym oddychać!
+0765|Ktoś musi stanąć w obronie drzew!
+0766|W moim dzieciństwie morze było niebieskie. Co się stało?
+0767|Cały dzień krzyczał[em|am] pod fabryką, a ona dalej dymi.
+0768|Już po proteście, a ja teraz zbieram śmieci.
+0769|Idę do domu. Może uratował[em|am] dziś parę drzew.
+0770|Koniec lekcji, dopóki nie dostaniemy prawdziwej szkoły!
+0771|Dziś to ja daję lekcję rządowi!
+0772|Przynajmniej mój transparent jest bez błędów!
+0773|Latami grzecznie prosił[em|am]. Teraz krzyczę!
+0774|Wracam do klasy. Mam nadzieję, że szkoła jeszcze stoi.
+0775|Cały dzień maszerowaliśmy, a dach szkoły dalej przecieka.
+0776|Mam nadzieję, że ktoś w pałacu nas dziś usłyszał.
+0777|Mam tylko tę patelnię!
+0778|Już w ciebie poleciały oba moje buty!
+0779|Nie ruszaj się, bo nie mogę trafić!
+0780|Nie cofać się! Hej, dokąd idziecie?
+0781|Trzeba było uważać na ćwiczeniach!
+0782|Rzućcie broń! Proszę!
+0783|Za Tropico i za wolność!
+0784|Latami czekał[em|am] na to w dżungli!
+0785|Nie marnujcie kul! Mamy ich mało!
+0786|Au! Chyba mnie trafili...
+0787|Mówili, że będzie łatwo...
+0788|Trzeba było się schylić...
+0789|Powiedzcie im, że był[em|am] dzieln[y|a]...
+0790|Idę tylko po pomoc! Daleko stąd!
+0791|Ktoś musi przeżyć i o tym opowiedzieć!
+0792|Nie strzelajcie! Właśnie wychodzę!
+0793|Od dziś tym krajem rządzi wojsko!
+0794|To nic osobistego, El Presidente!
+0795|Do wieczora w pałacu zasiądzie generał!
+0796|Nie zbliżać się! Mam jeszcze cztery naboje!
+0797|Przysi[ągłem|ęgłam] bronić El Presidente. No to muszę!
+0798|Ani kroku w tył! El Presidente patrzy z okna!
+0799|Znam tego człowieka! Jest mi winien pieniądze!
+0800|Kto jutro posprząta ten bałagan?
+0801|Chcę tylko dożyć jutra.
+0802|Połowa z nich chodziła ze mną do szkoły!
+0803|Po drugiej stronie walczy mój własny kuzyn.
+0804|Kiedyś dzieci będą się o tym uczyć w szkole!
+0805|Brońcie bramy! El Presidente jeszcze się pakuje!
+0806|Będziemy bronić pałacu do ostatniego człowieka! Oby nie padło na mnie.
+0807|Wynocha z pałacowego trawnika!
+0808|Zawsze chciał[em|am] zobaczyć pałac od środka!
+0809|Otwieraj, El Presidente! Mamy parę skarg!
+0810|Gdzie się chowasz, El Presidente?
+0811|Zapłaciliśmy za to w podatkach, więc możemy to zniszczyć!
+0812|Spalić to! Nie, czekajcie, najpierw wynieście jedzenie!
+0813|Burzymy! To i tak był brzydki budynek.
+0814|Sam[|a] już nie wiem, czemu krzyczę!
+0815|To nasza wyspa! To my tu pierwsi byliśmy nieszczęśliwi!
+0816|Mój dziadek przypłynął tu statkiem. Dość już statków!
+0817|Przepłyn[ąłem|ęłam] ocean, żeby przed tym uciec.
+0818|Ciężko pracujemy i płacimy czynsz, tak jak wy!
+0819|Przyjechał[em|am] tu tylko do pracy! Zostawcie mnie!
+0820|Gdzie się podziała cała woda? Podejdę bliżej...
+0821|Zawsze chciał[em|am] mieć dom bliżej morza...
+0822|Wysz[edłem|łam] tylko po pranie...
+0823|Dach odleciał... a ja zaraz za nim...
+0824|Widzę stąd z góry swój dom!
+0825|Czy to była latająca koza?
+0826|Lekarz mówił, żeby się nie denerwować...
+0827|Jeszcze tylko jedno piętro...
+0828|Tyle miał[em|am] planów na przyszły rok...
+0829|Trzeba było wcześniej iść do lekarza...
+0830|Zaraz, co ja chciał[em|am] powiedzieć...
+0831|Dziwne, nie czuję ręki...
+0832|Przeżył[em|am] trzech lekarzy. Nieźle!
+0833|To było długie życie i przeważnie dobre.
+0834|Czemu musiał[em|am] mieszkać na wyspie pełnej cukru...
+0835|Jeszcze tylko jeden kawałek ciasta...
+0836|Trzy godziny, a El Presidente dalej mówi...
+0837|Nie zniosę już ani słowa tej przemowy...
+0838|A to miał być tylko kaszel...
+0839|Boli, kiedy oddycham...
+0840|Umrzeć od kichania. Co za wstyd!
+0841|Ta gorączka nie chce spaść...
+0842|Jestem żółt[y|a] jak banan. To chyba niedobrze...
+0843|Nie trzeba było pić z tej studni...
+0844|Czy to miała być tylko jedna pigułka?
+0845|Zaraz, to są pigułki dla koni!
+0846|Jestem tak głodn[y|a]... Chcę tylko zasnąć...
+0847|W nocy śnił mi się pełny talerz...
+0848|Kim są ci ludzie w ciemnych garniturach?
+0849|Powiedzą, że to był wypadek...
+0850|Na tabliczce było napisane, że ta maszyna jest bezpieczna...
+0851|Brygadzista kazał mi się pospieszyć...
+0852|W przychodni kazali mi przyjść jutro...
+0853|Kolejka do przychodni była za długa...
+0854|Mówili, że lekarz już jedzie...
+0855|Był[em|am] następn[y|a] w kolejce...
+0856|Do najbliższego lekarza było za daleko...
+0857|A jednak rum to nie lekarstwo...
+0858|Nawet lekarz nie umiał odczytać etykiety...
+0859|Lekarz mówił, że te pigułki pomogą na wszystko...
+0860|Mówili, że to będzie łatwa misja...
+0861|Oby rodzina mogła zatrzymać medal...
+0862|I to wszystko przez portfel.
+0863|Miał[em|am] przy sobie tylko pięć dolarów...
+0864|Dlaczego to zawsze muszę być ja?
+0865|Wiedział[em|am], że to będzie zły dzień...
+0866|Sierżant mówił, że te granaty nie są prawdziwe...
+0867|Myślał[em|am], że to ślepe naboje...
+0868|Policja! Zatrzymaj sobie ten portfel!
+0869|Mają broń! Trzeba było zostać przy kradzieży kur.
+0870|To był zły pomysł! W nogi!
+0871|Nie weźmiecie mnie żywcem! Mam nadzieję!
+0872|Nie wrócę do więzienia! Okropnie tam karmią!
+0873|No chodźcie tu! Mam jeszcze sześć kul!
+0874|Policja! Rzuć broń, bo będę wypełniać papiery do rana!
+0875|Policja! Otoczyliśmy cię! To znaczy, tylko ja.
+0876|Spokojnie, ludzie! Raz to robił[em|am] na szkoleniu.
+0877|Mama kazała mi iść na dwór, ale nie powiedziała dokąd.
+0878|Idę za kurą. Ciekawe, dokąd ona idzie.
+0879|Znalazł[em|am] naprawdę fajny patyk!
+0880|Mój kamień odbił się od wody sześć razy! No dobra, cztery.
+0881|Znam wszystkie psy na tej ulicy.
+0882|Do kolacji nie muszę wracać do domu!
+0883|Z czubka drzewa mango widzę nasz dom.
+0884|Naliczył[em|am] dziś jedenaście jaszczurek.
+0885|Mama mówi, że pora spać. Jeszcze pięć minut!
+0886|Nie jestem zmęczon[y|a]! Tylko się na chwilę położę.
+0887|Śpię w łóżku z dwoma kuzynami, a oni kopią.
+0888|Słyszę przez ścianę, jak dorośli rozmawiają.
+0889|Idę spać, zanim mama da mi coś do roboty.
+0890|Mama mówi, że we śnie się rośnie. Chcę być wysok[i|a]!
+0891|Komary zawsze gryzą mnie, kiedy śpię.
+0892|Jak teraz zasnę, to szybciej będzie jutro.
+0893|Proszę, nie gaście dziś lampy.
+0894|Mama woła mnie na obiad. Już idę!
+0895|Idę jeść. Tak, ręce umyte!
+0896|Oby tylko znowu nie było ryby.
+0897|Jak będę pierwsz[y|a], to dostanę największy kawałek.
+0898|Zjem wszystko, co mam na talerzu!
+0899|Wczoraj pies zjadł mi chleb. Dziś mu się nie uda!
+0900|Jestem tak głodn[y|a], że zjem nawet warzywa.
+0901|Mama mówi, że nie jest głodna, ale wczoraj też tak mówiła.
+0902|Mama kazała mi iść wcześnie spać, bo nie ma kolacji.
+0903|Zapytał[em|am], co na obiad. Tata powiedział, że nic.
+0904|Ciągle myślę o chlebie.
+0905|Żuję trzcinę cukrową, bo nie ma jedzenia.
+0906|Chce mi się jeść. Nawet pies jest głodny.
+0907|Mama dała mi pieniądze na jedzenie. Nie mogę ich zgubić!
+0908|Niosę jedzenie do domu. Jeden mały gryz nie zaszkodzi!
+0909|Mama kazała mi wracać z jedzeniem prosto do domu.
+0910|Czemu to zawsze ja chodzę po jedzenie?
+0911|Żeby tylko nie upuścić jajek!
+0912|Teraz ja chodzę po jedzenie. Mama mówi, że bardzo pomagam.
+0913|Mama prowadzi mnie do lekarza. Nie chcę iść!
+0914|Tylko raz kaszln[ąłem|ęłam] i już muszę iść do lekarza.
+0915|Spadł[em|am] z drzewa mango i boli mnie ręka!
+0916|Lekarz ma cukierki, więc mogę iść.
+0917|Tata mówi, że u lekarza nie będzie bolało. Oby miał rację.
+0918|Au! Przed kościołem mama zawsze tak mocno mnie czesze.
+0919|Idę do kościoła w dobrych butach, a one cisną.
+0920|Sąsiadka zawsze chrapie w kościele.
+0921|W kościele muszę siedzieć spokojnie całą godzinę!
+0922|Muszę powiedzieć księdzu, co zrobił[em|am]. Ojej.
+0923|Wszystko zrobione. Idę się bawić!
+0924|Gramy w piłkę na ulicy, a ja stoję na bramce!
+0925|Nie mogę już usiedzieć w miejscu!
+0926|Koniec lekcji! Chodźmy!
+0927|Będę się bawić, aż zrobi się ciemno.
+0928|Mama mówi, że mam gorączkę, ale nie ma lekarza.
+0929|Choruję, a lekarza nie ma. Dobrze, że nie muszę iść do szkoły.
+0930|Boli mnie ząb i nie ma go kto wyrwać.
+0931|Jestem chor[y|a], a dają mi tylko herbatę.
+0932|Kaszlę już od paru tygodni.
+0933|Nie ma lekarza, więc tata przemył mi ranę w morzu. Au!
+0934|Nie ma kościoła, więc modlimy się z tatą w domu.
+0935|Skoro nie ma kościoła, to po co mi ta koszula?
+0936|Mama jest smutna, że nie możemy iść do kościoła.
+0937|Do kościoła jest za daleko na piechotę.
+0938|Czy Bóg mnie słyszy, jeśli nie ma kościoła?
+0939|Powiedział[em|am] mamie, że mi się nudzi, i teraz muszę sprzątać.
+0940|Bawił[em|am] się już we wszystko po sto razy.
+0941|Mam piłkę, ale nie mam z kim grać.
+0942|Cały dzień patrzył[em|am] na mrówki. Taka tu nuda!
+0943|Kiedy na naszą wyspę przyjedzie cyrk?
+0944|Tata mówi, że jak był mały, było jeszcze nudniej.
+0945|Chcę rower, ale w sklepie nie ma.
+0946|Kuzyn ma nowe buty. Ja też chcę nowe buty!
+0947|W sklepie nigdy nie ma żadnych zabawek.
+0948|Chciał[em|am] radio na urodziny, ale nie dostał[em|am].
+0949|Codziennie oglądam wrotki w katalogu.
+0950|Lekarz zaglądał mi do uszu. Łaskotało!
+0951|Lekarz mówi, że nic mi nie jest, więc muszę iść do szkoły.
+0952|Dostał[em|am] od lekarza cukierka za odwagę.
+0953|Już mi lepiej. Koniec z zielonymi mango!
+0954|U lekarza wolno pokazywać język!
+0955|Lekarz mówi, że będę wyższ[y|a] od taty!
+0956|W kościele śpiewał[em|am] najgłośniej ze wszystkich!
+0957|Modlił[em|am] się o dobre stopnie. To łatwiejsze niż nauka.
+0958|Ksiądz mówił i mówił, a ja prawie zasn[ąłem|ęłam].
+0959|Sam[|a] wrzucił[em|am] na tacę pieniążek od mamy.
+0960|W kościele był[em|am] grzeczn[y|a] przez cały czas. Prawie.
+0961|Policzył[em|am] wszystkie świece w kościele. Czterdzieści!
+0962|Wygrał[em|am]! Wygrał[em|am]! Wygrał[em|am]!
+0963|Było tak fajnie, że zapomniał[em|am] o jedzeniu.
+0964|Graliśmy tak długo, że nie było już widać piłki.
+0965|Ale jestem brudn[y|a]. Mama będzie zła.
+0966|Ale było super! Jutro też się pobawimy?
+0967|Czemu w szkole nie może być tak fajnie?
+0968|Mam nowe buty! Nigdy ich nie zdejmę!
+0969|Mamy już radio, ale nie wolno mi go dotykać.
+0970|Mam nowy ołówek z gumką na końcu!
+0971|Mama kupiła nowe mydło. Teraz pachnę jak kwiatki.
+0972|Dostał[em|am] całą czekoladę tylko dla siebie!
+0973|Zobaczcie, co mam ze sklepu!
+0974|Cała nasza klasa ma tylko jedną książkę.
+0975|Mama mówi, że muszę chodzić do szkoły, żeby być kimś.
+0976|W szkole lubię patrzeć przez okno.
+0977|Na mapie w szkole nasza wyspa to tylko mała kropka.
+0978|Oby dziś nie było klasówki.
+0979|Znowu spóźnię się do szkoły!
+0980|Przeprowadziliśmy się! Przez całą drogę niosł[em|am] kurę.
+0981|Obiegł[em|am] wszystkie pokoje w nowym domu!
+0982|Mama płakała, jak zobaczyła nasz nowy dom. Ze szczęścia!
+0983|W nowym domu mam swój własny kąt.
+0984|Nasz nowy dom dziwnie pachnie.
+0985|Mamy nowy dom, ale tęsknię za starym.
+0986|Tata poszedł szukać domu, ale wrócił smutny.
+0987|Śpię przy drzwiach, a chcę mieć prawdziwy pokój.
+0988|Tata mówi, że na razie musimy tu zostać.
+0989|Znaleźliśmy ładny dom, ale dostał go ktoś inny.
+0990|Nigdzie nie ma domu, w którym się wszyscy zmieścimy.
+0991|Narysował[em|am] dom, który chcę mieć. Ma schody!
+0992|U nas w domu nikt się już nie śmieje.
+0993|Nie podoba mi się tutaj. Mamie też nie.
+0994|Dorośli mówią, że to moje najlepsze lata. Oby nie!
+0995|Jak dorosnę, wyprowadzę się daleko stąd!
+0996|Tata już sobie nie pogwizduje.
+0997|Dziś było źle i wczoraj też było źle.
+0998|Mama śpiewa, kiedy gotuje. Bardzo to lubię.
+0999|Mam pełny brzuch, a jutro nie ma szkoły!
+1000|Tak mi dobrze! Nawet nie wiem czemu.
+1001|Jedliśmy dziś wszyscy na dworze, a tata opowiadał kawały.
+1002|Biegł[em|am] całą drogę do domu, tak po prostu!
+1003|Lubię morze, mango i moje łóżko.
+1004|Zanim tata powie coś o El Presidente, zamyka okno.
+1005|Mama odwróciła portret El Presidente do ściany.
+1006|W szkole musimy śpiewać dla El Presidente. Ja tylko nucę.
+1007|Co El Presidente robi cały dzień? Tata nie chce powiedzieć.
+1008|Wujek mówi brzydkie rzeczy o El Presidente. Ciii!
+1009|Wszyscy w domu są źli na El Presidente.
+1010|Mama mówi, że mamy dach nad głową dzięki El Presidente.
+1011|Jak dorosnę, chcę być El Presidente!
+1012|Portret El Presidente wisi u nas obok świętych.
+1013|Pomachał[em|am] do samochodu El Presidente, a on zatrąbił!
+1014|Cała moja rodzina lubi El Presidente.
+1015|Znam wszystkie słowa piosenki o El Presidente.
+1016|Wlazł[em|am] na drzewo, żeby zobaczyć El Presidente!
+1017|Mama mówi, że mam stać prosto i klaskać.
+1018|Długo jeszcze będzie ta przemowa?
+1019|El Presidente macha do mnie!
+1020|Dziś nie ma szkoły, bo jest przemowa. Hurra!
+1021|Mam nadzieję, że El Presidente obieca nam więcej lodów.
+1022|Ktoś krzyczy na ulicy. Co tam jest napisane?
+1023|Chcę popatrzeć na protest, ale mama nie pozwala.
+1024|Ktoś z naszej ulicy tam protestuje!
+1025|Wszyscy krzyczą. Ja też mogę?
+1026|Czy El Presidente słyszy, jak oni krzyczą?
+1027|Ktoś zabrał mi pieniądze, które mama dała na chleb!
+1028|Złodziej zabrał mi torbę! Tam było moje jedzenie!
+1029|Nie miał[em|am] pieniędzy, więc złodziej zabrał mi czapkę.
+1030|Gonił[em|am] złodzieja, ale był za szybki.
+1031|Ale się bał[em|am]! Chcę do domu.
+1032|Oddawaj! To nawet nie są moje pieniądze!
+1033|Policja przyszła do domu i zabrała kogoś z nas.
+1034|Aresztowali kogoś z mojej rodziny. Nikt mi nie mówi dlaczego.
+1035|Ciągle patrzę na drzwi, bo może zaraz ktoś wróci.
+1036|Policja zabrała kogoś z rodziny. Boję się.
+1037|Kiedy znowu będziemy wszyscy razem w domu?
+1038|Chcę, żeby było tak jak dawniej.
+1039|Po pogrzebie posz[edłem|łam] do szkoły. Nie mogł[em|am] się skupić.
+1040|Na pogrzebie wszyscy mówili, że mam być dzieln[y|a].
+1041|Odpływamy statkiem i już tu nie wrócimy.
+1042|Czemu nie możemy zabrać psa?
+1043|Tata mówi, że tam, dokąd jedziemy, jest śnieg!
+1044|Musiał[em|am] się dziś pożegnać ze wszystkimi przyjaciółmi.
+1045|Musimy wyruszyć, zanim zrobi się jasno.
+1046|Mamo, czy my tu jeszcze wrócimy?
+1047|Sprzedaję mango innym dzieciom.
+1048|Mama mówi, że w życiu nie ma nic za darmo.
+1049|Zbieram wszystkie monety. Mam już dwie!
+1050|Chcę, żeby mi płacili za zamiatanie podwórka!
+1051|To moja piłka, więc ja ustalam zasady.
+1052|Będę najbogatsz[y|a] na całej wyspie!
+1053|Tata mówi, że trzeba się wszystkim dzielić. Zabawkami też?
+1054|Skoro wszyscy są równi, to czemu ja idę spać pierwsz[y|a]?
+1055|Wujek mówi, że kiedyś fabryka będzie należeć do robotników.
+1056|To niesprawiedliwe, że niektóre dzieci nie mają butów.
+1057|Pielił[em|am] ogródek, więc część fasoli jest moja!
+1058|Tata do każdego mówi "towarzyszu". Nawet do kozy!
+1059|Przeczytał[em|am] wszystkie książki w domu. Obie!
+1060|Tata mówi, że jak umiesz czytać, to nikt cię nie oszuka.
+1061|Pytał[em|am], czemu morze jest niebieskie. Nikt nie wie!
+1062|Powiedział[em|am] wujkowi, że się myli, i miał[em|am] rację!
+1063|Wolę czytać niż bawić się na dworze.
+1064|Mama mówi, że jestem najmądrzejsz[y|a] w rodzinie.
+1065|Tata mówi, że Bóg wszystko widzi. Lepiej będę grzeczn[y|a].
+1066|Przed jedzeniem zawsze się modlimy.
+1067|Ksiądz mówi, że mam dobre serce.
+1068|Oddał[em|am] cukierki małemu dziecku, tak jak mówił ksiądz.
+1069|Święci mają u nas w domu najlepszą półkę.
+1070|Skłamał[em|am] i teraz nie mogę spać.
+1071|Kuzyn poszedł do wojska. Ja też chcę!
+1072|Codziennie maszeruję do szkoły. Lewa, prawa, lewa!
+1073|Żołnierz dał mi dziś przymierzyć swoją czapkę!
+1074|Jak dorosnę, chcę być generałem.
+1075|Kiedy maszerują żołnierze, zawsze wstajemy z tatą.
+1076|Co rano salutuję strażnikowi. Raz mi odsalutował!
+1077|Przez dym z fabryki uciekają ptaki.
+1078|Wypuścił[em|am] kraba do morza, a on mnie uszczypnął!
+1079|Nie ścinajcie drzew! Ja się na nie wspinam.
+1080|Czy ta rzeka zawsze była taka brązowa?
+1081|Tata mówi, że na naszej wyspie musi być czysto.
+1082|Tata mówi, że w Tropico wszystko jest najlepsze.
+1083|Wujek nie lubi obcokrajowców, ale ja poznał[em|am] jednego miłego.
+1084|Nad drzwiami wisi u nas wielka flaga.
+1085|Jestem dumn[y|a], że jestem z Tropico!
+1086|Jemy tylko to, co jest z naszej wyspy.
+1087|Mama uczy mnie starych piosenek z naszej wyspy.
+1088|Ta wycieczka kosztowała mnie 199$. Lepiej, żeby to był raj!
+1089|Wreszcie jestem na miejscu, ale moja walizka nie.
+1090|Jestem! Gdzie dają darmowe drinki?
+1091|Przyjechał[em|am] tu dla ptaków. Oby były papugi.
+1092|Miała być dzika przyroda. Skąd tu tylu ludzi?
+1093|Mam ze sobą surowicę na jad węży. Oby się nie przydała!
+1094|Rodzice myślą, że jestem teraz w bibliotece.
+1095|Cztery osoby, jeden pokój, dwa łóżka. Będzie świetnie!
+1096|Wydał[em|am] na tę wycieczkę wszystkie pieniądze na książki.
+1097|Moje biuro podróży jeszcze o tym usłyszy!
+1098|Dlaczego nikt nie niesie moich bagaży?
+1099|Jak to, nie ma wyjścia dla pierwszej klasy?
+1100|Mówili, że nikt nie zna tej wyspy. To skąd ta kolejka?

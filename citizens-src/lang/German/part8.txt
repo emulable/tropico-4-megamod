@@ -1,0 +1,359 @@
+2630|Endlich Essen! Vorher sind {count} Mahlzeiten ausgefallen.
+2631|Endlich habe ich was zu essen bekommen!
+2632|Ich hatte ganz vergessen, wie gut ein warmes Essen ist.
+2633|Ich habe so schnell gegessen, dass ich gar nichts geschmeckt habe.
+2634|Es gibt wieder Essen, aber etwas Brot hebe ich mir lieber auf.
+2635|Gott sei Dank, es gibt wieder was zu essen!
+2636|Mein Bauch ist voll! Was für ein Gefühl.
+2637|Ich wollte {times} ausgehen, und jedes Mal war nichts los.
+2638|Gibt es auf dieser Insel denn nichts, wo sie mich reinlassen?
+2639|Ich hatte seit {ago2} keinen Spaß mehr!
+2640|Jetzt habe ich mich schon wieder umsonst schick gemacht.
+2641|Ich langweile mich seit Wochen!
+2642|Dann bleibe ich heute Abend wohl wieder zu Hause.
+2643|Das war seit {ago2} mein erster schöner Abend!
+2644|Ich habe gestern Abend so gelacht, dass mir das Gesicht wehtut!
+2645|Endlich haben sie mich reingelassen! Ich habe die ganze Nacht getanzt.
+2646|Endlich hatte ich mal Spaß! Wann kann ich wieder hin?
+2647|So fühlt sich das also an, wenn man Spaß hat!
+2648|Ich wollte {times} in die Kirche, aber es war kein Platz.
+2649|Wieder kein Platz zum Beten! Hoffentlich hört Gott mich auch zu Hause.
+2650|Ich war seit {ago2} nicht mehr in der Kirche.
+2651|Ich habe so viele Sonntage gefehlt. Ob Gott mir verzeiht?
+2652|Meine Mutter würde sich schämen. Ich verpasse ständig die Messe!
+2653|In der Kirche ist kein Platz für mich, also bete ich zu Hause.
+2654|Nach {ago2} habe ich endlich wieder einen Platz in der Kirche bekommen!
+2655|Es tut gut, wieder in der Kirche zu sein.
+2656|Ich hatte so viel zu beichten, dass der Priester eingeschlafen ist.
+2657|Endlich konnte ich eine Kerze für meine Familie anzünden.
+2658|Es war so schön, wieder in der Kirche zu singen!
+2659|Ich wollte {times} zum Arzt und war immer noch bei keinem.
+2660|Ich versuche seit {ago2}, zum Arzt zu kommen!
+2661|Wieder kein Arzt. Dann muss ich eben raten, was mir fehlt.
+2662|Es gibt keinen Arzt. Meine Tante sagt, Rum hilft.
+2663|In der Klinik haben sie mich wieder weggeschickt!
+2664|Schon zum {nth} Mal habe ich keinen Arzt gefunden!
+2665|Bis ich einen Arzt sehe, bin ich längst wieder gesund.
+2666|Der Arzt hat gefragt, warum ich so lange gewartet habe. Ich hätte schreien können!
+2667|Nach {ago2} hat mich endlich ein Arzt untersucht.
+2668|Endlich war ich beim Arzt, aber ich wusste nicht mehr, was mir wehtat.
+2669|So lange gewartet, und dann nur eine kleine Pille! Aber sie hat geholfen.
+2670|Mir geht es so viel besser! Warum hat das so lange gedauert?
+2671|Ich war {times} einkaufen und kam mit leeren Händen zurück.
+2672|Ich will doch nur ein Radio. Ist das zu viel verlangt?
+2673|Die Läden haben immer zu oder sind zu teuer.
+2674|Ich versuche seit {ago2}, ein neues Hemd zu kaufen.
+2675|Ich will doch nur einen schönen neuen Hut!
+2676|Endlich habe ich mir etwas Schönes gekauft!
+2677|Ich habe etwas Neues gekauft und es schon allen gezeigt.
+2678|Endlich besitze ich etwas Schönes. Hoffentlich mache ich es nicht kaputt.
+2679|Ich habe heute zu viel ausgegeben, und es tut mir kein bisschen leid!
+2680|Ich habe {times} nach Arbeit gefragt. Sie sagen immer Nein.
+2681|Die Arbeitssuche ist die längste Arbeit, die ich je hatte.
+2682|Ich habe auf der ganzen Insel gefragt, aber keiner braucht mich.
+2683|Ich nehme jetzt jede Arbeit. Wirklich jede!
+2684|Vor lauter Arbeitssuche sind meine Schuhe durchgelaufen.
+2685|Wieder ein Tag ohne Arbeit. Was fange ich bloß damit an?
+2686|Ich bin so müde, aber ich habe wieder Arbeit!
+2687|Nach {ago2} habe ich endlich Arbeit gefunden!
+2688|Sie haben gefragt, wann ich anfangen kann. Ich habe gesagt: sofort!
+2689|Mein erster Lohn seit Langem! Ich habe ihn zweimal gezählt.
+2690|Ich schimpfe schon über die neue Arbeit. Das tut so gut!
+2691|Ich bin {times} ausgeraubt worden! Wo bleibt die Polizei?
+2692|Ich bin zum {nth} Mal ausgeraubt worden! Warum immer ich?
+2693|Ich habe kein Geld mehr dabei. Das wird ja doch nur gestohlen.
+2694|Ich glaube, es war wieder derselbe Dieb!
+2695|Ich habe Angst, nachts nach Hause zu gehen.
+2696|Die Polizei fängt nie jemanden!
+2697|Ich habe mir eine neue Brieftasche gekauft, und die haben sie auch gestohlen!
+2698|Vor {ago2} wurde ich ausgeraubt, und nachts habe ich immer noch Angst.
+2699|Sobald ich Schritte höre, greife ich nach meiner Brieftasche.
+2700|In letzter Zeit hat mich keiner ausgeraubt. Toi, toi, toi!
+2701|Sie haben nur ein paar Dollar genommen, aber der Schreck sitzt noch.
+2702|Ich bin {times} entlassen worden! Was mache ich falsch?
+2703|Ich bin zum {nth} Mal entlassen worden! Das ist ungerecht.
+2704|Warum muss ich immer zuerst gehen?
+2705|Jeder Chef sagt, ich finde etwas Besseres. Wann denn?
+2706|Immer wenn mir eine Arbeit gefällt, werde ich entlassen.
+2707|Ich bin {times} verhaftet worden. Die Polizei kennt mich beim Namen.
+2708|Sie stecken mich immer in dieselbe Zelle.
+2709|Die Polizei hat "bis bald" gesagt. Das gefällt mir nicht.
+2710|Ich bin zum {nth} Mal verhaftet worden! Dabei bin ich unschuldig!
+2711|Meine Tasche ist immer gepackt, falls sie mich wieder verhaften.
+2712|Ich bin seit {ago2} aus dem Gefängnis raus. Das tut gut.
+2713|Ich kam vor {ago2} aus dem Gefängnis, und die Leute starren immer noch.
+2714|Ich mache keinen Ärger mehr. Da will ich nie wieder hin!
+2715|Ich kann jetzt überall hingehen. Das ist herrlich!
+2716|Alle fragen, wo ich war. Dabei wissen es alle!
+2717|Wer im Gefängnis war, den stellt keiner ein.
+2718|Ich habe meine Strafe abgesessen. Warum gibt mir keiner Arbeit?
+2719|Wie soll ich ehrlich leben, wenn mir keiner Arbeit gibt?
+2720|Aus dem Gefängnis bin ich raus, aber Arbeit habe ich keine.
+2721|Ich bin seit {ago2} hier drin. Mir fehlt die Sonne.
+2722|Ich zähle die Tage, bis sie mich rauslassen.
+2723|Sie sagen, das Gefängnis macht mich zu einem besseren Menschen. Das bezweifle ich.
+2724|Der Wärter erzählt mir alle seine Probleme. Ich kann ja nicht weg!
+2725|Hier drin ist jeder Tag genau gleich.
+2726|Nachts höre ich in meiner Zelle das Meer.
+2727|Ich habe keine Arbeit gefunden, also habe ich angefangen zu stehlen.
+2728|Ich wollte nur Arbeit, und jetzt sitze ich im Gefängnis!
+2729|Keiner hat sich für mich interessiert, bis ich etwas verbrochen habe.
+2730|Der Richter hat gefragt, warum. Ich habe das Geld gebraucht!
+2731|Hier drin habe ich wenigstens ein Bett und drei Mahlzeiten.
+2732|Ich habe {times} protestiert, und nichts hat sich geändert.
+2733|Bei meinem ersten Protest hatte ich Angst. Jetzt nicht mehr!
+2734|Ich habe zum {nth} Mal protestiert. Meine Füße tun weh!
+2735|Ich schreie weiter, bis El Presidente zuhört!
+2736|Ich habe El Presidente {times} reden hören. Ich kann alles auswendig.
+2737|Wieder eine Rede, und wieder dieselben Versprechen wie letztes Mal.
+2738|Bei der ersten Rede habe ich geweint. Beim {nth} Mal bin ich eingeschlafen.
+2739|Ich klatsche bei jeder Rede. Die Soldaten sehen zu!
+2740|Sie haben mir schon wieder den Lohn gekürzt! Wovon soll ich leben?
+2741|Sie haben meinen Lohn {times} hintereinander gekürzt!
+2742|Sie haben gesagt, nach der ersten Kürzung ist Schluss. Das war gelogen!
+2743|Sie sagen, die Zeiten sind hart. Für meinen Chef nicht!
+2744|Ich habe {times} hintereinander mehr Lohn bekommen!
+2745|Schon wieder mehr Lohn! Der Chef mag mich wohl.
+2746|Endlich kann ich jeden Monat etwas Geld zurücklegen!
+2747|Sie geben mir immer mehr Lohn. Hoffentlich ist das kein Versehen!
+2748|Ich arbeite hier seit {ago2} und habe noch keine Lohnerhöhung bekommen!
+2749|Ich hätte gern mehr Lohn, aber ich traue mich nicht zu fragen.
+2750|Dieselbe Arbeit, derselbe Lohn, ältere Schuhe.
+2751|Alles wird teurer, aber mein Lohn steigt nie.
+2752|Schon wieder eine neue Arbeit. Hoffentlich bleibt es diesmal dabei.
+2753|Ich hatte {count} Stellen und habe sie alle gehasst.
+2754|Ich habe schon von allem ein bisschen gemacht.
+2755|Jeder neue Chef brüllt genau wie der letzte.
+2756|Ich wechsle so oft die Arbeit, dass ich vergesse, wo ich arbeite!
+2757|Alle Neuen kommen mit ihren Fragen zu mir.
+2758|Seit Jahren jeden Tag dieselbe Arbeit! Ich brauche Abwechslung.
+2759|Die Neuen fragen, ob es leichter wird. Wird es nicht!
+2760|Für diese Arbeit habe ich die besten Jahre meines Lebens gegeben.
+2761|Nach all den Jahren könnten sie mir wenigstens eine Uhr schenken.
+2762|Ich bin länger hier als der Chef!
+2763|Ich wache immer noch früh auf, als müsste ich zur Arbeit.
+2764|Mir fehlt meine alte Arbeit. Mir fehlt sogar der Chef!
+2765|Ich arbeite seit {ago2} neben {mate}, aber wir reden nie.
+2766|{mate} und ich essen bei der Arbeit immer zusammen zu Mittag.
+2767|{mate} summt den ganzen Tag dasselbe Lied. Ich halte das nicht aus!
+2768|Ohne {mate} wäre die Arbeit nur halb so schön.
+2769|{mate} und ich decken uns gegenseitig, wenn der Chef kommt.
+2770|Ich bin {times} umgezogen! Ich habe das Packen satt.
+2771|Schon wieder umgezogen, und es gefällt mir immer noch nicht.
+2772|Meine Post findet mich nie, weil ich zu oft umziehe.
+2773|Bei jedem Umzug verliere ich etwas.
+2774|Auf dieser Insel haben alle Häuser dünne Wände!
+2775|Ich wohne seit {ago2} im selben Haus. Mir gefällt es da.
+2776|Ich wohne hier so lange, dass mir die feuchten Wände gar nicht mehr auffallen.
+2777|Die Nachbarn kommen und gehen, aber ich bin immer noch da.
+2778|Ich kenne mein Haus so gut, dass ich keine Lampe brauche.
+2779|Ich könnte umziehen, aber ich liebe mein altes Haus.
+2780|{mate} wohnt seit {ago2} nebenan. Wir kommen gut miteinander aus.
+2781|Durch die Wand höre ich alles, was {mate} sagt!
+2782|{mate} hat mir meinen guten Topf immer noch nicht zurückgegeben!
+2783|Wenn ich einen Tag nichts von {mate} höre, gehe ich rüber und klopfe.
+2784|Ich gehe abends immer an denselben Ort. Warum etwas ändern?
+2785|Mein Essen hole ich immer am selben Ort.
+2786|Jeden Tag dasselbe Essen! Ich habe es so satt.
+2787|In der Kirche sitze ich immer auf demselben Platz.
+2788|Ich habe schon lange keine Messe mehr verpasst.
+2789|Der Priester kennt inzwischen alle meine Sünden.
+2790|Ich bin seit {ago2} mit {spouse} verheiratet! Wo ist die Zeit geblieben?
+2791|{spouse} und ich streiten seit {ago2} über dasselbe.
+2792|Nach all den Jahren sind wir immer noch verliebt.
+2793|Wir kennen uns so gut, dass wir kaum noch reden müssen.
+2794|Was unser Geheimnis ist? {spouse} kocht!
+2795|{late} ist vor {ago2} gestorben, und ich kaufe immer noch für zwei ein.
+2796|Ich bringe es nicht übers Herz, die Sachen von {late} wegzugeben.
+2797|Keiner fragt mehr danach, aber es tut immer noch weh.
+2798|Jeden Abend erzähle ich {late} von meinem Tag.
+2799|Erst kamen mich alle besuchen. Jetzt kommt keiner mehr.
+2800|Ich schlafe immer noch auf meiner Seite vom Bett.
+2801|{late} ist seit {ago2} nicht mehr da. Unsere Gespräche fehlen mir immer noch.
+2802|Ich habe Angst, das Gesicht meiner großen Liebe zu vergessen.
+2803|Seit {ago2} lebe ich ohne {late}. Leicht wird es nie.
+2804|Ich wünschte, {late} könnte mich jetzt sehen.
+2805|Ich denke oft daran, wie alt {late} jetzt wäre.
+2806|Vor {ago2} haben wir {late} begraben.
+2807|Mein Kind fehlt mir jeden Tag.
+2808|Sie sagen, die Zeit heilt alle Wunden. Das stimmt nicht.
+2809|Ich habe wieder einen Teller für mein Kind hingestellt.
+2810|Je älter ich werde, desto mehr klinge ich wie {late}.
+2811|Es gibt so vieles, was ich {late} nie gefragt habe.
+2812|Ich hätte mehr auf meine Eltern hören sollen.
+2813|Ich habe heute ein altes Familienfoto gefunden. Da musste ich weinen.
+2814|Das Baby kam vor {ago2}, und seitdem habe ich nicht geschlafen!
+2815|Bei uns zu Hause hat jetzt das Baby das Sagen!
+2816|Was mache ich, wenn das Baby weint?
+2817|Das Baby hat heute gelacht! Das will ich allen erzählen.
+2818|Vor {ago2} kam ich hierher, mit nur einer Tasche.
+2819|Ich bin vor {ago2} aus {country} weggegangen. Manchmal habe ich Heimweh.
+2820|Ich wollte nur eine Saison auf dieser Insel bleiben und bin immer noch da!
+2821|Ich bin seit {ago2} hier, und für alle bin ich immer noch neu.
+2822|Ich habe nach Hause geschrieben, dass alles gut ist. Das war ein bisschen gelogen.
+2823|Mein Leben wird seit {count} Jahren immer besser!
+2824|Es geht immer weiter aufwärts. Hoffentlich bleibt das so!
+2825|Mir geht es so viel besser als vor zwei Jahren.
+2826|Das Leben auf dieser Insel ist doch gar nicht so schlecht!
+2827|Mir geht es so viel besser als vor einem Jahr!
+2828|Letztes Jahr konnte ich vor Sorgen nicht schlafen. Jetzt schlafe ich gut!
+2829|Endlich habe ich auch mal Glück!
+2830|Die Leute fragen, warum ich lächle. Es war ein gutes Jahr!
+2831|Das sind schon {count} schlechte Jahre hintereinander! Wann hört das auf?
+2832|Jedes Jahr denke ich, schlimmer geht es nicht. Und dann geht es doch.
+2833|Letztes Jahr war schlecht, aber dieses ist noch schlechter.
+2834|Ich weiß nicht, wie lange ich das noch aushalte.
+2835|Vor einem Jahr ging es mir so gut! Was ist passiert?
+2836|Ihr hättet sehen sollen, wie gut ich letztes Jahr gelebt habe!
+2837|Letztes Jahr hatte ich große Pläne. Jetzt will ich nur über die Runden kommen.
+2838|Ich weiß nicht, seit wann alles schiefgeht.
+2839|Das letzte Jahr war mein bestes seit {ago2}!
+2840|Mir geht es gut, und diesmal meine ich es wirklich so!
+2841|Was für ein gutes Jahr! Wem muss ich dafür danken?
+2842|Das war mein schlimmstes Jahr seit {ago2}.
+2843|Schlechte Jahre hatte ich schon, aber noch nie so eins.
+2844|Über das letzte Jahr will ich nicht reden.
+2845|Ich bin seit {ago2} unglücklich. Interessiert das jemanden?
+2846|Mein schlechter Tag hat schon vor Monaten angefangen.
+2847|Ich weiß gar nicht mehr, wann ich das letzte Mal glücklich war.
+2848|Alle sagen, ich soll nicht so traurig sein. Als ob das so einfach wäre!
+2849|Ich bin seit {ago2} glücklich! Ob das so bleibt?
+2850|Seit Monaten geht nichts schief! Das macht mich nervös.
+2851|Ich wache jeden Morgen glücklich auf!
+2852|Ich habe auf dieser Insel schon {count} {storm} überlebt!
+2853|Wie viele {storm} hält diese arme Insel noch aus?
+2854|Immer nur {storm}! Vielleicht sollte ich wegziehen.
+2855|Es gab wieder kein Abendessen. Mein Bauch tut weh.
+2856|Es gab wieder nichts zu essen. Da habe ich ein Huhn gemalt.
+2857|Mein Magen knurrt schon seit {ago2}.
+2858|Die Großen sagen, sie haben keinen Hunger. Ich glaube das nicht.
+2859|Wir sind wieder umgezogen! Ich hatte gerade erst Freunde gefunden.
+2860|Schon wieder ein neues Haus. Hoffentlich bleiben wir jetzt hier.
+2861|Wir sind {times} umgezogen. Ich muss immer die Lampe tragen!
+2862|Mir fehlt unser altes Haus. Da gab es eine Eidechse!
+2863|{parent} fehlt mir so sehr. Es ist schon {ago} her.
+2864|Ich gucke immer zur Tür, aber {parent} kommt nicht wieder.
+2865|Alle reden jetzt so leise mit mir. Ich mag das nicht.
+2866|Ich wünschte, wir könnten wieder alle zusammen zu Abend essen.
+2867|Ich gehe schon seit {ago2} in dieselbe Schule! Wann bin ich fertig?
+2868|Ich kann jetzt alle Plakate lesen! Da geht es immer um El Presidente.
+2869|Ich habe meinen Namen auf jeden Tisch in der Schule geschrieben!
+2870|{mate} sagt, im Brunnen bei der Schule ist ein Hai!
+2871|In der Schule mag ich {mate} am liebsten!
+2872|{mate} kann richtig laut pfeifen. Ich kann das noch nicht.
+2873|Ich habe {mate} ein Geheimnis erzählt, und jetzt weiß es die ganze Schule!
+2874|Letztes Jahr waren wir oft traurig, aber jetzt ist es besser.
+2875|Mama singt wieder!
+2876|Sind wir jetzt reich? Alles ist viel schöner!
+2877|Zu Hause will keiner mehr mit mir spielen.
+2878|Papa nimmt mich gar nicht mehr auf die Schultern.
+2879|Beim Abendessen haben wir immer gelacht. Jetzt redet keiner mehr.
+2880|Fahr schon! Ich habe es eilig!
+2881|Sogar zu Fuß ist man schneller als mit dem Auto!
+2882|Ich stehe schon ewig hinter demselben Lastwagen.
+2883|Ich habe den Motor abgestellt. Hier geht sowieso nichts voran.
+2884|Ich sehe schon, wo ich hinwill, aber ich komme nicht hin!
+2885|Hupt, so viel ihr wollt! Ich komme auch nicht weiter.
+2886|Ich bin extra früh losgefahren. Alle anderen leider auch.
+2887|Schon wieder! Zu Fuß wäre ich schneller!
+2888|Ich fahre so gern mit offenem Fenster am Meer entlang!
+2889|Meine Bremsen funktionieren. Meistens.
+2890|Runter von der Straße, du dummes Huhn!
+2891|Ich singe so gern im Auto. Da hört mich keiner!
+2892|Heute ist gar kein Stau! Ich kann es nicht glauben.
+2893|Beim Fahren muss ich die Autotür festhalten.
+2894|Hier unten in der Metro ist es so schön kühl!
+2895|Ich höre den Zug schon kommen!
+2896|Warum redet auf dem Bahnsteig keiner?
+2897|Zum Glück sitze ich nicht da oben im Auto fest.
+2898|Hoffentlich ist im Zug noch ein Platz frei.
+2899|Unsere kleine Insel hat eine Metro! Ich kann es immer noch nicht glauben.
+2900|Die Metro war pünktlich! Ein Wunder.
+2901|Kein Regen und kein Stau. Ich liebe die Metro!
+2902|In der Metro hat mir heute jemand seinen Platz angeboten. Wie nett!
+2903|Wer braucht ein Auto? Ich nehme die Metro.
+2904|In der Metro schaffe ich die ganze Zeitung.
+2905|Ich bin jeden Tag {hours} unterwegs!
+2906|Ich esse schon im Auto, da kann ich auch gleich drin schlafen.
+2907|Jeden Tag {hours} im Auto. Ich wäre lieber am Strand!
+2908|Mir tut der Rücken weh, weil ich den ganzen Tag im Auto sitze.
+2909|Das Auto sollte mir Zeit sparen. Dass ich nicht lache!
+2910|Fürs Warten im Stau müsste es Geld geben.
+2911|Das Schönste am Tag ist, wenn ich aus dem Auto steige.
+2912|Für diese Arbeit sitze ich jeden Tag {hours} am Steuer!
+2913|Bei der Arbeit sehe ich nur das Auto vor mir.
+2914|Ich fahre mehr, als ich arbeite.
+2915|Das Auto ist jetzt mein Büro, und so sieht es auch aus.
+2916|Sie haben mich eingestellt, weil ich die Straßen kenne. Ich hasse die Straßen!
+2917|Ich kenne jedes Loch in dieser Straße.
+2918|Diese Fahrt dauert jedes Jahr länger.
+2919|Alle kommen jetzt zu spät. Das liegt am Verkehr.
+2920|Jeden Monat gibt es mehr Autos, aber die Straße ist noch dieselbe.
+2921|Von dem ganzen Gehupe bekomme ich Kopfschmerzen!
+2922|Jemand sollte etwas gegen diesen Verkehr tun!
+2923|Vor einem Jahr war der Verkehr noch nicht so schlimm.
+2924|Ich bin jetzt viel schneller da als früher!
+2925|Ich war diese Woche zweimal zu früh da, und keiner hat es geglaubt!
+2926|Es gibt jetzt weniger Verkehr. Ich bin zu Hause, bevor es dunkel wird!
+2927|Als ich nach Hause kam, war das Essen noch warm!
+2928|Auf den Straßen ist es jetzt so ruhig. Das gefällt mir.
+2929|{parent} sitzt immer im Auto!
+2930|Ich habe {parent} mit Rädern statt Füßen gemalt.
+2931|Ich höre unser Auto schon von Weitem!
+2932|Wir spielen Stau. Keiner darf sich bewegen!
+2933|Wir essen erst, wenn das Auto da ist, und ich habe Hunger!
+2934|Wenn ich groß bin, fahre ich niemals Auto!
+2935|ich habe kein richtiges Zuhause
+2936|ich habe kein festes Dach über dem Kopf
+2937|ich habe kein Haus
+2938|ich schlafe in einer Hütte
+2939|ich warte immer noch auf ein Zuhause
+2940|ich habe keine Wohnung
+2941|bei mir regnet es rein
+2942|keiner gibt mir ein Haus
+2943|ich habe keine Arbeit
+2944|ich bin arbeitslos
+2945|für mich gibt es keine Arbeit
+2946|keiner stellt mich ein
+2947|ich finde keine Arbeit
+2948|ich verdiene kein Geld
+2949|ich habe den ganzen Tag nichts zu tun
+2950|ich suche immer noch Arbeit
+2951|ich esse schlecht
+2952|ich habe fast jeden Tag Hunger
+2953|es gibt nie genug zu essen
+2954|ich gehe hungrig ins Bett
+2955|ich bekomme nicht genug zu essen
+2956|auf meinem Teller ist nicht viel
+2957|ich habe seit Wochen nichts Gutes gegessen
+2958|mir knurrt ständig der Magen
+2959|ich habe keinen guten Arzt
+2960|in meiner Nähe gibt es keinen guten Arzt
+2961|-
+2962|keiner kümmert sich um meine Gesundheit
+2963|ich muss mein eigener Arzt sein
+2964|die Klinik hat keinen Platz für mich
+2965|ich fühle mich nicht sicher
+2966|in meiner Gegend gibt es viele Verbrechen
+2967|ich traue mich nachts nicht raus
+2968|in meiner Straße gibt es Diebe
+2969|meine Straße ist gefährlich
+2970|ich habe immer Angst vor Dieben
+2971|ich darf meine Meinung nicht sagen
+2972|ich muss bei jedem Wort aufpassen
+2973|irgendwer hört immer mit
+2974|ich behalte meine Meinung für mich
+2975|ich kann nicht offen reden
+2976|ich muss sogar zu Hause flüstern
+2977|hier ist nichts los
+2978|ich langweile mich jeden Abend
+2979|diese Insel ist so langweilig
+2980|abends kann ich nirgendwo hingehen
+2981|auf dieser Insel passiert nie etwas
+2982|ich hatte schon ewig keinen Spaß mehr
+2983|ich komme nie in die Kirche
+2984|ich war seit Monaten nicht in der Kirche
+2985|in der Kirche ist kein Platz für mich
+2986|ich habe keinen Ort zum Beten
+2987|mir fehlt die Kirche
+2988|ich muss zu Hause beten

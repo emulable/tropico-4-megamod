@@ -1,0 +1,402 @@
+0001|¡Me han subido el sueldo! Me lo voy a gastar todo de golpe.
+0002|¡Más sueldo! Mi familia ya se lo ha gastado.
+0003|¡Me han subido el sueldo! He tenido que contar el dinero dos veces.
+0004|Me han subido el sueldo. ¿Qué habré hecho bien?
+0005|¡Más dinero! ¡Ron para todos!
+0006|¡Ahora gano {pay} $! Ya me siento ric[o|a].
+0007|¡Por fin me han dado el aumento que llevaba tiempo pidiendo!
+0008|¡Soy ric[o|a]! Bueno, menos pobre.
+0009|¡Me han dado un aumento y ni siquiera lo había pedido!
+0010|Me han subido el sueldo, pero también ha subido el arroz.
+0011|Es un aumento pequeño, pero algo es algo.
+0012|¡Más sueldo! Por fin puedo comprarme unos zapatos nuevos.
+0013|Por fin me han subido el sueldo. ¡Ya era hora!
+0014|¡Qué ganas de contarle a todo el mundo lo de mi aumento!
+0015|Me han subido el sueldo. ¡Al final esta isla no funciona tan mal!
+0016|¡Me han dado un aumento! ¡Esta noche invito yo!
+0017|Con este aumento seré ric[o|a] dentro de unos cuarenta años.
+0018|Me han dado un aumento. ¡Que no se entere mi casero!
+0019|Me han bajado el sueldo, así que yo también trabajaré menos.
+0020|¿Menos dinero por el mismo trabajo? ¡No, gracias!
+0021|Me han bajado el sueldo, pero no el alquiler.
+0022|¿Cómo le digo a mi familia que me han bajado el sueldo?
+0023|¡Ya no puedo apretarme más el cinturón!
+0024|Ahora solo gano {pay} $. ¡Quiero mi sueldo de antes!
+0025|El jefe dice que somos una familia, ¡y luego me baja el sueldo!
+0026|Me bajan el sueldo para ahorrar dinero. ¿Y mi dinero qué?
+0027|Dicen que la bajada de sueldo es temporal. La última también lo era.
+0028|¡Con este sueldo no me llega ni para ron!
+0029|¡Me han bajado el sueldo y me han dado las gracias por mi comprensión!
+0030|Ahora que gano menos, solo puedo comprar carne los domingos.
+0031|Me han bajado el sueldo. ¿Se lo habrán bajado también al jefe?
+0032|Trabajo lo mismo y cobro menos. ¿Eso es justo?
+0033|Qué poco abulta este mes el sobre de la paga.
+0034|¡Me han despedido justo cuando empezaba a hacerlo bien!
+0035|Hoy me he quedado sin trabajo. ¿Qué le digo a mi familia?
+0036|Espero encontrar otro trabajo antes de que se me acabe el dinero.
+0037|Hoy me han despedido, pero al menos mañana puedo dormir hasta tarde.
+0038|Me han dicho que no era nada personal, pero a mí me lo ha parecido.
+0039|¡Con lo que he trabajado para ellos, y van y me despiden!
+0040|Tanto trabajar, ¡y al final me despiden!
+0041|Me han despedido, y el jefe no ha sido capaz ni de mirarme a la cara.
+0042|Me he quedado sin trabajo y los vecinos ya andan hablando.
+0043|Me han despedido. ¿Habrá sido por algo que dije?
+0044|Me han despedido y nadie me ha dicho ni adiós.
+0045|He perdido el trabajo. ¿Y ahora qué hago yo?
+0046|¡Me han dado las gracias por mi trabajo y luego me han despedido!
+0047|¿Cómo digo en casa que he perdido el trabajo?
+0048|Me han despedido un viernes. ¡Adiós al fin de semana!
+0049|Dicen que no hay trabajo para mí. ¡Pero si hay trabajo de sobra!
+0050|Me han despedido, y la última paga no me dura ni una semana.
+0051|No hay médico, así que le preguntaré a mi abuela.
+0052|Esperé al médico hasta que me curé de puro aburrimiento.
+0053|O la clínica está llena, o está demasiado lejos.
+0054|No hay médico. Habrá que conformarse con un buen trago.
+0055|Hoy no hay médico. Seguro que no es nada, ¿verdad?
+0056|¡Como me muera de este resfriado, me voy a enfadar mucho!
+0057|¿Pero en esta isla hay algún médico?
+0058|El sacerdote ha rezado por mi rodilla, pero me sigue doliendo.
+0059|He tenido que ponerme yo la venda. ¿Dónde están los médicos?
+0060|¡Me encuentro demasiado mal para hacer cola en la clínica!
+0061|¡Me puse a toser en la puerta de la clínica y aun así me mandaron a casa!
+0062|Mi abuela dice que el ron lo cura todo. Ya veremos.
+0063|En la clínica me han dicho que vuelva la semana que viene. ¡Pero si estoy mal ahora!
+0064|¡Me duele muchísimo una muela y nadie me la puede sacar!
+0065|Me duele el pecho y no hay nadie que me lo mire.
+0066|¡Hay demasiados enfermos y muy pocos médicos!
+0067|Sigo enferm[o|a]. Sigo sin médico.
+0068|Aquí no hay iglesia, así que he rezado en el patio.
+0069|No encontré ningún sacerdote, así que me confesé con el camarero.
+0070|¿Y dónde se puede rezar por aquí?
+0071|Quería ir a la iglesia, pero no he podido entrar.
+0072|Tendré que encender una vela en casa y rezar allí.
+0073|Espero que Dios me oiga aunque no haya iglesia.
+0074|No encontré ninguna iglesia, así que recé en la playa.
+0075|¡Con todo lo que tengo que confesar, y nadie que me escuche!
+0076|Otra vez me he perdido la misa. Mi tía se va a enfadar mucho.
+0077|No he podido ir a la iglesia. Espero que Dios lo entienda.
+0078|¡En esta isla faltan sacerdotes!
+0079|La iglesia estaba llena, así que escuché desde la ventana.
+0080|Hoy me quedo sin iglesia, así que esta noche rezaré en casa.
+0081|Si hubiera una iglesia, andaría horas para llegar.
+0082|He rezado para que construyan una iglesia, y sigo esperando.
+0083|Esta noche no hay nada que hacer. Otra vez.
+0084|He buscado diversión por todas partes, y nada.
+0085|Ni música, ni baile, ni copas. ¿Qué clase de isla es esta?
+0086|Me aburro tanto que casi me vuelvo al trabajo.
+0087|Supongo que esta noche me tocará mirar la pared otra vez.
+0088|¿Dónde es la fiesta esta noche? ¡No oigo música!
+0089|En esta isla no hacemos más que trabajar y dormir.
+0090|Tengo muchas ganas de bailar, pero no hay adónde ir.
+0091|Hoy me aburría tanto que he cambiado todos los muebles de sitio.
+0092|Me he pasado la tarde mirando las olas. Otra vez.
+0093|-
+0094|Me he puesto de punta en blanco para quedarme en casa.
+0095|Me acosté temprano porque no había nada que hacer.
+0096|He jugado al dominó contra mí mism[o|a] y he perdido.
+0097|¡En esta isla todas las noches son iguales!
+0098|No hay comida, así que beberé un poco más de agua.
+0099|¡Otra vez no queda nada en el mercado!
+0100|Tengo tanta hambre que no puedo ni pensar.
+0101|He buscado comida por todas partes y no he encontrado nada.
+0102|Me parece que hoy tampoco cenamos.
+0103|¡Yo no he pedido ponerme a dieta!
+0104|No he comido nada desde ayer.
+0105|La sopa de esta noche es solo agua caliente.
+0106|Otra vez me he acostado sin cenar.
+0107|Hoy solo he comido una piel de mango.
+0108|Alguien está cocinando, lo huelo desde aquí. ¡Qué hambre!
+0109|He ido al mercado, pero los puestos están vacíos.
+0110|No he comido en todo el día y me tiemblan las piernas.
+0111|Llevo todo el día masticando caña de azúcar y sigo con hambre.
+0112|En casa solo queda sal.
+0113|Dicen que la cosecha ha sido buena. ¿Y dónde está la comida?
+0114|Me he pasado la noche soñando con plátanos fritos.
+0115|Hoy no he encontrado trabajo, y ayer tampoco.
+0116|He preguntado en todas partes, pero nadie necesita más gente.
+0117|Nadie contrata. ¡Pues yo me contrataría!
+0118|¿Tan difícil es encontrar trabajo en esta isla?
+0119|Cargo lo que sea para quien sea. ¡Solo necesito un trabajo!
+0120|He esperado toda la mañana en el muelle y nadie me ha contratado.
+0121|El capataz me ha dicho que vuelva la semana que viene. ¡Otra vez!
+0122|Odio que me pregunten a qué me dedico.
+0123|Sé cargar y sé cavar, ¡pero nadie me contrata!
+0124|Llevo todo el día andando en busca de trabajo. ¡Qué dolor de pies!
+0125|Hoy ya he barrido el suelo dos veces. ¡Necesito un trabajo!
+0126|Hay una lista muy larga de gente que busca trabajo.
+0127|Se me están poniendo las manos suaves. ¡Necesito trabajar!
+0128|Hoy le he arreglado la red a un vecino por un plato de arroz.
+0129|Están construyendo por toda la isla. ¿Y a mí por qué no me contratan?
+0130|Me he puesto la camisa buena. ¡A lo mejor hoy me contratan!
+0131|Las casas buenas ya están todas ocupadas.
+0132|No puedo pagar nada mejor que lo que tengo.
+0133|Otra vez sin suerte. Me parece que me quedo donde estoy.
+0134|¡Creo que ya he visto todas las casas de esta isla!
+0135|No puedo pagar ninguna de las casas que me gustan.
+0136|He vuelto a pasar por delante de las casas buenas. ¡Quiero una!
+0137|-
+0138|He ido a ver una casa. ¡Y otras cuarenta personas también!
+0139|Solo quiero una casa con un suelo de verdad.
+0140|Dicen que están construyendo casas nuevas. ¿Dónde?
+0141|He encontrado un sitio bonito, pero ya vive alguien.
+0142|El casero me ha mirado los zapatos viejos y me ha dicho que no.
+0143|No encuentro una casa mejor, así que volveré a arreglar el tejado.
+0144|He pedido una casa nueva y me han puesto en una lista.
+0145|¡Solo pido una casa con una ventana que cierre!
+0146|¡Hasta los cangrejos de la playa tienen casa!
+0147|Solo estoy dando una vuelta. Como si no estuviera.
+0148|No voy a ningún sitio en especial.
+0149|Al menos andar sigue siendo gratis.
+0150|Voy a ver en qué andan los vecinos.
+0151|Me hacía mucha falta estirar las piernas.
+0152|Creo que hoy iré por el camino largo.
+0153|Qué bonito se ve el mar desde aquí.
+0154|Si alguien pregunta, tengo muchísimo que hacer.
+0155|En una isla tan pequeña es imposible perderse.
+0156|He pasado tres veces por la misma palmera. Ya somos amig[os|as].
+0157|He saludado a un pelícano. No me ha hecho ni caso.
+0158|¿Adónde irá este camino?
+0159|¿Qué habrá al final de este camino?
+0160|Hoy no tengo prisa. Voy a pasear un poco.
+0161|He pasado dos veces por la barbería. Creo que me he perdido.
+0162|¿Qué ha sido ese ruido? Voy a mirar.
+0163|Hora de la siesta. ¡Me la he ganado!
+0164|Me voy a casa a dormir. Que me despierten para cenar.
+0165|Ya está bien por hoy. Necesito mi hamaca.
+0166|Voy a acostarme antes de que algo más salga mal.
+0167|Se me cierran los ojos.
+0168|Ojalá sueñe con un día libre.
+0169|Ahora, a dormir. Los problemas, mañana.
+0170|Tengo tanto sueño que podría dormirme de pie.
+0171|¡Buenas noches, Trópico! Y sin hacer ruido, por favor.
+0172|Voy a cerrar los ojos un minuto. O diez horas.
+0173|Los pies me están matando. Me voy a la cama.
+0174|¡Por fin, la cama! ¡Que nadie me moleste!
+0175|Llevo bostezando desde mediodía.
+0176|¡Como me despierte ese gallo, me lo como!
+0177|Espero que esta noche los mosquitos me dejen en paz.
+0178|¡Qué día más largo! Necesito mi almohada.
+0179|Toda la familia tiene hambre. ¡Más vale que me dé prisa!
+0180|Espero que quede algo bueno en el mercado.
+0181|En casa no hay nada que comer. ¡Al mercado!
+0182|¿Y qué cocino esta noche para todos?
+0183|Me voy al mercado. Compraré lo que haya.
+0184|Cada uno me ha pedido una cosa. ¡Habrá arroz para todos!
+0185|Si el pescado está fresco, ¡esta noche hay banquete!
+0186|¡Si no voy yo a por la comida, no va nadie!
+0187|En el mercado siempre encuentro los mangos más baratos.
+0188|¡El pescadero siempre intenta engañarme!
+0189|La olla de casa está vacía. ¡Tengo que darme prisa!
+0190|A ver... arroz, frijoles, ¿y qué más era?
+0191|Solo voy a probar un poquito de camino a casa.
+0192|Espero que todavía quede pan en el mercado.
+0193|¡La hora de comer es lo mejor del día!
+0194|Voy a comer. ¡Abran paso!
+0195|Llevo pensando en comer desde el desayuno.
+0196|Primero, comer. Lo demás puede esperar.
+0197|Mmm, ¡qué bien huele por allí!
+0198|Tengo tanta hambre que me comería cualquier cosa.
+0199|Voy a comer hasta que alguien me pare.
+0200|¿Ya es hora de comer?
+0201|¡Ahora mismo me comería un cerdo entero!
+0202|¡Otra vez arroz con frijoles! No me quejo.
+0203|Solo quiero comer en paz. ¡Que nadie me hable!
+0204|¡Por favor, que quede estofado de cabra!
+0205|Hoy repito. ¡A lo mejor dos veces!
+0206|¡Yo nunca llego tarde a cenar!
+0207|Espero que el cocinero esté hoy de buen humor.
+0208|Me da igual lo que haya, con tal de que esté caliente.
+0209|Hoy tengo muchas cosas que contarle al médico.
+0210|Espero que hoy no haya cola en el médico.
+0211|Mi tía dice que no es nada, pero quiero que me vea un médico.
+0212|Voy al médico. Espero que la aguja sea pequeña.
+0213|Esta tos no se me quita.
+0214|Espero que el médico sepa qué es esto.
+0215|Me duele la rodilla cada vez que llueve.
+0216|¡Hasta me he bañado para ir al médico!
+0217|Me duele la muela, ¡pero me da miedo que me la saquen!
+0218|Tendría que haber ido al médico hace semanas.
+0219|Espero que esta vez me toque el médico bueno.
+0220|El remedio de la abuela me ha puesto peor. ¡Necesito un médico!
+0221|Me duele la tripa. Habrá sido el pescado.
+0222|¡Odio que el médico tenga las manos frías!
+0223|La sala de espera siempre está llena de gente tosiendo.
+0224|Mejor voy al médico ahora que todavía puedo andar.
+0225|Tengo fiebre desde el domingo. ¡Ya está bien!
+0226|Siempre me siento mejor después de ir a la iglesia.
+0227|Voy a rezar por una buena cosecha.
+0228|Me voy a la iglesia. Tengo mucho que agradecer.
+0229|Hora de confesar mis pecados. Esto va para largo.
+0230|Hoy me he puesto la camisa buena para ir a la iglesia.
+0231|Voy a encender una vela por mi madre.
+0232|Esta semana tengo mucho por lo que rezar.
+0233|¡Están tocando las campanas! ¡Llego tarde a misa!
+0234|En la iglesia siempre se está fresquito.
+0235|Espero que el sermón de hoy sea corto.
+0236|¿Me escuchas, Dios mío? ¡Ya voy para allá!
+0237|Me encanta cantar en la iglesia, aunque lo haga fatal.
+0238|Siempre llevo el rosario de mi abuela a la iglesia.
+0239|Me gusta ir a la iglesia. Allí están todos mis amigos.
+0240|¿Adónde irá a parar el dinero de la iglesia?
+0241|Se acabó el trabajo. ¿Dónde está la música?
+0242|¡Esta noche voy a bailar hasta no poder más!
+0243|¡Llevo toda la semana esperando esto!
+0244|Lo que necesito es una bebida fría y buena compañía.
+0245|Esta noche salgo. ¡Que nadie me espere despierto!
+0246|Esta noche solo me tomo una copa. O dos.
+0247|Me he peinado y todo. ¡A la fiesta!
+0248|La banda solo se sabe tres canciones, pero me encantan todas.
+0249|¡Al dominó no me gana nadie!
+0250|Después de un día como este necesito música.
+0251|Oigo risas por allí. ¡Allá voy!
+0252|¿Cuándo fue la última vez que me divertí?
+0253|El ron está aguado, ¿pero qué más da?
+0254|Hoy necesito reírme un rato.
+0255|Alguien tiene que hacer el trabajo, y siempre me toca a mí.
+0256|Hora de ir a trabajar y hacer como que hago algo.
+0257|Si llego tarde al trabajo, le echaré la culpa al tráfico.
+0258|Hora de ganarme mis {pay} $.
+0259|¿Ya se ha acabado mi día libre?
+0260|¡Como vuelva a llegar tarde, el jefe me mata!
+0261|Hoy no tengo ningunas ganas de trabajar.
+0262|Qué poco me va a durar limpia esta camisa.
+0263|¡Hoy llego pronto al trabajo! Eso no pasa nunca.
+0264|Tanto trabajo por {pay} $ al mes...
+0265|Si el jefe pregunta, ¡he llegado a mi hora!
+0266|El mismo camino al mismo trabajo, todos los días.
+0267|Hoy cumpliré con lo mío, ¡y ni un minuto más!
+0268|-
+0269|¡Adiós, Trópico! No te echaré de menos.
+0270|Tengo las maletas hechas, ¡y no pienso volver!
+0271|Tiene que haber una isla mejor que esta.
+0272|¡Me voy de esta isla y no vuelvo nunca más!
+0273|He vendido todo lo que tenía para pagarme este viaje.
+0274|Me voy en el próximo barco. ¡Adiós, vecinos!
+0275|Le he dado a esta isla mis mejores años, ¿y para qué?
+0276|Esta no es la vida que yo quería.
+0277|He tenido años malos, pero este es el peor.
+0278|A todos les digo que estoy bien, pero no es verdad.
+0279|¡Como las cosas vayan a peor, me pongo a gritar!
+0280|Ojalá pudiera volver a empezar de cero.
+0281|Por favor, que nadie me pregunte cómo estoy.
+0282|Menos mal que este día ya se ha acabado.
+0283|¿De qué sirve quejarse, si nadie escucha?
+0284|He intentado pensar en algo bueno y me he rendido.
+0285|Solo quiero sentarme a mirar el mar.
+0286|Mi madre decía que las cosas mejorarían. ¿Cuándo?
+0287|Me he pasado el domingo durmiendo y sigo cansad[o|a].
+0288|Hay días en que me subiría a un barco y no volvería.
+0289|¿Que qué me pasa? ¿Por dónde empiezo?
+0290|No recuerdo la última vez que me reí.
+0291|Dicen que a la isla le va bien. Yo no lo veo.
+0292|¡Llevo todo el día silbando!
+0293|¡Buena comida, buenos amigos, buena vida!
+0294|Si esto es un sueño, ¡que nadie me despierte!
+0295|¡Por una vez no tengo de qué quejarme!
+0296|Qué buena es la vida en esta isla.
+0297|¡Hoy me he dado cuenta de que iba cantando!
+0298|¡Tengo todo lo que siempre he querido!
+0299|Me va todo de maravilla. ¡Toco madera!
+0300|¡He escrito a mi prima y solo tenía cosas buenas que contar!
+0301|¿Que por qué sonrío? ¡Porque soy feliz!
+0302|¡Hoy me he despertado feliz, incluso antes del café!
+0303|Mi madre siempre quiso que tuviera una vida así.
+0304|¡Hoy hasta el policía me ha dado los buenos días!
+0305|Me he tomado el café viendo salir el sol. ¡Perfecto!
+0306|Hoy no ha salido nada mal. ¡Nada!
+0307|No cambiaría nada. Bueno, los mosquitos sí.
+0308|Estoy hart[o|a] de ver la cara de su Excelencia por todas partes.
+0309|¡Yo gobernaría esta isla mejor que su Excelencia!
+0310|Dicen que su Excelencia ama al pueblo. Yo no lo noto.
+0311|Otro discurso, otra promesa vacía.
+0312|¡Su Excelencia no tendrá mi voto!
+0313|Su Excelencia ha pasado de largo en su coche, como siempre.
+0314|¡El palacio tiene una fuente nueva y nosotros no tenemos ni pozo!
+0315|¿Quién necesita otra estatua de su Excelencia?
+0316|Su Excelencia promete de todo y no hace nada.
+0317|En el palacio hay fiesta todas las noches. ¿Quién la paga?
+0318|Su Excelencia no sabe ni cómo me llamo.
+0319|Su Excelencia nunca ha estado en una guerra. ¿Y todas esas medallas?
+0320|Mi abuela dice que su Excelencia nos roba. ¡Y tiene razón!
+0321|Me gustaría ver a su Excelencia vivir a base de arroz y frijoles.
+0322|¿Qué ha hecho su Excelencia por nosotros?
+0323|Su Excelencia siempre sabe lo que nos conviene.
+0324|Su Excelencia es un gran líder. ¡Y menudo sombrero!
+0325|¡Su Excelencia es lo mejor que nos ha pasado!
+0326|¡Podría escuchar a su Excelencia todo el día!
+0327|Su Excelencia es una gran persona, y seguramente me está oyendo.
+0328|He colgado el retrato de su Excelencia encima de mi cama.
+0329|Su Excelencia me dio la mano una vez. ¡Todavía no me la he lavado!
+0330|¡Todo esto lo ha construido su Excelencia para nosotros!
+0331|¡Seguiría a su Excelencia a cualquier parte!
+0332|No siempre entiendo a su Excelencia, ¡pero estoy de acuerdo!
+0333|¡Su Excelencia ha hablado de nuestra ciudad en un discurso!
+0334|Yo no me preocupo, que su Excelencia se encarga de todo.
+0335|¡En mi casa nadie habla mal de su Excelencia!
+0336|Siempre saludo al pasar por delante del palacio.
+0337|¡Su Excelencia tiene mi voto, ahora y siempre!
+0338|¡He enseñado a mi loro a decir "Viva su Excelencia"!
+0339|Yo creo que su Excelencia se merece un aumento.
+0340|Su Excelencia trabaja muchísimo por nosotros. A veces me preocupa.
+0341|¡Mi casa nueva hasta tiene una puerta de verdad!
+0342|Hoy me he mudado. Echaré de menos a mis vecinos de antes.
+0343|¡Acabo de mudarme y ya he perdido las llaves!
+0344|Me gusta la casa nueva. ¡Ni siquiera hay goteras!
+0345|¡Casa nueva, vida nueva!
+0346|He hecho toda la mudanza en un solo viaje.
+0347|¡Tengo casa nueva! Ya la he recorrido tres veces.
+0348|Anoche llovió y no me mojé. ¡Me encanta esta casa!
+0349|Todavía no me creo que esta sea mi casa.
+0350|Los vecinos nuevos no me quitan los ojos de encima.
+0351|¡En mi casa nueva el suelo no está torcido!
+0352|¡Las ventanas de mi casa nueva se abren de verdad!
+0353|En la casa nueva hay demasiado silencio. ¡No puedo dormir!
+0354|He colgado mi cuadro. Ahora sí parece mi casa.
+0355|¡Mi casa nueva tiene una estantería! ¿Y qué pongo en ella?
+0356|Mi casa vieja ya se puede caer. ¡Me da igual!
+0357|Mi tía ha venido a ver la casa nueva. No le gusta nada.
+0358|La puerta de mi casa nueva tiene cerradura. ¡Qué lujo!
+0359|¡Nos hemos casado! No puedo dejar de sonreír.
+0360|¡Nos hemos casado! Toda la calle ha venido a la fiesta.
+0361|Ya me he casado, así que más vale que aprenda a cocinar.
+0362|Nadie se ha opuesto, ¡así que me he casado!
+0363|¡Nos hemos casado! Tenemos dos sillas y una cama.
+0364|¡Me he casado! No puedo dejar de mirarme el anillo.
+0365|Me he casado con zapatos prestados, ¡y qué feliz soy!
+0366|¡Hay un bebé en camino y no tenemos nada preparado!
+0367|¡Voy a tener un bebé! Espero que duerma por las noches.
+0368|¡Viene un bebé! Vamos a necesitar más espacio.
+0369|Espero un bebé, y todo el mundo me da consejos.
+0370|¡Voy a tener un bebé! ¿A quién se lo cuento primero?
+0371|¿Será niño o niña? ¡Qué ganas de saberlo!
+0372|¡El bebé ya está aquí! Ruidoso, hambriento y perfecto.
+0373|¡Por fin ha nacido el bebé! No volveré a dormir nunca.
+0374|¡Ya ha nacido! ¡Diez deditos en las manos y diez en los pies!
+0375|¡Mi bebé es igualito que mi abuela!
+0376|¡Tengo un bebé! ¡Nadie me había preparado para esto!
+0377|No quiero soltar nunca a mi bebé.
+0378|Ya soy mayor. ¿Cuándo empieza lo divertido?
+0379|¡Ya tengo edad de volver tarde a casa!
+0380|Ya soy mayor de edad, pero me siento igual que antes.
+0381|Acabo de hacerme mayor, ¡y ya me han dado una pala!
+0382|¿Que ya tengo edad de trabajar? ¡Con lo bien que me lo pasaba!
+0383|¡Hoy un vecino me ha dado la mano, como a los mayores!
+0384|¡Por fin, un trabajo nuevo! Espero que paguen bien.
+0385|Espero que este trabajo sea mejor que el último.
+0386|Hoy empiezo en un trabajo nuevo. Ojalá el jefe sea amable.
+0387|Les dije que aprendo rápido. ¡Ahora me toca demostrarlo!
+0388|Es mi primer día en el trabajo nuevo y estoy algo nervios[o|a].
+0389|Este trabajo no puede ser peor que el de antes.
+0390|¡Me he graduado! Mi madre va a llorar todo el día.
+0391|¡Me han dado el título! Va directo a la pared.
+0392|¡Por fin se acabaron las clases! ¿Y qué se supone que hago ahora?
+0393|¡Me he graduado y ha llorado toda la familia!
+0394|¡Ya tengo el título! Voy a colgarlo donde todos lo vean.
+0395|Lancé el birrete tan alto que lo perdí.
+0396|¡He terminado los estudios! ¿Y ahora qué?
+0397|¡Ay, no, se me ha olvidado hacer los deberes!
+0398|¿Otra vez clase? ¡Pero si fui ayer!
+0399|Espero que hoy el profesor no me pregunte nada.
+0400|Casi no quepo en estos pupitres tan pequeños.
+0401|Por fin estoy aprendiendo a leer bien.
+0402|Hora de ir a clase. ¡Hoy voy a levantar la mano!

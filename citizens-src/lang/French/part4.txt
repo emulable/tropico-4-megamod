@@ -1,0 +1,375 @@
+1101|J'ai été malade pendant tout le voyage, mais ça va mieux.
+1102|Ouah, de vrais palmiers ! Je peux grimper dessus ?
+1103|Maman dit qu'il n'y a pas de requins ici. Moi, je voulais en voir un !
+1104|De ma chambre, je vois la mer si je monte sur le lit.
+1105|Après ce long voyage, je vais droit au lit.
+1106|Il y a un ventilateur au plafond. J'espère qu'il va y rester.
+1107|J'ai demandé une chambre calme, et me voilà à côté du générateur.
+1108|Il y a un lézard au plafond ! Je l'ai appelé Paco.
+1109|J'ai déjà sauté sur les deux lits. Celui-là, c'est le mien !
+1110|Papa a donné un pourboire au monsieur des valises. J'en veux un aussi !
+1111|Je suis rouge comme un homard, et j'ai mal quand je m'assieds.
+1112|J'ai payé ce chapeau 3 $. Le magasin d'à côté le vend 1 $ !
+1113|Je crois qu'on voit mon pouce sur toutes mes photos.
+1114|J'ai droit à deux repas par jour. C'est quand, le prochain ?
+1115|J'ai vu neuf espèces d'oiseaux aujourd'hui !
+1116|J'ai demandé à un homme le nom de cet arbre. Il a répondu "arbre".
+1117|Ce sentier n'est pas sur ma carte, alors je crois que je me suis perdu[|e].
+1118|J'ai ramassé un joli coquillage, mais un crabe vit dedans.
+1119|J'ai dormi jusqu'à midi. C'est la belle vie !
+1120|Je me suis endormi[|e] au soleil, et je n'ai brûlé que d'un côté.
+1121|On a dépensé tout notre argent, et on n'est que mercredi.
+1122|Où sont mes amis ? C'est eux qui ont la clé de la chambre !
+1123|C'est si compliqué, de mettre des glaçons dans un verre ?
+1124|J'ai demandé une limousine. On m'a envoyé un âne.
+1125|Il fait beaucoup trop chaud. Quelqu'un devrait faire quelque chose.
+1126|Quelles petites maisons ! Des gens vivent vraiment là-dedans ?
+1127|Ici, il y a un garçon qui grimpe aux palmiers pieds nus !
+1128|Papa a le nez qui pèle, et il ne veut pas que je l'aide.
+1129|Ils n'ont que de la glace à la noix de coco. Je déteste ça !
+1130|J'ai mis un crabe dans le sac de maman. Ne lui dites rien !
+1131|Je rentre avec douze pellicules photo !
+1132|Je resterais bien une semaine de plus, mais je n'ai plus d'argent.
+1133|Les gens sont si gentils ! Cet endroit va me manquer.
+1134|Je ne voulais pas rentrer ! Papa a dû me porter.
+1135|Je rapporte quarante coquillages dans ma valise.
+1136|J'ai appris à nager ici ! J'ai hâte de montrer ça à mes copains.
+1137|Ce n'était pas mal. Je dirai à mes amis que c'était génial.
+1138|Le soleil, c'était bien. Le reste, bof.
+1139|J'ai passé une bonne semaine, mais ça m'a coûté trop cher.
+1140|J'ai bien aimé la plage, mais la télévision m'a manqué.
+1141|J'ai bien aimé les lézards. Le reste, c'était pour les grands.
+1142|Le mieux, c'était le voyage pour venir. Maintenant, on va le refaire !
+1143|Je rentre plus tôt que prévu, et on refuse de me rembourser !
+1144|La brochure mentait sur toute la ligne !
+1145|Ce que j'ai vu de mieux ici, c'est mon billet de retour.
+1146|On s'en va enfin ! Mon sac est prêt depuis des jours.
+1147|Il n'y avait rien à faire ici, à part écrire dans mon journal.
+1148|Papa dit qu'un jour, on en rira. Pas moi !
+1149|J'ai demandé ce qu'il y avait à voir ici. Personne n'a su me répondre.
+1150|Mon guide n'a qu'une seule page sur cette île.
+1151|Il n'y a rien à voir, alors j'ai pris une chèvre en photo.
+1152|L'homme à l'entrée connaît déjà mon nom.
+1153|J'ai déjà vu ça, et ça n'a pas changé.
+1154|Encore ici ? Il n'y a donc rien d'autre sur cette île ?
+1155|C'était bien mieux que je ne pensais.
+1156|Bravo ! J'ai applaudi jusqu'à en avoir mal aux mains.
+1157|J'en ai eu pour mon argent !
+1158|Je n'ai jamais rien vu d'aussi bien !
+1159|J'ai tellement ri que j'ai renversé ma limonade.
+1160|Quand je serai grand[|e], je ferai ça comme métier !
+1161|J'ai payé pour ça ?
+1162|Le mieux, c'était le panneau à l'entrée.
+1163|J'ai pris une photo, juste par politesse.
+1164|Bon, c'est vu. On peut y aller ?
+1165|Maman dit que c'est éducatif. Ca veut dire que c'est ennuyeux.
+1166|Je n'ai rien eu le droit de toucher !
+1167|Papa a dit qu'on partait bientôt. C'était il y a des heures !
+1168|Je suis là depuis le petit déjeuner, et je n'ai pas l'intention de bouger.
+1169|J'ai dormi sous mon livre. Maintenant, j'ai un bronzage carré.
+1170|J'ai du sable dans les chaussures et dans mon sandwich !
+1171|Je pourrais regarder les bateaux de pêche toute la journée.
+1172|Je creuse un trou jusqu'à l'autre bout du monde !
+1173|Une vague a pris mon seau ! Rends-le-moi !
+1174|Je ne peux aller dans l'eau que jusqu'aux genoux. Ce n'est pas juste !
+1175|Le guide dit que des pirates vivaient ici. Où est l'or ?
+1176|Je n'entends pas le guide. Quelqu'un a dit "serpent" ?
+1177|J'ai pris une photo. De quoi, je n'en sais rien.
+1178|Tout le monde marche trop lentement ! Je veux passer devant.
+1179|Le guide a dit qu'il y avait des singes. Où sont les singes ?
+1180|Pourquoi on marche pour voir la mer ? On la voit de l'hôtel !
+1181|J'ai trouvé un gros caillou, et c'est maman qui doit le porter.
+1182|On a vu l'hôtel, la plage et le palais. C'est tout ?
+1183|Tout le monde prend la même photo ici, alors moi aussi.
+1184|Quelle vue ! Mais personne ne m'avait parlé de la montée.
+1185|Je vois notre hôtel d'ici ! Il est tout petit !
+1186|Je veux jeter un caillou en bas !
+1187|Maman dit que je dois m'en souvenir toute ma vie. J'ai faim.
+1188|Au port ! Un bateau vient d'arriver.
+1189|Au port. Encore des caisses à porter !
+1190|Je pars en mer. J'espère que ça va mordre !
+1191|Je vais à la pêche. Pour le travail, hélas.
+1192|Il faut bien que quelqu'un sorte les poubelles.
+1193|Au travail. Bouchez-vous le nez.
+1194|Je vais écrire le journal. Rien que de bonnes nouvelles, bien sûr.
+1195|Au journal. Qu'est-ce que j'ai le droit d'écrire, aujourd'hui ?
+1196|A la banque. Si seulement c'était mon argent !
+1197|Au travail. J'adore l'odeur de l'argent !
+1198|Au bar ! Les gens ont soif.
+1199|Encore une soirée à servir des verres.
+1200|A la cathédrale. Les âmes ne se sauvent pas toutes seules.
+1201|Au travail. Mon patron voit tout.
+1202|A l'église. Les âmes ne se sauvent pas toutes seules.
+1203|Au travail. Mon patron voit tout.
+1204|Au bureau. Tant de formulaires à tamponner !
+1205|Un jour de plus, un tampon de plus.
+1206|En cuisine ! Qu'est-ce que je prépare aujourd'hui ?
+1207|Je vais faire la cuisine. J'ai le droit de tout goûter !
+1208|A la centrale. Pourvu que j'appuie sur les bons boutons.
+1209|Au travail. Sans moi, plus de lumière.
+1210|A l'hôtel. Tant de lits à faire !
+1211|Au travail. Les touristes laissent tout traîner !
+1212|Au casino. La banque gagne toujours !
+1213|Je vais regarder les gens perdre leur argent.
+1214|A la boutique. J'espère que quelqu'un achètera quelque chose.
+1215|C'est l'heure d'ouvrir la boutique !
+1216|En scène ! Où sont mes plumes ?
+1217|Au travail. J'ai déjà mal aux pieds.
+1218|Au stade. Aujourd'hui, on gagne !
+1219|A l'entraînement. On n'a rien sans rien !
+1220|Au travail. Il faut sourire à tout le monde !
+1221|Je vais aider les touristes. Ils sont toujours perdus.
+1222|Au travail. Je ne peux pas dire où.
+1223|Je vais travailler. Je ne peux pas en dire plus.
+1224|Et après, retour à ma cabane.
+1225|Un toit, ce serait bien, un jour.
+1226|J'aimerais tant avoir un chez-moi.
+1227|Je n'ai pas de maison où rentrer.
+1228|Je déteste vivre dans une cabane.
+1229|Personne ne m'attend.
+1230|J'ai tout mon temps.
+1231|Je n'ai rien d'autre à faire.
+1232|De toute façon, je n'ai pas de travail.
+1233|J'ai faim, comme d'habitude.
+1234|Je ne pense qu'au dîner.
+1235|J'ai le ventre qui gargouille.
+1236|Cette toux ne me lâche pas.
+1237|J'aimerais bien voir un médecin.
+1238|J'ai mal partout.
+1239|J'ai mal aux genoux.
+1240|J'espère que personne ne me volera en chemin.
+1241|Je ferais mieux de surveiller mon portefeuille.
+1242|Je n'aime pas marcher seul[|e].
+1243|Je veux rentrer avant la nuit.
+1244|La vie est belle.
+1245|Viva Tropico !
+1246|Je n'ai pas à me plaindre !
+1247|Quelle belle journée !
+1248|Mon toit a plus de trous que de toit.
+1249|Je suis sur une liste pour avoir une maison. Elle est longue, cette liste ?
+1250|Ils n'arrêtent pas de compter les sans-abri. Et s'ils construisaient des maisons ?
+1251|La cabane prend l'eau, mais au moins, il n'y a pas de loyer.
+1252|J'ai construit cette cabane moi-même. Ca se voit.
+1253|Quand il pleut dehors, il pleut aussi dedans.
+1254|Tout ce que je veux, c'est quatre murs et un toit.
+1255|Je veux juste une porte que je puisse fermer à clé le soir.
+1256|J'en ai tellement assez de vivre comme ça.
+1257|Comment recevoir du courrier quand on n'a pas d'adresse ?
+1258|Cette nuit, le vent a emporté un de mes murs.
+1259|Je veux juste dormir sous un vrai toit, pour une fois.
+1260|Une chèvre est entrée dans ma cabane cette nuit. Il me faut une porte !
+1261|Quand il pleut, mon toit en tôle fait un bruit de tambour.
+1262|Ma sœur veut venir me voir, mais où est-ce qu'elle dormirait ?
+1263|J'aimerais avoir un endroit où ranger mes affaires.
+1264|La pluie a encore trempé mes vêtements.
+1265|Je me construirais bien une maison, mais je ne peux pas payer les briques.
+1266|On me dit que je ne peux pas vivre ici. Où veulent-ils que j'aille ?
+1267|Je suis passé[|e] devant une belle maison. J'aimerais qu'elle soit à moi.
+1268|Ma grand-mère était mieux logée que moi.
+1269|La nuit, j'entends tous les chiens et tous les coqs. Impossible de dormir !
+1270|Je ne suis pas paresseu[x|se] ! C'est juste qu'il n'y a pas de travail.
+1271|Partout, on demande un diplôme, et je n'en ai pas !
+1272|Je travaille bien. Il faut juste que quelqu'un m'embauche !
+1273|Ma mère me demande sans arrêt si j'ai trouvé du travail.
+1274|J'en ai assez de rester toute la journée sans rien faire.
+1275|Je cherche du travail tous les jours et je n'en trouve jamais.
+1276|Au point où j'en suis, je prendrais n'importe quel travail !
+1277|Il paraît qu'il y a peu de chômage. Chez moi, c'est cent pour cent.
+1278|Le patron m'a dit de revenir demain. Encore !
+1279|Je cire mes chaussures tous les matins, au cas où je trouverais du travail.
+1280|Je regarde arriver les bateaux toute la journée. Que faire d'autre ?
+1281|Je ne travaille plus depuis si longtemps que mes mains sont toutes douces.
+1282|Ils ont donné la place au cousin du contremaître !
+1283|Je me lève toujours tôt, mais je n'ai nulle part où aller.
+1284|J'ai même proposé de travailler gratuitement. Ils ont quand même dit non !
+1285|J'ai demandé du travail à tous les gens que je connais.
+1286|Même la mule du port a du travail !
+1287|Les gens se plaignent de leur travail. Moi, j'aimerais en avoir un !
+1288|Je suis sans travail depuis si longtemps que les lundis me manquent.
+1289|J'avais faim en me couchant, et j'ai faim en me levant.
+1290|J'ai trop faim pour faire quoi que ce soit aujourd'hui.
+1291|Je rêve sans arrêt d'une grande assiette d'ananas.
+1292|Hier soir, je n'ai mangé qu'une demi-banane.
+1293|J'ai tellement maigri qu'on peut compter mes côtes.
+1294|On dit que tout le monde mange bien sur cette île. Pas moi !
+1295|Quand est-ce qu'on aura de la vraie nourriture sur cette île ?
+1296|J'ai encore fait de la soupe avec le même vieil os.
+1297|J'espère que les mangues vont vite mûrir. J'ai faim !
+1298|Ce matin, je n'ai eu qu'un verre d'eau.
+1299|La poule des voisins commence à me faire envie.
+1300|Encore du maïs ! Il n'y a rien d'autre à manger ?
+1301|Je suis allé[|e] au marché, mais je n'ai rien pu acheter.
+1302|Je sens le dîner de tout le monde, sauf le mien.
+1303|J'ai pêché toute la matinée sans rien attraper.
+1304|Qu'est-ce que je donnerais pour un bon morceau de viande !
+1305|Pour tout dîner, j'ai eu une banane.
+1306|J'ai mangé des herbes au bord de la route, et maintenant j'ai mal au ventre.
+1307|Je tousse depuis si longtemps que je ne sais plus quand ça a commencé.
+1308|J'ai attendu toute la matinée, et le médecin n'est jamais venu.
+1309|J'ai essayé tous les remèdes de grand-mère.
+1310|Ca va. J'ai juste besoin de m'allonger un peu.
+1311|Si je n'y pense pas, ça va peut-être passer.
+1312|Le bon médecin le plus proche est sur une autre île.
+1313|Une bonne sieste, c'est mon seul médicament.
+1314|Quelqu'un devrait vraiment regarder ces boutons.
+1315|Le barbier m'a arraché une dent. Ce n'était pas la bonne !
+1316|Je ne trouve pas de médecin, alors je mâche des herbes.
+1317|J'ai mal au dos depuis des semaines.
+1318|Je me suis coupé la main et je l'ai lavée au rhum, mais j'ai encore mal.
+1319|Mon médicament n'a pas d'étiquette. J'espère que c'en est bien un !
+1320|J'ai soigné ma fièvre avec un oignon. Je suis encore malade, et en plus, je sens mauvais !
+1321|Mon oncle est tombé malade, et il n'y avait pas de médecin. Il me manque.
+1322|Cette douleur ne passe pas. Il me faut un médecin.
+1323|Il n'y a pas de médecin, alors je suis allé[|e] chez le vétérinaire.
+1324|Je ne dors que d'un œil.
+1325|Allez-y, volez-moi ! Je n'ai plus rien.
+1326|Pour rentrer, je fais toujours un détour. C'est plus sûr.
+1327|Je connais tous les voleurs du quartier par leur nom.
+1328|Tous les soirs, je vérifie trois fois que ma porte est bien fermée.
+1329|Où est la police quand on a besoin d'elle ?
+1330|Il paraît qu'il y a moins de crimes. Où ça ?
+1331|J'ai peur de sortir quand il fait nuit.
+1332|On a volé mon coq, et je sais qui a fait le coup !
+1333|J'ai un deuxième portefeuille, rien que pour les voleurs.
+1334|J'ai mis des barreaux à la fenêtre. On m'a volé les barreaux.
+1335|Ils disent que c'était un feu d'artifice, hier soir. Je n'y crois pas.
+1336|Je suis toujours poli[|e] avec les hommes du coin de la rue, parce qu'ils me font peur.
+1337|On a volé le chien de garde de mes voisins !
+1338|J'ai vu ce qui s'est passé au coin de la rue, mais je ne dirai rien.
+1339|Je veux juste pouvoir m'asseoir dehors le soir sans avoir peur.
+1340|J'ai signalé le vol, mais personne n'a rien fait.
+1341|Ces temps-ci, je garde mes opinions pour moi.
+1342|J'adore El Presidente ! La police a bien entendu ?
+1343|On est libre de parler. Après avoir parlé, un peu moins.
+1344|J'ai regardé derrière moi avant de penser ça.
+1345|Je chuchote tout le temps, maintenant, même quand je suis seul[|e].
+1346|Quelqu'un ouvre mon courrier avant moi.
+1347|A quoi bon voter ? On sait tous qui va gagner.
+1348|Je ne parle jamais du gouvernement avec les voisins.
+1349|Le journal dit que tout le monde est heureux. Pas moi !
+1350|Cet homme avec son journal me surveille depuis des jours.
+1351|A la radio, il n'y a que les discours d'El Presidente.
+1352|J'ai raconté une blague sur le gouvernement. Personne n'a osé rire.
+1353|Mon cousin s'est plaint tout haut. On ne l'a plus jamais revu.
+1354|Je n'ai rien à cacher, mais je le cache quand même.
+1355|A la maison, on ne parle que de la pluie et du beau temps. C'est plus sûr.
+1356|Je ne sais jamais à qui faire confiance.
+1357|Attention à ce que vous dites ! Les voisins écoutent.
+1358|On m'a encore désigné[|e] "volontaire" pour le défilé.
+1359|Le livre que je veux lire est interdit.
+1360|On m'a demandé mon avis. J'ai dit que je n'en avais pas !
+1361|J'espère que je ne parle pas en dormant.
+1362|Il faut payer {price} $ pour entrer ? Je ne gagne que {pay} $ !
+1363|J'écoute la musique de dehors. C'est gratuit.
+1364|Je ne peux pas payer {price} $ pour une seule soirée !
+1365|Tout le monde s'amuse, et moi, je n'en ai pas les moyens.
+1366|Pour s'amuser, il faut {price} $. Moi, je gagne {pay} $.
+1367|Sur cette île, on ne s'amuse que si on est riche !
+1368|Le portier a ri quand je lui ai montré mon argent.
+1369|{price} $ rien que pour entrer ? C'est du vol !
+1370|Je voulais juste jeter un coup d'œil, mais ils ont fermé le rideau.
+1371|J'entends la musique, mais l'entrée est trop chère pour moi.
+1372|Il n'y a pas un tarif réduit pour les gens comme moi ?
+1373|Je suis trop pauvre pour m'amuser.
+1374|Ici, il n'y a rien à faire à part travailler et dormir.
+1375|J'ai regardé monter la marée. Voilà toute ma soirée.
+1376|Pour me distraire, je m'assieds. Parfois, je me lève.
+1377|Pourquoi personne n'ouvre un bar sur cette île ?
+1378|Il ne se passe jamais rien sur cette île !
+1379|Hier soir, on a regardé un papillon de nuit tourner autour de la lampe. Quel ennui !
+1380|Le grand événement de la semaine, c'était une chèvre sur un toit.
+1381|Le samedi soir, il n'y a nulle part où aller !
+1382|J'ai entendu cent fois les histoires de mes voisins.
+1383|On joue aux cartes tous les soirs, même s'il en manque la moitié.
+1384|Je me couche tôt. Il n'y a rien d'autre à faire.
+1385|Ca fait une éternité que je ne me suis pas amusé[|e].
+1386|Je m'ennuie tellement que je parle aux poules.
+1387|J'ai bien besoin d'aller danser, ou au moins de boire un verre.
+1388|Un touriste m'a demandé ce qu'il y a d'amusant ici. Je n'ai pas su répondre.
+1389|Hier soir, je suis sorti[|e]. A huit heures, j'étais déjà à la maison.
+1390|Les mêmes chansons et les mêmes gens, tous les soirs !
+1391|Je vis sur une île de vacances, et c'est moi qui ai besoin de vacances !
+1392|Je suis sorti[|e] pour m'amuser, mais c'était ennuyeux.
+1393|J'ai déjà fait tout ce qu'il y a à faire sur cette île !
+1394|Je suis sorti[|e] pour rencontrer du monde, mais c'étaient les mêmes que d'habitude !
+1395|Toutes les semaines, on fait la même chose pour s'amuser.
+1396|Il n'y a pas d'église, alors je prie chez moi.
+1397|Mes péchés s'accumulent, et il n'y a pas de prêtre !
+1398|Une église, ce serait bien. Je m'assiérais même au premier rang.
+1399|Je prie à voix haute. Les gens croient que je parle tout[|e] seul[|e].
+1400|Toute une île sans une seule église, c'est possible, ça ?
+1401|Il n'y a pas de prêtre, alors une vieille dame dirige nos prières.
+1402|Mon cousin a dû se marier sans prêtre.
+1403|Le dimanche, je mets mes beaux habits, mais il n'y a pas d'église.
+1404|Je prie à la maison. J'espère que Dieu m'entend.
+1405|On a enterré mon oncle sans prêtre. J'espère qu'il repose en paix.
+1406|L'église était encore pleine, alors j'ai prié dehors.
+1407|Il nous faut une plus grande église, parce que je ne trouve jamais de place.
+1408|Je suis arrivé[|e] en retard à l'église, et je suis resté[|e] debout tout le temps.
+1409|Je ne me suis pas confessé[|e] depuis des mois. La liste est longue.
+1410|La messe est toujours finie quand j'arrive.
+1411|Je me dis toujours que je vais aller à l'église, et je n'y vais jamais.
+1412|L'église est si loin que je rate toujours la moitié de la messe.
+1413|J'ai un cierge pour mon saint, mais je ne peux pas aller à l'église.
+1414|Il y a un nouveau prêtre ? Ca fait si longtemps que je ne suis pas allé[|e] à l'église !
+1415|J'ai manqué beaucoup de dimanches. J'espère que Dieu me pardonnera.
+1416|Mes voisins vont à l'église et prient aussi pour moi.
+1417|Toute la journée, au travail, je rêve de la plage.
+1418|Mon travail est ennuyeux, et mon patron est encore pire.
+1419|Il doit y avoir plus facile pour gagner {pay} $ !
+1420|J'ai cru que ma journée ne finirait jamais.
+1421|Je fais bien mon travail. C'est ça, le plus triste.
+1422|Dès le lundi matin, j'attends le vendredi.
+1423|J'ai demandé une augmentation, et on m'a donné plus de travail !
+1424|Il faut bien que quelqu'un fasse ce travail. Mais pourquoi moi ?
+1425|Je travaille pour deux et on me paie pour un.
+1426|J'ai rêvé du travail toute la nuit. On devrait me payer pour ça !
+1427|Ce que je préfère dans mon travail, c'est de rentrer chez moi.
+1428|J'essaie d'avoir l'air occupé quand le patron passe. C'est épuisant !
+1429|Je vais au travail le plus lentement possible.
+1430|Ici, l'air a un goût. Ca ne doit pas être bon signe.
+1431|J'ai étendu des draps blancs, et ils sont devenus gris !
+1432|Je me souviens du temps où on voyait les collines d'ici.
+1433|Par ici, il y a toujours quelque chose qui brûle.
+1434|Le poisson a un goût d'usine, maintenant.
+1435|La fumée me fait tousser toute la nuit.
+1436|Je balaie la suie tous les jours, et elle revient aussitôt.
+1437|Je garde les fenêtres fermées, mais l'odeur entre quand même.
+1438|L'eau est orange près de chez moi. Ca ne peut pas être bon.
+1439|Les tomates devant ma porte sont bizarres. Je ne vais pas manger ça !
+1440|Même les moustiques ne veulent pas vivre ici !
+1441|Toute ma rue tousse, même le coq.
+1442|Tous les matins, je me réveille avec de la suie dans le nez.
+1443|Mes invités me parlent toujours de l'odeur. Quelle odeur ?
+1444|Il paraît que la fumée, c'est le progrès. Moi, je ne peux plus respirer !
+1445|J'ai salué El Presidente, et je n'ai rien eu en retour.
+1446|J'aimerais dire à El Presidente ce que je pense !
+1447|Mon portrait d'El Presidente cache un trou dans le mur.
+1448|J'ai des suggestions pour El Presidente. Beaucoup de suggestions !
+1449|J'applaudis les discours seulement parce que tout le monde le fait.
+1450|El Presidente sait faire des promesses, et rien d'autre.
+1451|Qui a mis El Presidente au pouvoir, au fait ?
+1452|On a donné le nom d'El Presidente à une rue. Elle est pleine de trous.
+1453|Encore un discours d'El Presidente et je hurle !
+1454|El Presidente rajeunit à chaque nouveau portrait.
+1455|J'ai enlevé mon chapeau devant El Presidente, mais c'est parce que j'avais chaud.
+1456|Je n'ai rien de gentil à dire sur El Presidente.
+1457|D'où viennent toutes les médailles d'El Presidente ?
+1458|El Presidente aime le peuple ? Je n'ai pas remarqué.
+1459|Quand El Presidente parle de "sacrifice", je cache mon argent.
+1460|Le vent passe à travers mes murs.
+1461|Un jour, le toit va me tomber sur la tête !
+1462|On est onze à vivre dans deux pièces !
+1463|J'ai une maison, mais elle n'est pas terrible.
+1464|Le propriétaire dit que l'humidité est comprise dans le loyer.
+1465|Chez moi, le plafond est si bas que je ne tiens pas debout.
+1466|Il y a un trou dans mon plancher. Attention où vous marchez !
+1467|J'entends mes voisins éternuer à travers le mur.
+1468|Mes murs sont humides, et mon lit aussi.
+1469|Mon cousin est venu pour une semaine. C'était il y a deux ans !
+1470|Quelque chose vit dans mon plafond. J'ai peur de regarder.
+1471|Il y a un champignon qui pousse à côté de mon lit !
+1472|Le propriétaire a regardé la fissure dans mon mur et il est parti.
+1473|De ma fenêtre, je ne vois qu'une autre fenêtre.
+1474|J'aimerais tellement avoir une chambre rien qu'à moi.
+1475|Mon mur ne tient que grâce à la peinture.

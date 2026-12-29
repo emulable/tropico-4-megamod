@@ -1,0 +1,123 @@
+# What stands in brackets before a line: English | Italian. A word in braces is filled in as in the lines.
+Without a home|Senza casa
+Without work|Senza lavoro
+Hungry|Fame
+No good health care|Cure mediche scarse
+Unsafe|Poca sicurezza
+Barely getting by|Tanti problemi
+Not free|Poca libertà
+Cannot afford fun|Divertimenti troppo cari
+Nothing to do|Niente da fare
+Bored|Noia
+No church|Nessuna chiesa
+Missing church|Lontano dalla chiesa
+Unhappy at work|Lavoro sgradito
+Polluted home|Casa inquinata
+Polluted workplace|Posto di lavoro inquinato
+Dull surroundings|Quartiere triste
+No respect for El Presidente|Nessun rispetto per il Presidente
+Poor housing|Casa scadente
+No small luxuries|Nessun piccolo lusso
+Unhappy|Infelicità
+Walking through pollution|Aria inquinata
+In a rough part of town|Quartiere pericoloso
+Somewhere pretty|Un bel posto
+Caught a glimpse of El Presidente|Il Presidente nei paraggi
+Hurricane|Uragano
+Tornado|Tornado
+Tsunami|Tsunami
+Volcano|Eruzione
+Earthquake|Terremoto
+Drought|Siccità
+Fire|Incendio
+Oil spill|Fuoriuscita di petrolio
+Fighting in the streets|Scontri in strada
+Fired|Licenziamento
+Evicted|Sfratto
+Was arrested|Un vecchio arresto
+In prison|In prigione
+In a labor camp|Nel campo di lavoro
+Under arrest|In arresto
+Living by crime|Vivere di furti
+Family member arrested|Un parente arrestato
+Lost a family member|Lutto in famiglia
+Saw nothing|Non ho visto niente
+Took a bribe|Mazzetta
+A bribe in the family|Mazzetta in famiglia
+Decorated|Medaglia
+Denounced by the church|Accusa di eresia
+Protested|Protesta
+At the movies|Al cinema
+Heard the speech|Il discorso
+Voted for El Presidente|Voto per il Presidente
+Low pay|Paga bassa
+Good pay|Buona paga
+High rent|Affitto alto
+Far from work|Lavoro lontano
+Expecting|Un bambino in arrivo
+Student|Studi
+Immigrant|Un nuovo paese
+Retired|In pensione
+Retired, no pension|Vecchiaia senza pensione
+Content|Va tutto bene
+Stuck in traffic|Nel traffico
+On the road|Per strada
+On the metro|In metropolitana
+Rides the metro|Viaggi in metropolitana
+# from the diary
+Nothing to eat|Niente da mangiare
+Nowhere to go|Nessun posto dove andare
+No doctor|Nessun medico
+Asked for work|In cerca di lavoro
+, {times} in a row|, {times} di fila
+Food again|Si mangia di nuovo
+Fun again|Ci si diverte di nuovo
+Church again|Di nuovo in chiesa
+A doctor at last|Finalmente un medico
+A small luxury at last|Finalmente un piccolo lusso
+Work at last|Finalmente un lavoro
+Robbed {times}|Furto, {times}
+Robbed once|Un furto
+Fired {times}|Licenziamento, {times}
+Arrested {times}|Arresto, {times}
+In prison: {ago}|In prigione da {ago}
+Before prison|Prima della prigione
+Out of prison|Fuori di prigione
+Out of prison, no work|Fuori di prigione, senza lavoro
+Protested {times}|Protesta, {times}
+Heard {count} speeches|Discorsi ascoltati: {count}
+Pay cut {times}|Taglio della paga, {times}
+Raised {times}|Aumento, {times}
+Changed jobs|Cambio di lavoro
+Same job|Stesso lavoro
+Same job: {ago}|Stesso lavoro da {ago}
+No raise in {ago}|Nessun aumento da {ago}
+Used to work|Il vecchio lavoro
+Drives for the job, {hours} hours a day|Al volante per lavoro, {hours} al giorno
+On the road {hours} hours a day|In strada, {hours} al giorno
+More time in traffic than last year|Più traffico dell'anno scorso
+Less time in traffic than last year|Meno traffico dell'anno scorso
+Moved|Trasloco
+Moved {times}|Trasloco, {times}
+Same home|Stessa casa
+Same home: {ago}|Stessa casa da {ago}
+A regular|Vecchie abitudini
+Married {ago}|Sposi da {ago}
+Widowed: {ago}|Vedovanza: {ago}
+Lost a child|La perdita di un figlio
+Lost a parent|Lutto in famiglia
+A baby in the house|Un bambino in casa
+Arrived {ago} ago|Sull'isola da {ago}
+Better every year|Ogni anno meglio
+Better than last year|Meglio dell'anno scorso
+Worse every year|Ogni anno peggio
+Worse than last year|Peggio dell'anno scorso
+Best year so far|L'anno migliore finora
+Worst year so far|L'anno peggiore finora
+Unhappy: {ago}|Infelice da {ago}
+Happy: {ago}|Felice da {ago}
+Same school|Stessa scuola
+A parent always on the road|Genitori sempre in strada
+A bad year|Un brutto anno
+A good year|Un buon anno
+Quite a year|Un anno movimentato

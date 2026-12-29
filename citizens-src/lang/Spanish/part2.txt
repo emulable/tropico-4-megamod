@@ -1,0 +1,354 @@
+0403|Siempre puedo recuperar sueño en clase.
+0404|Yo solo voy a la universidad por la cafetería.
+0405|Me duele la cabeza de tanto estudiar.
+0406|Me voy a la biblioteca. Qué tranquilidad hay allí.
+0407|Ahora tengo clase y solo me he leído medio libro.
+0408|Mi familia le dice a todo el mundo que seré médico. Yo no lo tengo tan claro.
+0409|¡El profesor habla demasiado rápido para mí!
+0410|¡Soy la primera persona de mi familia que va a la universidad!
+0411|¡El médico dice que de esta no me muero!
+0412|El médico me ha arreglado. ¡Estoy como nuev[o|a]!
+0413|Esa medicina sabía a rayos, pero creo que ha funcionado.
+0414|El médico me ha mirado y ha dicho "mmm". ¿Eso es bueno o malo?
+0415|Me ha visto el médico y no es nada grave.
+0416|El médico me ha mandado reposo. A ver qué dice mi jefe.
+0417|¡Ya me siento mejor! Debería ir más a menudo al médico.
+0418|Qué peso me he quitado de encima en la iglesia.
+0419|Ha sido un buen sermón. Solo me he dormido una vez.
+0420|¡Mis pecados están perdonados! Hora de cometer otros.
+0421|Hoy he rezado por toda mi familia.
+0422|Hoy ha cantado todo el mundo en la iglesia. ¡Qué bonito!
+0423|El sacerdote me ha puesto tres avemarías y he rezado cuatro, por si acaso.
+0424|Me encanta el silencio que hay en la iglesia.
+0425|¡Qué noche! Mañana me arrepentiré.
+0426|¡He bailado hasta que me han dolido los pies!
+0427|¡Hacía años que no me reía así!
+0428|¡Qué divertido! Debería salir más a menudo.
+0429|¡Me he reído tanto que me duele la barriga!
+0430|He vuelto a perder al dominó, pero me lo he pasado bien.
+0431|¡He cantado con la banda y nadie me lo ha impedido!
+0432|¡Qué bien me lo he pasado! No paro de tararear.
+0433|He hecho una pancarta, pero me da miedo usarla.
+0434|Me uniría a la protesta, pero no quiero ir a la cárcel.
+0435|¡Qué rabia tengo! Shh, que me pueden oír.
+0436|He escrito mis quejas y luego las he quemado.
+0437|¡Ya basta! ¡Salgo a protestar!
+0438|Me he hecho mi propia pancarta. Espero que no tenga faltas.
+0439|Llevo años callando. ¡Hoy no!
+0440|Tengo muchas quejas, ¡así que me he traído una silla!
+0441|¡Voy a salir a gritarle al gobierno!
+0442|Hoy he gritado tanto que me he quedado sin voz.
+0443|Se acabó la protesta. Espero que alguien haya escuchado.
+0444|Han apuntado lo que pido, así que me voy a casa.
+0445|Mañana me enfadaré otra vez, que ahora necesito dormir.
+0446|¡Una protesta! Mejor no me acerco mucho.
+0447|Estoy de acuerdo con ese manifestante, pero no pienso decirlo.
+0448|¡Ese manifestante dice justo lo que yo pienso!
+0449|Mejor sigo andando. La policía está mirando.
+0450|Espero que la protesta acabe antes de que abra el mercado.
+0451|¿Es ahora cuando hay que aplaudir?
+0452|Yo digo que sí con la cabeza a todo lo que dice su Excelencia.
+0453|Está hablando su Excelencia, ¡pero desde aquí no oigo nada!
+0454|¡Su Excelencia me ha mirado a los ojos durante el discurso!
+0455|Su Excelencia nos ha prometido muchas cosas hoy. Ojalá sea verdad.
+0456|En los carteles, su Excelencia parece medir mucho más.
+0457|¡No he hecho nada! Bueno, hoy no.
+0458|¡Se han equivocado de persona!
+0459|¡Me han detenido en plena cena!
+0460|¡Han escrito mal mi nombre y me han detenido igual!
+0461|¿Qué he hecho? ¡Nadie me dice por qué me detienen!
+0462|¡Que alguien le diga a mi familia que me lleva la policía!
+0463|¡Socorro! ¡Me han robado!
+0464|¡El ladrón se ha llevado todo lo que tenía! No era mucho.
+0465|¡Me han robado! Al menos el ladrón me ha dado las gracias.
+0466|¡Me han robado en mi propia calle!
+0467|¡Al ladrón! He llamado a la policía, ¡pero solo ha venido un perro!
+0468|¡Tres personas han visto cómo me robaban y nadie me ha ayudado!
+0469|¡Por fin tengo dinero y no hay nada que comprar!
+0470|En las tiendas de esta isla solo venden trastos.
+0471|Todos nos merecemos algo bonito de vez en cuando.
+0472|¡Solo pido un sombrero bonito!
+0473|¡He ahorrado para una radio y aquí nadie las vende!
+0474|Solo quiero un jabón que huela bien.
+0475|Me encanta este catálogo. Lástima que no pueda comprar nada.
+0476|¡En la tienda solo hay escobas!
+0477|Me gustaría tener un espejo que no esté roto.
+0478|¡Todo lo bueno va directo al palacio!
+0479|¡He pedido perfume y me han ofrecido queroseno!
+0480|En las tiendas de aquí nunca tienen nada de lo que quiero.
+0481|Quiero zapatos nuevos, pero no los venden en ningún sitio.
+0482|Trabajo duro todo el mes. ¡Me merezco algo bonito!
+0483|Mi primo de Miami tiene nevera. ¡Yo también quiero una!
+0484|Salí de compras y volví a casa con una cuerda.
+0485|¡Me he comprado algo que brilla y ya me encanta!
+0486|¡Qué ganas de enseñárselo a los vecinos!
+0487|Hoy me he dado un capricho. ¡Me lo merezco!
+0488|¡Lo he comprado! Espero que los vecinos estén mirando.
+0489|¡Por fin tengo algo bonito!
+0490|Me ha costado demasiado, ¡pero es tan bonito!
+0491|Me he comprado algo tan bonito que me da miedo usarlo.
+0492|Se han llevado a alguien de mi familia y nadie dice adónde.
+0493|Tengo a alguien de mi familia en la cárcel. ¡Qué angustia!
+0494|Hoy se han llevado a uno de los nuestros. La casa parece vacía.
+0495|Esta noche alguien de mi familia duerme en la cárcel, y yo no puedo dormir.
+0496|¿Por qué se ha llevado la policía a alguien de mi familia?
+0497|Han metido en la cárcel a alguien de mi familia y no nos dejan ni ir de visita.
+0498|Mi amor ya no está. Qué silencio hay ahora en casa.
+0499|Otra vez he puesto dos platos, por costumbre.
+0500|Hoy ha muerto mi amor. Qué vacía está la cama.
+0501|He perdido a mi amor. Íbamos a envejecer juntos.
+0502|Hoy he enterrado a mi amor y he vuelto a casa sol[o|a].
+0503|Sigo hablándole a mi amor, pero nadie contesta.
+0504|Estoy de luto. No estaba preparad[o|a] para decir adiós.
+0505|Hoy ha sido el entierro. Qué sol[o|a] me siento.
+0506|Ha muerto quien me lo enseñó todo. Me quedaba tanto por preguntar.
+0507|-
+0508|Qué silencio hay en casa desde el entierro.
+0509|No es nada personal. ¡Venga ese dinero!
+0510|¡Dame la cartera! ¡Y los zapatos!
+0511|¡El dinero, por favor!
+0512|¡Dame el dinero! ¡Que tengo prisa!
+0513|Ahora trabajo en la construcción. ¡Que alguien me pase un martillo!
+0514|¡Voy a construir las mejores casas de la isla!
+0515|Ahora construyo casas. Espero que no se caigan.
+0516|Ahora me gano la vida cargando cosas. ¡Cómo pesan!
+0517|¡Me han dado mi propia carretilla!
+0518|Soy transportista desde hoy, ¡y ya me duele la espalda!
+0519|Mi nuevo trabajo es llevar cosas pesadas todo el día.
+0520|Me han dado un fusil y un corte de pelo horrible.
+0521|Ahora soy soldado. ¿A quién tengo que saludar?
+0522|¡El uniforme nuevo me queda dos tallas grande!
+0523|Ahora soy soldado. ¡Espero que nadie me dispare!
+0524|He jurado morir por su Excelencia. ¿En qué estaría pensando?
+0525|Ahora soy cadete. De momento solo he pelado patatas.
+0526|¡Mi primer día en la academia! Me han dado un fusil de madera.
+0527|El sargento se ha pasado el día gritándome.
+0528|Quiero ser oficial, pero primero tengo que hacer la cama.
+0529|Ahora yo soy la ley. Mi madre está orgullosa y los vecinos, nerviosos.
+0530|¡Me han dado una placa y un silbato! Me encanta el silbato.
+0531|Ahora soy policía y, de repente, todos son muy amables conmigo.
+0532|Me han dado una lista de gente a la que no puedo detener.
+0533|Ahora doy clases. ¿Por qué me miran todos?
+0534|Buenos días, clase. ¡Todos sentados y en silencio!
+0535|Hoy doy mi primera clase. ¡Espero caerles bien a los niños!
+0536|¡Los niños se han puesto de pie al verme entrar!
+0537|Tengo que leerme la lección antes que los niños.
+0538|Ahora enseño en la universidad. Debería comprarme una pipa.
+0539|Ahora me llaman profesor[|a]. ¡Ya me siento más inteligente!
+0540|¡Soy profesor[|a]! Mi despacho es diminuto, pero es mío.
+0541|Espero que los estudiantes no me hagan preguntas difíciles.
+0542|Ahora trabajo de médico y, de repente, toda mi familia está enferma.
+0543|Hoy es mi primer día de médico. ¡Espero que nadie esté muy grave!
+0544|Desde que trabajo de médico, todo el mundo me enseña sus sarpullidos.
+0545|En mi botiquín solo hay aspirinas.
+0546|¡Ya soy general! ¡Mira cuántas medallas!
+0547|Acaban de nombrarme general. ¿Qué habrá pasado con el anterior?
+0548|¡Ahora soy general! ¿Dónde están mis medallas?
+0549|Ahora trabajo de leñador[|a]. ¡Cuidado, árboles!
+0550|Espero llegar a la noche con todos los dedos.
+0551|Ahora trabajo en el bosque. Qué tranquilidad.
+0552|Ahora trabajo en la mina. ¡Adiós, sol!
+0553|Me han dado un pico y me han señalado un agujero.
+0554|Es mi primer día en la mina, ¡y qué oscuro está esto!
+0555|Yo quería llegar muy alto, y ahora trabajo bajo tierra.
+0556|Me pagan por ponerme plumas y bailar para los turistas.
+0557|Disfrazarme y bailar. ¡Y encima me pagan!
+0558|Este disfraz pica, pero a los turistas les encanta.
+0559|¡En mi nuevo trabajo me dan hasta una lanza!
+0560|Ahora trabajo en el campo. Espero que crezca algo.
+0561|¡No he cultivado nada en mi vida!
+0562|Este campo es mucho más grande de lo que pensaba.
+0563|Ahora trabajo en una granja. ¿Por qué hay que levantarse tan temprano?
+0564|Me he unido a los rebeldes. ¡Que no se entere mi madre!
+0565|¡A partir de ahora, su Excelencia me va a oír!
+0566|¡Ahora soy rebelde! ¡Se acabó el papeleo!
+0567|¡Los rebeldes solo tenemos un fusil para todos!
+0568|Me he unido a los rebeldes y los mosquitos me están comiendo viv[o|a].
+0569|Ahora soy bomber[o|a]. ¡Qué bien me queda el casco!
+0570|Me han dado un casco y un cubo. ¿Y la manguera?
+0571|¡Me encanta bajar por la barra del parque de bomberos!
+0572|Ahora apago incendios, ¡y todas las casas son de madera!
+0573|Ahora trabajo en la aduana. ¡Abra esa maleta!
+0574|Ya tengo mi propio sello. ¡Voy a sellarlo todo!
+0575|¡Ahora puedo mirar en las maletas de todo el mundo!
+0576|Hoy un marinero me ha regalado un puro. ¡Me gusta la aduana!
+0577|Ahora soy guardabosques. Solo estamos los árboles y yo.
+0578|Me han dado un sombrero y un bosque entero para cuidar.
+0579|Ahora soy guardabosques. Espero que no haya serpientes.
+0580|¡Protegeré este bosque! ¿Pero de quién?
+0581|Ahora vendo acciones. No tengo ni idea de lo que son.
+0582|Mi nuevo trabajo es gritar números por teléfono.
+0583|He perdido una fortuna el primer día. ¡Menos mal que no era mía!
+0584|Ahora trabajo en la bolsa. ¿Qué es una acción?
+0585|Ahora estoy en las fuerzas especiales. ¡Qué casco!
+0586|¡Estoy en las fuerzas especiales, pero me dan miedo las alturas!
+0587|No hay manera de aprenderme tantas señas con las manos.
+0588|¡Tengo un escritorio! ¡Y una silla que gira!
+0589|Ahora trabajo en una oficina. ¿Y aquí qué hacemos?
+0590|¡Me han dado mi propia grapadora! Que nadie la toque.
+0591|¡Por fin un trabajo en el que me puedo sentar!
+0592|¡Tengo un escritorio! ¡Y una silla que gira!
+0593|Ahora trabajo en una oficina. ¿Y aquí qué hacemos?
+0594|¡Me han dado mi propia grapadora! Que nadie la toque.
+0595|¡Por fin un trabajo en el que me puedo sentar!
+0596|Ahora soy Ministr[o|a] de Economía. ¿Dónde está el dinero?
+0597|-
+0598|¡Me han dado la llave de las arcas del Estado! Gran error.
+0599|Ahora soy Ministr[o|a] de Educación. ¡Se acabaron los deberes!
+0600|¡Mi antiguo profesor no se cree que yo sea Ministr[o|a] de Educación!
+0601|Soy Ministr[o|a] de Educación. Espero haberlo escrito bien.
+0602|¡Soy Ministr[o|a] de Educación! Y ni siquiera acabé el instituto.
+0603|Si soy Ministr[o|a] de Defensa, ¡deberían darme un tanque!
+0604|Soy Ministr[o|a] de Defensa. ¿Contra quién luchamos?
+0605|¡Hoy me ha saludado todo el ejército! Podría acostumbrarme a esto.
+0606|Ahora tengo un teléfono rojo y me da miedo contestar.
+0607|Soy Ministr[o|a] del Interior. ¿Del interior de qué?
+0608|¡Soy Ministr[o|a] del Interior! Ahora puedo leer mi propio expediente.
+0609|Me han dado un escritorio grande y una lista larga de sospechosos.
+0610|Soy Ministr[o|a] de Asuntos Exteriores. Debería comprarme un mapa.
+0611|¡Los americanos y los soviéticos quieren ser mis amigos!
+0612|Llevo toda la mañana practicando el apretón de manos.
+0613|Llevo Asuntos Exteriores. ¿Quién se ha enfadado hoy con nosotros?
+0614|¡He cambiado unos números y he salvado la economía!
+0615|El presupuesto está bien si no se mira muy de cerca.
+0616|Solo anunciamos las cifras buenas.
+0617|Hoy he prohibido todos los libros que no entiendo.
+0618|Su Excelencia sale en todas las páginas del nuevo libro de Historia.
+0619|Este año las notas son excelentes. Me las he inventado yo.
+0620|He pasado revista a las tropas. A los dos soldados.
+0621|Hemos pagado seis cajas de fusiles y solo han llegado cinco.
+0622|Nuestro gran desfile ha asustado a todas las gallinas de la isla.
+0623|Los generales vuelven a pedir más dinero.
+0624|Hoy he firmado cuarenta papeles y no he leído ninguno.
+0625|Sé lo que dijo cada uno ayer. Está en mi informe.
+0626|Alguien ha dado las gracias al gobierno. ¡Qué sospechoso!
+0627|Me encanta denegar permisos.
+0628|Lo mejor de mi trabajo son las fiestas de las embajadas.
+0629|He comido con los americanos y he cenado con los soviéticos.
+0630|He intentado saludarlos en su idioma. Ahora están enfadados.
+0631|La ayuda exterior venía con cuarenta páginas de condiciones.
+0632|Ahora estoy con los capitalistas. ¡Quiero hacerme ric[o|a]!
+0633|Me gusta el dinero, así que me gustan los capitalistas.
+0634|Hoy he contado mis ahorros. ¡Quiero más!
+0635|Los capitalistas dicen que cualquiera puede hacerse rico. ¡Pues yo también!
+0636|Habría que compartirlo todo, ¡empezando por el palacio!
+0637|¡Yo hago todo el trabajo y el jefe se lleva todo el dinero!
+0638|Los comunistas me llaman camarada. Me gusta.
+0639|He leído un libro. Ahora tengo opiniones.
+0640|Me gusta la gente lista, así que estoy con los intelectuales.
+0641|Los intelectuales se pasan la noche discutiendo. ¡Me encanta!
+0642|Hoy me he comprado un libro, ¡y a lo mejor hasta lo leo!
+0643|Primero, Dios. Luego, comer.
+0644|Los mansos heredarán la tierra, y yo soy muy mans[o|a].
+0645|Voy a cumplir todos los mandamientos. Bueno, casi todos.
+0646|Quiero ir al Cielo, así que más vale que me porte bien.
+0647|Un ejército fuerte nos protege. ¡Y me encantan los desfiles!
+0648|Los soldados siempre llegan puntuales. Eso me gusta.
+0649|Me fío de un líder con uniforme.
+0650|¡Lo que le hace falta a esta isla es disciplina!
+0651|Quieren talar mi árbol favorito. ¡Jamás!
+0652|¡La semana pasada el río tuvo tres colores distintos!
+0653|Ya hasta el pescado sabe a fábrica.
+0654|Cuando era pequeñ[o|a], aquí había muchos más árboles.
+0655|¡Trópico para los tropicanos! Pero que los turistas sigan pagando.
+0656|¡Nuestra comida, nuestra música, nuestra isla!
+0657|¡Yo estaba aquí primero! ¿Por qué nadie me pregunta?
+0658|Asesores extranjeros, coches extranjeros, comida extranjera... ¡Basta!
+0659|Si esta casa se cae, les echaré la culpa a los planos.
+0660|¿Esta pared tiene que estar torcida?
+0661|¡Terminaremos a tiempo, lo prometo!
+0662|Nos quedamos sin dinero, así que no hay tercer piso.
+0663|El tejado está terminado. Espero que no haya goteras.
+0664|¡La espalda me está matando!
+0665|He subido esto hasta lo alto de la colina. ¡Y no era esa casa!
+0666|¿Por qué pesa todo tanto hoy?
+0667|¿Qué hay en esta caja? ¡Pesa una tonelada!
+0668|¡Y ahora quieren que devuelva la caja a donde estaba ayer!
+0669|Sigo de guardia. Sigue sin pasar nada.
+0670|Hoy ya he lustrado estas botas tres veces.
+0671|Llevo tanto tiempo aquí de pie que se me han dormido las piernas.
+0672|Llevo todo el día vigilando esta puerta y no ha venido nadie.
+0673|Me duelen los pies de tanto estar de guardia.
+0674|Algún día seré soldado de verdad y dejaré de pelar patatas.
+0675|Izquierda, derecha, izquierda... ¿o era derecha?
+0676|Hoy hemos aprendido a saludar. Otra vez.
+0677|¡Hoy el sargento solo me ha gritado dos veces!
+0678|Hoy está todo tranquilo. Demasiado tranquilo.
+0679|A ti te vigilo. Y a ti. Sobre todo a ti.
+0680|Siga andando. Esto es cosa de la policía.
+0681|Hoy no hay delitos. ¿Qué estarán escondiendo?
+0682|¡Circulen! ¡Aquí no hay nada que ver!
+0683|Hoy toca aprender el abecedario. Otra vez.
+0684|¡Hoy me han hecho una buena pregunta en clase! Casi me desmayo.
+0685|¡Silencio y a sentarse! ¿Por favor?
+0686|Solo tenemos cuatro libros para toda la clase.
+0687|¡Otra vez nadie ha hecho los deberes!
+0688|Media clase se ha quedado dormida mientras yo hablaba.
+0689|Llevo diez años escribiendo el mismo libro.
+0690|Solo puedo enseñar la historia oficial de Trópico.
+0691|Hoy me ha corregido una estudiante, ¡y tenía razón!
+0692|Mi investigación va bien. ¡Ya solo me faltan diez años!
+0693|Tómese dos de estas y no me llame mañana.
+0694|¡El siguiente, por favor! Y deprisa.
+0695|Hoy me habré lavado las manos cien veces.
+0696|¡Hoy llevo cuarenta pacientes! Yo también necesito un médico.
+0697|Les digo a mis pacientes que coman mejor, y ellos se ríen.
+0698|¡Lo que necesita este ejército son más medallas!
+0699|Las tropas me adoran. Se lo he ordenado yo.
+0700|¡Esta mañana he ganado toda la guerra en el mapa!
+0701|Le he dicho a su Excelencia que el ejército es leal. Espero que sea verdad.
+0702|¡Árbol va! Me encanta decirlo.
+0703|Un árbol más y me voy a casa.
+0704|Me duelen los brazos de pasarme el día talando.
+0705|Qué pena cortar un árbol tan viejo y tan grande.
+0706|¡Árbol va! ¡Ay, no, encima de la bici del capataz no!
+0707|De vuelta al agujero. ¡Hasta la noche!
+0708|¡He encontrado algo! Ah, es otra piedra.
+0709|Aquí abajo está oscuro y lleno de polvo, pero al menos pagan.
+0710|¿Por qué ha dejado de cantar el canario?
+0711|Tengo polvo en las orejas, en la nariz y en la comida.
+0712|Solo soy nativ[o|a] hasta las cinco.
+0713|Los turistas me han hecho una foto, ¡y se me ha olvidado sonreír!
+0714|A los turistas les encanta mi danza ancestral. ¡Me la he inventado!
+0715|Toco este tambor cada hora y me duelen los brazos.
+0716|Este año la tierra está bien, pero mi espalda no.
+0717|¡A crecer, plantitas!
+0718|Nos vendría muy bien un poco de lluvia.
+0719|¡La cabra se ha vuelto a meter en el maíz!
+0720|Me he pasado el día sembrando y ahora los pájaros se comen las semillas.
+0721|Hoy no hay incendios. Casi me da pena.
+0722|¡Nuestro camión es lo que más brilla en toda la isla!
+0723|¡La campana ha sonado justo cuando iba ganando al dominó!
+0724|Hemos salvado la casa. La cocina, no.
+0725|¿Algo que declarar? ¡Venga, algo habrá!
+0726|Sellar, sellar, sellar, todo el día sellando...
+0727|¡Pasaporte, por favor! ¿Y qué lleva en esa bolsa tan grande?
+0728|Por un módico precio, sus papeles están en regla.
+0729|Hoy he contado todos los loros, ¡y falta uno!
+0730|Me encanta la naturaleza, pero no soporto los mosquitos.
+0731|He vuelto a contar los árboles. Siguen todos aquí.
+0732|Los turistas siguen empeñados en acariciar a las serpientes.
+0733|Comprar barato y vender caro. ¿O era al revés?
+0734|¡La bolsa sube! No, espera, baja...
+0735|No tengo ni idea de lo que hará la bolsa. ¡Compre ya!
+0736|He vendido acciones de una mina que no he visto nunca.
+0737|Siempre estoy list[o|a] para la acción, pero nunca pasa nada.
+0738|El casco me aprieta y no oigo nada.
+0739|Nos hemos pasado seis horas rodeando el edificio equivocado.
+0740|He roto la ventana y luego he visto que la puerta estaba abierta.
+0741|Me paso el día moviendo papeles de un montón a otro.
+0742|Se ha vuelto a romper la máquina de escribir. ¡Hoy no trabajo!
+0743|Hoy he escrito diez cartas a máquina, y nadie las va a leer.
+0744|Solo trabajo cuando mira el jefe.
+0745|Me paso el día moviendo papeles de un montón a otro.
+0746|Se ha vuelto a romper la máquina de escribir. ¡Hoy no trabajo!
+0747|Hoy he escrito diez cartas a máquina, y nadie las va a leer.
+0748|Solo trabajo cuando mira el jefe.
+0749|¡Me voy de compras! ¡Me encanta ir de compras!
+0750|Llevo meses ahorrando, ¡y hoy me lo voy a gastar!
+0751|Espero que todavía tengan en la tienda lo que quiero.
+0752|No lo necesito, ¡pero me lo voy a comprar igual!
+0753|Nadie debería tener que enterrar a un hijo.
+0754|He perdido lo que más quería y no sé qué hacer.
+0755|Todavía espero oír sus pasos por la casa.
+0756|Tendría que haber sido yo.

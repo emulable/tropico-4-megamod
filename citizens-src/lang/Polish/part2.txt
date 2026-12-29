@@ -1,0 +1,354 @@
+0403|Zawsze mogę odespać na wykładzie.
+0404|Chodzę na uczelnię tylko dla stołówki.
+0405|Od tej nauki boli mnie głowa.
+0406|Idę do biblioteki, bo tam jest cicho i spokojnie.
+0407|Zaraz mam zajęcia, a przeczytał[em|am] tylko pół książki.
+0408|Rodzina wszystkim mówi, że będę lekarzem. No nie wiem.
+0409|Profesor mówi dla mnie za szybko!
+0410|W mojej rodzinie nikt wcześniej nie studiował!
+0411|Lekarz mówi, że będę żyć!
+0412|Lekarz postawił mnie na nogi. Czuję się jak now[y|a]!
+0413|To lekarstwo było okropne, ale chyba pomogło.
+0414|Lekarz popatrzył na mnie i powiedział "hmm". To dobrze czy źle?
+0415|Był[em|am] u lekarza. To nic poważnego.
+0416|Lekarz kazał mi odpoczywać. Ciekawe, co na to szef.
+0417|Już mi lepiej! Powin[ienem|nam] częściej chodzić do lekarza.
+0418|Po kościele od razu lżej na duszy.
+0419|Dobre kazanie. Tylko raz przysn[ąłem|ęłam].
+0420|Grzechy odpuszczone! Czas na nowe.
+0421|Pomodlił[em|am] się dziś za całą rodzinę.
+0422|Wszyscy dziś śpiewali w kościele. Było pięknie!
+0423|Ksiądz zadał mi trzy zdrowaśki. Zmówił[em|am] cztery, na wszelki wypadek.
+0424|Lubię tę ciszę w kościele.
+0425|Co za noc! Jutro będę żałować.
+0426|Tańczył[em|am], aż rozbolały mnie nogi!
+0427|Od lat się tak nie uśmiał[em|am]!
+0428|Ale było fajnie! Muszę częściej wychodzić z domu.
+0429|Tak się śmiał[em|am], że boli mnie brzuch!
+0430|Znowu przegrał[em|am] w domino, ale było wesoło.
+0431|Śpiewał[em|am] z zespołem i nikt mi nie przerwał!
+0432|Świetna zabawa! Ciągle nucę te piosenki.
+0433|Mam gotowy transparent, ale boję się z nim wyjść.
+0434|Przyłączył[bym|abym] się do protestu, ale nie chcę iść do więzienia.
+0435|Jestem wściekł[y|a]! Ciii, jeszcze ktoś usłyszy.
+0436|Spisał[em|am] swoje skargi, a potem je spalił[em|am].
+0437|Dość tego! Idę protestować!
+0438|Mam własny transparent. Oby był bez błędów.
+0439|Milczał[em|am] latami. Ale nie dziś!
+0440|Skarg mam dużo, więc wzi[ąłem|ęłam] ze sobą krzesło!
+0441|Idę nakrzyczeć na rząd!
+0442|Tyle dziś krzyczał[em|am], że nie mam już głosu.
+0443|Już po proteście. Mam nadzieję, że ktoś nas słuchał.
+0444|Zapisali moje żądania, więc idę do domu.
+0445|Jutro znowu będę się złościć, a teraz muszę się wyspać.
+0446|Protest! Lepiej nie stać za blisko.
+0447|Zgadzam się z tym, co krzyczą, ale się nie przyznam.
+0448|Na tym proteście mówią dokładnie to, co myślę!
+0449|Lepiej pójdę dalej, bo policja patrzy.
+0450|Oby ten protest skończył się, zanim otworzą targ.
+0451|Czy to już teraz mamy klaskać?
+0452|El Presidente mówi, a ja tylko kiwam głową.
+0453|El Presidente przemawia, ale stąd nic nie słychać!
+0454|El Presidente przemawia i patrzy prosto na mnie!
+0455|El Presidente tyle dziś obiecuje. Oby to była prawda.
+0456|Plakaty dodają El Presidente parę centymetrów.
+0457|Nic nie zrobił[em|am]! W każdym razie nie dzisiaj.
+0458|To pomyłka! To nie ja!
+0459|Aresztowali mnie w środku kolacji!
+0460|Przekręcili moje nazwisko, ale i tak mnie aresztowali!
+0461|Co ja zrobił[em|am]? Nikt mi nie mówi, za co mnie aresztowali!
+0462|Niech ktoś powie mojej rodzinie, że zabrała mnie policja!
+0463|Pomocy! Okradli mnie!
+0464|Złodziej zabrał mi wszystko! Wiele tego nie było.
+0465|Okradli mnie! Złodziej przynajmniej powiedział "dziękuję".
+0466|Okradli mnie na mojej własnej ulicy!
+0467|Złodziej! Wołał[em|am] policję, a przybiegł tylko pies!
+0468|Trzy osoby widziały, jak mnie okradają, i nikt nie pomógł!
+0469|Wreszcie mam pieniądze, a nie ma co kupić!
+0470|W sklepach na tej wyspie są same rupiecie.
+0471|Każdemu należy się czasem coś ładnego.
+0472|Chcę tylko jednego ładnego kapelusza!
+0473|Uzbierał[em|am] na radio, a nikt ich tu nie sprzedaje!
+0474|Chcę tylko mydła, które ładnie pachnie.
+0475|Uwielbiam ten katalog. Szkoda, że nic z niego nie kupię.
+0476|W sklepie są miotły i nic więcej!
+0477|Chciał[bym|abym] lustro bez pęknięcia.
+0478|Wszystkie ładne rzeczy idą prosto do pałacu!
+0479|Prosił[em|am] o perfumy, a dawali mi naftę!
+0480|W tutejszych sklepach nigdy nie ma tego, co chcę.
+0481|Chcę nowe buty, ale nigdzie ich nie ma.
+0482|Cały miesiąc ciężko pracuję. Należy mi się coś ładnego!
+0483|Kuzyn z Miami ma lodówkę. Ja też chcę!
+0484|Posz[edłem|łam] na zakupy, a wrócił[em|am] ze sznurkiem.
+0485|Kupił[em|am] coś błyszczącego i już to uwielbiam!
+0486|Muszę się tym pochwalić sąsiadom!
+0487|Zrobił[em|am] sobie dziś prezent. Należy mi się!
+0488|Kupione! Mam nadzieję, że sąsiedzi patrzą.
+0489|Wreszcie mam coś ładnego!
+0490|Kosztowało za dużo, ale jest takie piękne!
+0491|Kupił[em|am] coś tak ładnego, że boję się tego używać.
+0492|Zabrali kogoś z mojej rodziny i nie mówią dokąd.
+0493|Ktoś z mojej rodziny siedzi w więzieniu. Tak się martwię.
+0494|Aresztowali dziś kogoś z rodziny. W domu jest tak pusto.
+0495|Ktoś z moich bliskich śpi dziś w więzieniu i nie mogę zasnąć.
+0496|Dlaczego policja zabrała kogoś z mojej rodziny?
+0497|Zamknęli kogoś z mojej rodziny i nie pozwalają na odwiedziny.
+0498|Mojej drugiej połówki już nie ma. W domu jest teraz za cicho.
+0499|Z przyzwyczajenia znowu postawił[em|am] dwa talerze.
+0500|Moje kochanie dziś odeszło. Łóżko jest takie puste.
+0501|Mieliśmy się razem zestarzeć, a został[em|am] sam[|a].
+0502|Dziś był pogrzeb. Do domu wrócił[em|am] sam[|a].
+0503|Dalej mówię "dobranoc", ale nikt nie odpowiada.
+0504|Nie był[em|am] gotow[y|a] na to pożegnanie.
+0505|Umarł ktoś, kto mnie wychował. Czuję się tak samotnie.
+0506|O tyle rzeczy chciał[em|am] jeszcze zapytać, a już nie zapytam.
+0507|Pochował[em|am] dziś kogoś, kto dał mi życie.
+0508|W domu rodzinnym jest teraz tak cicho.
+0509|To nic osobistego. A teraz dawaj pieniądze!
+0510|Dawaj portfel! I buty!
+0511|Poproszę wszystkie pieniądze!
+0512|Dawaj pieniądze! Spieszy mi się!
+0513|Pracuję teraz na budowie. Niech mi ktoś poda młotek!
+0514|Zbuduję najlepsze domy na wyspie!
+0515|Buduję teraz domy. Oby się nie zawaliły.
+0516|Teraz zarabiam na wożeniu towarów i już bolą mnie plecy.
+0517|Dostał[em|am] własną taczkę!
+0518|-
+0519|W nowej pracy cały dzień dźwigam ciężary.
+0520|Dali mi karabin i okropną fryzurę.
+0521|Jestem teraz w wojsku. Komu mam salutować?
+0522|Mój nowy mundur jest o dwa rozmiary za duży!
+0523|Jestem teraz w wojsku. Oby nikt do mnie nie strzelał!
+0524|Przysi[ągłem|ęgłam] umrzeć za El Presidente. Co mi strzeliło do głowy?
+0525|Uczę się na żołnierza, ale na razie tylko obieram ziemniaki.
+0526|Pierwszy dzień w akademii! Dali mi drewniany karabin.
+0527|Sierżant krzyczał na mnie cały dzień.
+0528|Chcę zostać oficerem, ale najpierw muszę pościelić łóżko.
+0529|Teraz ja jestem prawem. Mama jest dumna, a sąsiedzi się denerwują.
+0530|Dali mi odznakę i gwizdek! Gwizdek jest najlepszy.
+0531|Pracuję w policji i nagle wszyscy są dla mnie mili.
+0532|Dali mi listę ludzi, których nie wolno mi aresztować.
+0533|Uczę teraz w szkole. Czemu oni wszyscy na mnie patrzą?
+0534|Dzień dobry, dzieci. Proszę usiąść i być cicho!
+0535|Dziś moja pierwsza lekcja. Oby dzieci mnie polubiły!
+0536|Wchodzę do klasy, a wszystkie dzieci wstają!
+0537|Muszę przeczytać lekcję, zanim zrobią to dzieci.
+0538|Został[em|am] profesorem. Chyba kupię sobie fajkę.
+0539|Mam teraz tytuł profesora. Od razu czuję się mądrzejsz[y|a]!
+0540|Mam własny gabinet na uczelni! Malutki, ale mój.
+0541|Oby studenci nie zadawali trudnych pytań.
+0542|Został[em|am] lekarzem i nagle cała rodzina choruje.
+0543|Pierwszy dzień w roli lekarza. Oby nikt nie był ciężko chory!
+0544|Ledwo został[em|am] lekarzem, a każdy pokazuje mi swoją wysypkę.
+0545|W mojej apteczce jest tylko aspiryna.
+0546|Jestem teraz generałem! Spójrzcie na te medale!
+0547|Teraz ja jestem generałem. A co się stało z poprzednim?
+0548|Mam już stopień generała! A gdzie moje medale?
+0549|Mam siekierę i nową pracę. Strzeżcie się, drzewa!
+0550|Oby do wieczora został mi komplet palców.
+0551|Pracuję teraz w lesie. Jest miło i cicho.
+0552|Pracuję teraz w kopalni. Żegnaj, słoneczko!
+0553|Dali mi kilof i pokazali dziurę w ziemi.
+0554|Pierwszy dzień w kopalni. Ale tu ciemno!
+0555|Miał[em|am] piąć się w górę, a pracuję pod ziemią.
+0556|Płacą mi za noszenie piór i tańce dla turystów.
+0557|Przebieram się, tańczę i jeszcze mi płacą. Nieźle!
+0558|Ten strój gryzie, ale turyści go uwielbiają.
+0559|W nowej pracy dostał[em|am] włócznię!
+0560|Pracuję teraz na farmie. Oby coś urosło.
+0561|Nigdy w życiu nic nie wyhodował[em|am]!
+0562|To pole jest dużo większe, niż myślał[em|am].
+0563|Mam pracę na farmie. Czemu trzeba wstawać tak wcześnie?
+0564|Przyłączył[em|am] się do buntowników. Nie mówcie mamie!
+0565|El Presidente jeszcze o mnie usłyszy!
+0566|Teraz walczę z rządem! Koniec z papierkami!
+0567|My, buntownicy, mamy jeden karabin na wszystkich!
+0568|Posz[edłem|łam] do buntowników, a tu komary zjadają mnie żywcem.
+0569|Jestem w straży pożarnej. Świetnie wyglądam w hełmie!
+0570|Dali mi hełm i wiadro. A gdzie wąż?
+0571|Uwielbiam zjeżdżać po rurze w remizie!
+0572|Mam gasić pożary, a wszystkie domy są z drewna!
+0573|Pracuję teraz na cle. Proszę otworzyć walizkę!
+0574|Mam własną pieczątkę i ostempluję nią wszystko!
+0575|Teraz mogę zaglądać wszystkim do toreb!
+0576|Marynarz dał mi dziś cygaro. Podoba mi się praca na cle!
+0577|Pilnuję teraz lasu. Tylko ja i drzewa.
+0578|Dali mi kapelusz i cały las pod opiekę.
+0579|Pracuję teraz w lesie. Oby nie było tu węży.
+0580|Będę chronić ten las! Tylko przed kim?
+0581|Handluję teraz akcjami. Nie mam pojęcia, co to jest.
+0582|Moja nowa praca to wykrzykiwanie liczb do telefonu.
+0583|Pierwszego dnia stracił[em|am] fortunę. Na szczęście nie moją!
+0584|Pracuję na giełdzie. A co to jest akcja?
+0585|Jestem w brygadzie antyterrorystycznej. Ale super hełm!
+0586|Jestem w brygadzie antyterrorystycznej, a mam lęk wysokości!
+0587|Nie mogę zapamiętać tych wszystkich znaków ręką.
+0588|Mam biurko! I krzesło, które się kręci!
+0589|Pracuję teraz w biurze. Co my tu właściwie robimy?
+0590|Dostał[em|am] własny zszywacz! Nikomu nie wolno go ruszać.
+0591|Wreszcie mam siedzącą pracę!
+0592|Mam biurko! I krzesło, które się kręci!
+0593|Pracuję teraz w biurze. Co my tu właściwie robimy?
+0594|Dostał[em|am] własny zszywacz! Nikomu nie wolno go ruszać.
+0595|Wreszcie mam siedzącą pracę!
+0596|Jestem ministrem gospodarki. Gdzie są pieniądze?
+0597|-
+0598|Dali mi klucz do skarbca! Duży błąd.
+0599|Jestem ministrem edukacji. Koniec z zadaniami domowymi!
+0600|Moja dawna nauczycielka nie może uwierzyć, że jestem ministrem!
+0601|Jestem ministrem edukacji. Dobrze to napisał[em|am]?
+0602|Jestem ministrem edukacji! A nawet nie skończył[em|am] szkoły.
+0603|Minister obrony powinien mieć własny czołg!
+0604|Jestem ministrem obrony. Z kim walczymy?
+0605|Cała armia mi dziś salutowała! Mogę się do tego przyzwyczaić.
+0606|Mam teraz czerwony telefon i boję się go odebrać.
+0607|Jestem ministrem spraw wewnętrznych. Wewnętrznych, czyli jakich?
+0608|Jestem ministrem spraw wewnętrznych! Mogę przeczytać własną teczkę.
+0609|Dali mi wielkie biurko i długą listę podejrzanych.
+0610|Minister spraw zagranicznych powinien chyba kupić mapę.
+0611|I Amerykanie, i Sowieci chcą się ze mną przyjaźnić!
+0612|Cały ranek ćwiczę uścisk dłoni.
+0613|Jestem ministrem spraw zagranicznych. Kto dziś jest na nas zły?
+0614|Zmienił[em|am] parę liczb i uratował[em|am] gospodarkę!
+0615|Budżet jest w porządku, jeśli nie patrzeć zbyt uważnie.
+0616|Podajemy tylko te dobre liczby.
+0617|Zakazał[em|am] dziś wszystkich książek, których nie rozumiem.
+0618|W nowym podręczniku historii El Presidente jest na każdej stronie.
+0619|Wyniki w szkołach są w tym roku świetne. Sam[|a] je wymyślił[em|am].
+0620|Dokonał[em|am] przeglądu wojsk. Obu żołnierzy.
+0621|Zapłaciliśmy za sześć skrzyń karabinów, a przyszło pięć.
+0622|Nasza wielka parada przestraszyła wszystkie kury na wyspie.
+0623|Generałowie znowu chcą więcej pieniędzy.
+0624|Podpisał[em|am] dziś czterdzieści papierów i żadnego nie przeczytał[em|am].
+0625|Wiem, co wszyscy wczoraj mówili. Mam to w raporcie.
+0626|Ktoś podziękował rządowi. Podejrzane!
+0627|Uwielbiam odmawiać zezwoleń.
+0628|W tej pracy najlepsze są przyjęcia w ambasadach.
+0629|Obiad z Amerykanami, kolacja z Sowietami.
+0630|Przywitał[em|am] się w ich języku. Teraz są źli.
+0631|Do pomocy zagranicznej dołączyli czterdzieści stron przepisów.
+0632|Jestem teraz z kapitalistami. Chcę być bogat[y|a]!
+0633|Lubię pieniądze, więc lubię kapitalistów.
+0634|Przeliczył[em|am] dziś oszczędności. Chcę więcej!
+0635|Kapitaliści mówią, że każdy może się wzbogacić. Czyli ja też!
+0636|Powinniśmy dzielić się wszystkim, zaczynając od pałacu!
+0637|Cała robota dla mnie, a cała kasa dla szefa!
+0638|Komuniści mówią do mnie "[towarzyszu|towarzyszko]". Miło.
+0639|Przeczytał[em|am] książkę. Teraz mam poglądy.
+0640|Lubię mądrych ludzi, więc jestem z intelektualistami.
+0641|Intelektualiści kłócą się całą noc. Uwielbiam to!
+0642|Kupił[em|am] dziś książkę. Może ją nawet przeczytam!
+0643|Najpierw Bóg. Potem obiad.
+0644|Cisi posiądą ziemię, a ja siedzę bardzo cicho.
+0645|Będę przestrzegać wszystkich przykazań. No, prawie wszystkich.
+0646|Chcę iść do nieba, więc muszę się dobrze zachowywać.
+0647|Silna armia nas obroni. I uwielbiam parady!
+0648|Żołnierze są zawsze punktualni. To mi się podoba.
+0649|Ufam przywódcom, którzy noszą mundur.
+0650|Tej wyspie potrzeba dyscypliny!
+0651|Chcą ściąć moje ulubione drzewo. Po moim trupie!
+0652|W zeszłym tygodniu rzeka miała trzy różne kolory!
+0653|Nawet ryby smakują teraz fabryką.
+0654|W moim dzieciństwie było tu o wiele więcej drzew.
+0655|Tropico dla Tropikańczyków! Ale turyści niech dalej płacą.
+0656|Nasze jedzenie, nasza muzyka, nasza wyspa!
+0657|Był[em|am] tu pierwsz[y|a]! Czemu nikt mnie nie pyta?
+0658|Obcy doradcy, obce auta, obce jedzenie! Dosyć!
+0659|Jeśli ten dom się zawali, powiem, że to wina planów.
+0660|Czy ta ściana miała być krzywa?
+0661|Skończymy na czas, obiecuję!
+0662|Skończyły się pieniądze, więc nie ma trzeciego piętra.
+0663|Dach gotowy. Oby nie przeciekał.
+0664|Ale mnie bolą plecy!
+0665|Wtargał[em|am] to na samą górę, a to nie ten dom!
+0666|Czemu dziś wszystko jest takie ciężkie?
+0667|Co jest w tej skrzyni? Waży chyba tonę!
+0668|Teraz mam odwieźć tę skrzynię tam, gdzie była wczoraj!
+0669|Dalej na warcie. Dalej nic do zgłoszenia.
+0670|Trzeci raz dziś pastuję te buty.
+0671|Stoję tu tak długo, że zdrętwiały mi nogi.
+0672|Cały dzień pilnuję tej bramy i nikt nie przyszedł.
+0673|Nogi mnie bolą od tego stania na warcie.
+0674|Kiedyś będę prawdziwym żołnierzem i skończę z obieraniem ziemniaków.
+0675|Lewa, prawa, lewa... a może prawa?
+0676|Dziś uczyliśmy się salutować. Znowu.
+0677|Sierżant krzyknął dziś na mnie tylko dwa razy!
+0678|Coś dziś cicho. Za cicho.
+0679|Obserwuję cię. I ciebie. A ciebie szczególnie.
+0680|Proszę iść dalej. To sprawa policji.
+0681|Dziś żadnych przestępstw. Ciekawe, co ukrywają.
+0682|Rozejść się! Tu nie ma nic do oglądania!
+0683|Dziś uczymy się alfabetu. Znowu.
+0684|Ktoś z uczniów zadał dziś dobre pytanie! O mało nie zemdlał[em|am].
+0685|Siadajcie i bądźcie cicho! Proszę?
+0686|Mamy tylko cztery książki na całą klasę.
+0687|Znowu nikt nie odrobił zadania domowego!
+0688|Połowa studentów przespała mój wykład.
+0689|Od dziesięciu lat piszę tę samą książkę.
+0690|Mogę wykładać tylko oficjalną historię Tropico.
+0691|Studentka mnie dziś poprawiła i miała rację!
+0692|Moje badania idą dobrze. Jeszcze tylko dziesięć lat!
+0693|Proszę wziąć dwie tabletki i nie dzwonić do mnie rano.
+0694|Następny, proszę! Tylko szybko.
+0695|Chyba ze sto razy mył[em|am] dziś ręce.
+0696|Czterdziestu pacjentów dzisiaj! Teraz ja potrzebuję lekarza.
+0697|Mówię pacjentom, żeby lepiej jedli, a oni się śmieją.
+0698|Tej armii potrzeba więcej medali!
+0699|Żołnierze mnie kochają. Taki dostali rozkaz.
+0700|Dziś rano wygrał[em|am] na mapie całą wojnę!
+0701|Powiedział[em|am] El Presidente, że armia jest lojalna. Oby była.
+0702|Uwaga, leci! Uwielbiam to krzyczeć.
+0703|Jeszcze jedno drzewo i idę do domu.
+0704|Od całego dnia rąbania bolą mnie ręce.
+0705|Szkoda ścinać takie wielkie stare drzewo.
+0706|Uwaga, leci! O nie, tylko nie na rower brygadzisty!
+0707|Znowu pod ziemię. Do zobaczenia wieczorem!
+0708|Znalazł[em|am] coś! A nie, to kolejny kamień.
+0709|Ciemno tu i pełno pyłu, ale przynajmniej płacą.
+0710|Dlaczego kanarek przestał śpiewać?
+0711|Mam pył w uszach, w nosie i w kanapce.
+0712|Tubylcem jestem tylko do piątej.
+0713|Turyści zrobili mi zdjęcie, a ja zapomniał[em|am] się uśmiechnąć!
+0714|Turyści uwielbiają mój prastary taniec. Sam[|a] go wymyślił[em|am]!
+0715|Co godzinę walę w ten bęben i bolą mnie ręce.
+0716|Ziemia jest w tym roku dobra, tylko plecy bolą.
+0717|Rośnijcie szybciej, roślinki!
+0718|Przydałoby się tu trochę deszczu.
+0719|Koza znowu weszła w kukurydzę!
+0720|Cały dzień siał[em|am], a teraz ptaki wszystko wyjadają.
+0721|Dziś żadnych pożarów. Trochę szkoda.
+0722|Nasz wóz strażacki błyszczy najbardziej na całej wyspie!
+0723|Alarm zadzwonił akurat, gdy wygrywał[em|am] w domino!
+0724|Dom uratowany, ale kuchni już nie ma.
+0725|Coś do oclenia? No, coś się musi znaleźć!
+0726|Stempel, stempel, stempel, i tak cały dzień...
+0727|Paszport, proszę! A co jest w tej wielkiej torbie?
+0728|Za drobną opłatą papiery będą w porządku.
+0729|Policzył[em|am] dziś wszystkie papugi. Jednej brakuje!
+0730|Kocham przyrodę, ale komarów nie znoszę.
+0731|Znowu policzył[em|am] drzewa. Wszystkie są na miejscu.
+0732|Turyści ciągle próbują głaskać węże.
+0733|Kupować tanio, sprzedawać drogo. A może odwrotnie?
+0734|Giełda rośnie! Nie, zaraz, spada...
+0735|Nie mam pojęcia, co zrobi giełda. Kupujcie teraz!
+0736|Sprzedał[em|am] udziały w kopalni, której nigdy nie widział[em|am].
+0737|Zawsze jestem w gotowości, ale nigdy nic się nie dzieje.
+0738|Hełm mnie ciśnie i nic nie słyszę.
+0739|Przez sześć godzin otaczaliśmy nie ten budynek.
+0740|Wybił[em|am] okno, a potem zobaczył[em|am], że drzwi są otwarte.
+0741|Cały dzień przekładam papiery z kupki na kupkę.
+0742|Maszyna do pisania znowu zepsuta. Dziś nie pracuję!
+0743|Napisał[em|am] dziś dziesięć listów i nikt ich nie przeczyta.
+0744|Pracuję tylko wtedy, gdy szef patrzy.
+0745|Cały dzień przekładam papiery z kupki na kupkę.
+0746|Maszyna do pisania znowu zepsuta. Dziś nie pracuję!
+0747|Napisał[em|am] dziś dziesięć listów i nikt ich nie przeczyta.
+0748|Pracuję tylko wtedy, gdy szef patrzy.
+0749|Idę na zakupy! Uwielbiam zakupy!
+0750|Oszczędzał[em|am] miesiącami, a dziś wszystko wydam!
+0751|Oby to, co chcę, jeszcze było w sklepie.
+0752|Nie potrzebuję tego, ale i tak kupię!
+0753|Pochował[em|am] dziś dziecko. Nikt nie powinien tego przeżywać.
+0754|Moje dziecko nie żyje i nie wiem, co mam robić.
+0755|Moje dziecko dziś umarło, a ja ciągle nasłuchuję jego kroków.
+0756|Dlaczego moje dziecko, a nie ja?

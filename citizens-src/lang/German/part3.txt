@@ -1,0 +1,344 @@
+0757|Wenn wir heute protestieren, verpassen wir die Prüfung!
+0758|Die ganze Klasse ist rausgegangen! Sogar der Lehrer!
+0759|Ich habe die ganze Nacht an diesem Transparent gemalt.
+0760|Wir wollen bessere Schulen und längere Ferien!
+0761|Der Protest ist vorbei. Jetzt muss ich Hausaufgaben machen.
+0762|Ich bin den ganzen Tag marschiert. Immer noch besser als Mathe.
+0763|Ich habe so viel geschrien, dass ich ganz heiser bin.
+0764|Weg mit dem Rauch! Wir kriegen keine Luft!
+0765|Jemand muss für die Bäume sprechen!
+0766|Als ich klein war, war das Meer blau. Was ist passiert?
+0767|Ich habe die Fabrik den ganzen Tag angeschrien, und sie qualmt immer noch.
+0768|Der Protest ist vorbei, und jetzt sammle ich den Müll ein.
+0769|Ich gehe nach Hause. Hoffentlich habe ich heute ein paar Bäume gerettet.
+0770|Kein Unterricht mehr, bis wir eine richtige Schule bekommen!
+0771|Heute erteile ich der Regierung eine Lektion!
+0772|Auf meinem Schild ist wenigstens alles richtig geschrieben!
+0773|Jahrelang habe ich nett gefragt. Jetzt schreie ich!
+0774|Zurück in die Klasse. Hoffentlich steht die Schule noch.
+0775|Wir sind den ganzen Tag marschiert, und das Schuldach ist immer noch undicht.
+0776|Hoffentlich hat uns heute jemand im Palast gehört.
+0777|Ich habe nur diese Bratpfanne!
+0778|Ich habe schon beide Schuhe nach dir geworfen!
+0779|Halt still, damit ich dich treffe!
+0780|Stellung halten! He, wo wollt ihr hin?
+0781|Hätte ich bei den Übungen doch besser aufgepasst!
+0782|Waffen fallen lassen! Bitte!
+0783|Für Tropico und für die Freiheit!
+0784|Jahrelang habe ich im Dschungel darauf gewartet!
+0785|Verschwendet keine Kugeln! Wir haben nur ein paar!
+0786|Au! Ich glaube, sie haben mich erwischt ...
+0787|Sie haben gesagt, es wird ganz leicht ...
+0788|Ich hätte mich ducken sollen ...
+0789|Sagt ihnen, dass ich tapfer war ...
+0790|Ich hole nur Hilfe! Ganz weit weg von hier!
+0791|Einer muss überleben und davon erzählen!
+0792|Nicht schießen! Ich wollte gerade gehen!
+0793|Ab heute regiert die Armee dieses Land!
+0794|Das ist nichts Persönliches, El Presidente!
+0795|Heute Abend sitzt ein General im Palast!
+0796|Zurück! Ich habe noch vier Kugeln!
+0797|Ich habe geschworen, El Presidente zu beschützen. Jetzt muss ich es auch tun!
+0798|Haltet die Stellung! El Presidente schaut vom Fenster aus zu!
+0799|Den da drüben kenne ich! Der schuldet mir Geld!
+0800|Wer räumt das morgen alles wieder auf?
+0801|Ich will nur den morgigen Tag erleben.
+0802|Mit der Hälfte dieser Leute bin ich zur Schule gegangen!
+0803|Mein eigener Cousin kämpft auf der anderen Seite.
+0804|Eines Tages lesen die Kinder davon in der Schule!
+0805|Haltet das Tor! El Presidente packt noch!
+0806|Wir halten den Palast bis zum letzten Mann! Hoffentlich bin das nicht ich.
+0807|Runter vom Palastrasen!
+0808|Ich wollte den Palast schon immer mal von innen sehen!
+0809|Aufmachen, El Presidente! Wir haben ein paar Beschwerden!
+0810|Wo versteckst du dich, El Presidente?
+0811|Das haben unsere Steuern bezahlt, also dürfen wir es kaputt machen!
+0812|Brennt es nieder! Nein, halt, erst das Essen rausholen!
+0813|Weg damit! Das Gebäude war sowieso hässlich.
+0814|Ich weiß gar nicht mehr, warum ich schreie!
+0815|Das ist unsere Insel! Uns ging es hier schon vor euch schlecht!
+0816|Mein Großvater kam mit dem Schiff hierher. Keine Schiffe mehr!
+0817|Vor so etwas bin ich übers Meer geflohen.
+0818|Wir arbeiten hart und zahlen Miete, genau wie ihr!
+0819|Ich bin nur zum Arbeiten hier! Lasst mich in Ruhe!
+0820|Wo ist das ganze Wasser hin? Das sehe ich mir mal näher an ...
+0821|Ich wollte schon immer ein Haus näher am Meer ...
+0822|Ich wollte doch nur die Wäsche reinholen ...
+0823|Da fliegt das Dach ... und da fliege ich ...
+0824|Von hier oben kann ich mein Haus sehen!
+0825|War das eine fliegende Ziege?
+0826|Der Arzt hat gesagt, ich soll mich nicht aufregen ...
+0827|Nur noch eine Treppe ...
+0828|Ich hatte für nächstes Jahr noch so viel vor ...
+0829|Wäre ich doch früher zum Arzt gegangen ...
+0830|Moment, was wollte ich gerade sagen ...
+0831|Komisch, ich spüre meinen Arm nicht mehr ...
+0832|Ich habe drei Ärzte überlebt. Nicht schlecht!
+0833|Es war ein langes Leben, und das meiste davon war gut.
+0834|Warum musste ich auch auf einer Insel voller Zucker leben ...
+0835|Nur noch ein letztes Stück Kuchen ...
+0836|Drei Stunden, und El Presidente redet immer noch ...
+0837|Von dieser Rede ertrage ich kein einziges Wort mehr ...
+0838|Ich dachte, es ist nur ein Husten ...
+0839|Das Atmen tut so weh ...
+0840|An einem Schnupfen gestorben. Wie peinlich!
+0841|Das Fieber geht einfach nicht runter ...
+0842|Ich bin gelb wie eine Banane. Das kann nicht gut sein ...
+0843|Aus dem Brunnen hätte ich nicht trinken sollen ...
+0844|Sollte ich etwa nur eine Pille nehmen?
+0845|Moment, diese Pillen sind für Pferde!
+0846|Ich habe solchen Hunger ... Ich will nur schlafen ...
+0847|Letzte Nacht habe ich von einem vollen Teller geträumt ...
+0848|Wer sind diese Männer in den dunklen Anzügen?
+0849|Sie werden sagen, es war ein Unfall ...
+0850|Auf dem Schild stand, die Maschine ist sicher ...
+0851|Der Vorarbeiter hat gesagt, ich soll mich beeilen ...
+0852|In der Klinik haben sie gesagt, ich soll morgen wiederkommen ...
+0853|Die Schlange vor der Klinik war zu lang ...
+0854|Sie haben gesagt, der Arzt ist unterwegs ...
+0855|In der Klinik wäre ich gleich dran gewesen ...
+0856|Der nächste Arzt war zu weit weg ...
+0857|Rum ist wohl doch keine Medizin ...
+0858|Nicht mal der Arzt konnte das Etikett lesen ...
+0859|Der Arzt hat gesagt, diese Pillen helfen gegen alles ...
+0860|Sie haben gesagt, der Einsatz wird einfach ...
+0861|Hoffentlich darf meine Familie den Orden behalten ...
+0862|Und das alles wegen einer Brieftasche.
+0863|Ich hatte doch nur fünf Dollar dabei ...
+0864|Warum trifft es immer mich?
+0865|Ich wusste, das wird heute kein guter Tag ...
+0866|Der Feldwebel hat gesagt, die Granaten sind nicht echt ...
+0867|Ich dachte, das sind Platzpatronen ...
+0868|Die Polizei! Behalte deine Brieftasche!
+0869|Die haben Waffen! Hätte ich doch lieber Hühner gestohlen.
+0870|Das war eine schlechte Idee! Weg hier!
+0871|Lebend kriegt ihr mich nicht! Hoffe ich!
+0872|Ich gehe nicht zurück ins Gefängnis! Das Essen ist furchtbar!
+0873|Holt mich doch! Ich habe noch sechs Kugeln!
+0874|Polizei! Waffe weg, sonst muss ich Papierkram machen!
+0875|Polizei! Du bist umzingelt! Na ja, von mir.
+0876|Ganz ruhig, Leute! Das habe ich in der Ausbildung mal gemacht.
+0877|Mama hat gesagt, ich soll rausgehen. Sie hat nicht gesagt, wohin.
+0878|Ich laufe einem Huhn nach. Wo das wohl hinwill?
+0879|Ich habe einen richtig guten Stock gefunden!
+0880|Mein Stein ist sechsmal übers Wasser gehüpft! Na gut, viermal.
+0881|Ich kenne jeden Hund in unserer Straße.
+0882|Ich muss erst zum Abendessen zu Hause sein!
+0883|Oben vom Mangobaum kann ich unser Haus sehen.
+0884|Ich habe heute schon elf Eidechsen gezählt.
+0885|Mama sagt, es ist Schlafenszeit. Nur noch fünf Minuten!
+0886|Ich bin nicht müde! Ich lege mich nur ein bisschen hin.
+0887|Ich schlafe mit zwei Cousins in einem Bett, und die treten.
+0888|Durch die Wand höre ich die Erwachsenen reden.
+0889|Ich gehe ins Bett, bevor Mama einfällt, dass ich noch helfen soll.
+0890|Mama sagt, im Schlaf wächst man. Ich will groß werden!
+0891|Immer wenn ich schlafe, stechen mich die Mücken.
+0892|Wenn ich jetzt schlafe, ist es schneller morgen.
+0893|Lasst heute Nacht bitte die Lampe an.
+0894|Mama ruft zum Essen. Ich komme!
+0895|Ich gehe essen. Ja, ich habe mir die Hände gewaschen!
+0896|Hoffentlich gibt es nicht schon wieder Fisch.
+0897|Wer zuerst da ist, bekommt das größte Stück.
+0898|Ich esse meinen Teller ganz leer!
+0899|Gestern hat der Hund mein Brot gefressen. Heute nicht!
+0900|Ich habe solchen Hunger, ich würde sogar Gemüse essen.
+0901|Mama sagt, sie hat keinen Hunger. Das hat sie gestern auch gesagt.
+0902|Mama hat mich früh ins Bett geschickt, weil es kein Abendessen gibt.
+0903|Ich habe gefragt, was es zu essen gibt. Nichts, hat Papa gesagt.
+0904|Ich muss die ganze Zeit an Brot denken.
+0905|Ich habe Zuckerrohr gekaut, weil es nichts zu essen gibt.
+0906|Ich habe Hunger. Sogar der Hund hat Hunger.
+0907|Mama hat mir Geld fürs Essen gegeben. Das darf ich nicht verlieren!
+0908|Ich bringe das Essen nach Hause. Einmal abbeißen merkt keiner!
+0909|Mama hat gesagt, ich soll mit dem Essen gleich nach Hause kommen.
+0910|Warum muss immer ich das Essen holen?
+0911|Hoffentlich fallen mir die Eier nicht runter!
+0912|Ich hole jetzt das Essen für uns. Mama sagt, ich bin eine große Hilfe.
+0913|Mama bringt mich zum Arzt. Ich will nicht!
+0914|Ich habe nur einmal gehustet, und jetzt muss ich zum Arzt.
+0915|Ich bin vom Mangobaum gefallen. Mein Arm tut weh!
+0916|Beim Arzt gibt es Bonbons, da gehe ich gern hin.
+0917|Papa sagt, der Arzt tut mir nicht weh. Hoffentlich stimmt das.
+0918|Au! Vor der Kirche kämmt Mama mich immer so fest.
+0919|Für die Kirche muss ich die guten Schuhe anziehen, und die drücken.
+0920|Die alte Frau von nebenan schnarcht immer in der Kirche.
+0921|In der Kirche muss ich eine ganze Stunde still sitzen!
+0922|Ich muss dem Priester sagen, was ich angestellt habe. Oje.
+0923|Zu Hause ist alles erledigt. Jetzt gehe ich raus spielen!
+0924|Wir spielen Ball auf der Straße, und ich stehe im Tor!
+0925|Ich kann nicht länger still sitzen!
+0926|Die Schule ist aus! Los geht's!
+0927|Ich spiele, bis es dunkel wird.
+0928|Mama sagt, ich habe Fieber, aber es gibt keinen Arzt.
+0929|Ich bin krank, und es gibt keinen Arzt. Wenigstens muss ich nicht zur Schule.
+0930|Mein Zahn tut weh, und keiner kann ihn ziehen.
+0931|Ich bin krank und bekomme nur Tee.
+0932|Ich huste schon seit Wochen.
+0933|Es gibt keinen Arzt, also hat Papa meine Wunde im Meer gewaschen. Aua!
+0934|Es gibt keine Kirche, also beten wir zu Hause mit Papa.
+0935|Wenn es keine Kirche gibt, warum muss ich dann dieses Hemd anziehen?
+0936|Mama ist traurig, weil wir nicht in die Kirche können.
+0937|Die Kirche ist zu weit weg, um hinzulaufen.
+0938|Kann Gott mich hören, wenn es keine Kirche gibt?
+0939|Ich habe Mama gesagt, dass mir langweilig ist, und jetzt muss ich helfen.
+0940|Ich habe alle meine Spiele schon hundertmal gespielt.
+0941|Ich habe einen Ball, aber keiner spielt mit mir.
+0942|Ich habe den ganzen Tag Ameisen angeschaut. So langweilig ist es hier!
+0943|Wann kommt der Zirkus auf unsere Insel?
+0944|Papa sagt, als er klein war, war es noch langweiliger.
+0945|Ich will ein Fahrrad, aber im Laden gibt es keins.
+0946|Meine Cousine hat neue Schuhe. Ich will auch neue Schuhe!
+0947|Im Laden gibt es nie Spielzeug.
+0948|Ich habe mir zum Geburtstag ein Radio gewünscht, aber keins bekommen.
+0949|Ich schaue mir jeden Tag die Rollschuhe im Katalog an.
+0950|Der Arzt hat mir in die Ohren geschaut. Das hat gekitzelt!
+0951|Der Arzt sagt, mir fehlt nichts, also muss ich jetzt doch zur Schule.
+0952|Der Arzt hat mir ein Bonbon gegeben, weil ich so tapfer war.
+0953|Mir geht es wieder gut. Nie wieder grüne Mangos!
+0954|Ich durfte dem Arzt die Zunge rausstrecken!
+0955|Der Arzt sagt, ich werde größer als Papa!
+0956|Ich habe in der Kirche am lautesten gesungen!
+0957|Ich habe für gute Noten gebetet. Das ist leichter als lernen.
+0958|Der Priester hat geredet und geredet, und ich bin fast eingeschlafen.
+0959|Ich habe Mamas Münze ganz allein in den Korb gelegt.
+0960|Ich war in der Kirche die ganze Zeit brav. Fast.
+0961|Ich habe alle Kerzen in der Kirche gezählt. Vierzig!
+0962|Gewonnen! Gewonnen! Gewonnen!
+0963|Das war so lustig, dass ich das Essen vergessen habe.
+0964|Wir haben gespielt, bis man den Ball nicht mehr gesehen hat.
+0965|Ich bin ganz dreckig. Mama wird schimpfen.
+0966|Das war toll! Machen wir das morgen wieder?
+0967|Warum ist die Schule nicht so lustig?
+0968|Ich habe neue Schuhe! Die ziehe ich nie wieder aus!
+0969|Wir haben jetzt ein Radio, aber ich darf es nicht anfassen.
+0970|Ich habe einen neuen Bleistift mit einem Radiergummi dran!
+0971|Mama hat neue Seife gekauft. Jetzt rieche ich nach Blumen.
+0972|Ich habe eine ganze Tafel Schokolade nur für mich!
+0973|Schaut mal, was ich aus dem Laden habe!
+0974|Unsere ganze Klasse hat nur ein Buch.
+0975|Mama sagt, ich muss zur Schule, damit etwas aus mir wird.
+0976|In der Schule schaue ich gern aus dem Fenster.
+0977|Auf der Karte in der Schule ist unsere Insel nur ein winziger Punkt.
+0978|Hoffentlich schreiben wir heute keinen Test.
+0979|Ich komme schon wieder zu spät zur Schule!
+0980|Wir sind umgezogen! Ich habe den ganzen Weg das Huhn getragen.
+0981|Ich bin in unserem neuen Haus durch alle Zimmer gerannt!
+0982|Mama hat geweint, als sie unser neues Haus gesehen hat. Vor Freude!
+0983|Im neuen Haus habe ich meine eigene Ecke.
+0984|Unser neues Haus riecht komisch.
+0985|Wir haben ein neues Haus, aber ich vermisse das alte.
+0986|Papa hat ein Haus gesucht und kam traurig zurück.
+0987|Ich schlafe neben der Tür und hätte so gern ein richtiges Zimmer.
+0988|Papa sagt, wir müssen erst mal in diesem Haus bleiben.
+0989|Wir hatten ein schönes Haus gefunden, aber jemand anders hat es bekommen.
+0990|Keiner hat ein Haus, das groß genug für uns alle ist.
+0991|Ich habe das Haus gemalt, das ich will. Es hat eine Treppe!
+0992|Bei uns zu Hause lacht keiner mehr.
+0993|Mir gefällt es hier nicht. Mama auch nicht.
+0994|Die Erwachsenen sagen, das sind meine besten Jahre. Hoffentlich nicht!
+0995|Wenn ich groß bin, ziehe ich ganz weit weg!
+0996|Papa pfeift gar nicht mehr.
+0997|Heute war ein schlechter Tag und gestern auch.
+0998|Mama singt beim Kochen. Das macht mich froh.
+0999|Ich bin satt, und morgen ist keine Schule!
+1000|Ich bin froh! Ich weiß gar nicht, warum.
+1001|Heute haben wir alle draußen gegessen, und Papa hat Witze erzählt.
+1002|Ich bin den ganzen Heimweg gerannt, einfach so!
+1003|Ich mag das Meer und die Mangos und mein Bett.
+1004|Papa macht das Fenster zu, bevor er über El Presidente redet.
+1005|Mama hat das Bild von El Presidente zur Wand gedreht.
+1006|In der Schule müssen wir für El Presidente singen. Ich summe nur.
+1007|Was macht El Presidente den ganzen Tag? Papa will es mir nicht sagen.
+1008|Mein Onkel sagt schlimme Sachen über El Presidente. Psst!
+1009|Zu Hause sind alle sauer auf El Presidente.
+1010|Mama sagt, dank El Presidente haben wir ein Dach über dem Kopf.
+1011|Wenn ich groß bin, werde ich El Presidente!
+1012|Bei uns hängt ein Bild von El Presidente neben den Heiligen.
+1013|Ich habe dem Auto von El Presidente gewinkt, und es hat gehupt!
+1014|Meine ganze Familie mag El Presidente.
+1015|Ich kann das ganze Lied über El Presidente auswendig.
+1016|Ich bin auf einen Baum geklettert, um El Presidente zu sehen!
+1017|Mama sagt, ich soll gerade stehen und klatschen.
+1018|Ist die Rede bald vorbei?
+1019|El Presidente hat mir gewinkt!
+1020|Heute ist wegen der Rede keine Schule. Hurra!
+1021|Hoffentlich verspricht uns El Presidente mehr Eis.
+1022|Da schreit jemand auf der Straße. Was steht auf dem Schild?
+1023|Ich will beim Protest zuschauen, aber Mama sagt Nein.
+1024|Da ist jemand aus unserer Straße mit einem Schild!
+1025|Alle schreien. Darf ich auch?
+1026|Hört El Presidente, wie sie schreien?
+1027|Ein Mann hat mir Mamas Geld fürs Brot weggenommen!
+1028|Er hat mir die Tasche geklaut! Da war mein Essen drin!
+1029|Ich hatte kein Geld, also hat der Räuber meine Mütze genommen.
+1030|Ich bin dem Räuber nachgerannt, aber er war zu schnell.
+1031|Ich hatte solche Angst! Ich will nach Hause.
+1032|Gib das wieder her! Das ist gar nicht mein Geld!
+1033|Die Polizei war bei uns zu Hause und hat jemanden von uns mitgenommen.
+1034|Jemand aus meiner Familie wurde verhaftet. Keiner sagt mir, warum.
+1035|Ich schaue immer wieder zur Tür. Wir sollen alle wieder zusammen sein.
+1036|Sie haben jemanden aus meiner Familie verhaftet. Ich habe Angst.
+1037|Wie lange muss man im Gefängnis bleiben?
+1038|Alles soll wieder so sein wie vorher.
+1039|Nach der Beerdigung war ich in der Schule. Ich konnte nicht zuhören.
+1040|Bei der Beerdigung haben alle gesagt, ich soll tapfer sein.
+1041|Wir fahren mit dem Schiff weg und kommen nicht zurück.
+1042|Warum können wir den Hund nicht mitnehmen?
+1043|Papa sagt, da, wo wir hinfahren, gibt es Schnee!
+1044|Heute musste ich mich von allen meinen Freunden verabschieden.
+1045|Wir müssen los, bevor es hell wird.
+1046|Mama, kommen wir irgendwann wieder hierher?
+1047|Ich verkaufe Mangos an die anderen Kinder.
+1048|Mama sagt, im Leben ist nichts umsonst.
+1049|Ich spare alle meine Münzen. Ich habe schon zwei!
+1050|Wenn ich den Hof fege, will ich Geld dafür!
+1051|Das ist mein Ball, also mache ich die Regeln.
+1052|Ich werde mal der reichste Mensch auf der Insel!
+1053|Papa sagt, wir sollen alles teilen. Auch mein Spielzeug?
+1054|Wenn alle gleich sind, warum muss ich dann zuerst ins Bett?
+1055|Mein Onkel sagt, die Fabrik gehört irgendwann den Arbeitern.
+1056|Es ist gemein, dass manche Kinder keine Schuhe haben.
+1057|Ich habe im Garten geholfen, also gehören mir ein paar von den Bohnen!
+1058|Papa sagt jetzt zu allen Genosse. Sogar zur Ziege!
+1059|Ich habe alle Bücher bei uns zu Hause gelesen. Alle beide!
+1060|Papa sagt, wer lesen kann, den legt keiner rein.
+1061|Ich habe gefragt, warum das Meer blau ist. Keiner weiß es!
+1062|Ich habe meinem Onkel gesagt, dass er sich irrt, und ich hatte recht!
+1063|Ich lese lieber, als draußen zu spielen.
+1064|Mama sagt, ich bin der kluge Kopf in der Familie.
+1065|Papa sagt, Gott sieht alles. Dann bin ich besser brav.
+1066|Vor dem Essen beten wir immer.
+1067|Der Priester sagt, ich habe ein gutes Herz.
+1068|Ich habe einem kleinen Kind meine Bonbons geschenkt, wie der Priester gesagt hat.
+1069|Die Heiligen haben das schönste Regal im ganzen Haus.
+1070|Ich habe gelogen, und jetzt kann ich nicht schlafen.
+1071|Mein Cousin ist jetzt bei der Armee. Ich will auch hin!
+1072|Ich marschiere jeden Tag zur Schule. Links, rechts, links!
+1073|Heute durfte ich die Mütze von einem Soldaten aufsetzen!
+1074|Wenn ich groß bin, werde ich General.
+1075|Papa und ich stehen immer auf, wenn die Soldaten vorbeimarschieren.
+1076|Ich salutiere jeden Morgen vor dem Wachmann. Einmal hat er zurückgegrüßt!
+1077|Der Rauch aus der Fabrik vertreibt die Vögel.
+1078|Ich habe die Krabbe zurück ins Meer gesetzt, und sie hat mich gezwickt!
+1079|Lasst die Bäume stehen! Auf denen klettere ich.
+1080|War der Fluss schon immer so braun?
+1081|Papa sagt, wir müssen die Insel sauber halten.
+1082|Papa sagt, wir Tropicaner machen es am besten.
+1083|Mein Onkel mag keine Ausländer, aber ich kenne einen netten.
+1084|Über unserer Tür hängt eine große Fahne.
+1085|Ich bin stolz auf Tropico!
+1086|Wir essen nur, was von unserer Insel kommt.
+1087|Mama bringt mir die alten Lieder unserer Insel bei.
+1088|Ich habe $199 für diese Reise bezahlt. Dafür will ich das Paradies!
+1089|Ich bin endlich da, aber mein Koffer nicht.
+1090|Da bin ich! Wo gibt es das Gratisgetränk?
+1091|Ich bin wegen der Vögel hier. Hoffentlich gibt es Papageien.
+1092|Ich wollte unberührte Natur. Wer sind die ganzen Leute?
+1093|Ich habe etwas gegen Schlangenbisse dabei. Hoffentlich brauche ich es nicht!
+1094|Meine Eltern denken, ich sitze gerade in der Bibliothek.
+1095|Wir sind zu viert, ein Zimmer, zwei Betten. Das wird toll!
+1096|Mein ganzes Büchergeld steckt in dieser Reise.
+1097|Mein Reisebüro wird noch von mir hören!
+1098|Warum trägt keiner meine Koffer?
+1099|Was soll das heißen, es gibt keinen Ausgang für die erste Klasse?
+1100|Angeblich kennt keiner diese Insel. Warum muss ich dann hier Schlange stehen?

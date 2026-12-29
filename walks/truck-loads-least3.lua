@@ -1,0 +1,3 @@
+-- Trucks as the game has them, but nobody sets out for less than 3 units. See lib/truckwatch.lua.
+local ok, lib = pdofile("ui4k-dev/walks/lib/truckwatch.lua")
+return lib{ save = "Heaven Island 2", least = 300, game_seconds = 480, label = "least 3 units" }
