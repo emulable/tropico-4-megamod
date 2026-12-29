@@ -19,6 +19,24 @@ The game as shipped is on the left and the game with the mod is on the right, bo
 
 ![The build menu at 4K, without and with the mod](screenshots/build-menu-before-after-4k.jpg)
 
+## Screenshots of the options pages
+
+The mod adds *Mod Options* and *Cheats* to the game's menus, and these are their pages. Click a picture to see it full size.
+
+| Presets | Game Rules |
+|:---:|:---:|
+| ![The Presets page](screenshots/options/presets.jpg) | ![The Game Rules page](screenshots/options/game-rules.jpg) |
+| **People and Politics** | **Economy** |
+| ![The People and Politics page](screenshots/options/people-and-politics.jpg) | ![The Economy page](screenshots/options/economy.jpg) |
+| **Building** | **Visuals** |
+| ![The Building page](screenshots/options/building.jpg) | ![The Visuals page](screenshots/options/visuals.jpg) |
+| **Time and Weather** | **Comfort** |
+| ![The Time and Weather page](screenshots/options/time-and-weather.jpg) | ![The Comfort page](screenshots/options/comfort.jpg) |
+| **Music** | **Language and Fonts** |
+| ![The Music page](screenshots/options/music.jpg) | ![The Language and Fonts page](screenshots/options/language-and-fonts.jpg) |
+| **Fixes and Extras** | **Cheats** |
+| ![The Fixes and Extras page](screenshots/options/fixes-and-extras.jpg) | ![The Cheats page](screenshots/options/cheats.jpg) |
+
 ## What else the mod changes
 
 - You can make the game [harder or easier](#difficulty-and-game-rule-settings), by turning costs, income, rebels and crime up or down, or by having them get harder as the years go by.
@@ -33,6 +51,8 @@ Nearly all of it can be turned on or off.
 ## Interface, text and mouse cursor sizes
 
 The whole interface comes out at its 1080p size on any screen taller than 1200 lines, and the text is drawn at that size too, so it stays sharp. If you want it bigger than that, there's a new setting under *Options > Visuals > UI Size* that goes from 100% up to 160%.
+
+![The Visuals tab of the game's options, with UI Size at the bottom right](screenshots/options/ui-size.jpg)
 
 The mouse cursor grows along with the interface and gets a soft shadow. You can change that under *Options > General*, with *Cursor Size* and *Cursor Shadow*. It works out the size from the resolution the game renders at, so it grows under NVIDIA DSR and AMD VSR as well.
 
@@ -51,15 +71,15 @@ If you'd like other lettering, the *Language and Fonts* page in *Mod Options* ch
 
 ## City lights, headlights and darker nights
 
+![The Ferris wheel and the streets around it at night](screenshots/ferris-wheel-at-night.jpg)
+
+![The water park, the pool and the roller coaster at night](screenshots/water-park-at-night.jpg)
+
 At sunset and at night the buildings light up from below, and an airport also lights up along its runway. You can light all the buildings where people live, work or visit, or only the attractions, or none of them, and pick how bright they are. Buildings from other mods light up too.
 
 Cars near the camera get headlights that light up the road ahead of them.
 
 As for the dark itself, *Night darkness* on the *Visuals* page has four steps, and the mod starts on the second one so the lights have something to stand out against. The game also goes from sunset straight to morning, so there's a setting called *Nights* that decides how much of each day is night, anywhere from none of it to all of it.
-
-![The Ferris wheel and the streets around it at night](screenshots/ferris-wheel-at-night.jpg)
-
-![The water park, the pool and the roller coaster at night](screenshots/water-park-at-night.jpg)
 
 ## Building colors and styles
 
@@ -69,6 +89,14 @@ There's also a setting that gives each new apartment building a random style, wi
 
 ## Arabic, Russian and Chinese translations
 
+Here is the same in-game message in Arabic, in Chinese and in Russian.
+
+![An in-game message in Arabic](screenshots/arabic.jpg)
+
+![An in-game message in Chinese](screenshots/chinese.jpg)
+
+![An in-game message in Russian](screenshots/russian.jpg)
+
 The game wasn't sold in these three languages, and now its texts can be read in them. Pick one under *Mod Options > Language and Fonts > Language*, and it takes effect the next time you start the game. Arabic reads from right to left, and the voices stay in English.
 
 The mod's own menus come in English, German, French, Spanish, Italian, Polish, Korean, Russian, Japanese, Chinese and Arabic. The new almanac page has all of those except Chinese and Arabic, and the new citizen thoughts are in English, German, French, Spanish, Italian, Polish and Korean.
@@ -76,18 +104,6 @@ The mod's own menus come in English, German, French, Spanish, Italian, Polish, K
 Every language except English is a machine translation, so there are sure to be some awkward lines. Corrections are welcome, one line at a time, and you can write to us in your own language. The files are ordinary text in `language/` here, or `4K UI Scaling\language` in the game folder, and anyone can change them.
 
 If you'd rather keep your changes separate from the mod's files, put `.txt` files in `%APPDATA%\Tropico 4\4K UI Scaling\Translations\<language>\` (like `German` or `French`). Write the old line first and the new one right under it, leave an empty line before the next pair, and start a note with `#`. This works on what the mod itself writes, and not on the game's own texts.
-
-### Arabic screenshot
-
-![An in-game message in Arabic](screenshots/arabic.jpg)
-
-### Chinese screenshot
-
-![An in-game message in Chinese](screenshots/chinese.jpg)
-
-### Russian screenshot
-
-![An in-game message in Russian](screenshots/russian.jpg)
 
 ## Difficulty and game rule settings
 
