@@ -54,7 +54,7 @@ PAINTED APARTMENTS (files made from your game's own; delete them to have the gam
 THE GAME PROGRAM, Tropico4.exe
 State now: {0} (SHA-256 {1})
 It is as the game's installer left it, as far as this tool can tell.
-Up to sixteen small places in it are changed: six in the code that draws letters (its work space for one letter is 128 x 256 dots, not 64 x 64), one in the road tool (a switch for the painted no-go areas), three in the code that opens the window (a switch for borderless full screen), three in the code that prepares the picture of the roads (so that they stay visible close to the camera) and three in the code that loads shaders (so that the game does not crash when it uses more than 2 GB of memory).
+Up to nineteen small places in it are changed: six in the code that draws letters (its work space for one letter is 128 x 256 dots, not 64 x 64), one in the road tool (a switch for the painted no-go areas), three in the code that opens the window (a switch for borderless full screen), three in the code that prepares the picture of the roads (so that they stay visible close to the camera) three in the code that loads shaders (so that the game does not crash when it uses more than 2 GB of memory) and three in the list of lights (so that every building can have its lamps at night).
 Backup copy of the original: none in 4K UI Scaling\backup. (Setup makes one when it changes an original exe.)
 Backup copy of the original: {0} (SHA-256 {1})
 THE SAME FIX IN MEMORY, faultrep.dll

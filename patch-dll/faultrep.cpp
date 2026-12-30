@@ -6,7 +6,8 @@
 //
 // Two builds are known, by their PE time stamps: GOG 1.06 (1433259298), patched as the DLL loads, and Steam (1369838862),
 // whose code is scrambled in the file and is patched once it has unscrambled itself. In any other program, or if a single
-// byte is not as expected, nothing is changed. What it did is written to exe-patch.log beside it.
+// byte is not as expected, nothing is changed. What it did is written to exe-patch.log beside it. mod/t4gfx.lua reads
+// "all changes made, lights 10000" there to know that the list of lights is long.
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -189,7 +190,7 @@ static void try_patch(const char *when)
         if (apply(STEAM, COUNT(STEAM))) {
             // if the game has given the variable its first value already, give it ours
             if (*(DWORD *)0x83CD4C == 100) { DWORD frame = 0x10CE0000; write_at(0x83CD4C, (BYTE *)&frame, 4); }
-            log_line("patched, all changes made, at ", when);
+            log_line("patched, all changes made, lights 10000, at ", when);
         }
         done = 1;
     } else if (GetTickCount() - loaded > PATIENCE) {
@@ -202,7 +203,7 @@ static void try_patch(const char *when)
 // GOG's: the code is plain in the file, so it is all done before the game's first instruction.
 static void patch_gog(void)
 {
-    if (matches(GOG, COUNT(GOG), false)) { if (apply(GOG, COUNT(GOG))) log_line("patched, all changes made", ""); }
+    if (matches(GOG, COUNT(GOG), false)) { if (apply(GOG, COUNT(GOG))) log_line("patched, all changes made, lights 10000", ""); }
     else if (matches(GOG, COUNT(GOG), true)) log_line("Tropico4.exe is patched already (patch-exe.ps1): nothing to do", "");
     else log_line("Tropico4.exe is not as expected: nothing changed", "");
 }

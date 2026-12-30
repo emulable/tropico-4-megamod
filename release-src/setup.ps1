@@ -30,7 +30,7 @@
 #   * copies the mod's script files (mod\*.lua) into the game folder: game\core, Packs\boot\persist\Game\Game\core
 #     and <DLC>\game\core for every DLC pack that is installed. The game reads loose script files from there.
 #     No .hpk archive and no original game file is opened for writing.
-#   * part "exe" only: has patch-exe.ps1 change sixteen small places in Tropico4.exe, after a checked backup copy
+#   * part "exe" only: has patch-exe.ps1 change nineteen small places in Tropico4.exe, after a checked backup copy
 #     (4K UI Scaling\backup\Tropico4.exe.original). Switching the part off puts the original bytes back.
 #   * part "paint" only: has paint.ps1 read the apartment textures and material tables from your game and write
 #     seven new files into Materials and textures in the game folder. Switching the part off deletes them.
@@ -143,7 +143,8 @@ $AllTrees = @("ex", "Update1", "Megalopolis", "PirateHaven", "Vigilante", "Voodo
 # The Tropico4.exe builds of GOG this mod knows: as installed, and with the exe part on.
 $KnownExe = @{
     "9F033B9D0D66F590CBA67D5141C1F45C1507BCE03409C7E56A793FD517A3732A" = "the GOG version"
-    "4534A5B1F188B23D069339E183EEC9A4DC3FA3D2CF73C238DBF644C04ECEA98D" = "the GOG version with this mod's exe part"
+    "CE2EAA6565363F0F53E82C421DA386FC901DE67561986048EE87FBD189C616C1" = "the GOG version with this mod's exe part"
+    "4534A5B1F188B23D069339E183EEC9A4DC3FA3D2CF73C238DBF644C04ECEA98D" = "the GOG version with an earlier exe part of this mod"
     "90A560896FE46A3EE001620A5CF92814005C20E609D640D1DDD809A664527694" = "the GOG version with an earlier exe part of this mod"
     "C26862766BFB478F7B8EC9B450AA904001C9AEF257993C721ECD8421263A402E" = "the GOG version with an earlier exe part of this mod"
     "3CFC109B78A023BB5C28A0AD7F5E2D2A1D8FA3B19DA01B59D6F339405961FB81" = "the GOG version with an earlier exe part of this mod"
@@ -713,7 +714,7 @@ function Write-Record([string] $gameDir, [string] $home4, $layout, $allPlaces, $
     $t += "  " + (L "State now: {0} (SHA-256 {1})" $es.State (Hash-Of $exe))
     if ($es.State -eq "original") { $t += "  " + (L "It is as the game's installer left it, as far as this tool can tell.") }
     if ($es.State -eq "patched" -or $es.State -eq "older patch" -or $es.State -eq "partly patched") {
-        $t += "  " + (L "Up to sixteen small places in it are changed: six in the code that draws letters (its work space for one letter is 128 x 256 dots, not 64 x 64), one in the road tool (a switch for the painted no-go areas), three in the code that opens the window (a switch for borderless full screen), three in the code that prepares the picture of the roads (so that they stay visible close to the camera) and three in the code that loads shaders (so that the game does not crash when it uses more than 2 GB of memory).")
+        $t += "  " + (L "Up to nineteen small places in it are changed: six in the code that draws letters (its work space for one letter is 128 x 256 dots, not 64 x 64), one in the road tool (a switch for the painted no-go areas), three in the code that opens the window (a switch for borderless full screen), three in the code that prepares the picture of the roads (so that they stay visible close to the camera) three in the code that loads shaders (so that the game does not crash when it uses more than 2 GB of memory) and three in the list of lights (so that every building can have its lamps at night).")
     }
     if ($backups.Count -eq 0) { $t += "  " + (L "Backup copy of the original: none in 4K UI Scaling\backup. (Setup makes one when it changes an original exe.)") }
     foreach ($b in $backups) { $t += "  " + (L "Backup copy of the original: {0} (SHA-256 {1})" ("4K UI Scaling\backup\" + $b.Name) (Hash-Of $b.FullName)) }

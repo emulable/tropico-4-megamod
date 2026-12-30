@@ -30,6 +30,7 @@ end
 local function default(k, v) if G[k] == nil then G[k] = v end end
 default("shade", 0)	-- ambient occlusion, in percent of the game's own full strength; 0 = off, as the game ships (Mod Options sets it)
 default("own_shade", true)	-- draw ambient occlusion with the mod's own effect (shader-src/picture.fx); false = with the game's
+default("light_map", false)	-- true: the painted light map lights every building in the city (shader-src/glow.fx). It brightens the dark picture many times over, so the whole view looks filtered, and it is off
 default("sharpen", 0)	-- sharpening of the finished picture: 0 = none, 1 to 3 = low to high (Mod Options sets it)
 default("lightning_flash", 30)	-- how bright a flash of lightning is, in percent of the game's own (which turns the picture white); 100 = the game's own, on and off at once; below that it fades in and out; 0 = no flash, only thunder
 default("lightning_every", 40)	-- seconds between two bursts of lightning, on average, by the clock on the wall; false = the game's own pace (about 6 seconds at normal speed, a second and a half at the fastest)
@@ -955,6 +956,33 @@ local ROOM = 200	-- the engine's list of lights has this many places and never t
 -- The most lamps one building gets: at the foot of its walls, higher up, and on open ground. Fewer when all buildings are
 -- lit, so that more of them get some; the attractions have more than the rest then too.
 local MOST = { some = { foot = 8, up = 12, ground = 12 }, all = { foot = 4, up = 6, ground = 4 }, all_fun = { foot = 6, up = 8, ground = 9 } }
+-- The engine's list is 10,000 places long with this mod's change to the program (patch-exe.ps1, part 7, or the same made in
+-- memory by faultrep.dll). Then every building has its lamps: 1,569 in a city of 355 buildings, which at 6144x3240 took a
+-- frame from 12.0 to 14.3 ms zoomed out and from 11.5 to 11.9 ms close up (2026-12-30). Lamps beyond the end of the list
+-- are dropped in no order, so the program or the DLL's log has to say that the list is long, or it is taken to be short.
+local MANY = 9500	-- the most lamps in the whole city then (and room is left for headlights)
+local RING, RING_UP = 24, 16	-- the most for one building then: at the foot of its walls, and higher up
+local LONG_LIST = { "\104\0\219\26\0\232", "\61\16\39\0\0\125" }	-- the changed bytes: the room for 10,000, "is it 10,000?"
+local function long_list()
+	local function read(name)
+		local f = io.open(name, "rb")
+		if not f then return false end
+		local data = f:read("*a")
+		f:close()
+		return data or false
+	end
+	local ok, long = pcall(function()
+		local exe = read("Tropico4.exe")
+		if exe and string.find(exe, LONG_LIST[1], 1, true) and string.find(exe, LONG_LIST[2], 1, true) then return true end
+		local dll = io.open("faultrep.dll", "rb")
+		if not dll then return false end
+		dll:close()
+		return string.find(read("exe-patch.log") or "", "all changes made, lights 10000", 1, true) ~= nil
+	end)
+	return ok and long or false
+end
+if G.many_lamps == nil then G.many_lamps = long_list() and MANY or false end
+local function many() return type(G.many_lamps) == "number" and G.many_lamps > 200 and G.many_lamps or false end
 local LAMP_STRENGTH = { low = 70, medium = 130, high = 200 }	-- (200 is the engine's most)
 local LAMP_STEPS = 20	-- from dark to full light, in LAMP_TIME: quick enough to keep up with a camera that flies over the city
 local LAMP_TIME = 400	-- milliseconds
@@ -965,9 +993,131 @@ local LIT_TOO = { Palace = true, Presidency = true, Cathedral = true, Church = t
 -- (Turbines, substations and solar plants have no workers and stay dark anyway.)
 local LIT_ALL = { MetroStation = true, ForeignBaseUS = true, ForeignBaseUSSR = true, SpaceProgram = true }
 local UNLIT = { GarbageDump = true, WaterTreatment = true, OilWell = true }
+-- Old places: lit only while somebody works there, so that there is someone to see them by. The ruins themselves have
+-- no staff and stay dark. So does the spot a tour office's flag marks, until the office has its guides.
+local STAFFED = { Museum = true, ExcavationSite = true }
+local FLAG_LAMP = { { x = 0, y = 0, up = 600, reach = 3500, part = 90, fixed = true } }	-- (high and wide: no dot on the ground)
+local function staffed(bld) local w = bld.workers return w and #w > 0 and true or false end
+-- THE RULE FOR EVERY LAMP on every building, the game's own and any that a player adds. Where lamps stand is read from
+-- the model (lamp_places, tower_places, ground_places); how far each throws, how strong it is and how high it stands is
+-- decided by `shaped` from the numbers here, and nowhere else. Change a number and the whole city follows.
+local SHAPE = {
+	-- A building's lamps far apart throw wider and a little stronger, so that the wall between them is still lit; close
+	-- together they draw in. In hundredths. ("Apart": as far from the next one, at about its height, as it reaches.)
+	reach_close = 85, reach_apart = 130, power_close = 80, power_apart = 105,
+	-- so that the city does not look from the sky like one lamp many times over, in hundredths more or less: each
+	-- building as a whole, then each of its lamps
+	house = 12, reach = 12, power = 22,
+	-- and in cm: how much higher or lower a lamp on a tower or in the open may stand; a lamp at the foot of a wall only
+	-- goes down (higher up it left a round pool)
+	tower = 200, open = 250, foot = 150,
+	-- HOW MUCH OF A SHOW a building makes goes by how interesting it is to look at (`show`), after real towns at night.
+	-- Homes and workplaces have only the soft lamps above, at `home` hundredths. Places people go to see (attractions,
+	-- hotels, places to go out) have their lamps and half a wash. Monuments (the palace, churches, tall landmarks) have
+	-- the whole wash, with their lamps at `corners` hundredths under it. The WASH is many gentle cones on the ground all
+	-- round, evenly spaced and each aimed up at the wall before it: even, warm and to the top, not beams from one spot.
+	-- A cone for every `every` cm of wall, `near` to `far` cm out from it, aimed at `height` hundredths of the building;
+	-- `tall`: a place to see that is lower than this needs no wash.
+	-- With the long list, wall lamps stand at least `between` cm apart: every lamp costs time in a big city, and a lamp with no close
+	-- neighbor reaches wider anyway (above).
+	between = 750,
+	-- (the lamps of a place to see are at `sight`, and those on open ground, many side by side, at `yard`)
+	-- (inside the walls of a place in `walled` they are all the light there is, and are not turned down)
+	home = 65, sight = 70, yard = 45, walled = { AquaPark = 280, Zoo = 280, Pool = 280 },
+	drama = { corners = 75, sight = 30, power = 24, every = 900, near = 600, far = 2200, height = 65, cone = 90, tall = 800 },
+	gold = RGB(255, 182, 104),	-- the color of every cone, as on real buildings lit from below (never white: it glares)
+	-- ruins, old forts and museums are lit for drama too, but from below only, so that they darken toward the top, by cones
+	-- that lean against their walls, each quite unlike the next
+	old = { reach = 135, power = 140, vary = 30, cone = 100, lean = 20, yard = 70 },
+}
+local function old_site(class)
+	if class == "ColonialFort" then return true end
+	local def = g_Classes[class]
+	return STAFFED[class] or def and def.IsKindOf and (def:IsKindOf("Museum") or def:IsKindOf("ExcavationSite")) or false
+end
+-- What kind of ornament a class is, if it is one: "statue", "water", "green" or "other" (the army's props).
+function SHAPE.ornament(class)
+	local def = g_Classes[class]
+	if not def or not def.IsKindOf then return false end
+	if class == "CityPark" then return "green" end
+	if not def:IsKindOf("BeautyObject") then return false end
+	if def:IsKindOf("Statues") or string.find(class, "Statue", 1, true) then return "statue" end
+	if def:IsKindOf("Fountains") then return "water" end
+	if def:IsKindOf("Gardens") or string.find(class, "Garden", 1, true) or string.find(class, "Trees", 1, true) then return "green" end
+	return "other"
+end
+-- How much of the wash a building gets, in hundredths. `top`: how high the tallest part of it is.
+function SHAPE.show(class, top)
+	if old_site(class) then return 0 end	-- (their own way)
+	local def = g_Classes[class]
+	if LIT_TOO[class] or def and def.category == "Landmarks" and top >= 1000 then return 100 end
+	return def and LIT_KINDS[def.category] and top >= SHAPE.drama.tall and SHAPE.drama.sight or 0
+end
+-- The wash, worked out from the boxes a building is made of: the same rule at each of its four sides.
+function SHAPE.wash(boxes, out, much)
+	local x0, x1, y0, y1 = 1000000, -1000000, 1000000, -1000000
+	for _, o in ipairs(boxes) do
+		for _, c in ipairs{ { o.x, o.y }, { o.x + o.ux, o.y + o.uy }, { o.x + o.vx, o.y + o.vy }, { o.x + o.ux + o.vx, o.y + o.uy + o.vy } } do
+			x0, x1, y0, y1 = Min(x0, c[1]), Max(x1, c[1]), Min(y0, c[2]), Max(y1, c[2])
+		end
+	end
+	local top, d = boxes[1].h, SHAPE.drama
+	local away = Clamp(top / 2, d.near, d.far)
+	local into = Clamp(Min(x1 - x0, y1 - y0) / 6, 100, 600)	-- (they aim a little way in from the wall)
+	local height = top * d.height / 100
+	-- half as far again as the top is: it gets there, and no further (longer ones lit the whole square and the next street)
+	local reach = Clamp(point(away + into, 0, top):Len() * 3 / 2, 1500, 7500)
+	local function side(nx, ny, from, to, wall)	-- (nx, ny: the way out of this side)
+		local n = Clamp((to - from + d.every / 2) / d.every, 1, much == 100 and 2 or 1)
+		for i = 1, n do
+			local along = from + (to - from) * (2 * i - 1) / (2 * n)
+			local wx, wy = nx ~= 0 and wall or along, ny ~= 0 and wall or along
+			out[#out + 1] = { x = wx + nx * away, y = wy + ny * away, up = 40, reach = reach, part = d.power * much / 100,
+				high = true, fixed = true, wash = true, beam = { aim = { wx - nx * into, wy - ny * into, height }, cone = d.cone } }
+		end
+	end
+	side(1, 0, y0, y1, x1) side(-1, 0, y0, y1, x0) side(0, 1, x0, x1, y1) side(0, -1, x0, x1, y0)
+end
+G.wash, G.show = SHAPE.wash, SHAPE.show	-- (for the tests)
+local function roll(p, salt) return (abs(p:x()) / 100 * 7 + abs(p:y()) / 100 * 13 + salt * 31) % 97 end	-- (by the spot: the same every night)
+local function more_or_less(n, much) return much > 0 and n % (2 * much + 1) - much or 0 end
+local measured = setmetatable({}, { __mode = "k" })
+local function measure(places)	-- how far each lamp is from the next one of its building at about its height
+	if measured[places] then return end
+	for _, p in ipairs(places) do
+		if p.x and not p.gap then
+			local gap = 100000
+			for _, q in ipairs(places) do
+				if q ~= p and q.x and abs((q.up or 0) - (p.up or 0)) < 900 then gap = Min(gap, point(q.x - p.x, q.y - p.y):Len()) end
+			end
+			p.gap = gap
+		end
+	end
+	measured[places] = true
+end
+-- reach, strength (in hundredths) and height (cm up or down) of the lamp at `place`, standing at `at` on the map
+local function shaped(bld, place, at)
+	local one = roll(at, 1)
+	if place.fixed then return place.reach, place.part or 100, 0 end	-- (placed and measured by hand)
+	local old = old_site(bld.class)
+	local apart = Clamp((place.gap or place.reach * 6 / 10) * 100 / place.reach, 20, 100) - 20	-- (0 to 80)
+	local reach = place.reach * (SHAPE.reach_close + (SHAPE.reach_apart - SHAPE.reach_close) * apart / 80) / 100
+	local power = (place.part or 100) * (SHAPE.power_close + (SHAPE.power_apart - SHAPE.power_close) * apart / 80) / 100
+	reach = reach * (100 + more_or_less(roll(bld:GetPos(), 3), SHAPE.house)) / 100
+	reach = reach * (100 + more_or_less(one, old and SHAPE.old.vary or SHAPE.reach)) / 100
+	power = power * (100 + more_or_less(one * 29 % 97, old and SHAPE.old.vary or SHAPE.power)) / 100
+	if old then reach, power = reach * SHAPE.old.reach / 100, power * SHAPE.old.power / 100 end
+	local n, up = one * 53 % 97, 0
+	if place.high then up = more_or_less(n, SHAPE.tower)
+	elseif place.dry then up = more_or_less(n, SHAPE.open)
+	elseif not place.door then up = -(n % (SHAPE.foot + 1)) end
+	return reach, power, up
+end
+G.SHAPE, G.shaped, G.measure = SHAPE, shaped, measure	-- (for the tests)
 -- Old bulbs: no two quite the same color, some of them weaker than others. A few places have a tint of their own, a faint one.
-local BULBS = { RGB(255, 184, 100), RGB(255, 170, 80), RGB(255, 196, 122), RGB(250, 178, 90), RGB(238, 206, 158) }
-local LAMP_COLORS = { Nightclub = RGB(228, 150, 186), Cabaret = RGB(255, 150, 118), Casino = RGB(255, 188, 86), CosmicPin = RGB(208, 206, 190),
+-- (Warm, a third of the way from the first colors toward white: those made the city look yellow to the user, 2026-12-30.)
+local BULBS = { RGB(255, 206, 152), RGB(255, 196, 138), RGB(255, 214, 168), RGB(250, 200, 146), RGB(238, 216, 190) }
+local LAMP_COLORS = { Nightclub = RGB(228, 150, 186), Cabaret = RGB(255, 150, 118), Casino = RGB(255, 188, 86), CosmicPin = RGB(255, 196, 132),
 	AquaPark = RGB(196, 212, 186), Pool = RGB(196, 212, 186), RollerCoaster = RGB(255, 164, 104), FerrisWheel = RGB(255, 162, 122) }
 -- Where buildings stand close together: a lamp that would come within SAME of a neighbor's lamp is left out, that one lights
 -- both walls. Within CLOSE, both are weaker, down to a little over half.
@@ -976,7 +1126,8 @@ local TALL, STANDARD = 2600, 1800	-- (apartment houses are 13 to 19 m high)
 -- The runway of both airports lies along the building's own y axis (airport_trajectory.lua: planes land toward y = 2420
 -- and take off from y = 6838, both at about x = 1340), and its ground plate goes from y = -7500 to 7721 and up to x = 2135.
 local RUNWAYS = { Airport = true, AirportModern = true }
-local RUNWAY = { x = 1340, half = 700, from = -7000, to = 7000, pairs = 8, up = 60, reach = 1100,
+local RUNWAY = { x = 1340, half = 700, from = -7000, to = 7000, pairs = 8, up = 500, reach = 2600, part = 40,	-- (higher, they leave no dots)
+
 	white = RGB(225, 235, 255), first = RGB(120, 255, 150), last = RGB(255, 90, 80) }	-- green where they come in, red at the end, as on real ones
 local lamps = { strength = false, all = false, lit = {}, count = 0, errors = 0, hold = false }
 G.lamps = lamps	-- (for the tests)
@@ -988,9 +1139,19 @@ local function lamps_off(entry)
 	lamps.count = lamps.count - #entry.lamps
 	entry.lamps, entry.own, entry.part, entry.share, entry.left_out = {}, {}, {}, {}, {}
 end
+-- What flies is lit from below, as if by the city: a lamp hung under each balloon, blimp, plane and helicopter. It is
+-- fixed to the thing, so it goes where the thing goes. On the ground it is out. Never saved (all_lamps_off).
+local FLY = { classes = { "BaseBalloon", "Airplane", "Helicopter" }, color = RGB(255, 198, 138), lit = {},
+	strength = 110, balloon = 220 }	-- (a balloon's cloth is a long way up and takes twice as much; a blimp washes out with it)
+G.flyers = FLY
+local function flyers_off()
+	for _, one in pairs(FLY.lit) do if IsValid(one.l) then DoneObject(one.l) end end
+	FLY.lit = {}
+end
 local function all_lamps_off()
 	for bld, entry in pairs(lamps.lit) do pcall(lamps_off, entry) end
 	lamps.lit, lamps.count = {}, 0
+	pcall(flyers_off)
 end
 G.all_lamps_off = all_lamps_off	-- (for the tests)
 
@@ -1062,14 +1223,15 @@ local function within(o, x, y, more)	-- is this spot inside the box, made larger
 end
 
 -- Where the lamps at the foot of the walls go: { x, y, reach } from the building's middle, as it stands before it is turned.
-local function lamp_places(entity, state)
+local function lamp_places(entity, state, round)	-- round: a lamp at every wall, however small the building
 	local boxes, places = parts_of(entity, state), {}
+	local apart = round and SHAPE.between or 400
 	local function add(of, x, y, reach)
 		for i = 1, #boxes do	-- not inside another part of the building
 			if boxes[i] ~= of and within(boxes[i], x, y, 50) then return end
 		end
 		for i = 1, #places do	-- nor next to another lamp
-			if abs(places[i].x - x) < 400 and abs(places[i].y - y) < 400 then return end
+			if abs(places[i].x - x) < apart and abs(places[i].y - y) < apart then return end
 		end
 		places[#places + 1] = { x = x, y = y, reach = reach }
 	end
@@ -1078,7 +1240,7 @@ local function lamp_places(entity, state)
 		local out = Clamp(o.h / 6, 150, 400)	-- how far from the wall
 		local reach = Clamp(o.h * 9 / 10, 700, o.h >= TALL and 1900 or 2340)	-- (above that, tower_places)
 		local oux, ouy, ovx, ovy = o.ux * out / o.u, o.uy * out / o.u, o.vx * out / o.v, o.vy * out / o.v
-		if o.u + o.v < 1600 then	-- small: two lamps at opposite corners reach all four walls
+		if o.u + o.v < 1600 and not round then	-- small: two lamps at opposite corners reach all four walls
 			add(o, o.x - oux - ovx, o.y - ouy - ovy, reach)
 			add(o, o.x + o.ux + o.vx + oux + ovx, o.y + o.uy + o.vy + ouy + ovy, reach)
 		else
@@ -1121,12 +1283,12 @@ G.lamp_places = lamp_places	-- (for the tests)
 
 -- Higher up at a tall building: lamps on one to five levels, some meters away from the walls. Towers that would need more
 -- than five have them farther apart, and each reaches farther. Around a tower two on each level are enough, at opposite corners, and at the other two on the next level.
-local function tower_places(boxes, most)
+local function tower_places(boxes, most, round)
 	local places = {}
 	for i = 1, #boxes do
 		local o = boxes[i]
 		local levels, long = Clamp(o.h / STANDARD, 1, 5), Max(o.u, o.v)	-- (one ring for each height of an apartment)
-		local n = long < 3000 and 1 or Clamp(long / 2500, 2, 4)	-- for each long side
+		local n = long < 3000 and (round and 2 or 1) or Clamp(long / 2500, 2, 4)	-- for each long side (a thin tower: diagonals)
 		local left = most - #places
 		while n > 1 and 2 * n * levels > left do n = n - 1 end
 		while levels > 1 and 2 * n * levels > left do levels = levels - 1 end
@@ -1145,7 +1307,7 @@ local function tower_places(boxes, most)
 			local up = rise * level
 			for k = 1, n do
 				local a, b = 2 * k - 1, 2 * n
-				if long < 3000 and level % 2 == 1 then
+				if long < 3000 and (level + k - 1) % 2 == 1 then
 					add(o.x - oux - ovx, o.y - ouy - ovy, up)
 					add(o.x + o.ux + o.vx + oux + ovx, o.y + o.uy + o.vy + ouy + ovy, up)
 				elseif long < 3000 then
@@ -1190,7 +1352,8 @@ local function ground_places(ground, boxes, outdoors, most)
 			local y = ground.y + ground.uy * u / ground.u + ground.vy * v / ground.v
 			local free = true
 			for b = 1, outdoors and 0 or #boxes do free = free and not within(boxes[b], x, y, 100) end
-			if free then places[#places + 1] = { x = x, y = y, up = 350, reach = Clamp(step * 9 / 10, 1500, 3000), dry = true, part = 80 } end
+			-- (high, wide and faint, so that the light lies evenly: at the height of people's heads it left round pools on the ground)
+			if free then places[#places + 1] = { x = x, y = y, up = 600, reach = Clamp(step * 17 / 10, 3200, 4000), dry = true, part = 40 } end
 		end
 	end
 	return places
@@ -1198,30 +1361,142 @@ end
 G.tower_places, G.ground_places, G.parts_of, G.ground_of, G.lamp_colors = tower_places, ground_places, parts_of, ground_of, LAMP_COLORS	-- (for the tests)
 
 local place_cache = {}
+-- A farm's fields have no walls, and on a dark night the plants went almost black. Each square that has plants gets one
+-- faint lamp of moonlight's color, just above the crop when it is full grown and a little toward its farm: enough to see
+-- the plants by, too little to look lit. The darker the chosen night, the more it takes. Only where the engine's list of
+-- lights is long: in the short one they would take the buildings' places.
+local FIELD_LIGHT = { [100] = 45, [91] = 60, [82] = 70, [78] = 76, [75] = 82 }	-- by "Night darkness" (Mod Options)
+local function field_light()
+	if G.field_test then return G.field_test end	-- (for the tests)
+	local get = rawget(_G, "T4RulesGet")
+	return FIELD_LIGHT[get and get("dark") or 100] or FIELD_LIGHT[100]
+end
+local crop_heights, field_at = {}, setmetatable({}, { __mode = "k" })
+local function crop_height(field)	-- the tallest of the crop's looks, seedling to ripe
+	local high = crop_heights[field.class]
+	if not high then
+		high = 100
+		for _, stages in ipairs(field.plantClasses or {}) do
+			for _, class in ipairs(stages) do
+				local def = g_Classes[class]
+				local box = GetEntityBoundingBox(def and def.entity or class)
+				if box then high = Max(high, Min(box:sizez(), 700)) end
+			end
+		end
+		crop_heights[field.class] = high
+	end
+	return high
+end
+local function field_places(field)
+	if not field.plants or #field.plants == 0 then return {} end	-- (nothing is growing: no lamp, and asked again)
+	local places = field_at[field]
+	if not places then
+		local at = field:GetPos()
+		local farm = field.farm
+		if farm and IsValid(farm) then
+			local to = farm:GetPos()
+			local far = at:Dist2D(to)
+			if far > 0 then
+				local step = Min(500, far / 2)
+				at = point(at:x() + (to:x() - at:x()) * step / far, at:y() + (to:y() - at:y()) * step / far)
+			end
+		end
+		places = { { at = at, up = crop_height(field) + 120, reach = 2200, color = RGB(190, 205, 230), fixed = true } }	-- (above its plants)
+		field_at[field] = places
+	end
+	return places
+end
+
+local function is_field(class)
+	local def = g_Classes[class]
+	return def and def.IsKindOf and def:IsKindOf("Field") and true or false
+end
+
+-- THE GREEN AND THE ORNAMENTS one puts down to make a place pretty. The game calls them all landmarks, but most are too
+-- low for wall lamps, so each kind has its own light: soft glows over greenery (a park of many gardens is lit all
+-- over, faintly), a fountain lit from in the water, and small beams up a statue, which is the one worth a show.
+function SHAPE.ornament_places(bld, kind)
+	local entity, state = bld:GetEntity(), bld:GetState()
+	local key = tostring(entity) .. " " .. tostring(state) .. " " .. kind
+	if place_cache[key] then return place_cache[key] end
+	local places, ground, all = {}, ground_of(entity, state), GetEntityBoundingBox(entity)
+	local top = all and all:sizez() or 0
+	if kind == "green" and ground then
+		local nx, ny = Clamp((ground.u + 700) / 1400, 1, 3), Clamp((ground.v + 700) / 1400, 1, 3)
+		for i = 1, nx do
+			for j = 1, ny do
+				places[#places + 1] = { x = ground.x + MulDivRound(ground.ux, 2 * i - 1, 2 * nx) + MulDivRound(ground.vx, 2 * j - 1, 2 * ny),
+					y = ground.y + MulDivRound(ground.uy, 2 * i - 1, 2 * nx) + MulDivRound(ground.vy, 2 * j - 1, 2 * ny),
+					up = 400, reach = 2000, part = 60, tint = RGB(226, 212, 150) }
+			end
+		end
+	elseif kind == "water" then
+		places[1] = { x = 0, y = 0, up = 60, reach = 1200, part = 60, fixed = true, tint = RGB(176, 208, 230), beam = { pitch = 180, cone = 120 } }
+		places[2] = { x = 0, y = 0, up = 350, reach = 1400, part = 25, tint = RGB(190, 212, 222) }
+	elseif kind == "statue" then
+		local height = Max(top * 7 / 10, 200)
+		for _, at in ipairs{ { 340, 180 }, { -340, -180 } } do	-- (one before and one behind)
+			places[#places + 1] = { x = at[1], y = at[2], up = 30, reach = Clamp(top * 3, 1200, 4000), part = at[1] > 0 and 95 or 60, high = true, fixed = true,
+				beam = { aim = { 0, 0, height }, cone = 65 } }
+		end
+	end
+	place_cache[key] = places
+	return places
+end
+
 local function places_of(bld)
 	local entity, state, class = bld:GetEntity(), bld:GetState(), bld.class
+	if is_field(class) then return field_places(bld) end
+	local kind = SHAPE.ornament(class)
+	if kind and many() then return SHAPE.ornament_places(bld, kind) end
 	local def = g_Classes[class]
 	local fun = LIT_TOO[class] or def and LIT_KINDS[def.category]
 	local key = tostring(entity) .. " " .. tostring(state) .. " " .. tostring(class) .. (lamps.all and " all" or "") .. (G.map.works() and " map" or "")
 	if not place_cache[key] then
 		local most, places = lamps.all and (fun and MOST.all_fun or MOST.all) or MOST.some, {}
 		local boxes = parts_of(entity, state)
-		for _, p in ipairs(spread(lamp_places(entity, state), most.foot)) do places[#places + 1] = p end
-		for _, p in ipairs(tower_places(boxes, most.up)) do places[#places + 1] = p end
+		-- With the long list every building keeps its whole ring, the same at every side. Picking the few spots farthest apart
+		-- left one side of a house lit and the opposite one dark.
+		local round = many() and true or false
+		local foot = lamp_places(entity, state, round)
+		for _, p in ipairs(spread(foot, round and RING or most.foot)) do places[#places + 1] = p end
+		local old = old_site(class)
+		for _, p in ipairs(tower_places(boxes, old and 0 or round and RING_UP or most.up, round)) do places[#places + 1] = p end
+		if old then	-- cones that stand at the walls and point up them, leaning in
+			for _, p in ipairs(places) do
+				local x, y, near = -p.x, -p.y	-- (from the lamp to the middle of the part of the building it stands at)
+				for _, o in ipairs(boxes) do
+					local dx, dy = o.x + (o.ux + o.vx) / 2 - p.x, o.y + (o.uy + o.vy) / 2 - p.y
+					local far = abs(dx) + abs(dy)
+					if within(o, p.x, p.y, 150) and (not near or far < near) then x, y, near = dx, dy, far end
+				end
+				if x == 0 and y == 0 then x = 1 end	-- (nothing to lean toward: any way will do)
+				p.beam = { pitch = 180 - SHAPE.old.lean, cone = SHAPE.old.cone, x = x, y = y }
+			end
+		end
 		local runway = RUNWAYS[class]
 		for i = 1, runway and RUNWAY.pairs or 0 do
 			local y = RUNWAY.from + (RUNWAY.to - RUNWAY.from) * (i - 1) / (RUNWAY.pairs - 1)
 			local color = i == 1 and RUNWAY.first or i == RUNWAY.pairs and RUNWAY.last or RUNWAY.white
 			for side = -1, 1, 2 do
-				places[#places + 1] = { x = RUNWAY.x + side * RUNWAY.half, y = y, up = RUNWAY.up, reach = RUNWAY.reach, color = color }
+				places[#places + 1] = { x = RUNWAY.x + side * RUNWAY.half, y = y, up = RUNWAY.up, reach = RUNWAY.reach, color = color, part = RUNWAY.part, fixed = true }
 			end
 		end
 		local outdoors = OUTDOORS_TOO[class] or def and OUTDOORS[def.category]
-		for _, p in ipairs(ground_places(ground_of(entity, state), boxes, outdoors, most.ground)) do
+		-- (an open place gets more of them where the list of lights is long)
+		for _, p in ipairs(ground_places(ground_of(entity, state), boxes, outdoors, outdoors and many() and lamps.all and 16 or most.ground)) do
 			local free = true
 			for i = 1, #places do free = free and (places[i].high or abs(places[i].x - p.x) + abs(places[i].y - p.y) > 700) end
+			if old then p.up, p.dry, p.part = -80, false, SHAPE.old.yard end	-- (in a ruin's yard: under the floor, lighting the walls around)
 			if free then places[#places + 1] = p end
 		end
+		local much = boxes[1] and many() and SHAPE.show(class, boxes[1].h) or 0
+		-- homes and workplaces are softer than the places worth seeing, and so are a monument's own lamps under its wash
+		local soft = much == 100 and SHAPE.drama.corners or old and 100 or fun and SHAPE.sight or SHAPE.home
+		for _, p in ipairs(places) do
+			if not p.color then p.part = (p.part or 100) * soft / 100 * (p.dry and (SHAPE.walled[class] or SHAPE.yard) or 100) / 100 end
+		end
+		if much > 0 then SHAPE.wash(boxes, places, much) end
 		if G.map.works() then	-- the walls have their light already: only the lights of a runway
 			for i = #places, 1, -1 do if not places[i].color then table.remove(places, i) end end
 		end
@@ -1234,6 +1509,7 @@ local function lamp_at(l) local p = l:GetPos() return p:x(), p:y(), p:z() end
 
 -- The lamp of another building that lights this spot already, if there is one.
 local function shared(entry, x, y, z)
+	if many() then return end	-- (looking at every other lamp is too slow with thousands; share_light dims close ones)
 	for _, other in pairs(lamps.lit) do
 		if other ~= entry and other.want then
 			for i = 1, #other.lamps do
@@ -1266,26 +1542,29 @@ local function deck_at(bld, at)
 end
 
 local function lamp_on(bld, entry, place)
-	local at = bld:GetRelativePoint(point(place.x, place.y, 0))
+	local at = place.at or bld:GetRelativePoint(point(place.x, place.y, 0))	-- (a door's spot is known on the map itself)
 	if not terrain.IsPointInBounds(at) or place.dry and terrain.IsPointUnderWater(at) then return end
 	local z = terrain.GetHeight(place.high and bld:GetPos() or at)	-- (the lamps higher up go by where the building stands)
 	if terrain.IsPointUnderWater(at) then z = Max(z, terrain.GetWaterHeight(at) or z) end	-- (docks and ships)
 	z = z + (place.up or -50)
 	if place.dry then
 		local ok, deck = pcall(deck_at, bld, at)
-		if ok then z = z + deck end
+		if ok then z = z + Min(deck, 160) end	-- (not up on top of the slides)
 	end
-	local other = not place.color and shared(entry, at:x(), at:y(), z)
+	local own = place.color or place.beam	-- (a runway's, a field's and a cone are neither left out nor weakened for a neighbor's sake)
+	local reach, power, higher = shaped(bld, place, at)
+	z = z + higher
+	local other = not own and shared(entry, at:x(), at:y(), z)
 	if other then
 		entry.left_out[#entry.left_out + 1] = { place = place, by = other }
 		return
 	end
-	local chance = (abs(at:x()) / 100 * 7 + abs(at:y()) / 100 * 13) % 97	-- (by the spot: the same every night)
-	local l = PlaceObject("PointLight")
+	local chance = roll(at, 0)
+	local l = PlaceObject(place.beam and "SpotLight" or "PointLight")
 	local i = #entry.lamps + 1
 	entry.lamps[i] = l
-	entry.own[i] = place.color and true or false	-- (a runway's: as it is)
-	entry.part[i] = place.color and 100 or (place.part or 100) * (75 + chance % 31) / 100
+	entry.own[i] = own and true or false	-- (a runway's, a field's: as it is)
+	entry.part[i] = power
 	entry.share[i] = 100
 	lamps.count = lamps.count + 1
 	l:SetFlags(const.gofAlwaysRenderable)	-- (else it could go out when only its wall is still on the screen)
@@ -1293,12 +1572,27 @@ local function lamp_on(bld, entry, place)
 	l:SetShadow(false)
 	l:SetShadowRadius(LAMP_MARK)
 	l:SetSpecular(false)
-	l:SetColor(place.color or LAMP_COLORS[bld.class] or BULBS[chance % #BULBS + 1])
+	l:SetColor(place.color or place.tint or LAMP_COLORS[bld.class] or place.beam and SHAPE.gold or BULBS[chance % #BULBS + 1])
 	l:SetIntensity(0)
-	l:SetRadius{ from = 0, to = place.reach }
+	l:SetRadius{ from = 0, to = reach }
+	if place.beam then	-- (it looks straight down until it is turned: toward the front, or toward `beam.x, beam.y`)
+		local to = bld:GetRelativePoint(point(place.beam.x or 1000, place.beam.y or 0, 0)) - bld:GetPos()
+		local far = Max(point(to:x(), to:y()):Len(), 1)
+		local pitch = place.beam.pitch and place.beam.pitch * 60
+		if place.beam.aim then	-- (at a spot: so many cm above the building's ground)
+			local aim = place.beam.aim
+			to = bld:GetRelativePoint(point(aim[1], aim[2], 0)) - at
+			far = Max(point(to:x(), to:y()):Len(), 1)
+			pitch = 180 * 60 - atan(far, terrain.GetHeight(bld:GetPos()) + aim[3] - z)
+		end
+		l:SetAxis(point(MulDivRound(to:y(), 4000, far), -MulDivRound(to:x(), 4000, far), 0))
+		l:SetAngle(pitch)
+		l:SetSpotAngle(place.beam.cone)
+	end
 	entry.shown = false
 end
 local function lamps_on(bld, entry, places)
+	measure(places)
 	for i = 1, #places do lamp_on(bld, entry, places[i]) end
 end
 
@@ -1314,7 +1608,7 @@ local function share_light()
 				again[#again + 1] = one.place
 			end
 		end
-		if entry.want and lamps.count + #again <= LAMPS + 20 then
+		if entry.want and lamps.count + #again <= (many() or LAMPS) + 20 then
 			for i = 1, #again do lamp_on(bld, entry, again[i]) end
 		end
 	end
@@ -1355,9 +1649,105 @@ G.share_light = share_light	-- (for the tests)
 local function lit_kind(class)
 	local def = g_Classes[class]
 	if not def then return false end
-	if LIT_TOO[class] or LIT_KINDS[def.category] then return true end
+	local kind = SHAPE.ornament(class)
+	if kind == "statue" then return true end
+	if kind then return kind ~= "other" and not not (many() and lamps.all) end
+	if STAFFED[class] or LIT_TOO[class] or LIT_KINDS[def.category] then return true end
+	if def:IsKindOf("Field") then return lamps.all and many() and true or false end
 	return lamps.all and not UNLIT[class] and not not (LIT_ALL[class] or def:IsKindOf("Workplace") or def:IsKindOf("Home"))
 end
+-- Every building has at least a lamp at its door, the ones that are otherwise dark too: the game knows where the doors are,
+-- as the way people walk in and out. (Where the list of lights is long, and with all buildings lit.) A lamp of the foot of
+-- the walls that would stand beside it is left out.
+local DOORS = { "Door", "Visitdoor", "Cardoor", "Cardoorenter" }
+local doors_of, with_doors, NONE = setmetatable({}, { __mode = "k" }), setmetatable({}, { __mode = "k" }), {}
+local function has_doors(class)
+	local def = g_Classes[class]
+	return lamps.all and many() and def and def.IsKindOf and not def:IsKindOf("Scaffolding") and not def:IsKindOf("Field") and true or false
+end
+local function door_places(bld)
+	local list = doors_of[bld]
+	if list then return list end
+	-- (gardens, fountains and the like are no buildings: asking one for its ways writes an error and a stack trace to the
+	-- log, hundreds of times a second in a city, which took a third of a second of every second)
+	if bld.HasMember and not bld:HasMember("entrances") then
+		doors_of[bld] = NONE
+		return NONE
+	end
+	local entrances = bld.entrances
+	if not entrances or #entrances == 0 then return NONE end	-- (not worked out yet: asked again)
+	list = {}
+	for _, name in ipairs(DOORS) do
+		for _, one in ipairs(entrances) do
+			if #list < 2 and one.name == name then
+				local way = one.waypoints
+				local at = bld:GetSpotPos(way[#way])	-- (the end of the way, just outside)
+				if #list == 0 or list[1].spot:Dist2D(at) > 600 then
+					-- (under the pavement, a little way out from the door: it lights the door's wall from below, as the lamps at
+					-- the foot of the walls do. Above the pavement it left a round pool there.)
+					local c = bld:GetPos()
+					local dx, dy = at:x() - c:x(), at:y() - c:y()
+					local far = Max(point(dx, dy, 0):Len2D(), 1)
+					list[#list + 1] = { spot = at, at = point(at:x() + dx * 200 / far, at:y() + dy * 200 / far), up = -150, reach = 1600, part = 65, door = true }
+				end
+			end
+		end
+		if #list > 0 then break end
+	end
+	doors_of[bld] = list
+	return list
+end
+-- The palace has one storey set back above a ledge 13 m up, and the walls' own lamps do not reach past the ledge. So it
+-- has lamps of its own just under the ledge's floor, where they light the storey above and leave nothing on the floor. The
+-- places were measured on the model (walks: level views from its four sides), in its own directions: x is to the front.
+local PALACE_PORCHES = {}	-- (the balcony and roof lamps below are by hand; its wash is the rule's, `wash`)
+for _, q in ipairs{ { -600, 1550, 1400, 40 }, { 200, 1550, 1400, 40 }, { -600, -1550, 1400, 40 }, { 200, -1550, 1400, 40 },	-- the sides
+	{ -1650, 1350, 1700, 30 }, { -1650, -1350, 1700, 30 } } do	-- the back, held further off: close in, they made two bright spots
+	PALACE_PORCHES[#PALACE_PORCHES + 1] = { x = q[1], y = q[2], up = q[5] or 1300, reach = q[3], part = q[4], high = true, fixed = true }
+end
+-- And two that shine in a cone (SpotLight), so they leave nothing on the floor they stand on. One on the balcony over the
+-- front door, where El Presidente speaks (the model's "Avatar" spot): just in front of who stands there, pointed up and a
+-- little back, so it lights that person at night and climbs on up the middle of the front. One at the back of the roof, by
+-- the umbrellas, pointed forward at the two domes. `pitch`: degrees from straight down (over 180: up and backward);
+-- `cone`: how wide it opens.
+PALACE_PORCHES[#PALACE_PORCHES + 1] = { x = 1150, y = 0, up = 960, reach = 2400, part = 35, high = true, fixed = true, beam = { pitch = 200, cone = 120 } }
+PALACE_PORCHES[#PALACE_PORCHES + 1] = { x = -1300, y = 0, up = 2500, reach = 3800, part = 45, high = true, fixed = true, beam = { pitch = 108, cone = 90 } }
+local on_porches = setmetatable({}, { __mode = "k" })
+local function lamps_of(bld)
+	if bld.class == "Flag" then return FLAG_LAMP end
+	local base = lit_kind(bld.class) and places_of(bld) or NONE
+	if base ~= NONE and bld:GetEntity() == "Palace" and many() then
+		local kept = on_porches[bld]
+		if not kept or kept.base ~= base then
+			kept = { base = base }
+			for _, p in ipairs(base) do kept[#kept + 1] = p end
+			for _, p in ipairs(PALACE_PORCHES) do kept[#kept + 1] = p end
+			on_porches[bld] = kept
+		end
+		base = kept
+	end
+	local doors = has_doors(bld.class) and door_places(bld) or NONE
+	if #doors == 0 then return base end
+	local kept = with_doors[bld]
+	if not kept or kept.base ~= base then
+		kept = { base = base }
+		for _, p in ipairs(base) do kept[#kept + 1] = p end
+		for _, door in ipairs(doors) do
+			-- (where a lamp at the foot of the wall stands by the door already, that one is the door's lamp: the door's own is
+			-- weaker, and in its place it looked like a bulb that was out)
+			local near = false
+			for _, p in ipairs(base) do
+				if not p.color and not p.high and not p.dry then
+					near = near or bld:GetRelativePoint(point(p.x, p.y, 0)):Dist2D(door.spot) < 600
+				end
+			end
+			if not near then kept[#kept + 1] = door end
+		end
+		with_doors[bld] = kept
+	end
+	return kept
+end
+
 local function is_dark()
 	local now = DayNightCycle.current
 	return type(now) == "string" and not not (string.find(now, "Night", 1, true) or string.find(now, "Sunset", 1, true))
@@ -2109,10 +2499,10 @@ local function choose()
 	local near = {}
 	local by_map = lamps.by_map	-- (then only a runway has lamps, places_of: the other buildings need not be looked at)
 	for class, list in pairs(ClassBuildingsLists) do
-		if (not by_map or RUNWAYS[class]) and lit_kind(class) then
+		if (not by_map or RUNWAYS[class]) and (lit_kind(class) or has_doors(class)) then
 			for i = 1, #list do
 				local bld = list[i]
-				if IsValid(bld) then
+				if IsValid(bld) and (not STAFFED[class] or staffed(bld)) then
 					local far = bld:GetPos():Dist2D(spot)
 					if lamps.lit[bld] then far = far / 5 * 4 end	-- (so that two at the edge do not take turns)
 					near[#near + 1] = { bld = bld, far = far }
@@ -2120,22 +2510,32 @@ local function choose()
 			end
 		end
 	end
+	for _, office in ipairs(not by_map and ClassBuildingsLists.IslandTourOffice or {}) do
+		local flag = IsValid(office) and staffed(office) and office.flag
+		if flag and IsValid(flag) then near[#near + 1] = { bld = flag, far = flag:GetPos():Dist2D(spot) } end
+	end
 	table.sort(near, function(a, b) return a.far < b.far end)
-	local most = G.heads.on and LAMPS_WITH_BEAMS or LAMPS
+	local most = many()
+	if not most then	-- (the lamps under what is in the air take places in the short list too)
+		most = G.heads.on and LAMPS_WITH_BEAMS or LAMPS
+		for _ in pairs(FLY.lit) do most = most - 1 end
+	end
 	local left, before = most, 0
 	for _, entry in pairs(lamps.lit) do before = before + (entry.wanted and 1 or 0) end
 	local new, still = false, 0
 	for i = 1, #near do
 		local bld = near[i].bld
-		local places, entry = places_of(bld), lamps.lit[bld]
+		local places, entry = lamps_of(bld), lamps.lit[bld]
 		local need = entry and #entry.lamps or #places
+		if entry and entry.field and #places == 0 then need, entry = 0, false end	-- (a square gone bare: its lamp goes out)
 		if need > left then break end
 		left = left - need
 		if entry then
 			entry.want = true
 			if entry.wanted then still = still + 1 else new = true end
 		elseif #places > 0 and lamps.count + #places <= most + 20 then	-- (else once the ones going out are gone)
-			entry = { lamps = {}, own = {}, part = {}, share = {}, left_out = {}, now = 0, shown = 0, want = true }
+			entry = { lamps = {}, own = {}, part = {}, share = {}, left_out = {}, now = 0, shown = 0, want = true,
+				field = is_field(bld.class) }
 			lamps.lit[bld] = entry
 			lamps_on(bld, entry, places)
 			new = true
@@ -2154,7 +2554,8 @@ local function fade_lamps(at_once)
 	for bld, entry in pairs(lamps.lit) do
 		local on = entry.want
 		entry.now = at_once and on and LAMP_STEPS or Clamp(entry.now + (on and step or -step), 0, LAMP_STEPS)
-		local shown = lamps.strength * entry.now * level / (LAMP_STEPS * 1000)
+		-- (a field's lamp has its own strength, which "Light brightness" does not move)
+		local shown = (entry.field and field_light() or lamps.strength) * entry.now * level / (LAMP_STEPS * 1000)
 		if shown ~= entry.shown then
 			entry.shown = shown
 			for i = 1, #entry.lamps do
@@ -2173,14 +2574,69 @@ local function fade_lamps(at_once)
 end
 
 -- (The buildings are chosen anew once a second, and four times a second while the camera travels.)
+-- Each lamp goes where its flyer goes, every frame. It grows as the flyer leaves the ground.
+local function flyers_move()
+	local level = night_level(GameTime())
+	for thing, one in pairs(FLY.lit) do
+		local at = IsValid(thing) and thing:GetVisualPos()
+		if not at or at == InvalidPos() or not IsValid(one.l) then
+			if IsValid(one.l) then DoneObject(one.l) end
+			FLY.lit[thing] = nil
+		else
+			-- (balloons come in from outside the map, where there is no ground to ask about)
+			local ground = terrain.IsPointInBounds(at) and Max(terrain.GetHeight(at), terrain.GetWaterHeight(at) or 0) or GetSeaLevel()
+			local z = at:z() or ground
+			one.l:SetPos(at:SetZ(z + one.drop))
+			-- never far enough to reach the ground: else a low flyer drags a round pool of light across the roofs
+			local reach = Clamp((z + one.drop - ground - 200) / 100 * 100, 1, one.reach)
+			if reach ~= one.to then one.to = reach one.l:SetRadius{ from = 0, to = reach } end
+			one.l:SetIntensity((one.balloon and FLY.balloon or FLY.strength) * level / 1000 * Clamp((z - ground - 500) / 10, 0, 100) / 100)
+		end
+	end
+end
+local function flyers_tick()	-- once a second: who is in the air
+	if not lamps.strength or night_level(GameTime()) <= 0 then flyers_off() return end
+	for _, class in ipairs(FLY.classes) do
+		for _, thing in ipairs(g_Classes[class] and GetObjects{ classes = class, area = "realm" } or {}) do
+			if IsValid(thing) and thing:GetPos() ~= InvalidPos() and not FLY.lit[thing] then
+				local box = GetEntityBoundingBox(thing:GetEntity())
+				local low, tall = box and box:minz() or 0, box and box:sizez() or 1500
+				local l = PlaceObject("PointLight")
+				l:SetFlags(const.gofAlwaysRenderable)
+				l:SetShadow(false)
+				l:SetShadowRadius(LAMP_MARK)
+				l:SetSpecular(false)
+				l:SetColor(FLY.color)
+				l:SetIntensity(0)
+				l:SetRadius{ from = 0, to = 1 }
+				FLY.lit[thing] = { l = l, balloon = thing:IsKindOf("BaseBalloon") and not thing:IsKindOf("Blimp"), reach = Clamp(tall * 2, 2000, 5000), drop = low - Clamp(tall / 4, 300, 900) }	-- (under it)
+			end
+		end
+	end
+	if next(FLY.lit) and not IsValidThread(FLY.thread) then
+		FLY.thread = CreateRealTimeThread(function()
+			while next(FLY.lit) do
+				local ok, why = pcall(flyers_move)
+				if not ok then print("[T4GFX] flying lamps: " .. tostring(why)) flyers_off() break end
+				WaitNextFrame()
+			end
+		end)
+	end
+end
+
 local function lamps_tick()	-- true: come back soon, else in a quarter of a second
 	if not city_there() then all_lamps_off() return end
 	if saving() then return end
 	local spot = looked_at()
 	local traveled = lamps.spot and spot and lamps.spot:Dist2D(spot) > 1200
 	if not lamps.next or RealTime() - lamps.next >= (traveled and -750 or 0) then
-		light_settings(true)
+		light_settings(true, many() and many() + ROOM)	-- (room for the lamps and the headlights)
 		choose()
+		if not FLY.next or RealTime() - FLY.next >= 0 then	-- (once a second, also while the camera travels)
+			FLY.next = RealTime() + 1000
+			local ok, why = pcall(flyers_tick)
+			if not ok and not FLY.told then FLY.told = true print("[T4GFX] flying lamps: " .. tostring(why)) end
+		end
 		lamps.next, lamps.spot = RealTime() + 1000, spot
 	end
 	watch_dusk()
@@ -2204,7 +2660,7 @@ local function building_lights(which, level)
 	end
 	lamps.strength = strength
 	lamps.next = nil
-	G.map.switch(strength and not G.no_map, level)
+	G.map.switch(strength and G.light_map and not G.no_map, level)
 	if not strength then
 		all_lamps_off()
 		light_settings(false)

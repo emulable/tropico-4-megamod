@@ -161,14 +161,15 @@ local function strengths()	-- weakest and strongest lamp of ours, without a runw
 end
 local function around(name, full)	-- old bulbs: no two alike, but none far from what is set
 	local least, most = strengths()
-	same(name .. " (" .. least .. " to " .. most .. " of " .. full .. ")", least >= full * 60 / 100 and least < most and most <= full * 106 / 100, true)
+	same(name .. " (" .. least .. " to " .. most .. " of " .. full .. ")", least >= full * 30 / 100 and least < most and most <= Min(full * 135 / 100, 200), true)
 end
 local first = next(on_map)
 same("coming on slowly", first.Intensity > 0 and first.Intensity < 100, true)
 tick(30)
 local wrong_ones, colors = 0, {}
 for l in pairs(on_map) do
-	if l.class ~= "PointLight" or l.Pos.Z ~= 950 and l.Pos.Z ~= 2500 or l.Shadow or l.Specular or l.Flags ~= 1 then wrong_ones = wrong_ones + 1 end
+	local foot, up = l.Pos.Z >= 800 and l.Pos.Z <= 950, l.Pos.Z >= 2300 and l.Pos.Z <= 2700	-- (no two alike in height)
+	if l.class ~= "PointLight" or not foot and not up or l.Shadow or l.Specular or l.Flags ~= 1 then wrong_ones = wrong_ones + 1 end
 	colors[l.Color] = true
 end
 same("half a meter down or halfway up, no shadows", wrong_ones, 0)
@@ -225,8 +226,8 @@ do
 	same("the airport: eight at the walls, four higher up, sixteen at the runway", lamps_on_map(), 28)
 	local high, green, red, y0, y1, xs = 0, 0, 0, 0, 0, {}
 	for l in pairs(on_map) do
-		if l.Pos.Z == 1060 then
-			high = high + 1 same("runway " .. high .. ": even lights", l.Intensity, 130) xs[l.Pos.X - 40000] = true y0, y1 = Min(y0, l.Pos.Y), Max(y1, l.Pos.Y)
+		if l.Pos.Z == 1500 then
+			high = high + 1 same("runway " .. high .. ": even lights, faint", l.Intensity, 52) xs[l.Pos.X - 40000] = true y0, y1 = Min(y0, l.Pos.Y), Max(y1, l.Pos.Y)
 			if l.Color == RGB(120, 255, 150) then green = green + 1 same("green where they land", l.Pos.Y, -7000) end
 			if l.Color == RGB(255, 90, 80) then red = red + 1 same("red at the end", l.Pos.Y, 7000) end
 		end
@@ -249,7 +250,7 @@ do
 	same("the map works: only the runway's sixteen lamps", lamps_on_map() .. " " .. L.count, "16 16")
 	same("the map works: no other building is looked at", looked, 0)
 	local at_runway = 0
-	for l in pairs(on_map) do if l.Pos.Z == 1060 then at_runway = at_runway + 1 end end
+	for l in pairs(on_map) do if l.Pos.Z == 1500 then at_runway = at_runway + 1 end end
 	same("the map works: all sixteen are at the runway", at_runway, 16)
 	G.map.works = function() return false end
 	tick(40)
@@ -298,13 +299,32 @@ same("and back", near > 40 * 6000, true)
 spot = point(0, 0)
 
 -- two houses side by side: the nearer they stand, the weaker the lamps between them; and one goes out
+do	-- the one rule for every lamp
+	local house = { class = "Pub", GetPos = function() return point(0, 0) end }
+	local function mean(gap, class)
+		house.class = class or "Pub"
+		local reach, power = 0, 0
+		for i = 1, 97 do
+			local r, p = G.shaped(house, { reach = 2000, gap = gap }, point(i * 100, 700))
+			reach, power = reach + r, power + p
+		end
+		return reach / 97, power / 97
+	end
+	local far, strong = mean(2000)
+	local close, weak = mean(300)
+	same("lamps far apart throw wider and a little stronger", far > close * 13 / 10 and strong > weak * 11 / 10, true)
+	local row = { { x = 0, y = 0 }, { x = 700, y = 0 }, { x = 2500, y = 0 }, { x = 700, y = 100, up = 3000 } }
+	G.measure(row)
+	same("how far each lamp is from the next at its height", table.concat({ row[1].gap, row[2].gap, row[3].gap, row[4].gap }, " "), "700 700 1800 100000")
+	same("a lamp placed by hand is left as it is", G.shaped(house, { reach = 1234, fixed = true }, point(0, 0)), 1234)
+end
 do
 	local function pair_at(x)
 		ClassBuildingsLists = { Pub = { building("Pub", "hotel", 0, 0), building("Pub", "hotel", x, 0) } }
 		tick(60)
 		local between, outer = 0, 0
 		for l in pairs(on_map) do
-			if l.Pos.Z == 950 and l.Pos.X > 2000 and l.Pos.X < 2500 then between = Max(between, l.Intensity) end
+			if l.Pos.Z <= 950 and l.Pos.X > 2000 and l.Pos.X < 2500 then between = Max(between, l.Intensity) end
 			outer = Max(outer, l.Intensity)
 		end
 		return between, outer, lamps_on_map()

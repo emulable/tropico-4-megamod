@@ -20,8 +20,6 @@ The full download has everything, and you can get it from GitHub:
 
 Compared with the full download, this one is missing these:
 
-* It doesn't scale the interface up for 4K and other large screens, and it
-  has no UI Size option under Options > Visuals.
 * It has no borderless full screen.
 * Roads can't cross the land that the maps keep closed.
 * The apartments don't get painted in stripes.
@@ -33,6 +31,12 @@ Compared with the full download, this one is missing these:
 The options for the missing things are still in the menus, marked
 "(not installed)".
 
+The interface is scaled up for 4K and other large screens here too, and you
+can set its size under Options > Visuals > UI Size. Without the program fix
+the game can't draw letters taller than 64 pixels, so the mod draws the
+larger ones at that height and stretches them, which makes them a little
+softer than they are with the fix.
+
 
 HOW TO INSTALL
 --------------
@@ -43,9 +47,6 @@ mod's options are under Mod Options and Cheats in the menu that Esc opens.
 
 To update from an earlier version, do the same with the newer zip and let
 Windows replace the old files.
-
-On a large screen the mouse pointer starts at the game's own size. You can
-make it bigger under Options > General > Cursor Size.
 
 To add your own music, put .ogg or .wav files in
 %APPDATA%\Tropico 4\4K UI Scaling\Music.

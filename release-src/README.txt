@@ -75,7 +75,7 @@ HOW TO INSTALL
 4. Start the game.
 
 About part 10. Parts 1 to 9 only add script files to the game folder, but
-part 10 changes 16 small places inside Tropico4.exe, the game program
+part 10 changes 19 small places inside Tropico4.exe, the game program
 itself. Setup makes a backup copy first and checks it, and it can put the
 original back at any time. If you'd rather leave the program alone, use
 part 12 instead or switch both off. Everything else still works, and
@@ -133,8 +133,8 @@ too.
 
 The releases page also has a files-only download, for when Windows or an
 antivirus program won't let the installer or the .dll through. It has no
-program of any kind, so it leaves out more than copying by hand from this
-one does, the bigger interface among it. Its own readme has the list.
+program of any kind, so it leaves out what copying by hand from this one
+leaves out. Its own readme has the list.
 
 
 STEAM DECK, LINUX, MAC, ANDROID
@@ -535,9 +535,32 @@ are in red. "Default" always means the way the game shipped.
                          Wind turbines, power substations and the garbage
                          dump stay dark, since no one ever took a photo
                          of a substation. The lights come up slowly while
-                         the sun goes down. A city loaded at night is
-                         shown once they are there, so the loading screen
-                         stays a little longer
+                         the sun goes down. Museums and excavation sites
+                         are lit only while someone works there, so bare
+                         ruins stay dark, and a staffed tour office gets
+                         one soft lamp where its flag marks. Balloons,
+                         blimps, planes and helicopters are lit from
+                         underneath while they fly. With part 10 or 12
+                         every building gets its lamps, evenly all the way
+                         round, and with "All buildings" a lamp at a door
+                         that has no wall lamp close by, lamps spread over
+                         places like the water park and the zoo, and a
+                         faint one over each planted field so the crops
+                         don't go black. Homes and workplaces get soft
+                         lamps. The palace, churches, cathedrals and tall
+                         monuments get an even, warm wash of light from the
+                         ground all round, attractions and hotels a fainter
+                         one, and the colonial fort, museums and excavation
+                         sites are lit from below, darker toward the top.
+                         With "All buildings", gardens get a gentle glow,
+                         fountains are lit from the water and statues from
+                         the ground. In a big city, zoomed far out, these
+                         lamps cost some frame rate.
+                         Lamps that stand close to a neighbor's are turned
+                         down, so the two don't add up to a bright patch.
+                         Without those parts the game can only draw so many
+                         lamps at once, so the buildings nearest to where
+                         you are looking get theirs first
   Light brightness       low, medium or high, for those lights. The mod
                          starts on High
   Headlights             cars light up the road ahead of them at sunset
@@ -871,7 +894,8 @@ much of the text doesn't, so those sizes really want the fix. Without it,
 roads also keep out of the maps' painted no-go areas, Borderless is
 missing from the list of resolutions, the road right at your feet is not
 drawn in First Person, and a big city can still crash once the game uses
-more than 2 GB of memory.
+more than 2 GB of memory. At night only the buildings nearest to where you
+are looking have lamps.
 
 
 CHANGING YOUR MIND
@@ -1157,7 +1181,8 @@ Part 10 looks for its places the way you would find a passage in a book
 without page numbers, by the words around it. Each one has to turn up
 exactly once. If one is missing, or turns up twice, the tool changes
 nothing at all and says so. (Three extras may be missing: borderless full
-screen, roads close to the camera, and the shaders above 2 GB of memory.
+screen, roads close to the camera, the shaders above 2 GB of memory, and
+the longer list of lamps.
 Then you get the rest.) That is why it has a chance of working on a copy
 of the game it has never seen, and why it should refuse cleanly on one it
 can't handle. It makes its backup first, checks the backup, writes the

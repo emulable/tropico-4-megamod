@@ -2,7 +2,7 @@
 
 Tropico 4 Megamod is a mod that changes a lot of things about Tropico 4 at once. The game is from 2011, and on a 4K screen its menus and text come out at about a quarter of the size they'd be at 1080p. The mod makes the interface, the text and the mouse cursor big enough to read at 4K, 1440p, ultrawide and 8K, so you don't have to drop the game down to 1080p. It also adds ambient occlusion and a sharpening filter that brings out the textures, lights up the city and the cars at night, gives your buildings more colors, and translates the game into Arabic, Russian and Chinese.
 
-This is **v4**. You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
+You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
 
 If you searched for *Tropico 4 UI too small*, *Tropico 4 4K text*, *Tropico 4 UI scale*, *Tropico 4 high resolution HUD fix*, *Tropico 4 high DPI* or *Tropico 4 mouse cursor too small*, this is for that.
 
@@ -41,7 +41,7 @@ The mod adds *Mod Options* and *Cheats* to the game's menus, and these are their
 - [Nights can be darker](#city-lights-headlights-and-darker-nights), so the lights stand out, and you can make them longer.
 - There's a [modding guide](#modding-guide-for-future-modders) that lays bare what we found inside the game, for anyone who wants to make their own mod or fix a bug in this one.
 - There are [technical improvements](#technical-improvements), like a borderless window, less stutter and no more clicking through the opening logos.
-- Some of the game's own [bugs are fixed](#bug-fixes-in-the-game), and so are some almanac charts that drew the wrong thing.
+- Some of the game's own [bugs are fixed](#bug-fixes-in-the-game), and so are some almanac charts that drew the wrong thing. There's also a list of [bugs we found that we couldn't see anyone reporting](#bugs-we-found-in-the-game-that-nobody-seemed-to-have-reported).
 - You can [keep building the old buildings](#old-buildings-in-modern-times) after Modern Times brings in new ones.
 
 Nearly all of it can be turned on or off.
@@ -73,7 +73,15 @@ If you'd like other lettering, the *Language and Fonts* page in *Mod Options* ch
 
 ![The water park, the pool and the roller coaster at night](screenshots/water-park-at-night.jpg)
 
-At sunset and at night the buildings light up from below, and an airport also lights up along its runway. You can light all the buildings where people live, work or visit, or only the attractions, or none of them, and pick how bright they are. Buildings from other mods light up too.
+![The palace at night, lit from below, with its fountain and statues](screenshots/palace-at-night.jpg)
+
+At sunset and at night the buildings light up from below, all the way round, and an airport also lights up along its runway. You can light all the buildings where people live, work or visit, or only the attractions, or none of them, and pick how bright they are. Balloons, blimps, planes and helicopters are lit from underneath as if the city were shining on them.
+
+Homes and workplaces get soft lamps, and no two buildings have quite the same ones, so the city doesn't look like one lamp copied all over when you see it from above.
+
+With the Setup version there's a lot more of it. The palace, churches, cathedrals and tall monuments get an even, warm wash of light from the ground all round them, and the palace also has lamps on its balconies and roof. Attractions and hotels get a fainter wash, so the places worth looking at stand out more than the homes do. The colonial fort, museums and excavation sites are lit from below, so they get darker toward the top. The last two are only lit while someone works there, and the spot a tour office sends its tourists to gets a light while the office has guides. With all buildings lit, doors are lit, the water park and the zoo are lit inside, gardens get a gentle glow, fountains are lit from the water and statues from the ground, and farm fields get a faint light so the crops don't turn black. In a big city, zoomed far out, all these lamps cost some frame rate, and *Attractions only* or *Off* gets it back.
+
+Buildings added by other mods are lit by the same rules, worked out from the shape of their models.
 
 Cars near the camera get headlights that light up the road ahead of them.
 
@@ -189,6 +197,25 @@ Cars keep junctions clear and pull away sooner, and they plan a new route around
 
 These are on to start with, and you can turn them off under *Mod Options > Fixes and Extras*. The chart fixes and traffic changes have their own switches on the same page.
 
+## Bugs we found in the game that nobody seemed to have reported
+
+We came across these while making the mod, and then searched the internet for players complaining about them or mods fixing them. We didn't find any for the ones here, though we couldn't search everywhere, and somebody may well have noticed. The ones marked *fixed* are put right by the mod.
+
+- When a police officer arrests somebody, the officer's own children are upset that a member of their family got arrested, and the prisoner's children don't think anything of it. *Fixed.*
+- A skilled trucker carries no more than a beginner. *Fixed.*
+- The Arrest edict promises 5 years, and the sentence really depends on the prison. *Fixed.*
+- The free housing chart draws the number of homeless. *Fixed.*
+- The *Top Import* charts draw exports. *Fixed.*
+- The *Tourists* page shows the average size of a group instead of the number of tourists. *Fixed.*
+- The threat level charts leave out every rebel who's indoors. *Fixed.*
+- In a city more than 40 years old, every almanac chart has the wrong years under it. *Fixed.*
+- The top of a chart jumps from 1,000 to 5,000, so a town of 1,300 lies flat in the bottom quarter. *Fixed.*
+- With add-ons installed, the game throws its saved shaders away every time it starts, which makes it stutter. *Fixed.*
+
+Players had already reported the crash when a city loads at 4K. The cause we found is any letter drawn taller than 64 pixels, and the program fix takes care of it.
+
+The [modding guide](docs/TROPICO-4-MODDING-GUIDE.md#bugs-in-the-stock-game) has the file and line for these and some smaller ones.
+
 ## Old buildings in Modern Times
 
 In the game as shipped, a new building from Modern Times takes the old one off the build menu for good. With the mod you can still build the old one. Open a category in the build menu where something has been replaced and click *Show old buildings* at the bottom, and the old ones come back in their old places. Click *Show new buildings* to switch back. An old building that burns down or blows up also leaves its outline behind, so you can put it up again.
@@ -197,13 +224,11 @@ This is on to start with, and you can turn it off under *Mod Options > Building 
 
 ## How to install the mod
 
-1. Quit the game, download `Tropico-4-Megamod-v4.zip` from [Releases](../../releases) and unzip it anywhere.
+1. Quit the game, download the `Tropico-4-Megamod` zip from [Releases](../../releases) and unzip it anywhere.
 2. Double-click `Tropico 4 Megamod Setup.cmd`. It finds a GOG or Steam install, or asks you where the game is.
 3. Type `A` and press Enter.
 
-If you have an earlier version, run the new Setup the same way and it'll update it.
-
-There's a second download, `Tropico-4-Megamod-v4-files-only.zip`, for when Windows or an antivirus program won't let the full one through. It has no installer and no program fix, and you copy what's in it straight into your Tropico 4 folder. It doesn't make the interface bigger for 4K screens, and it also leaves out borderless full screen, roads on closed-off land, striped apartments, the large city crash fix and the road right at your feet in First Person.
+There's also a `files-only` zip for when Windows or an antivirus program won't let the full one through. It has no installer and no program fix, and you copy what's in it straight into your Tropico 4 folder. It still makes the interface bigger for 4K screens, with the larger lettering a little softer, and it leaves out borderless full screen, roads on closed-off land, striped apartments, the large city crash fix and the road right at your feet in First Person.
 
 Windows may warn you before it runs a downloaded script, and some antivirus programs distrust a `.dll` that changes a game in memory. Both files are open to read, the script as it is and the `.dll` as source in `patch-dll`, and you can untick the program fix if you'd rather.
 

@@ -37,7 +37,10 @@ for name, var in (("ui4k.lua", "GLYPH_FIX"), ("t4roads.lua", "SWITCH_BYTES")):
     text = open(os.path.join(DEV, "mod", name), encoding="utf-8").read()
     block = re.search(var + r"\s*=\s*\{(.*?)\}", text, re.S).group(1)
     CONTRACT += [bytes.fromhex(x) for x in re.findall(r'"([0-9A-F ]+)"', block)]
-assert len(CONTRACT) == 7
+text = open(os.path.join(DEV, "mod", "t4gfx.lua"), encoding="utf-8").read()
+block = re.search(r'LONG_LIST\s*=\s*\{(.*?)\}', text).group(1)     # (decimal escapes: "\104\0")
+CONTRACT += [bytes(int(n) for n in x.split("\\")[1:]) for x in re.findall(r'"((?:\\\d+)+)"', block)]
+assert len(CONTRACT) == 9
 
 def sections(d):
     pe = struct.unpack_from("<I", d, 0x3C)[0]
@@ -65,13 +68,16 @@ OLD_SITES = ("L1", "L2", "L3", "L4", "L5", "L6", "road")       # all that versio
 WINDOW = ("make", "move", "first")
 NEAR = ("text", "use1", "use2")
 SHADERS = ("memory", "source", "names")                       # version 5: shaders above 2 GB
+LIGHTS = ("room", "setup", "full")                            # version 6: the list of lights, 200 places -> 10,000
+LIGHT_RX = (re.compile(rb"\x68(....)\xE8....\x83\xC4\x04.{1,3}?\x74.\x0F\x57\xC0\xBA(....)\x8D\x48\x38", re.S),
+            re.compile(rb"\x40\x81\xC3\xB0\0\0\0\x89\x45.(?:\x8B.)?\x3D(....)\x7D", re.S))
 # the call that makes a shader (its flags are the second push), from memory and from text; then the values asked for by name
 FX = {"memory": re.compile(rb"\x57\x6A\0\x68\0\x08(.)\0\x6A\0\x6A\0\x52\x50\x51\xE8", re.S),
       "source": re.compile(rb"\x57\x6A\0\x68\0\x08(.)\0\x8D\x45.\x50\x8B\x45\x0C\x8D\x8D....\x51\x8B\x0D....\x52\x50\x51\xE8", re.S)}
 FX_NAMES = re.compile(rb"\x8B\x46\x10\x57\xC7\x03\0\0\0\0\x8B\x08\x8B\x91\xDC\0\0\0\x68(....)\x50\xFF\xD2\x8B\x46\x10\x8B\x08\x8B\x91\xD8\0\0\0\x53\x68(....)\x50\xFF\xD2"
                       rb"\x83\x3F\0\x5F\x5B\x75\x3F\xC7\x86\xE0\x01\0\0\0\0\0\0\x80\x3D(....)\0\x74\x2C\x68(....)\x68(....)\xE8(....)\x83\xC4\x08\x84\xC0\x75\x16"
                       rb"\x8B\x46\x2C\x50\x68(....)\x68(....)\xE8(....)\x83\xC4\x0C", re.S)
-def patch_by_hand(d, var_addr, sites=OLD_SITES + WINDOW + NEAR + SHADERS, win_addr=WIN_VAR):
+def patch_by_hand(d, var_addr, sites=OLD_SITES + WINDOW + NEAR + SHADERS + LIGHTS, win_addr=WIN_VAR):
     """an independent second implementation of the patch"""
     d = bytearray(d)
     v = struct.pack("<I", win_addr)
@@ -112,6 +118,11 @@ def patch_by_hand(d, var_addr, sites=OLD_SITES + WINDOW + NEAR + SHADERS, win_ad
         new = (h("832300") + ask(vs, h("57"), h("DC")) + ask(ps, h("53"), h("D8")) + h("833F005F5B752E") + h("C786E001000000000000") + h("EB22") + b"".join(message)).ljust(m.end() - m.start(), b"\x90")
         assert len(new) == m.end() - m.start()
         d[m.start():m.end()] = new
+    for name, rx, group, old, new in (("room", 0, 1, 35200, 1760000), ("setup", 0, 2, 199, 9999), ("full", 1, 1, 200, 10000)):
+        if name in sites:
+            m, = LIGHT_RX[rx].finditer(bytes(d), *text_of(d))
+            assert m.group(group) == struct.pack("<I", old)
+            d[m.start(group):m.end(group)] = struct.pack("<I", new)
     for name, pre, old, new, post in LETTERS:
         if name in sites:
             i = once(bytes(d), pre + old + post) + len(pre)
@@ -161,6 +172,7 @@ def with_cache(d, w, hh):
 V2 = patch_by_hand(ORIG, VAR, OLD_SITES)          # what version 2 of the patcher left (installed copies of 2026-12)
 V3 = patch_by_hand(ORIG, VAR, OLD_SITES + WINDOW)  # what version 3 left (2026-12-27)
 V4 = patch_by_hand(ORIG, VAR, OLD_SITES + WINDOW + NEAR)  # what version 4 left (2026-12-27)
+V5 = patch_by_hand(ORIG, VAR, OLD_SITES + WINDOW + NEAR + SHADERS)  # what version 5 left (2026-12-28)
 OLDER = with_cache(V2, 4096, 2048)                # what version 1 of the patcher left
 
 game_before = sha(read(GAME_EXE))
@@ -201,6 +213,13 @@ def older_versions():
     code, out = run(p, bak=os.path.join(here.dir, "nobak4"))
     check("version 4's patch: apply adds the shader sites, makes no backup of it", code == 0 and "partly patched" in out and read(p) == WANT
           and not os.path.exists(os.path.join(here.dir, "nobak4")), out)
+    p = copy("b.exe", V5)
+    code, out = run(p, bak=os.path.join(here.dir, "nobak5"))
+    check("version 5's patch: apply adds the light sites, makes no backup of it", code == 0 and "partly patched" in out and read(p) == WANT
+          and not os.path.exists(os.path.join(here.dir, "nobak5")), out)
+    p = copy("b.exe", V5)
+    code, out = run(p, "-Restore")
+    check("version 5's patch: restore gives the original", code == 0 and read(p) == ORIG, out)
     p = copy("b.exe", V4)
     code, out = run(p, "-Restore")
     check("version 4's patch: restore gives the original", code == 0 and read(p) == ORIG, out)
@@ -224,7 +243,7 @@ def half_done(site):
     p2 = copy("c2.exe", part); code2, out2 = run(p2, "-Restore")
     check("only %s patched: apply finishes it, restore undoes it" % site,
           code == 0 and "partly patched" in out and read(p) == WANT and code2 == 0 and read(p2) == ORIG, out + out2)
-for site in OLD_SITES + WINDOW + NEAR + SHADERS: jobs.append(lambda site=site: half_done(site))
+for site in OLD_SITES + WINDOW + NEAR + SHADERS + LIGHTS: jobs.append(lambda site=site: half_done(site))
 
 # --- refusals: always unchanged
 a, z = text_of(ORIG)
@@ -258,7 +277,7 @@ first = once(ORIG, b"\xC7\x05" + struct.pack("<II", WIN_VAR, 100))
 def without_window(name, data, needle):
     p = copy("w.exe", data); code, out = run(p, bak=os.path.join(here.dir, "bak-w"))
     done = read(p); code2, out2 = run(p, "-Restore", bak=os.path.join(here.dir, "bak-w")); code3, out3 = run(p, "-Status")
-    check(name + ": the rest is patched and restored", code == 0 and done == patch_by_hand(data, VAR, OLD_SITES + NEAR + SHADERS) and "no borderless full screen in this build" in out and needle in out
+    check(name + ": the rest is patched and restored", code == 0 and done == patch_by_hand(data, VAR, OLD_SITES + NEAR + SHADERS + LIGHTS) and "no borderless full screen in this build" in out and needle in out
           and code2 == 0 and read(p) == data and code3 == 0 and "is: original (" in out3, out + out2 + out3)
 for name, data, needle in (
         ("window created: unknown bytes", put(ORIG, i + 4, b"\x0E"), "'window created' is found 0 times"),
@@ -282,7 +301,7 @@ def without_near(name, data, needle, pack=None):
         os.makedirs(os.path.join(here.dir, "Packs", "boot", "persist")); open(os.path.join(here.dir, "Packs", "boot", "persist", "Shaders.hpk"), "wb").write(pack)
     code, out = run(p, bak=os.path.join(here.dir, "bak-n"))
     done = read(p); code2, out2 = run(p, "-Restore", bak=os.path.join(here.dir, "bak-n")); code3, out3 = run(p, "-Status")
-    check(name + ": the rest is patched and restored", code == 0 and done == patch_by_hand(data, VAR, OLD_SITES + WINDOW + SHADERS) and "roads near the eye stay as they are" in out and needle in out
+    check(name + ": the rest is patched and restored", code == 0 and done == patch_by_hand(data, VAR, OLD_SITES + WINDOW + SHADERS + LIGHTS) and "roads near the eye stay as they are" in out and needle in out
           and code2 == 0 and read(p) == data and code3 == 0 and "is: original (" in out3, out + out2 + out3)
 for c in (("road picture: something in the unused room", put(ORIG, RD[2] + RD_USED + 40, b"\x01"), "'road picture, text' has bytes"),
           ("road picture: no room", put(ORIG, RD[4] + 8, struct.pack("<I", RD[3] - 100)), "there is no room"),

@@ -54,7 +54,7 @@ POMALOWANE BUDYNKI MIESZKALNE (pliki zrobione z plików twojej gry; usuń je, ab
 PROGRAM GRY, Tropico4.exe
 Obecny stan: {0} (SHA-256 {1})
 Jest taki, jaki zostawił instalator gry, o ile to narzędzie potrafi to stwierdzić.
-Zmieniono w nim do szesnastu małych miejsc: sześć w kodzie rysującym litery (jego obszar roboczy na jedną literę to 128 x 256 punktów, nie 64 x 64), jedno w narzędziu do budowy dróg (przełącznik namalowanych obszarów zakazanych), trzy w kodzie otwierającym okno (przełącznik pełnego ekranu bez ramki), trzy w kodzie przygotowującym obraz dróg (aby były widoczne blisko kamery) i trzy w kodzie wczytującym shadery (aby gra nie zawieszała się, gdy zajmuje ponad 2 GB pamięci).
+Zmieniono w nim do dziewiętnastu małych miejsc: sześć w kodzie rysującym litery (jego obszar roboczy na jedną literę to 128 x 256 punktów, nie 64 x 64), jedno w narzędziu do budowy dróg (przełącznik namalowanych obszarów zakazanych), trzy w kodzie otwierającym okno (przełącznik pełnego ekranu bez ramki), trzy w kodzie przygotowującym obraz dróg (aby były widoczne blisko kamery) trzy w kodzie wczytującym shadery (aby gra nie zawieszała się, gdy zajmuje ponad 2 GB pamięci) i trzy w liście świateł (aby każdy budynek mógł mieć nocą swoje lampy).
 Kopia zapasowa oryginału: brak w 4K UI Scaling\backup. (Instalator tworzy ją, gdy zmienia oryginalny plik exe.)
 Kopia zapasowa oryginału: {0} (SHA-256 {1})
 TA SAMA POPRAWKA W PAMIĘCI, faultrep.dll

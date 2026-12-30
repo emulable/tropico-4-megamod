@@ -54,7 +54,7 @@ GESTRICHENE WOHNBLÖCKE (aus den Dateien Ihres Spiels erzeugt; löschen Sie sie,
 DAS SPIELPROGRAMM, Tropico4.exe
 Aktueller Zustand: {0} (SHA-256 {1})
 Sie ist so, wie das Installationsprogramm des Spiels sie hinterlassen hat, soweit dieses Werkzeug das erkennen kann.
-Bis zu sechzehn kleine Stellen darin sind geändert: sechs im Code, der Buchstaben zeichnet (seine Arbeitsfläche für einen Buchstaben ist 128 x 256 Punkte groß, nicht 64 x 64), eine im Straßenwerkzeug (ein Schalter für die eingezeichneten Sperrgebiete), drei im Code, der das Fenster öffnet (ein Schalter für randloses Vollbild), drei im Code, der das Bild der Straßen vorbereitet (damit sie nahe an der Kamera sichtbar bleiben), und drei im Code, der Shader lädt (damit das Spiel nicht abstürzt, wenn es mehr als 2 GB Speicher belegt).
+Bis zu neunzehn kleine Stellen darin sind geändert: sechs im Code, der Buchstaben zeichnet (seine Arbeitsfläche für einen Buchstaben ist 128 x 256 Punkte groß, nicht 64 x 64), eine im Straßenwerkzeug (ein Schalter für die eingezeichneten Sperrgebiete), drei im Code, der das Fenster öffnet (ein Schalter für randloses Vollbild), drei im Code, der das Bild der Straßen vorbereitet (damit sie nahe an der Kamera sichtbar bleiben), drei im Code, der Shader lädt (damit das Spiel nicht abstürzt, wenn es mehr als 2 GB Speicher belegt) und drei in der Liste der Lichter (damit jedes Gebäude nachts seine Lampen haben kann).
 Sicherungskopie des Originals: keine in 4K UI Scaling\backup. (Das Setup legt eine an, wenn es eine originale exe ändert.)
 Sicherungskopie des Originals: {0} (SHA-256 {1})
 DIESELBE KORREKTUR IM ARBEITSSPEICHER, faultrep.dll

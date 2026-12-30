@@ -6,7 +6,8 @@
 param(
     [Parameter(Mandatory)] [string] $Left, [Parameter(Mandatory)] [string] $Right, [Parameter(Mandatory)] [string] $Out,
     [string] $CaptionLeft = "", [string] $CaptionRight = "",
-    [int] $CellWidth = 1920, [int] $CellHeight = 1080, [string] $Crop = "", [string] $CropRight = ""
+    [int] $CellWidth = 1920, [int] $CellHeight = 1080, [string] $Crop = "", [string] $CropRight = "",
+    [switch] $CaptionsAtRight   # top right corner, where the left one would hide something
 )
 Add-Type -AssemblyName System.Drawing
 function Get-Rect([string] $text, $img) {
@@ -32,8 +33,9 @@ $x = 0
 foreach ($caption in $CaptionLeft, $CaptionRight) {
     if ($caption) {
         $size = $g.MeasureString($caption, $font)
-        $g.FillRectangle($band, $x, 0, [int]$size.Width + 24, [int]$size.Height + 12)
-        $g.DrawString($caption, $font, [Drawing.Brushes]::White, $x + 12, 6)
+        $at = if ($CaptionsAtRight) { $x + $CellWidth - [int]$size.Width - 24 } else { $x }
+        $g.FillRectangle($band, $at, 0, [int]$size.Width + 24, [int]$size.Height + 12)
+        $g.DrawString($caption, $font, [Drawing.Brushes]::White, $at + 12, 6)
     }
     $x += $CellWidth + $gap
 }

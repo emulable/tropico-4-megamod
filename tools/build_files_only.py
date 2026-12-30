@@ -3,8 +3,9 @@
   python -I tools/build_files_only.py
 
 For places that hold back programs and scripts (Nexus). The zip is laid out as the game folder is, so it is
-copied straight in: the mod's .lua files, its fonts, the three translations and a readme. ui4k.lua gets
-FILES_ONLY = true, which leaves the interface unscaled without the program fix. The full package is not touched.
+copied straight in: the mod's .lua files, its fonts, the three translations and a readme. The .lua files are
+the full package's own: without the program fix ui4k.lua stretches the text that is too large for the game.
+The full package is not touched.
 """
 import os, re, sys, zipfile
 
@@ -20,9 +21,6 @@ def main():
     files = {}
     for name in B.LUA:
         data = read("mod", name)
-        if name == "ui4k.lua":
-            assert data.count(b"local FILES_ONLY = false") == 1
-            data = data.replace(b"local FILES_ONLY = false", b"local FILES_ONLY = true")
         for place in B.PLACES:
             files[place + "/" + name] = data
     for name in sorted(os.listdir(os.path.join(B.DEV, "fonts-src"))):

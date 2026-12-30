@@ -1,4 +1,4 @@
-# Patches Tropico4.exe for the mod Tropico 4 Megamod. Version 5: each place is found by its bytes, never by address.
+# Patches Tropico4.exe for the mod Tropico 4 Megamod. Version 6: each place is found by its bytes, never by address.
 #
 # Changes to the exe:
 #   1. enlarges the buffer the game draws each letter into, so large text no longer crashes the game
@@ -9,6 +9,7 @@
 #   4. lets a script choose the game window's frame, for borderless full screen (the usual frame until a script asks)
 #   5. draws roads right up to the eye, for walking the city in first person (nothing changes in the usual view)
 #   6. lets the game load shaders when it uses more than 2 GB of memory (large cities), where the original crashes
+#   7. makes the list of lights 10,000 long instead of 200, so that every building of a city can have its lamps at night
 #
 #   .\patch-exe.ps1            apply (keeps a backup the first time, in the folder "backup" next to this script)
 #   .\patch-exe.ps1 -Restore   put the original bytes back
@@ -22,9 +23,9 @@
 #   letter sites that do not follow each other inside one function
 #   an engine variable that is not 400
 #   an exe Windows may load at a different address each time (the road switch holds a fixed address)
-# The window's frame, the roads near the eye and the shaders are the exceptions: if their places are not found, everything
-# else is patched all the same, the script says so, and the mod does not offer borderless full screen, or roads near the
-# walker's feet stay invisible, or the game keeps the original's limit for shaders.
+# The window's frame, the roads near the eye, the shaders and the lights are the exceptions: if their places are not found,
+# everything else is patched all the same, the script says so, and the mod does not offer borderless full screen, or roads
+# near the walker's feet stay invisible, or the game keeps the original's limit for shaders, or its 200 lights.
 # The mod also runs with an unpatched exe: lines of text are then kept to 64 pixels, roads keep out of the painted
 # areas, and there is no borderless full screen.
 #
@@ -32,8 +33,8 @@
 #   original        all sites original, text cache 2048 x 1024
 #   patched         all sites patched, text cache 2048 x 1024
 #   older patch     all sites patched, text cache 4096 x 2048 (what version 1 of this script left)
-#   partly patched  some sites patched, some original; apply finishes it (also what versions 2, 3 and 4 left: no window,
-#                   road picture or shader sites yet)
+#   partly patched  some sites patched, some original; apply finishes it (also what versions 2 to 5 left: no window,
+#                   road picture, shader or light sites yet)
 #   unknown         anything else; refused
 # A text cache of any other size is left as it is, and the script says so. Then sites that are all original or all
 #   patched read "original sites" or "patched sites" (not the names above), and apply makes no backup of such an exe.
@@ -111,6 +112,14 @@
 #   error message to the log, which is left out; its addresses are kept behind the new code, for -Restore.
 #     shader from memory, shader from text      one byte each
 #     shader values by name                     116 bytes
+#
+# 7. The list of lights:
+#   The engine gathers the lights that are in view into a list made once, with 200 places of 176 bytes, and drops whatever
+#   comes after. A city with a lamp at every wall needs some 1,600. Three numbers say how long the list is; they are raised
+#   to 10,000 places (1.7 MB of memory). Nothing else in the program uses the list. mod/t4gfx.lua looks for them.
+#     room for the list      35200 -> 1760000 bytes
+#     places set up          199 -> 9999 (counted down to 0)
+#     the list is full at    200 -> 10000
 param(
     [switch] $Restore,
     [switch] $Status,
@@ -393,6 +402,36 @@ function Get-ShaderSites($pe, [byte[]] $d, [string] $txt, [int64] $tRaw) {
     return $r
 }
 
+# The three numbers of the list of lights, or the reason why this exe has none that can be patched. In the first pattern
+# the groups are the room in bytes and the count of places to set up; in the second, the number the list is full at.
+$LightRx1 = '\x68([\s\S]{4})\xE8[\s\S]{4}\x83\xC4\x04[\s\S]{1,3}?\x74[\s\S]\x0F\x57\xC0\xBA([\s\S]{4})\x8D\x48\x38'
+$LightRx2 = '\x40\x81\xC3\xB0\x00\x00\x00\x89\x45[\s\S](?:\x8B[\s\S])?\x3D([\s\S]{4})\x7D'
+
+function Get-LightSites($pe, [byte[]] $d, [string] $txt, [int64] $tRaw) {
+    $r = [pscustomobject]@{ Items = @(); Problem = ""; Touched = $false }
+    $new = {
+        param($name, $group, [string] $orig, [string] $pat)
+        $off = [int64] ($tRaw + $group.Index)
+        $it = [pscustomobject]@{ Name = $name; Found = $true; Count = 1; Off = $off; Len = 4; Addr = (Addr-Of $pe $off); State = "other"; Cur = (Get-Slice $d ([int] $off) 4); Orig = (Hex-Bytes $orig); Pat = (Hex-Bytes $pat) }
+        if (Same-Bytes $it.Cur $it.Orig) { $it.State = "original" } elseif (Same-Bytes $it.Cur $it.Pat) { $it.State = "patched" }
+        $it
+    }
+    $a = [regex]::Matches($txt, $LightRx1)
+    $b = [regex]::Matches($txt, $LightRx2)
+    if ($a.Count -ne 1) { $r.Problem = "'room for the lights' is found " + $a.Count + " times"; return $r }
+    if ($b.Count -ne 1) { $r.Problem = "'the list of lights is full' is found " + $b.Count + " times"; return $r }
+    $items = @(
+        (& $new "lights, room for the list" $a[0].Groups[1] "80 89 00 00" "00 DB 1A 00"),
+        (& $new "lights, places set up" $a[0].Groups[2] "C7 00 00 00" "0F 27 00 00"),
+        (& $new "lights, list is full" $b[0].Groups[1] "C8 00 00 00" "10 27 00 00")
+    )
+    $r.Touched = @($items | Where-Object { $_.State -eq "patched" }).Count -gt 0
+    $bad = @($items | Where-Object { $_.State -eq "other" })
+    if ($bad.Count -gt 0) { $r.Problem = "'" + $bad[0].Name + "' has bytes that are neither original nor patched"; return $r }
+    $r.Items = $items
+    return $r
+}
+
 # An engine variable is registered by its name: the NUL-terminated name is in the file once, its push is in .text
 # once, and the first two C7 05 stores after that push are the object's vtable store and the store of the value.
 # The value must sit at object + 0x10 (that address is the variable's address).
@@ -488,6 +527,8 @@ function Get-Layout([byte[]] $d) {
     if ($near.Problem -eq "") { $items += $near.Items }
     $fx = Get-ShaderSites $pe $d $txt $t.Raw
     if ($fx.Problem -eq "") { $items += $fx.Items }
+    $li = Get-LightSites $pe $d $txt $t.Raw
+    if ($li.Problem -eq "") { $items += $li.Items }
 
     $pair = "missing"
     if ($WR.Found -and $HR.Found) {
@@ -509,6 +550,7 @@ function Get-Layout([byte[]] $d) {
     if ($win.Problem -ne "" -and $win.Touched) { $probs += $win.Problem }
     if ($near.Problem -ne "" -and $near.Touched) { $probs += $near.Problem }
     if ($fx.Problem -ne "" -and $fx.Touched) { $probs += $fx.Problem }
+    if ($li.Problem -ne "" -and $li.Touched) { $probs += $li.Problem }
     if (-not $VarR.Found) { $probs += ("const.RoadWidth: " + $VarR.Problem) }
     elseif ($VarR.Value -ne 400) { $probs += ("const.RoadWidth is " + $VarR.Value + "; it must be 400") }
     if (-not $WR.Found) { $probs += ("text cache width: " + $WR.Problem) }
@@ -532,6 +574,10 @@ function Get-Layout([byte[]] $d) {
     if ($fx.Problem -ne "" -and -not $fx.Touched) {
         if ($L.Note -ne "") { $L.Note += "; " }
         $L.Note += "shaders above 2 GB of memory still fail in this build: " + $fx.Problem
+    }
+    if ($li.Problem -ne "" -and -not $li.Touched) {
+        if ($L.Note -ne "") { $L.Note += "; " }
+        $L.Note += "no more than 200 lights in view in this build: " + $li.Problem
     }
     if ($probs.Count -eq 0) {
         $nO = @($items | Where-Object { $_.State -eq "original" }).Count

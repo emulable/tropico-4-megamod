@@ -151,9 +151,11 @@ end
 -- how large a letter the game can draw
 --
 -- The game draws each letter into a fixed buffer and never checks the letter against it (see scale_desc below).
--- Unpatched, the buffer is 64x64 pixels, so text is kept to lines of 64 pixels. patch-exe.ps1 enlarges it to
--- 128 wide by 256 tall, which is more than the largest font the engine accepts. The exe is searched for the
--- bytes of that patch, see G.patched below.
+-- Unpatched, the buffer is 64x64 pixels, so letters are drawn in lines of at most 64 pixels, and a line that should
+-- be taller is stretched to its size as it goes on the screen (see "letters that are stretched" below), a little
+-- softer than a letter drawn at that size. patch-exe.ps1 enlarges the buffer to 128 wide by 256 tall, which is more
+-- than the largest font the engine accepts, and nothing is stretched. The exe is searched for the bytes of that
+-- patch, see G.patched below.
 --
 -- The bytes of the enlarged buffer, as patch-exe.ps1 writes them. Each pattern must occur exactly once in the exe;
 -- a pattern that is missing or doubled means the exe does not have the patch.
@@ -211,15 +213,9 @@ if not G.glyph_checked then
 	local ok, patched = pcall(glyph_fix_in_exe)
 	G.patched = ok and patched or false
 	G.max_line = G.patched and 250 or 64
-	print("[UI4K] letter buffer in the exe: " .. (G.patched and "enlarged (patch-exe.ps1), lines up to 250 pixels tall" or "original 64x64, text lines kept to 64 pixels"))
+	print("[UI4K] letter buffer in the exe: " .. (G.patched and "enlarged (patch-exe.ps1), lines up to 250 pixels tall" or "original 64x64, taller text is stretched from 64 pixels"))
 end
 if dev and dev.max_line then G.max_line = dev.max_line end
-
--- The download without the program fix leaves the interface at the game's own size: larger text would be cut down to
--- the 64 pixels above, and the panels would grow around it. UI Size then says "(not installed)" and where to get it.
-local FILES_ONLY = false	-- tools/build_files_only.py makes this true in the copy it packs
-if dev and dev.files_only then FILES_ONLY = true end	-- (a test run)
-G.no_scaling = FILES_ONLY and not G.patched
 if dev and dev.max_text_w ~= nil then G.max_text_w = dev.max_text_w end
 
 ---------------------------------------------------------------------------------------------------
@@ -282,10 +278,12 @@ end
 
 local num, den = G.num, G.den
 local fmap = {} -- [virtual font id or description] = real (scaled) one, for the current scale
+local rmap = {} -- [the same] = { wanted line height, drawn line height } when that one's letters are stretched
+local cur = false -- the rmap entry of the font set last (UIL.SetFont), for calls that name no font
 
 G.setters[#G.setters + 1] = function(n, d)
 	num, den = n, d
-	fmap = {}
+	fmap, rmap, cur = {}, {}, false
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -367,8 +365,7 @@ local function update_scale(w, h)
 	local target = ui_height()
 	G.target_height = target
 	local n, d = 1, 1
-	if G.no_scaling then -- (the game's own size; fonts are still kept to max_line, see F)
-	elseif G.force then
+	if G.force then
 		n, d = G.force[1], G.force[2]
 	elseif h * 9 > target * 10 or target < 1080 and h > target then
 		local g = gcd(h, target)
@@ -563,6 +560,8 @@ G.raw_font, G.raw_measure = oGetFontID, oMeasureText
 -- and the game dies. The unmodified game does this too once a font gets big enough (its loading screen at 4K).
 -- So the size is brought down until a whole line of the font is no taller than G.max_line (64, or 250 with the
 -- enlarged buffer of patch-exe.ps1, which no font reaches).
+-- Returns the description and, when the size had to be brought down, { line height wanted, line height drawn }.
+-- Measuring a font that is too large is safe; only drawing its letters is not.
 local function scale_desc(desc)
 	local fn, fd = 1, 1
 	if G.face then desc, fn, fd = G.face(desc) end
@@ -579,6 +578,7 @@ local function scale_desc(desc)
 		local id = oGetFontID(table.concat(parts, ","))
 		return type(id) == "number" and oMeasureText("", id):sizey() or 0
 	end
+	local stretch = false
 	local height = line_height(size)
 	if height > G.max_line then
 		-- line height does not grow evenly with size, so: jump close, step down until it fits, then up while it still does
@@ -586,31 +586,46 @@ local function scale_desc(desc)
 		size = size * G.max_line / height
 		while size > 8 and line_height(size) > G.max_line do size = size - 1 end
 		while size < wanted and line_height(size + 1) <= G.max_line do size = size + 1 end
+		stretch = { height, line_height(size) }
 	end
 	parts[at] = tostring(size)
-	return table.concat(parts, ",")
+	return table.concat(parts, ","), stretch
 end
 
+-- true when the game's own calls can be passed on as they come: nothing to scale, no other typeface, and an exe
+-- that can draw letters of any size
+local function untouched()
+	return num == den and not G.face and G.patched
+end
+
+-- the font to hand the engine for this one, and its stretch (false: none)
 local function F(font) -- a font id, or a font description string
-	if num == den and not G.face and not G.no_scaling then return font end
+	if untouched() then return font, false end
 	local real = fmap[font]
-	if real then return real end
-	local t = type(font)
+	if real then return real, rmap[font] end
+	local t, stretch = type(font), false
 	if t == "number" then
 		local desc = font_desc[font] or oGetFontDescription(font)
-		real = type(desc) == "string" and oGetFontID(scale_desc(desc)) or font
+		if type(desc) == "string" then
+			local d
+			d, stretch = scale_desc(desc)
+			real = oGetFontID(d)
+		end
+		if not real then real, stretch = font, false end
 	elseif t == "string" then
-		real = scale_desc(font)
+		real, stretch = scale_desc(font)
 	else
-		return font
+		return font, false
 	end
-	fmap[font] = real
-	return real
+	fmap[font], rmap[font] = real, stretch
+	return real, stretch
 end
 
 local oSetFont = keep(UIL, "UIL.", "SetFont")
 UIL.SetFont = function(font, ...)
-	return oSetFont(F(font), ...)
+	local real
+	real, cur = F(font)
+	return oSetFont(real, ...)
 end
 
 local oAreGlyphsValid = keep(UIL, "UIL.", "AreGlyphsValid")
@@ -619,10 +634,53 @@ UIL.AreGlyphsValid = function(font, ...)
 	return oAreGlyphsValid(F(font), ...)
 end
 
+---------------------------------------------------------------------------------------------------
+-- letters that are stretched
+--
+-- On the original exe a font that is too large for the letter buffer is loaded at the largest size that fits (F),
+-- and everything about it is worked out: its text is measured in that size and the answer multiplied up, and it is
+-- drawn with a box of that grown size, which the engine fills by stretching the line. So the layout is the same as
+-- with the large letters, and only their edges are softer.
+
+-- a box the engine measured in the drawn size, grown to the wanted size; passes any further results through
+local function grown(r, b, ...)
+	if r and b and IsBox(b) then
+		b = box(b:minx(), b:miny(), b:minx() + b:sizex() * r[1] / r[2], b:miny() + b:sizey() * r[1] / r[2])
+	end
+	return ret_box(b, ...)
+end
+
 UIL.MeasureText = function(text, ...) -- (text [, font, ...]); without a font it uses the one from SetFont
-	if num == den and not G.face and not G.no_scaling then return oMeasureText(text, ...) end
-	if select("#", ...) == 0 then return ret_box(oMeasureText(text)) end
-	return ret_box(oMeasureText(text, F((...)), select(2, ...)))
+	if untouched() then return oMeasureText(text, ...) end
+	if select("#", ...) == 0 then return grown(cur, oMeasureText(text)) end
+	local f, r = F((...))
+	return grown(r, oMeasureText(text, f, select(2, ...)))
+end
+
+-- The box to stretch a piece of text into, its top left corner at x, y in real pixels.
+-- Without a font (f) the engine measures with the one set last.
+local function stretch_box(r, x, y, text, f)
+	local m
+	if f then m = oMeasureText(text, f) else m = oMeasureText(text) end
+	local w = m:sizex() * r[1] / r[2]
+	-- At a factor that is not a whole number the engine rounds each letter's width down, so a stretched line ends about
+	-- a fifth of a pixel short for every letter. The engine grows the letters a little more than the box, so the box is a
+	-- sixth of a pixel wider for each: without it a long line that is drawn in pieces shows a double space where two
+	-- pieces meet, and with a quarter the two words touch there.
+	-- (Measured 2026-12-30: lines of 16 to 73 letters at 1.15 to 1.9, and the campaign journal at 6144x3240.)
+	if r[1] % r[2] ~= 0 and type(text) == "string" then
+		local _, letters = string.gsub(text, "[^\128-\191]", "")	-- (characters, not bytes)
+		w = w + letters / 6
+	end
+	return box(x, y, x + w, y + m:sizey() * r[1] / r[2])
+end
+
+-- where text starts, when `where` gives only that: a point, or a box with no size (false for a box with a size,
+-- into which the engine stretches the line by itself)
+local function start_of(where)
+	if IsPoint(where) then return where:x(), where:y() end
+	if IsBox(where) and where:sizex() == 0 and where:sizey() == 0 then return where:minx(), where:miny() end
+	return false
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -796,7 +854,7 @@ end
 
 -- After a change of typeface: forget what was looked up and measured, and have every open window set its texts again.
 G.refont = function()
-	fmap, piece_cache, piece_count = {}, {}, 0
+	fmap, rmap, cur, piece_cache, piece_count = {}, {}, false, {}, 0
 	local function again(win)
 		if type(win) ~= "table" or win.destroying then return end
 		local text, set = member(win, "text"), member(win, "__SetTextInternal")
@@ -861,23 +919,40 @@ local function moved(where, dx)
 	return box(pt, pt)
 end
 
+-- The engine's StretchText as it stands: it draws every stretched line, those of DrawText too.
+local oStretchRaw = keep(UIL, "UIL.", "StretchText")
+
 -- (text, where, font, ...): `where` is a point for DrawText and a box for the Stretch calls
 local function text_call(name, conv, is)
 	local o = keep(UIL, "UIL.", name)
 	if not o then return end
 	UIL[name] = function(text, where, ...)
-		if num == den and not G.face and not G.no_scaling then return o(text, where, ...) end
+		if untouched() then return o(text, where, ...) end
 		if where and is(where) then where = conv(where) end
-		if select("#", ...) == 0 then return o(text, where) end
-		local f = F((...))
+		local f, r
+		if select("#", ...) == 0 then r = cur else f, r = F((...)) end
+		local x, y
+		if r and where then x, y = start_of(where) end
+		if not x then r = false end -- not stretched, or a box of the caller's own, into which the engine stretches
+		if select("#", ...) == 0 then
+			if r then return oStretchRaw(text, stretch_box(r, x, y, text)) end
+			return o(text, where)
+		end
 		if G.max_text_w and where then
 			local _, _, angle = ...
 			local c = natural(where, angle) and pieces(text, f)
 			if c then
-				for i = 1, #c, 2 do o(c[i], moved(where, c[i + 1]), f, select(2, ...)) end
+				for i = 1, #c, 2 do
+					if r then
+						oStretchRaw(c[i], stretch_box(r, x + c[i + 1] * r[1] / r[2], y, c[i], f), f, select(2, ...))
+					else
+						o(c[i], moved(where, c[i + 1]), f, select(2, ...))
+					end
+				end
 				return
 			end
 		end
+		if r then return oStretchRaw(text, stretch_box(r, x, y, text, f), f, select(2, ...)) end
 		return o(text, where, f, select(2, ...))
 	end
 end
@@ -910,14 +985,25 @@ local function ring(thick)
 end
 
 local oDrawTextRaw = keep(UIL, "UIL.", "DrawText")
-local function outline_in_pieces(c, b, f, color, shadow_color, thick)
+local function outline_in_pieces(c, b, f, r, color, shadow_color, thick)
 	local x, y = b:minx(), b:miny()
-	local r = ring(thick < 0 and -thick or thick)
-	for i = 1, #c, 2 do
-		local px = x + c[i + 1]
-		for k = 1, #r, 2 do oDrawTextRaw(c[i], point(px + r[k], y + r[k + 1]), f, shadow_color) end
+	local around = ring(thick < 0 and -thick or thick)
+	local function piece(i, dx, dy, ink)
+		local px, py = x + c[i + 1] + dx, y + dy
+		if r then px = x + c[i + 1] * r[1] / r[2] + dx return oStretchRaw(c[i], stretch_box(r, px, py, c[i], f), f, ink) end
+		return oDrawTextRaw(c[i], point(px, py), f, ink)
 	end
-	for i = 1, #c, 2 do oDrawTextRaw(c[i], point(x + c[i + 1], y), f, color) end
+	for i = 1, #c, 2 do
+		for k = 1, #around, 2 do piece(i, around[k], around[k + 1], shadow_color) end
+	end
+	for i = 1, #c, 2 do piece(i, 0, 0, color) end
+end
+
+-- A shadow or outline thickness for a stretched line: the engine stretches it together with the letters.
+local function thinner(v, r)
+	if not r or type(v) ~= "number" or v == 0 then return v end
+	local t = (v * r[2] + (v > 0 and r[1] or -r[1]) / 2) / r[1]
+	return t ~= 0 and t or (v > 0 and 1 or -1)
 end
 
 -- (text, box, font, color, shadow_color, offset, ...): the offset is a thickness in pixels.
@@ -926,25 +1012,32 @@ local function shadow_call(name, angle_at, outline)
 	local o = keep(UIL, "UIL.", name)
 	if not o then return end
 	UIL[name] = function(text, b, font, color, shadow_color, ...)
-		if num == den and not G.face and not G.no_scaling then return o(text, b, font, color, shadow_color, ...) end
+		if untouched() then return o(text, b, font, color, shadow_color, ...) end
 		if b and IsBox(b) then b = SB(b) end
-		local f = F(font)
+		local f, r = F(font)
 		local c = G.max_text_w and b and natural(b, (select(angle_at, ...))) and pieces(text, f)
+		local x, y
+		local thin = r	-- (into a box of the caller's own the engine stretches too, shadow and all)
+		if r and b then x, y = start_of(b) end
+		if not x then r = false end
 		if not c then
+			if r then b = stretch_box(r, x, y, text, f) end
 			if select("#", ...) == 0 then return o(text, b, f, color, shadow_color) end
-			return o(text, b, f, color, shadow_color, offs((...)), select(2, ...))
+			return o(text, b, f, color, shadow_color, thinner(offs((...)), thin), select(2, ...))
 		end
 		if outline and oDrawTextRaw then
 			local thick = offs((...))
 			if type(thick) == "number" and thick ~= 0 then
-				return outline_in_pieces(c, b, f, color, shadow_color, thick)
+				return outline_in_pieces(c, b, f, r, color, shadow_color, thick)
 			end
 		end
 		for i = 1, #c, 2 do
+			local at
+			if r then at = stretch_box(r, x + c[i + 1] * r[1] / r[2], y, c[i], f) else at = moved(b, c[i + 1]) end
 			if select("#", ...) == 0 then
-				o(c[i], moved(b, c[i + 1]), f, color, shadow_color)
+				o(c[i], at, f, color, shadow_color)
 			else
-				o(c[i], moved(b, c[i + 1]), f, color, shadow_color, offs((...)), select(2, ...))
+				o(c[i], at, f, color, shadow_color, thinner(offs((...)), thin), select(2, ...))
 			end
 		end
 	end
@@ -1171,29 +1264,6 @@ local function add_size_control(dlg)
 			list:SetPos(point(list.box:minx(), this.box:miny() - list.box:sizey()))
 		end
 		return oOpen(this, ...)
-	end
-end
-
--- In place of the UI Size list when this download has no interface scaling: the name, and where to get it.
-local RELEASES = "https://github.com/emulable/tropico-4-megamod/releases"
-local function add_missing_size(dlg)
-	local function line(y, font, text, class)
-		local t = (class or TropicoStaticText):new(dlg)
-		t:SetPos(point(487, y))
-		t:SetSize(point(160, 26))
-		t:SetTab(4)
-		t:SetFontStyle(font)
-		t:SetText("<center>" .. text)
-		return t
-	end
-	local name, missing = line(645, "Pregame20Bold", T("UI Size")), line(672, "Pregame16", T("(not installed)"))
-	name:SetTextColor(RGBA(1, 52, 78, 255))
-	missing:SetTextColor(RGBA(1, 52, 78, 255))
-	local link = line(700, "Pregame18Bold", T("GitHub releases"), LinkStaticText)
-	link.OnClick = function()
-		local ok, err = pcall(OpenAddress, RELEASES)
-		if not ok then print("[UI4K] opening GitHub: " .. tostring(err)) end
-		return "break"
 	end
 end
 
@@ -1611,7 +1681,7 @@ function OnMsg.ClassesGenerate(classdefs)
 		designer.UI4KSizeControl = true
 		designer.Init = function(self, ...)
 			oInit(self, ...)
-			if G.no_scaling then add_missing_size(self) else add_size_control(self) end
+			add_size_control(self)
 		end
 	end
 end
@@ -1633,61 +1703,41 @@ print("[UI4K] UI scaling loaded")
 WORDS["arabic"] = {
 	["UI Size"] = "ﺣﺠﻢ اﻟﻮاﺟﻬﺔ",
 	["Borderless"] = "ﺑﻼ إﻃﺎر",
-	["(not installed)"] = "(ﻏﻴﺮ ﻣﺜﺒّﺖ)",
-	["GitHub releases"] = "إﺻﺪارات GitHub",
 }
 WORDS["chinese"] = {
 	["UI Size"] = "界面大小",
 	["Borderless"] = "无边框",
-	["(not installed)"] = "（未安装）",
-	["GitHub releases"] = "GitHub 发布页",
 }
 WORDS["french"] = {
 	["UI Size"] = "Taille interface",
 	["Borderless"] = "Sans bordure",
-	["(not installed)"] = "(non installé)",
-	["GitHub releases"] = "Versions sur GitHub",
 }
 WORDS["german"] = {
 	["UI Size"] = "UI-Größe",
 	["Borderless"] = "Randlos",
-	["(not installed)"] = "(nicht installiert)",
-	["GitHub releases"] = "Downloads auf GitHub",
 }
 WORDS["italian"] = {
 	["UI Size"] = "Scala interfaccia",
 	["Borderless"] = "Senza bordi",
-	["(not installed)"] = "(non installato)",
-	["GitHub releases"] = "Versioni su GitHub",
 }
 WORDS["japanese"] = {
 	["UI Size"] = "UIサイズ",
 	["Borderless"] = "ボーダーレス",
-	["(not installed)"] = "（未導入）",
-	["GitHub releases"] = "GitHubの配布ページ",
 }
 WORDS["koreana"] = {
 	["UI Size"] = "UI 크기",
 	["Borderless"] = "테두리 없음",
-	["(not installed)"] = "(설치 안 됨)",
-	["GitHub releases"] = "GitHub 배포 페이지",
 }
 WORDS["polish"] = {
 	["UI Size"] = "Skala interfejsu",
 	["Borderless"] = "Bez ramki",
-	["(not installed)"] = "(nie zainstalowano)",
-	["GitHub releases"] = "Wydania na GitHubie",
 }
 WORDS["russian"] = {
 	["UI Size"] = "Размер меню",
 	["Borderless"] = "Без рамки",
-	["(not installed)"] = "(не установлено)",
-	["GitHub releases"] = "Релизы на GitHub",
 }
 WORDS["spanish"] = {
 	["UI Size"] = "Escala de interfaz",
 	["Borderless"] = "Sin bordes",
-	["(not installed)"] = "(no instalado)",
-	["GitHub releases"] = "Versiones en GitHub",
 }
 -- [words end]

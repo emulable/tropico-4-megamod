@@ -54,7 +54,7 @@ APARTAMENTOS PINTADOS (archivos hechos a partir de los de tu juego; bórralos pa
 EL PROGRAMA DEL JUEGO, Tropico4.exe
 Estado actual: {0} (SHA-256 {1})
 Está tal como lo dejó el instalador del juego, hasta donde esta herramienta puede saberlo.
-Se cambian en él hasta dieciséis puntos pequeños: seis en el código que dibuja las letras (su espacio de trabajo para una letra es de 128 x 256 puntos en vez de 64 x 64), uno en la herramienta de carreteras (un interruptor para las zonas prohibidas pintadas), tres en el código que abre la ventana (un interruptor para la pantalla completa sin bordes), tres en el código que prepara la imagen de las carreteras (para que sigan visibles cerca de la cámara) y tres en el código que carga los shaders (para que el juego no se cierre cuando usa más de 2 GB de memoria).
+Se cambian en él hasta diecinueve puntos pequeños: seis en el código que dibuja las letras (su espacio de trabajo para una letra es de 128 x 256 puntos en vez de 64 x 64), uno en la herramienta de carreteras (un interruptor para las zonas prohibidas pintadas), tres en el código que abre la ventana (un interruptor para la pantalla completa sin bordes), tres en el código que prepara la imagen de las carreteras (para que sigan visibles cerca de la cámara) tres en el código que carga los shaders (para que el juego no se cierre cuando usa más de 2 GB de memoria) y tres en la lista de luces (para que cada edificio pueda tener sus lámparas de noche).
 Copia de seguridad del original: ninguna en 4K UI Scaling\backup. (Setup hace una cuando cambia un exe original.)
 Copia de seguridad del original: {0} (SHA-256 {1})
 LA MISMA CORRECCIÓN EN MEMORIA, faultrep.dll

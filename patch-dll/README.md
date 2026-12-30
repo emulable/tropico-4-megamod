@@ -6,7 +6,7 @@ one function, `ReportFault`, which is passed on to Windows' own file. The name w
 
 | Build | PE time stamp | When it patches |
 | --- | --- | --- |
-| GOG 1.06 | 1433259298 | as the DLL loads; 16 stretches, plain byte swaps |
+| GOG 1.06 | 1433259298 | as the DLL loads; 19 stretches, plain byte swaps |
 | Steam | 1369838862 | the code is scrambled in the file, so at the program's first calls to Windows, once unscrambled |
 
 Where Setup changes the GOG exe itself (part 10), it puts the DLL beside it as a spare: it logs "patched already" and does
@@ -28,14 +28,15 @@ array over the patch addresses, set its PE time stamp to 1369838862, have it loa
 | --- | --- |
 | `faultrep.cpp` | the DLL, with the new code for the four places of the Steam build that need more room |
 | `patches_gog.h` | GOG's changes by address, taken from the original exe compared with the patched one |
-| `patches_steam.h` | Steam's 15 changes by address, with the bytes expected there |
+| `patches_steam.h` | Steam's 18 changes by address, with the bytes expected there |
 | `faultrep.def`, `build.cmd` | exports and build (Visual Studio C++ tools, 32-bit). The built DLL is not kept here |
 
 **Changing `patch-exe.ps1` means making `patches_gog.h` again** (compare the two exes), and the Steam table by hand.
 `tools/build_release.py` refuses a DLL older than its source, but it cannot tell that the tables are behind the patcher.
 
 The mod's scripts know the fix is in by `faultrep.dll` being there and the value of `hr.ShowCollisionsRange`
-(`mod/ui4k.lua`, `mod/t4roads.lua`).
+(`mod/ui4k.lua`, `mod/t4roads.lua`). The longer list of lights has its own sign, because a lamp beyond the end of the list
+is simply not drawn: `mod/t4gfx.lua` reads "all changes made, lights 10000" from `exe-patch.log`.
 
 ## Seen (2026-12-29)
 
