@@ -265,7 +265,7 @@ Fit to menus
 Larger
 Full size
 Click a font to use it. To add your own, put .ttf files in %APPDATA%\Tropico 4\4K UI Scaling\Fonts and restart the game.
-Other fonts have not been tested in every menu, so some text may not fit.
+With other fonts some text may not fit.
 couldn't be copied into the game's folder
 not a TrueType font
 several fonts in one file

@@ -98,8 +98,8 @@ twoja własna muzyka
 Brakuje pliku z tego pakietu: {0}
 (Być może usunął go program antywirusowy.)
 wersja {0}, instalator
-UWAGA: Mod powstał na wersji GOG; na wersji Steam grano w niego o wiele mniej. W wersji Steam pliku programu nie da się zmienić, więc część 12 wprowadza tę samą poprawkę w pamięci.
-UWAGA: Ten mod przetestowano tylko na najnowszej wersji GOG (1.06.345), stan na grudzień 2026. Twoja gra to inna wersja. Prawdopodobnie będzie działać, ale nikt tego nie sprawdził. Program gry jest zmieniany tylko wtedy, gdy każde miejsce w nim dokładnie pasuje.
+UWAGA: W wersji Steam pliku programu nie da się zmienić, więc część 12 wprowadza tę samą poprawkę w pamięci.
+UWAGA: Ten mod nie rozpoznaje twojego pliku Tropico4.exe. Program gry jest zmieniany tylko wtedy, gdy każde miejsce w nim dokładnie pasuje.
 Program gry: {0}
 Foldery skryptów DLC tutaj: {0}
 Informacja: {0}
@@ -144,12 +144,11 @@ W grze: Opcje > Grafika > Skala interfejsu (od 100% do 160%). Interfejs jest ska
 W grze: w almanachu zakładka "Ludzie" ma nowy ostatni wiersz i stronę, "Ludzie w potrzebie".
 W grze: kliknij obywatela i otwórz zakładkę "Myśli"; w ostatniej linijce jest to, o czym ta osoba myśli.
 W grze: naciśnij Esc, aby znaleźć "Cheaty" i "Opcje moda" (wypróbuj ustawienie "Przytulnie"). Własna muzyka: M w tym instalatorze.
-GOG 1.06.345, wersja, na której testowano tego moda
-GOG 1.06.345 z częścią exe tego moda, wersja, na której testowano tego moda
-GOG 1.06.345 z wcześniejszą częścią exe tego moda, wersja, na której testowano tego moda
-GOG 1.06.345 z wcześniejszą wersją części exe tego moda
+wersja GOG
+wersja GOG z częścią exe tego moda
+wersja GOG z wcześniejszą częścią exe tego moda
 wersja Steam
-inna niż testowana wersja GOG
+inna wersja
 To okno nie potrafi wyświetlić twojego języka, więc komunikaty instalatora na ekranie są po angielsku. Ta kartka objaśnia jego menu.
 zapas (faultrep.dll obok zmienionego pliku exe; nic nie robi, dopóki nie wróci oryginalny exe)
 zapas

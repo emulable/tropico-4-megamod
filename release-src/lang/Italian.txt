@@ -98,8 +98,8 @@ la tua musica
 Manca un file di questo pacchetto: {0}
 (Forse lo ha rimosso un antivirus.)
 versione {0}, installazione
-NOTA: la mod è stata fatta sulla versione GOG; la versione Steam è stata giocata molto meno. Il suo file di programma non può essere modificato, quindi la parte 12 fa la stessa correzione in memoria.
-NOTA: questa mod è stata provata solo sull'ultima versione GOG (1.06.345), a dicembre 2026. Il tuo gioco è una versione diversa. Probabilmente funzionerà, ma nessuno l'ha controllato. Il programma del gioco viene modificato solo se ogni suo punto corrisponde esattamente.
+NOTA: il file di programma della versione Steam non può essere modificato, quindi la parte 12 fa la stessa correzione in memoria.
+NOTA: questa mod non riconosce il tuo Tropico4.exe. Il programma del gioco viene modificato solo se ogni suo punto corrisponde esattamente.
 Programma del gioco: {0}
 Cartelle di script DLC presenti: {0}
 Nota: {0}
@@ -144,12 +144,11 @@ Nel gioco: Opzioni > Grafici > Scala interfaccia (da 100% a 160%). L'interfaccia
 Nel gioco: la scheda Popolazione dell'almanacco ha una nuova ultima riga e una nuova pagina, Persone in difficoltà.
 Nel gioco: clicca su un cittadino e apri la scheda Pensieri; l'ultima riga è ciò che ha in mente.
 Nel gioco: premi Esc per Trucchi e Opzioni della mod (prova la preimpostazione Relax). La tua musica: M in questo Setup.
-GOG 1.06.345, la versione su cui è stata provata questa mod
-GOG 1.06.345 con la parte exe di questa mod, la versione su cui è stata provata questa mod
-GOG 1.06.345 con una parte exe precedente di questa mod, la versione su cui è stata provata questa mod
-GOG 1.06.345 con una versione precedente della parte exe di questa mod
+la versione GOG
+la versione GOG con la parte exe di questa mod
+la versione GOG con una parte exe precedente di questa mod
 la versione Steam
-diversa dalla versione GOG provata
+un'altra versione
 Questa finestra non può mostrare la tua lingua, quindi i messaggi di Setup sullo schermo sono in inglese. Questo foglio ne spiega il menu.
 di riserva (faultrep.dll accanto all'exe modificato; non fa nulla finché non torna l'exe originale)
 riserva

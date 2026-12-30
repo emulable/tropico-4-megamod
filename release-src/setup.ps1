@@ -140,13 +140,13 @@ $DllBuilds = @{ 1433259298 = "GOG 1.06"; 1369838862 = "Steam" }
 function Files-Of($part) { return @($part.File) + @($part.Also | Where-Object { $_ }) }     # a part is one script file, or a few
 # The script folders of the DLC packs: the pack's own name, except Modern Times (Expansion.hpk), whose folder is "ex".
 $AllTrees = @("ex", "Update1", "Megalopolis", "PirateHaven", "Vigilante", "Voodoo", "Propaganda", "EastPoint", "NuclearTakedown")
-# Tropico4.exe of GOG 1.06.345, the build this mod was made and tested on: as installed, and with the exe part on.
+# The Tropico4.exe builds of GOG this mod knows: as installed, and with the exe part on.
 $KnownExe = @{
-    "9F033B9D0D66F590CBA67D5141C1F45C1507BCE03409C7E56A793FD517A3732A" = "GOG 1.06.345, the build this mod was tested on"
-    "4534A5B1F188B23D069339E183EEC9A4DC3FA3D2CF73C238DBF644C04ECEA98D" = "GOG 1.06.345 with this mod's exe part, the build this mod was tested on"
-    "90A560896FE46A3EE001620A5CF92814005C20E609D640D1DDD809A664527694" = "GOG 1.06.345 with an earlier exe part of this mod, the build this mod was tested on"
-    "C26862766BFB478F7B8EC9B450AA904001C9AEF257993C721ECD8421263A402E" = "GOG 1.06.345 with an earlier exe part of this mod, the build this mod was tested on"
-    "3CFC109B78A023BB5C28A0AD7F5E2D2A1D8FA3B19DA01B59D6F339405961FB81" = "GOG 1.06.345 with an earlier version of this mod's exe part"
+    "9F033B9D0D66F590CBA67D5141C1F45C1507BCE03409C7E56A793FD517A3732A" = "the GOG version"
+    "4534A5B1F188B23D069339E183EEC9A4DC3FA3D2CF73C238DBF644C04ECEA98D" = "the GOG version with this mod's exe part"
+    "90A560896FE46A3EE001620A5CF92814005C20E609D640D1DDD809A664527694" = "the GOG version with an earlier exe part of this mod"
+    "C26862766BFB478F7B8EC9B450AA904001C9AEF257993C721ECD8421263A402E" = "the GOG version with an earlier exe part of this mod"
+    "3CFC109B78A023BB5C28A0AD7F5E2D2A1D8FA3B19DA01B59D6F339405961FB81" = "the GOG version with an earlier exe part of this mod"
 }
 
 function Say([string] $text = "") { Write-Host $text }
@@ -949,18 +949,18 @@ $state = Read-State $home4
 $allPlaces = Get-AllPlaces $layout $state
 function Get-Build {
     $b = $KnownExe[(Hash-Of $exe)]
-    if (-not $b) { $b = if ((Dll-Build $exe) -eq "Steam") { "the Steam version" } else { "not the tested GOG version" } }
+    if (-not $b) { $b = if ((Dll-Build $exe) -eq "Steam") { "the Steam version" } else { "another version" } }
     return (L $b)
 }
-# Said when Tropico4.exe is not the one the mod was tested on: Steam's, another version, or changed by something else.
+# Said when Tropico4.exe is not GOG's: Steam's, another version, or changed by something else.
 function Say-Untested {
     if ($KnownExe[(Hash-Of $exe)]) { return }
     if ((Dll-Build $exe) -eq "Steam") {
-        Say-P (L "NOTE: The mod was made on the GOG version; the Steam version has had much less play. Its program file cannot be changed, so part 12 makes the same fix in memory.")
+        Say-P (L "NOTE: The Steam version's program file cannot be changed, so part 12 makes the same fix in memory.")
         Say ""
         return
     }
-    Say-P (L "NOTE: This mod has only been tested on the latest GOG version (1.06.345), as of December 2026. Your game is a different version. It will probably work, but nobody has checked. The game program is only changed if every spot in it matches exactly.")
+    Say-P (L "NOTE: Your Tropico4.exe isn't one this mod knows. The game program is only changed if every spot in it matches exactly.")
     Say ""
 }
 

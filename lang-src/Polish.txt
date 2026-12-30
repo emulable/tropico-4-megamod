@@ -265,7 +265,7 @@ Dopasowany
 Większy
 Pełny rozmiar
 Kliknij czcionkę, aby jej użyć. Aby dodać własne, umieść pliki .ttf w %APPDATA%\Tropico 4\4K UI Scaling\Fonts i uruchom grę ponownie.
-Inne czcionki nie były sprawdzane w każdym menu, więc część tekstu może się nie zmieścić.
+Z innymi czcionkami część tekstu może się nie zmieścić.
 nie udało się skopiować do folderu gry
 to nie jest czcionka TrueType
 kilka czcionek w jednym pliku

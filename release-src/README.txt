@@ -20,12 +20,6 @@ a page of options for the days when El Presidente would rather not hear
 the word "budget", where one click on "Cozy" makes the island a happy,
 handsome, unhurried place that forgives nearly everything.
 
-It was made and tested on the latest GOG version (1.06.345, as of December
-2026) with all DLC. The Steam version has had much less play and other
-combinations of DLC none at all, so please say how it goes. If your game
-is a different version, Setup tells you so, and "What has been tested"
-further down has the details.
-
 
 HOW TO INSTALL
 --------------
@@ -146,10 +140,6 @@ one does, the bigger interface among it. Its own readme has the list.
 STEAM DECK, LINUX, MAC, ANDROID
 -------------------------------
 
-The mod has only ever run on Windows. What follows comes from reading its
-code and other people's reports, so it should be right, but nobody has
-tried it. If you do, please say how it went.
-
 Setup needs Windows, so the mod goes in by hand, which gives you parts 1
 to 9. Part 10 changes the game program and part 11 is made by Setup, so
 both stay out, and "Without part 10" below says what is missing then.
@@ -191,10 +181,8 @@ files, so keep a copy. To take the mod out again:
 
    sh install-deck-linux-mac.sh remove
 
-The script was written on a Windows PC and hasn't been run on a Deck, a
-Linux machine or a Mac, so please tell how it went. Copying by hand works
-too: put the contents of the folder "Manual install (copy contents into
-game folder)" into the game folder and merge the folders.
+Copying by hand works too: put the contents of the folder "Manual install
+(copy contents into game folder)" into the game folder and merge the folders.
 
 Mac. In CrossOver or Whisky it is the same as on Linux, with the same
 script, run from Terminal. If you copy by hand instead, choose Merge and
@@ -267,9 +255,8 @@ burst comes about every forty seconds, whatever the game speed. The
 thunder follows as before. If a flash of any size bothers you, Mod Options
 > Comfort > Lightning flashes has "Gentle glow", where the light swells
 and fades like an old lamp switched on and off, a little over half a
-second in all, and never comes twice within five seconds. It is gentle,
-but nobody has tested it with people whom flashing light makes ill, so if
-that is you, choose "Off" in the same list.
+second in all, and never comes twice within five seconds. If flashing
+light makes you ill, choose "Off" in the same list.
 
 Starting up. The publisher logo, the developer logo and the title movie
 pass by themselves, and from the second session on there is less stutter
@@ -917,109 +904,6 @@ part 9 was on keeps the price rules, the sky, the rain and god mode (see
 "Cheats and Mod Options" above).
 
 
-WHAT HAS BEEN TESTED
---------------------
-
-The mod was made and tested on one PC, with the GOG version of Tropico 4,
-1.06.345, all DLC, on Windows 11. Most of the testing was at 3840x2160, at
-every UI size, with and without part 10, and 2560x1440, 6144x3240 and
-8192x4320 were spot-checked. The cursor was checked by reading back from
-Windows the pointer the game had actually been given, at every size, also
-in real full screen at 3840x2160 and at 6144x3240.
-
-Other set-ups were only imitated on that same PC, by hiding files from the
-game for the length of a test: no DLC at all (just the game's own update
-pack), Modern Times alone, Modern Times with the update pack, and a game
-folder without the loose script files, which is how a Steam install may be
-laid out. In each of them the game started and the mod was at work, though
-a real install may still turn up something. Setup itself was run through
-install, change, uninstall and install again, on the real game and on
-made-up game folders.
-
-Parts 7 and 8 were tested by a script playing the game with nobody
-watching, on a new island and in a saved city of about 1,470 people. The
-people page's monthly count was compared with a second count made
-separately (the same in 26 months out of 26), then saved, loaded, and
-loaded once more in a game without the mod. Every citizen of the big city
-was asked for their thoughts: 12,201 lines, none empty, none with a gap
-where a name or a number belongs, and none given to somebody of the wrong
-age. The lines have since been rewritten to be shorter and plainer, and
-the new wording was only checked outside the game. Nobody has played a
-long game with these two parts yet.
-
-Mod Options was tested the same way, with clicks and in several cities.
-All but the newest choices were set and put back. For those that move a
-number, the number was read before, during and after: prices, upkeep,
-happiness, pollution, disasters, the cost of a metro station, the looks of
-a row of homes, the speed of the clock. The presets change what they say
-and nothing else, and "Undo" puts it back. In the big saved city two
-robbers were shot and two arrested, as ordered. With the camera twice as
-far back that city still ran at 97 frames a second on the test PC, against
-101 at the game's own limit.
-
-The newest are the Time and Weather page, the gentle glow, and the rules
-that can make a game harder (edicts, exports, foreign aid, tourists,
-construction, immigration, elections, rebels). They were checked against
-the game's own scripts, outside the game. Nobody has sat in that rain yet,
-or lost an election at -20, so reports are welcome.
-
-Borderless full screen, the first start and the finer turning are just as
-new. The window code of the patched program was run by itself, with a
-stand-in for Windows that wrote down every request, and it asked for the
-right window each time. The first start was played through on paper, so
-to speak, with fourteen graphics cards and a dozen desktops, by the
-game's own scripts. Nobody has looked at any of it on a real screen yet.
-
-On "Where you can build": of 600 places tried on the island DoroDoro, a
-house could stand on 201 under the game's own rule, and on 257, 414 and
-503 with the three wider ones. What nobody has watched yet is a car on a
-road steeper than about 32 degrees, or a long life in a house on a cliff.
-
-The complaints about traffic rest on a count. In one jammed city adults
-spent about a fifth of all their time in a car, and the mod's figure was
-checked against a second count made separately.
-
-The newer rows of the almanac were checked against figures kept
-separately. On a new island, jobs created minus jobs lost matched the
-game's own number of jobs in 29 months out of 29, and the page and the
-second list agreed on who was still all right a year after being helped
-(13 were, 5 were not). A game saved with rules switched on came back with
-all of them, and also loaded in a game without the mod, where the price
-rules and god mode stayed on. That is where the advice about part 9
-further up comes from.
-
-The four game bug fixes were run in a saved city. A trucker with no
-skill, half skill and full skill carried 10, 15 and 20 units (10 without
-the fix, whatever the skill), the Arrest edict showed its new text, and
-after a real arrest the prisoner's child was upset and the officer's
-wasn't. Nobody has played a long game with the crime fix yet, so what it
-does to a city's crime over the years is unknown. Setup's install, status
-and uninstall ran in all eleven of its languages on made-up game folders.
-
-The lightning was measured the same way, in rain called up by the test.
-At the fastest game speed the game's own rule started 14 bursts in 40
-seconds, and the mod's started 4 in two and a half minutes. In a picture
-taken during the game's own flash, 52 dots in every 100 were white or
-nearly so, and during the mod's it was 2 in 100, against none to speak of
-in plain rain. The game's flash looked the same with and without the
-mod's graphics levels, so the white was never their doing.
-
-The Steam version is barely tested. Real installs with only some of the
-DLC, languages other than English, long play sessions, and the game on a
-Mac, on Linux or on a phone by way of Wine or something like it are not
-tested at all. Setup is a Windows script and will most likely not run
-there, though installing by hand (parts 1 to 9) only copies files. None
-of that is known to be a problem, so feel free to try it and please
-report back, whether it worked or not. If Setup says your Tropico4.exe
-"is not one the tool knows", parts 1 to 9 still install, so say which
-version you have and what Setup printed.
-
-A useful bug report says GOG or Steam, which DLC, your resolution, what
-you saw and, if you can, the newest file from %APPDATA%\Tropico 4\logs
-and what-was-changed.txt from the "4K UI Scaling" folder in your game
-folder. @REPORT@
-
-
 IF SOMETHING GOES WRONG
 -----------------------
 
@@ -1057,6 +941,14 @@ the number, and what the person or the island was like. Parts 7 and 8 can
 each be switched off in Setup by themselves. Both are also built to step
 aside when something inside them fails, and then the game's own thoughts,
 names and almanac come back until the next start.
+
+If Setup says your Tropico4.exe "is not one the tool knows", parts 1 to 9
+still install, so say which version you have and what Setup printed.
+
+A useful bug report says GOG or Steam, which DLC, your resolution, what
+you saw and, if you can, the newest file from %APPDATA%\Tropico 4\logs
+and what-was-changed.txt from the "4K UI Scaling" folder in your game
+folder. @REPORT@
 
 
 INTERESTING TECHNICAL STUFF

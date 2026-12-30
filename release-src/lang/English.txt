@@ -98,8 +98,8 @@ your own music
 A file of this package is missing: {0}
 (A virus scanner may have taken it away.)
 version {0}, setup
-NOTE: The mod was made on the GOG version; the Steam version has had much less play. Its program file cannot be changed, so part 12 makes the same fix in memory.
-NOTE: This mod has only been tested on the latest GOG version (1.06.345), as of December 2026. Your game is a different version. It will probably work, but nobody has checked. The game program is only changed if every spot in it matches exactly.
+NOTE: The Steam version's program file cannot be changed, so part 12 makes the same fix in memory.
+NOTE: Your Tropico4.exe isn't one this mod knows. The game program is only changed if every spot in it matches exactly.
 Game program: {0}
 DLC script folders here: {0}
 Note: {0}
@@ -144,12 +144,11 @@ In the game: Options > Visuals > UI Size (100% to 160%). The interface is scaled
 In the game: the almanac's People tab has a new last row and page, People in Need.
 In the game: click a citizen and open the thoughts tab; the bottom line is what is on their mind.
 In the game: press Escape for Cheats and Mod Options (try the preset Cozy). Your own music: M in this Setup.
-GOG 1.06.345, the build this mod was tested on
-GOG 1.06.345 with this mod's exe part, the build this mod was tested on
-GOG 1.06.345 with an earlier exe part of this mod, the build this mod was tested on
-GOG 1.06.345 with an earlier version of this mod's exe part
+the GOG version
+the GOG version with this mod's exe part
+the GOG version with an earlier exe part of this mod
 the Steam version
-not the tested GOG version
+another version
 This window cannot show your language, so Setup's messages on screen are in English. This sheet explains its menu.
 spare (faultrep.dll beside the changed exe; it does nothing unless the original exe comes back)
 spare

@@ -265,7 +265,7 @@ Passend
 Größer
 Volle Größe
 Klicken Sie auf eine Schrift, um sie zu verwenden. Eigene Schriften: Legen Sie .ttf-Dateien in %APPDATA%\Tropico 4\4K UI Scaling\Fonts und starten Sie das Spiel neu.
-Andere Schriften wurden nicht in jedem Menü getestet. Manche Texte passen vielleicht nicht.
+Mit anderen Schriften passen manche Texte vielleicht nicht.
 ließ sich nicht in den Spielordner kopieren
 keine TrueType-Schrift
 mehrere Schriften in einer Datei

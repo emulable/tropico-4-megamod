@@ -265,7 +265,7 @@ Adaptée aux menus
 Plus grande
 Taille réelle
 Cliquez sur une police pour l'utiliser. Pour ajouter les vôtres, mettez des fichiers .ttf dans %APPDATA%\Tropico 4\4K UI Scaling\Fonts et redémarrez le jeu.
-Les autres polices n'ont pas été testées dans tous les menus : certains textes peuvent déborder.
+Avec d'autres polices, certains textes peuvent déborder.
 copie impossible dans le dossier du jeu
 pas une police TrueType
 plusieurs polices dans un fichier

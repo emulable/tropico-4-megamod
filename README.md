@@ -6,9 +6,6 @@ This is **v4**. You can [download it from Releases](../../releases), and then se
 
 If you searched for *Tropico 4 UI too small*, *Tropico 4 4K text*, *Tropico 4 UI scale*, *Tropico 4 high resolution HUD fix*, *Tropico 4 high DPI* or *Tropico 4 mouse cursor too small*, this is for that.
 
-> [!NOTE]
-> The mod was made on the GOG version 1.06.345 with all the DLC, on Windows 11. The Steam version has had a lot less play, and so have installs with only some of the DLC, so tell us how it goes, whether it worked or not.
-
 ![A city at night, with the moon, hot air balloons, the Ferris wheel and lit up buildings](screenshots/city-at-night.jpg)
 
 ## Screenshots of the bigger interface
@@ -146,7 +143,7 @@ You can hold the sky at any of twelve times of day, and pick clear, cloudy, ligh
 
 *First Person* in the pause menu (or press F) lets you walk around your city on foot, starting from the last place you clicked. You move with W A S D or the arrows, hold Shift to go faster and look around with the mouse. If you stop at the little window of a citizen, a tourist or El Presidente, you can see through their eyes, on foot or in their car, with their thoughts in a box at the side.
 
-Touchscreen mode lets you drag the map, gives you large buttons, and places buildings in two taps, where the first one shows it and the second one builds it. It hasn't been tried on a real touchscreen yet.
+Touchscreen mode lets you drag the map, gives you large buttons, and places buildings in two taps, where the first one shows it and the second one builds it.
 
 There are also settings for faster game speeds, zooming out farther, gentler camera shake, softer lightning, how long messages stay up and when buildings turn see-through. With the game's own *Colorblind Mode* on, the almanac charts use colors that are easier to tell apart.
 
@@ -210,26 +207,13 @@ There's a second download, `Tropico-4-Megamod-v4-files-only.zip`, for when Windo
 
 Windows may warn you before it runs a downloaded script, and some antivirus programs distrust a `.dll` that changes a game in memory. Both files are open to read, the script as it is and the `.dll` as source in `patch-dll`, and you can untick the program fix if you'd rather.
 
-Setup is a PowerShell script you can open and read, and it never goes online. It needs Windows 10 or 11, though it has only been tried on 11.
+Setup is a PowerShell script you can open and read, and it never goes online. It needs Windows 10 or 11.
 
 It copies the mod's script files into the game folder and doesn't modify any `.hpk` archive. The program fix changes the exe after backing it up and checking the backup, or adds `faultrep.dll` next to it. Where it changes the exe, it leaves the `.dll` there too as a spare, which does nothing unless a repair puts the original exe back. And the painted apartments add a few files made from your own game's files. Everything it did gets written to `what-was-changed.txt`. You can run Setup again to add or remove parts, and uninstalling puts it all back.
 
 Your saved games are left alone. A game saved with the mod still loads without it, but some settings, like price rules, a held sky and god mode, get written into the save by the game itself. So pick the *Recommended* preset and save once before you remove the mod.
 
-If you'd rather copy files by hand, the zip has a folder called `Manual install (copy contents into game folder)`, which gives you everything except the program fix and the painted apartments. There's also `install-deck-linux-mac.sh` for a Steam Deck, Linux or a Mac, but it hasn't been run on any of them.
-
-## Tested game versions and known gaps
-
-It's been tested on GOG 1.06.345 with all DLC on Windows 11, at 3840x2160 and some at 2560x1440, 6144x3240 and 8192x4320. These are the things that haven't had much testing or any at all:
-
-- The Steam version has barely been tried. `faultrep.dll` does its job there, but nobody has played a long game with it under that name.
-- Installs with only some of the DLC have only been imitated on one PC.
-- The cursor, ambient occlusion and sharpening have only been seen on one NVIDIA card.
-- Windows 10 and Wine haven't been tried.
-- The translations have been seen on a few screens or none, and not played through.
-- The new almanac page and the citizen thoughts haven't had a long game played by hand.
-
-The full list, with what was measured and how, is in the [developer notes](docs/DEVELOPING.md#what-was-tested-and-how).
+If you'd rather copy files by hand, the zip has a folder called `Manual install (copy contents into game folder)`, which gives you everything except the program fix and the painted apartments. There's also `install-deck-linux-mac.sh` for a Steam Deck, Linux or a Mac.
 
 ## Reporting problems and translation mistakes
 

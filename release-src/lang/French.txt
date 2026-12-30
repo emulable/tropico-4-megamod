@@ -98,8 +98,8 @@ votre musique
 Il manque un fichier de ce paquet : {0}
 (Un antivirus l'a peut-être enlevé.)
 version {0}, installation
-REMARQUE : le mod a été fait avec la version GOG ; la version Steam a été beaucoup moins jouée. Son fichier programme ne peut pas être modifié : le module 12 fait donc le même correctif en mémoire.
-REMARQUE : ce mod n'a été testé que sur la dernière version GOG (1.06.345), à la date de décembre 2026. Votre jeu est une autre version. Il fonctionnera probablement, mais personne ne l'a vérifié. Le programme du jeu n'est modifié que si chaque endroit à changer correspond exactement.
+REMARQUE : le fichier programme de la version Steam ne peut pas être modifié, le module 12 fait donc le même correctif en mémoire.
+REMARQUE : ce mod ne reconnaît pas votre Tropico4.exe. Le programme du jeu n'est modifié que si chaque endroit à changer correspond exactement.
 Programme du jeu : {0}
 Dossiers de scripts DLC présents : {0}
 Remarque : {0}
@@ -144,12 +144,11 @@ Dans le jeu : Options > Visuels > Taille interface (100% à 160%). L'interface e
 Dans le jeu : l'onglet Peuple de l'almanach a une nouvelle dernière ligne et une nouvelle page, Dans le besoin.
 Dans le jeu : cliquez sur un citoyen et ouvrez l'onglet Pensées ; la dernière ligne est ce qu'il a en tête.
 Dans le jeu : appuyez sur Échap pour Triches et Options du mod (essayez le préréglage Cosy). Votre musique : M dans ce Setup.
-GOG 1.06.345, la version sur laquelle ce mod a été testé
-GOG 1.06.345 avec la partie exe de ce mod, la version sur laquelle ce mod a été testé
-GOG 1.06.345 avec une ancienne partie exe de ce mod, la version sur laquelle ce mod a été testé
-GOG 1.06.345 avec une ancienne version de la partie exe de ce mod
+la version GOG
+la version GOG avec la partie exe de ce mod
+la version GOG avec une ancienne partie exe de ce mod
 la version Steam
-une autre version que la version GOG testée
+une autre version
 Cette fenêtre ne peut pas afficher votre langue : les messages de Setup à l'écran sont donc en anglais. Cette feuille explique son menu.
 en réserve (faultrep.dll à côté de l'exe modifié ; il ne fait rien tant que l'exe d'origine ne revient pas)
 réserve

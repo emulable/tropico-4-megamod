@@ -98,8 +98,8 @@ Ihre eigene Musik
 Eine Datei dieses Pakets fehlt: {0}
 (Vielleicht hat ein Virenscanner sie entfernt.)
 Version {0}, Setup
-HINWEIS: Die Mod wurde mit der GOG-Version gebaut; mit der Steam-Version wurde viel weniger gespielt. Deren Programmdatei lässt sich nicht ändern, darum macht Teil 12 dieselbe Korrektur im Arbeitsspeicher.
-HINWEIS: Diese Mod wurde nur mit der neuesten GOG-Version (1.06.345) getestet, Stand Dezember 2026. Ihr Spiel ist eine andere Version. Es wird wahrscheinlich funktionieren, aber das hat niemand geprüft. Das Spielprogramm wird nur geändert, wenn jede Stelle darin genau passt.
+HINWEIS: Die Programmdatei der Steam-Version lässt sich nicht ändern, darum macht Teil 12 dieselbe Korrektur im Arbeitsspeicher.
+HINWEIS: Diese Mod kennt Ihre Tropico4.exe nicht. Das Spielprogramm wird nur geändert, wenn jede Stelle darin genau passt.
 Spielprogramm: {0}
 DLC-Skriptordner hier: {0}
 Hinweis: {0}
@@ -144,12 +144,11 @@ Im Spiel: Optionen > Grafik > UI-Größe (100 % bis 160 %). Die Oberfläche wird
 Im Spiel: Im Journal hat der Reiter "Bevölkerung" eine neue letzte Zeile mit einer Seite, "Menschen in Not".
 Im Spiel: Klicken Sie auf einen Bürger und öffnen Sie den Reiter "Gedanken"; die unterste Zeile zeigt, was die Person beschäftigt.
 Im Spiel: Drücken Sie Esc für "Cheats" und "Mod-Optionen" (probieren Sie die Voreinstellung "Gemütlich"). Eigene Musik: M in diesem Setup.
-GOG 1.06.345, die Version, mit der diese Mod getestet wurde
-GOG 1.06.345 mit dem exe-Teil dieser Mod, die Version, mit der diese Mod getestet wurde
-GOG 1.06.345 mit einem früheren exe-Teil dieser Mod, die Version, mit der diese Mod getestet wurde
-GOG 1.06.345 mit einer früheren Version des exe-Teils dieser Mod
+die GOG-Version
+die GOG-Version mit dem exe-Teil dieser Mod
+die GOG-Version mit einem früheren exe-Teil dieser Mod
 die Steam-Version
-nicht die getestete GOG-Version
+eine andere Version
 Dieses Fenster kann Ihre Sprache nicht anzeigen, darum erscheinen die Meldungen des Setups auf dem Bildschirm auf Englisch. Dieses Blatt erklärt sein Menü.
 Reserve (faultrep.dll neben der geänderten exe; sie tut nichts, solange die ursprüngliche exe nicht zurückkommt)
 Reserve

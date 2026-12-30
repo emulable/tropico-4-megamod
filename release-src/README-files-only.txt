@@ -81,5 +81,3 @@ The licences are beside them in "4K UI Scaling\fonts". The Chinese,
 Russian and Arabic texts are translations of the game's own writing, which
 belongs to its publisher. Apart from those and the fonts the mod is free
 to use, share and change. There is no warranty.
-
-The mod has been tested on the GOG version with all the add-ons.

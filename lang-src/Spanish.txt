@@ -265,7 +265,7 @@ Según los menús
 Más grande
 Tamaño real
 Haz clic en una fuente para usarla. Para añadir las tuyas, pon archivos .ttf en %APPDATA%\Tropico 4\4K UI Scaling\Fonts y reinicia el juego.
-Las demás fuentes no se han probado en todos los menús, así que algunos textos pueden no caber.
+Con otras fuentes, algunos textos pueden no caber.
 no se pudo copiar en la carpeta del juego
 no es una fuente TrueType
 varias fuentes en un archivo

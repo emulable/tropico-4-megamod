@@ -98,8 +98,8 @@ tu música
 Falta un archivo de este paquete: {0}
 (Puede que un antivirus lo haya quitado.)
 versión {0}, instalación
-NOTA: el mod se hizo con la versión de GOG; la versión de Steam se ha jugado mucho menos. Su archivo de programa no se puede cambiar, así que la parte 12 hace la misma corrección en memoria.
-NOTA: este mod solo se ha probado en la última versión de GOG (1.06.345), a fecha de diciembre de 2026. Tu juego es otra versión. Probablemente funcione, pero nadie lo ha comprobado. El programa del juego solo se cambia si cada punto coincide exactamente.
+NOTA: el archivo de programa de la versión de Steam no se puede cambiar, así que la parte 12 hace la misma corrección en memoria.
+NOTA: este mod no reconoce tu Tropico4.exe. El programa del juego solo se cambia si cada punto coincide exactamente.
 Programa del juego: {0}
 Carpetas de scripts de DLC que hay aquí: {0}
 Nota: {0}
@@ -144,12 +144,11 @@ En el juego: Opciones > Gráficos > Escala de interfaz (del 100% al 160%). La in
 En el juego: la pestaña Población del almanaque tiene una nueva última fila y página, Personas necesitadas.
 En el juego: haz clic en un ciudadano y abre la pestaña Pensamientos; la línea de abajo es lo que tiene en la cabeza.
 En el juego: pulsa Esc para Trucos y Opciones del mod (prueba el preajuste Acogedor). Tu música: M en este Setup.
-GOG 1.06.345, la versión en la que se probó este mod
-GOG 1.06.345 con la parte del exe de este mod, la versión en la que se probó este mod
-GOG 1.06.345 con una parte del exe anterior de este mod, la versión en la que se probó este mod
-GOG 1.06.345 con una versión anterior de la parte del exe de este mod
+la versión de GOG
+la versión de GOG con la parte del exe de este mod
+la versión de GOG con una parte del exe anterior de este mod
 la versión de Steam
-distinta de la versión de GOG probada
+otra versión
 Esta ventana no puede mostrar tu idioma, así que los mensajes de Setup en pantalla están en inglés. Esta hoja explica su menú.
 de reserva (faultrep.dll junto al exe modificado; no hace nada mientras no vuelva el exe original)
 reserva
