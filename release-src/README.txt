@@ -1,4 +1,4 @@
-TROPICO 4 MEGAMOD                                                      v1
+TROPICO 4 MEGAMOD                                                      v2
 =========================================================================
 
 Tropico 4 was built for the screens of 2011, so on a 4K monitor its

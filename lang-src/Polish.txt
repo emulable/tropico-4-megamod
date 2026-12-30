@@ -344,3 +344,18 @@ Język i czcionki
 Poprawki błędów gry
 Wprawni kierowcy ciężarówek przewożą więcej, przestępczość rodzi się tam, gdzie jest niebezpiecznie, a aresztowanie martwi rodzinę aresztowanego.
 Policjant aresztuje i przetrzyma wybraną osobę. Jak długo, zależy od więzienia. Obniży to szacunek u celu i jego rodziny.
+(nie zainstalowano)
+Wydania na GitHubie
+Drogi na zamkniętym terenie
+Drogi przez tereny zamknięte na mapie.
+Bloki w pasy
+Nadaje ścianom bloków własne kolory.
+Pełny ekran bez ramki
+Okno bez ramki na cały ekran.
+Awaria w dużych miastach
+Zapobiega awarii w bardzo dużych miastach.
+Drogi wzdłuż bardziej stromych zboczy.
+Zachowaj stare budynki
+Dodaje w menu budowy link do budynków zastąpionych przez nowe.
+Pokaż stare budynki
+Pokaż nowe budynki

@@ -2,7 +2,7 @@
 
 Tropico 4 Megamod is a mod that changes a lot of things about Tropico 4 at once. The game is from 2011, and on a 4K screen its menus and text come out at about a quarter of the size they'd be at 1080p. The mod makes the interface, the text and the mouse cursor big enough to read at 4K, 1440p, ultrawide and 8K, so you don't have to drop the game down to 1080p. It also adds ambient occlusion and a sharpening filter that brings out the textures, lights up the city and the cars at night, gives your buildings more colors, and translates the game into Arabic, Russian and Chinese.
 
-This is **v1**. You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
+This is **v2**. You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
 
 If you searched for *Tropico 4 UI too small*, *Tropico 4 4K text*, *Tropico 4 UI scale*, *Tropico 4 high resolution HUD fix*, *Tropico 4 high DPI* or *Tropico 4 mouse cursor too small*, this is for that.
 
@@ -45,6 +45,7 @@ The mod adds *Mod Options* and *Cheats* to the game's menus, and these are their
 - There's a [modding guide](#modding-guide-for-future-modders) that lays bare what we found inside the game, for anyone who wants to make their own mod or fix a bug in this one.
 - There are [technical improvements](#technical-improvements), like a borderless window, less stutter and no more clicking through the opening logos.
 - Some of the game's own [bugs are fixed](#bug-fixes-in-the-game), and so are some almanac charts that drew the wrong thing.
+- You can [keep building the old buildings](#old-buildings-in-modern-times) after Modern Times brings in new ones.
 
 Nearly all of it can be turned on or off.
 
@@ -188,6 +189,12 @@ Cars keep junctions clear and pull away sooner, and they plan a new route around
 - The Arrest edict no longer promises 5 years, since the sentence depends on the prison.
 
 These are on to start with, and you can turn them off under *Mod Options > Fixes and Extras*. The chart fixes and traffic changes have their own switches on the same page.
+
+## Old buildings in Modern Times
+
+In the game as shipped, a new building from Modern Times takes the old one off the build menu for good. With the mod you can still build the old one. Open a category in the build menu where something has been replaced and click *Show old buildings* at the bottom, and the old ones come back in their old places. Click *Show new buildings* to switch back. An old building that burns down or blows up also leaves its outline behind, so you can put it up again.
+
+This is on to start with, and you can turn it off under *Mod Options > Building > Keep old buildings*. The *Default* preset turns it off too. Your save keeps the game's own list of what's been replaced, so nothing changes for good.
 
 ## How to install the mod
 

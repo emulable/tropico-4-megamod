@@ -344,3 +344,18 @@ Sprache und Schriften
 Spielfehler behoben
 Geübte Lkw-Fahrer laden mehr, Kriminalität entsteht dort, wo es unsicher ist, und eine Verhaftung trifft die Familie des Verhafteten.
 Ein Polizist wird die Zielperson verhaften. Die Dauer der Haft hängt vom Gefängnis ab. Dies verringert das Ansehen bei der Zielperson und ihrer Familie.
+(nicht installiert)
+Downloads auf GitHub
+Straßen auf gesperrtem Land
+Straßen quer über gesperrtes Land.
+Gestreifte Wohnblöcke
+Gibt den Wänden der Wohnblöcke eigene Farben.
+Randloser Vollbildmodus
+Ein Fenster ohne Rahmen über den ganzen Schirm.
+Absturz in großen Städten
+Verhindert einen Absturz in sehr großen Städten.
+Straßen an steileren Hängen.
+Alte Gebäude behalten
+Ein Link im Baumenü führt zurück zu den Gebäuden, die ersetzt wurden.
+Alte Gebäude zeigen
+Neue Gebäude zeigen

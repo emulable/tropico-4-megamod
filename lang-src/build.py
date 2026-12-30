@@ -18,7 +18,7 @@ BEGIN = "-- [words begin] made by lang-src/build.py: change lang-src/*.txt, not 
 END = "-- [words end]"
 # the texts of the other files; every other line belongs to Mod Options (t4rules.lua)
 OTHERS = {
-    "ui4k.lua": ["UI Size", "Borderless"],
+    "ui4k.lua": ["UI Size", "Borderless", "(not installed)", "GitHub releases"],
     "t4cursor.lua": ["Cursor Size", "Cursor Shadow", "Original", "On", "Off"],
     "t4gfx.lua": ["Extreme", "Maximum", "Max", "Reload to apply", "Recommended"],
     "t4fonts.lua": ["couldn't be copied into the game's folder",

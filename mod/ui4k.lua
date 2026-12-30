@@ -214,6 +214,12 @@ if not G.glyph_checked then
 	print("[UI4K] letter buffer in the exe: " .. (G.patched and "enlarged (patch-exe.ps1), lines up to 250 pixels tall" or "original 64x64, text lines kept to 64 pixels"))
 end
 if dev and dev.max_line then G.max_line = dev.max_line end
+
+-- The download without the program fix leaves the interface at the game's own size: larger text would be cut down to
+-- the 64 pixels above, and the panels would grow around it. UI Size then says "(not installed)" and where to get it.
+local FILES_ONLY = false	-- tools/build_files_only.py makes this true in the copy it packs
+if dev and dev.files_only then FILES_ONLY = true end	-- (a test run)
+G.no_scaling = FILES_ONLY and not G.patched
 if dev and dev.max_text_w ~= nil then G.max_text_w = dev.max_text_w end
 
 ---------------------------------------------------------------------------------------------------
@@ -361,7 +367,8 @@ local function update_scale(w, h)
 	local target = ui_height()
 	G.target_height = target
 	local n, d = 1, 1
-	if G.force then
+	if G.no_scaling then -- (the game's own size; fonts are still kept to max_line, see F)
+	elseif G.force then
 		n, d = G.force[1], G.force[2]
 	elseif h * 9 > target * 10 or target < 1080 and h > target then
 		local g = gcd(h, target)
@@ -585,7 +592,7 @@ local function scale_desc(desc)
 end
 
 local function F(font) -- a font id, or a font description string
-	if num == den and not G.face then return font end
+	if num == den and not G.face and not G.no_scaling then return font end
 	local real = fmap[font]
 	if real then return real end
 	local t = type(font)
@@ -613,7 +620,7 @@ UIL.AreGlyphsValid = function(font, ...)
 end
 
 UIL.MeasureText = function(text, ...) -- (text [, font, ...]); without a font it uses the one from SetFont
-	if num == den and not G.face then return oMeasureText(text, ...) end
+	if num == den and not G.face and not G.no_scaling then return oMeasureText(text, ...) end
 	if select("#", ...) == 0 then return ret_box(oMeasureText(text)) end
 	return ret_box(oMeasureText(text, F((...)), select(2, ...)))
 end
@@ -859,7 +866,7 @@ local function text_call(name, conv, is)
 	local o = keep(UIL, "UIL.", name)
 	if not o then return end
 	UIL[name] = function(text, where, ...)
-		if num == den and not G.face then return o(text, where, ...) end
+		if num == den and not G.face and not G.no_scaling then return o(text, where, ...) end
 		if where and is(where) then where = conv(where) end
 		if select("#", ...) == 0 then return o(text, where) end
 		local f = F((...))
@@ -919,7 +926,7 @@ local function shadow_call(name, angle_at, outline)
 	local o = keep(UIL, "UIL.", name)
 	if not o then return end
 	UIL[name] = function(text, b, font, color, shadow_color, ...)
-		if num == den and not G.face then return o(text, b, font, color, shadow_color, ...) end
+		if num == den and not G.face and not G.no_scaling then return o(text, b, font, color, shadow_color, ...) end
 		if b and IsBox(b) then b = SB(b) end
 		local f = F(font)
 		local c = G.max_text_w and b and natural(b, (select(angle_at, ...))) and pieces(text, f)
@@ -1164,6 +1171,29 @@ local function add_size_control(dlg)
 			list:SetPos(point(list.box:minx(), this.box:miny() - list.box:sizey()))
 		end
 		return oOpen(this, ...)
+	end
+end
+
+-- In place of the UI Size list when this download has no interface scaling: the name, and where to get it.
+local RELEASES = "https://github.com/emulable/tropico-4-megamod/releases"
+local function add_missing_size(dlg)
+	local function line(y, font, text, class)
+		local t = (class or TropicoStaticText):new(dlg)
+		t:SetPos(point(487, y))
+		t:SetSize(point(160, 26))
+		t:SetTab(4)
+		t:SetFontStyle(font)
+		t:SetText("<center>" .. text)
+		return t
+	end
+	local name, missing = line(645, "Pregame20Bold", T("UI Size")), line(672, "Pregame16", T("(not installed)"))
+	name:SetTextColor(RGBA(1, 52, 78, 255))
+	missing:SetTextColor(RGBA(1, 52, 78, 255))
+	local link = line(700, "Pregame18Bold", T("GitHub releases"), LinkStaticText)
+	link.OnClick = function()
+		local ok, err = pcall(OpenAddress, RELEASES)
+		if not ok then print("[UI4K] opening GitHub: " .. tostring(err)) end
+		return "break"
 	end
 end
 
@@ -1581,7 +1611,7 @@ function OnMsg.ClassesGenerate(classdefs)
 		designer.UI4KSizeControl = true
 		designer.Init = function(self, ...)
 			oInit(self, ...)
-			add_size_control(self)
+			if G.no_scaling then add_missing_size(self) else add_size_control(self) end
 		end
 	end
 end
@@ -1603,41 +1633,61 @@ print("[UI4K] UI scaling loaded")
 WORDS["arabic"] = {
 	["UI Size"] = "ﺣﺠﻢ اﻟﻮاﺟﻬﺔ",
 	["Borderless"] = "ﺑﻼ إﻃﺎر",
+	["(not installed)"] = "(ﻏﻴﺮ ﻣﺜﺒّﺖ)",
+	["GitHub releases"] = "إﺻﺪارات GitHub",
 }
 WORDS["chinese"] = {
 	["UI Size"] = "界面大小",
 	["Borderless"] = "无边框",
+	["(not installed)"] = "（未安装）",
+	["GitHub releases"] = "GitHub 发布页",
 }
 WORDS["french"] = {
 	["UI Size"] = "Taille interface",
 	["Borderless"] = "Sans bordure",
+	["(not installed)"] = "(non installé)",
+	["GitHub releases"] = "Versions sur GitHub",
 }
 WORDS["german"] = {
 	["UI Size"] = "UI-Größe",
 	["Borderless"] = "Randlos",
+	["(not installed)"] = "(nicht installiert)",
+	["GitHub releases"] = "Downloads auf GitHub",
 }
 WORDS["italian"] = {
 	["UI Size"] = "Scala interfaccia",
 	["Borderless"] = "Senza bordi",
+	["(not installed)"] = "(non installato)",
+	["GitHub releases"] = "Versioni su GitHub",
 }
 WORDS["japanese"] = {
 	["UI Size"] = "UIサイズ",
 	["Borderless"] = "ボーダーレス",
+	["(not installed)"] = "（未導入）",
+	["GitHub releases"] = "GitHubの配布ページ",
 }
 WORDS["koreana"] = {
 	["UI Size"] = "UI 크기",
 	["Borderless"] = "테두리 없음",
+	["(not installed)"] = "(설치 안 됨)",
+	["GitHub releases"] = "GitHub 배포 페이지",
 }
 WORDS["polish"] = {
 	["UI Size"] = "Skala interfejsu",
 	["Borderless"] = "Bez ramki",
+	["(not installed)"] = "(nie zainstalowano)",
+	["GitHub releases"] = "Wydania na GitHubie",
 }
 WORDS["russian"] = {
 	["UI Size"] = "Размер меню",
 	["Borderless"] = "Без рамки",
+	["(not installed)"] = "(не установлено)",
+	["GitHub releases"] = "Релизы на GitHub",
 }
 WORDS["spanish"] = {
 	["UI Size"] = "Escala de interfaz",
 	["Borderless"] = "Sin bordes",
+	["(not installed)"] = "(no instalado)",
+	["GitHub releases"] = "Versiones en GitHub",
 }
 -- [words end]

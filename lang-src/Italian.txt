@@ -344,3 +344,18 @@ Lingua e caratteri
 Correzioni dei bug del gioco
 I camionisti esperti trasportano di più, il crimine nasce dove manca la sicurezza e un arresto turba la famiglia dell'arrestato.
 Un poliziotto arresterà l'obiettivo e lo terrà in carcere. La durata dipende dal carcere. Tale atto ridurrà il rispetto di questa persona e della sua famiglia.
+(non installato)
+Versioni su GitHub
+Strade sui terreni chiusi
+Strade attraverso i terreni chiusi.
+Condomini a strisce
+Dà ai muri dei condomini colori propri.
+Schermo intero senza bordi
+Una finestra senza cornice a tutto schermo.
+Crash nelle grandi città
+Evita un crash nelle città molto grandi.
+Strade lungo pendii più ripidi.
+Mantieni i vecchi edifici
+Aggiunge al menu di costruzione un link agli edifici sostituiti.
+Mostra i vecchi edifici
+Mostra i nuovi edifici

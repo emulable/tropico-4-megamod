@@ -344,3 +344,18 @@ Language and Fonts
 Game bug fixes
 Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family.
 A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family.
+(not installed)
+GitHub releases
+Roads on closed-off land
+Build roads across land the map keeps closed.
+Striped apartments
+Gives apartment walls their own colors.
+Borderless full screen
+A window with no frame over the whole screen.
+Large city crash fix
+Stops a crash in very large cities.
+Build roads along steeper hillsides.
+Keep old buildings
+Adds a link in the build menu back to the buildings that new ones replaced.
+Show old buildings
+Show new buildings

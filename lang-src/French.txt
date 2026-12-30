@@ -344,3 +344,18 @@ Langue et polices
 Bogues du jeu corrigés
 Les routiers qualifiés transportent davantage, le crime naît là où l'on n'est pas en sécurité, et une arrestation affecte la famille de la personne arrêtée.
 Un agent de police arrête la cible et l'emprisonne. La durée dépend de la prison. Cela diminue le respect de la cible et de sa famille.
+(non installé)
+Versions sur GitHub
+Routes en terrain interdit
+Des routes à travers les terrains interdits.
+Immeubles à bandes
+Donne aux immeubles leurs propres couleurs.
+Plein écran sans bordure
+Une fenêtre sans cadre sur tout l'écran.
+Plantage des grandes villes
+Évite un plantage dans les très grandes villes.
+Des routes le long de coteaux plus raides.
+Garder les anciens bâtiments
+Ajoute au menu de construction un lien vers les bâtiments remplacés.
+Voir les anciens bâtiments
+Voir les nouveaux bâtiments

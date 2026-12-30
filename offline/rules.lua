@@ -3,9 +3,9 @@ dofile("offline/rules-setup.lua")
 dofile("mod/t4rules.lua")
 Msg("ClassesGenerate", classdefs)
 local loaded = PrintedLines(function() Msg("Autorun") end)
-same("start-up line", string.find(loaded[#loaded] or "", "loaded: 68 rules", 1, true) ~= nil, true)
+same("start-up line", string.find(loaded[#loaded] or "", "loaded: 69 rules", 1, true) ~= nil, true)
 same("errors at start", g_T4RULES.errors, 0)
-same("rules", #g_T4RULES.rules, 68)
+same("rules", #g_T4RULES.rules, 69)
 
 -- what the engine is asked with, for the building in hand (the exe looks up exactly this)
 local asked
@@ -412,7 +412,7 @@ local function chosen()
 	table.sort(t)
 	return table.concat(t, " ")
 end
-local ORIGINAL = "bugs=made charts=made dark=100 flash=full headlights=off lamps=off lampstrength=medium names=made needpage=made nights=0 openroads=made paint=off placing=game shade=0 sharp=0 thoughts=made traffic=made turning=game"
+local ORIGINAL = "bugs=made charts=made dark=100 flash=full headlights=off lamps=off lampstrength=medium names=made needpage=made nights=0 oldbuildings=game openroads=made paint=off placing=game shade=0 sharp=0 thoughts=made traffic=made turning=game"
 same("nothing chosen", chosen(), "")
 do	-- what a new player starts with that is not the way the game shipped
 	local t, options = {}, {}
@@ -420,7 +420,7 @@ do	-- what a new player starts with that is not the way the game shipped
 		if g_T4RULES.standard(r) ~= g_T4RULES.shipped(r) then t[#t + 1] = r.id .. "=" .. tostring(g_T4RULES.standard(r)) end
 	end
 	table.sort(t)
-	same("the mod's own picks", table.concat(t, " "), "bugs=fix charts=fix dark=82 flash=soft headlights=on lamps=all lampstrength=high names=fix needpage=fix nights=128 openroads=fix paint=blocks placing=finer shade=170 sharp=1 thoughts=fix traffic=fix turning=double")
+	same("the mod's own picks", table.concat(t, " "), "bugs=fix charts=fix dark=82 flash=soft headlights=on lamps=all lampstrength=high names=fix needpage=fix nights=128 oldbuildings=keep openroads=fix paint=blocks placing=finer shade=170 sharp=1 thoughts=fix traffic=fix turning=double")
 	for _, r in ipairs(g_T4RULES.rules) do
 		if (r.group == "rules" or r.group == "economy" or r.group == "weather") and r.id ~= "dark" then same(r.id .. ": the game's rules stay the same", g_T4RULES.standard(r), g_T4RULES.shipped(r)) end
 	end
@@ -940,7 +940,7 @@ DeveloperStorage.T4Rules = {}
 -- without the graphics part the lightning rule is not offered
 g_T4GFX = nil
 PrintedLines(function() Msg("Autorun") end)
-same("rules without t4gfx.lua", #g_T4RULES.rules, 61)
+same("rules without t4gfx.lua", #g_T4RULES.rules, 62)
 
 -- the pause menu: the order on screen, with the places the game's layout has
 do
@@ -1001,5 +1001,27 @@ do	-- search
 	same("search: a choice", has("apartments", "paint"), true)
 	same("search: no such thing", #ids("zzqx"), 0)
 	same("search: names come first", ids("edicts")[1] ~= nil, true)
+end
+do	-- old buildings: the lock is looked past only while the option is on, and the city's list stays as it was
+	local had = { rawget(_G, "IsDisabledBuilding"), rawget(_G, "GetCategoryUnlockedBuildings"), rawget(_G, "GetCategoryBuildings"),
+		rawget(_G, "LockedBuildings"), rawget(_G, "UnlockedBuildings"), rawget(_G, "HiddenBuildings") }
+	LockedBuildings = { Old = "New" }
+	UnlockedBuildings, HiddenBuildings = { New = "Old" }, {}
+	local slots = { { "Old" }, { "Other" } }
+	slots[13] = { "New" }
+	GetCategoryBuildings = function() return slots end
+	IsDisabledBuilding = function(class) return LockedBuildings[class] and true or false end
+	GetCategoryUnlockedBuildings = function() return { slots[13], slots[2] } end
+	Msg("Autorun")
+	same("old buildings: on to start with", T4RulesGet("oldbuildings"), "keep")
+	T4RulesSet("oldbuildings", "game")
+	same("old buildings, Default: locked as the game has it", IsDisabledBuilding("Old"), true)
+	same("old buildings, Default: the menu as the game has it", GetCategoryUnlockedBuildings("x")[1][1], "New")
+	T4RulesSet("oldbuildings", "keep")
+	same("old buildings, On: the old one can be built", IsDisabledBuilding("Old"), false)
+	same("old buildings, On: the city's own list is as it was", LockedBuildings.Old, "New")
+	same("old buildings, On: the menu still opens with the new ones", GetCategoryUnlockedBuildings("x")[1][1], "New")
+	IsDisabledBuilding, GetCategoryUnlockedBuildings, GetCategoryBuildings, LockedBuildings, UnlockedBuildings, HiddenBuildings = had[1], had[2], had[3], had[4], had[5], had[6]
+	T4RulesSet("oldbuildings", "keep")
 end
 report("offline/rules")

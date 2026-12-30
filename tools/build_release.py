@@ -124,4 +124,5 @@ def main():
     print("   patch-exe.ps1 identical to the tested one:", sha(os.path.join(PKG, "scripts", "patch-exe.ps1")) == sha(os.path.join(DEV, "patch-exe.ps1")))
     print("zip:", zpath, os.path.getsize(zpath), "bytes,", len(names), "files, sha256", sha(zpath)[:16])
 
-main()
+if __name__ == "__main__":
+    main()

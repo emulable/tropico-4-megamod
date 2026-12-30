@@ -1902,7 +1902,7 @@ local RULES = {
 	{ id = "edicts", group = "economy", name = "Edict cost", text = "What it costs to issue an edict.",
 		steps = cost_steps(), city = true,
 		apply = function(v) SetModifier(change(v), "EdictCost", "", SOURCE) SCALE.rescale() end },	-- (Edict:GetCost adds this to the edict's own)
-	{ id = "buildtime", group = "building", name = "Construction time", text = "How long new buildings take to build.",
+	{ id = "buildtime", group = "economy", name = "Construction time", text = "How long new buildings take to build.",
 		steps = percent_steps(25, 50, 75, 150, 200, 300), city = true,	-- (read when a building is placed: Scaffolding:SetBuilding)
 		apply = function(v) SetModifier(change(v), "BuildingPoints", "", SOURCE) end },
 	{ id = "exports", group = "economy", name = "Export prices", text = "What your exports sell for. Import prices change too.",
@@ -1991,6 +1991,9 @@ local RULES = {
 			rawset(construction, "GetRotationStep", on and turn_step or nil)
 			rawset(construction, "StepRotate", on and turn or nil)
 		end },
+	{ id = "oldbuildings", group = "building", name = "Keep old buildings", text = "Adds a link in the build menu back to the buildings that new ones replaced.",
+		steps = { { "game", "Default" }, { "keep", "On" } }, std = "keep",
+		apply = function() end },	-- read when the game asks (see "Old buildings" below)
 	{ id = "police", group = "rules", name = "Police and robbers", text = "What the police do when they catch a robber.",
 		steps = { { "game", "Default" }, { "arrest", "Arrest" }, { "shoot", "Shoot" } },
 		apply = function() end },	-- read when it happens (police_order)
@@ -2192,6 +2195,10 @@ local RULES = {
 		apply = function(v) G.bugs.edict(v == "fix") end },
 	{ id = "openroads", group = "building", name = "Roads in more places", text = "Build roads on land the map keeps closed, and along steeper hillsides.", two_lines = "translated",
 		steps = { { "fix", "On" }, { "made", "Off" } }, orig = "made", needs = "g_T4ROADS",
+		note = function()	-- without the program fix only the hillsides part works
+			local r = rawget(_G, "g_T4ROADS")
+			if r and not r.patched then return "Build roads along steeper hillsides." end
+		end,
 		apply = function(v)
 			switch("g_T4ROADS", { "ignore_mask", "side_slope" }, v == "fix")
 			if v ~= "fix" then g_T4ROADS.side_slope = 0 end
@@ -2217,8 +2224,8 @@ do	-- the order they are shown in
 	for i, id in ipairs{
 		"allcosts", "allincome", "recruits", "crimes", "invasion", "edictlimit", "rampyears", "rampincome", "rampmoney", "rampwhat",	-- Game Rules
 		"happiness", "newcomers", "votes", "rebels", "police", "pollution", "god", "score", "travel",	-- Island Life
-		"cost", "upkeep", "blueprint", "edicts", "exports", "aid", "spending", "turbine",	-- Economy
-		"ground", "openroads", "roads", "placing", "turning", "buildtime", "looks", "paint",	-- Building
+		"cost", "buildtime", "upkeep", "blueprint", "edicts", "exports", "aid", "spending", "turbine",	-- Economy
+		"ground", "openroads", "roads", "placing", "turning", "oldbuildings", "looks", "paint",	-- Building
 		"bright", "contrast", "color", "gamma", "sharp", "shade", "bloom", "haze", "nights",	-- Visuals: the picture,
 		"dark", "lamps", "lampstrength", "headlights",	-- and the night
 		"scene", "sky", "nightfall", "weather", "rainshow", "disasters",	-- Time and Weather
@@ -2809,7 +2816,7 @@ end
 ---------------------------------------------------------------------------------------------------
 -- "Report a Problem": what the report says about the game and the mod. No names, no folders, nothing about the city.
 
-G.mod_version = "1"	-- (tools/build_release.py checks it against the Setup's)
+G.mod_version = "2"	-- (tools/build_release.py checks it against the Setup's)
 local REPORT_PAGE = "https://github.com/emulable/tropico-4-megamod/issues/new"
 
 local function report_details()
@@ -2850,6 +2857,163 @@ local function open_report()
 	if not ok then failed("opening GitHub", err) end
 end
 
+-- What needs the program fix or Setup's painted apartments is listed all the same when it isn't there, with
+-- "(not installed)" after its name and the download page in place of a list. (Fields of G, not locals: the file is
+-- near Lua's limit of 200.)
+G.releases = "https://github.com/emulable/tropico-4-megamod/releases"
+do
+	local function ui(field)
+		local u = rawget(_G, "g_UI4K")
+		return not u or u[field] and true or false
+	end
+	local function roads()
+		local r = rawget(_G, "g_T4ROADS")
+		if r then return r.patched and true or false end
+		return ui("patched")
+	end
+	local function painted()	-- the masks that Setup's "Painted apartments" writes from the game's own files
+		local ok, there = pcall(function()
+			local f = io.open("textures/74340000000000000000000000000001.dds", "rb")
+			if f then f:close() end
+			return f and true or false
+		end)
+		return not ok or there	-- (if the file can't be asked for, nothing is said to be missing)
+	end
+	local ROWS_MISSING = {
+		{ group = "building", name = "Roads on closed-off land", text = "Build roads across land the map keeps closed.", there = roads },
+		{ group = "building", name = "Striped apartments", text = "Gives apartment walls their own colors.", there = painted },
+		{ group = "comfort", name = "Borderless full screen", text = "A window with no frame over the whole screen.", there = function() return ui("window_fix") end },
+		{ group = "comfort", name = "Large city crash fix", text = "Stops a crash in very large cities.", there = function() return ui("patched") end },
+	}
+	for _, row in ipairs(ROWS_MISSING) do row.missing = true end
+	function G.missing_rows()
+		local list = {}
+		for _, row in ipairs(ROWS_MISSING) do
+			if not row.there() then list[#list + 1] = row end
+		end
+		return list
+	end
+end
+
+-- Old buildings. When Modern Times brings in a new building, it takes the old one's slot in the build menu and the game
+-- locks the old one: LockedBuildings[old] (SA_UnlockBuildings, Game/Sequences/SequenceActions). With the option on, the
+-- lock is set aside only while the game is asking, and put straight back, so the city's own list never changes and a
+-- save holds nothing of ours. A category has twelve slots, so the two can't stand side by side: a link at the bottom of
+-- the build menu shows the old ones in their old slots, and the same link brings the new ones back.
+do
+	local old_view = false	-- which of the two the build menu shows; not saved
+	local function keeping() return T4RulesGet("oldbuildings") == "keep" end
+
+	local function unlocked(class, f, ...)
+		local locks = rawget(_G, "LockedBuildings")
+		local lock = locks and class and locks[class]
+		if not lock or not keeping() then return f(...) end
+		locks[class] = nil
+		local ok, result = pcall(f, ...)
+		locks[class] = lock
+		if not ok then error(result, 0) end
+		return result
+	end
+
+	-- the slots of a category where a new building has taken an old one's place: { {old, new}, ... }
+	local function replaced(category)
+		local all, list = keeping() and GetCategoryBuildings(category), {}
+		if not all then return list end
+		for pos = 1, 12 do
+			local old, new = all[pos], all[pos + 12]
+			if old and new and UnlockedBuildings[new[1]] and not HiddenBuildings[old[1]] then list[#list + 1] = { old, new } end
+		end
+		return list
+	end
+
+	local function link(menu)
+		local t = rawget(menu, "T4OldLink")
+		if t then
+			t:destroy()
+			menu.T4OldLink = false
+		end
+		if not keeping() or menu.challenge_order then return end
+		local category = menu:GetCategoryOrder()[menu.shown_category_idx]
+		if not category or #replaced(category) == 0 then return end
+		local rows = (#GetCategoryUnlockedBuildings(category) + 1) / 2
+		local y = 108 * rows + 74	-- (the icons start at 76 and are 108 apart)
+		local height = Max(menu:GetSize():y(), y + 54)
+		menu:SetSize(point(menu:GetSize():x(), height))
+		menu.idBaseFrame.idBackgroundImg:SetSize(point(900, Max(750, height)))
+		local low = UIL.GetScreenSize():maxy()
+		if menu:GetPos():y() + height > low then menu:SetPos(point(menu:GetPos():x(), Max(0, low - height))) end
+		t = LinkStaticText:new(menu)
+		t:SetPos(menu:GetPos() + point(20, y))
+		t:SetSize(point(menu:GetSize():x() - 40, 26))
+		t:SetFontStyle("Pregame18Bold")
+		t:SetTextPrefix("<center>")
+		t:SetText(T(old_view and "Show new buildings" or "Show old buildings"))
+		t.OnClick = function()
+			old_view = not old_view
+			local ok, err = pcall(function()
+				menu:ShowCategory(menu.shown_category_idx)
+				menu:ShowAllPrices(true)
+			end)
+			if not ok then failed("old buildings", err) end
+			return "break"
+		end
+		menu.T4OldLink = t
+	end
+
+	function OnMsg.ClassesGenerate(classdefs)
+		local menu = classdefs.BuildMenu
+		if menu and menu.ShowCategory and not rawget(menu, "T4OldBuildings") then
+			local show, list = menu.ShowCategory, menu.ShowCategoriesTable
+			menu.T4OldBuildings, menu.T4OldLink = true, false
+			menu.ShowCategory = function(self, ...)
+				show(self, ...)
+				local ok, err = pcall(link, self)
+				if not ok then failed("old buildings", err) end
+			end
+			menu.ShowCategoriesTable = function(self, ...)
+				local t = rawget(self, "T4OldLink")
+				if t then
+					t:destroy()
+					self.T4OldLink = false
+				end
+				return list(self, ...)
+			end
+		end
+		-- a building that burns or blows up leaves a plan to rebuild it, except an outdated one
+		local building = classdefs.Building
+		if building and building.PlaceRuins and not rawget(building, "T4OldRuins") then
+			local ruins = building.PlaceRuins
+			building.T4OldRuins = true
+			building.PlaceRuins = function(self, ...) return unlocked(self.class, ruins, self, ...) end
+		end
+	end
+
+	function OnMsg.Autorun()
+		local asks = rawget(_G, "IsDisabledBuilding")
+		if asks and asks ~= G.asks_disabled then
+			G.asks_disabled = function(class) return unlocked(class, asks, class) end
+			IsDisabledBuilding = G.asks_disabled
+		end
+		local slots = rawget(_G, "GetCategoryUnlockedBuildings")
+		if slots and slots ~= G.category_slots then
+			G.category_slots = function(category, challenge_order)
+				local list = slots(category, challenge_order)
+				if not old_view or challenge_order then return list end
+				for _, pair in ipairs(replaced(category)) do
+					for i = 1, #list do
+						if list[i][1] == pair[2][1] then list[i] = pair[1] break end
+					end
+				end
+				return list
+			end
+			GetCategoryUnlockedBuildings = G.category_slots
+		end
+	end
+
+	function OnMsg.LoadGame() old_view = false end
+	function OnMsg.NewMapLoaded() old_view = false end
+end
+
 -- Search: the options whose name, explanation or choices hold every word typed, in any order; names come first.
 function G.search(typed)
 	local function fold(text)	-- (capitals of other alphabets count the same)
@@ -2879,6 +3043,9 @@ function G.search(typed)
 			end
 			if holds(table.concat(all, " \n ")) then then_[#then_ + 1] = rule end
 		end
+	end
+	for _, row in ipairs(G.missing_rows()) do
+		if holds(fold(row.name .. " \n " .. T(row.name) .. " \n " .. row.text .. " \n " .. T(row.text))) then then_[#then_ + 1] = row end
 	end
 	for _, rule in ipairs(then_) do first[#first + 1] = rule end
 	return first
@@ -3039,6 +3206,9 @@ if rawget(_G, "DefineClass") then
 		for i = 1, #RULES do
 			if group == "all" or RULES[i].group == group then list[#list + 1] = RULES[i] end
 		end
+		for _, row in ipairs(G.missing_rows()) do
+			if group == "all" or row.group == group then list[#list + 1] = row end
+		end
 		if group == "all" then table.sort(list, function(a, b) return T(a.name) < T(b.name) end) end
 		return list, group == "graphics" and SIDE.rows or TIGHT[group] and TIGHT_ROWS or ROWS
 	end
@@ -3187,11 +3357,26 @@ if rawget(_G, "DefineClass") then
 	function T4RulesList:RuleRow(rule, y, tall)
 		if not rule then return end
 		if rule.addon then return self:AddonRow(rule, y) end
+		if rule.missing then return self:MissingRow(rule, y, tall) end
 		local tight = tall == W.tight
 		local name = self:Part(label(self, W.right, y, 500, 26, "Pregame18Bold", nil, LinkStaticText))
 		local text = self:Part(label(self, W.right, y + (tight and 23 or 26), 500, tight and 24 or W.row - 30, "Pregame16"))
 		local list = self:Part(drop_down(self, W.list, y + (tight and 4 or 8)))
 		self:RowParts(rule, name, text, list)
+	end
+
+	-- Something this download does not hold (G.missing_rows): a link where the list would be.
+	function T4RulesList:MissingRow(row, y, tall)
+		local tight = tall == W.tight
+		self:Part(label(self, W.right, y, 500, 26, "Pregame18Bold")):SetText(T(row.name) .. " " .. T("(not installed)"))
+		self:Part(label(self, W.right, y + (tight and 23 or 26), 500, tight and 24 or W.row - 30, "Pregame16")):SetText(T(row.text))
+		local link = self:Part(label(self, W.list, y + (tight and 8 or 14), 180, 26, "Pregame18Bold", nil, LinkStaticText))
+		link:SetText(T("GitHub releases"))
+		link.OnClick = function()
+			local ok, err = pcall(OpenAddress, G.releases)
+			if not ok then failed("opening GitHub", err) end
+			return "break"
+		end
 	end
 
 	-- A row of the narrow page: no text of its own, the foot of the page has it.
@@ -4288,6 +4473,21 @@ WORDS["arabic"] = {
 	["Game bug fixes"] = "إﺻﻼح أﺧﻄﺎء اﻟﻠﻌﺒﺔ",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "ﺳﺎﺋﻘﻮ اﻟﻨﻘﻞ اﻟﻤﻬﺮة ﻳﺤﻤﻠﻮن أﻛﺜﺮ، واﻟﺠﺮﻳﻤﺔ ﺗﻨﺸﺄ ﺣﻴﺚ ﻻ أﻣﺎن، واﻻﻋﺘﻘﺎل ﻳﺤﺰن أﺳﺮة اﻟﻤﻌﺘﻘَﻞ ﻧﻔﺴﻪ.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "ﺳﻴﻘﻮم أﺣﺪ أﻓﺮاد اﻟﺸﺮﻃﺔ ﺑﺎﻋﺘﻘﺎل اﻟﺸﺨﺺ اﻟﻤﺴﺘﻬﺪف واﺣﺘﺠﺎزه. وﺗﺘﻮﻗﻒ اﻟﻤﺪة ﻋﻠﻰ اﻟﺴﺠﻦ. ﺳﻴﻘﻠﻞ ﻫﺬا اﺣﺘﺮام اﻟﻤﺴﺘﻬﺪف وأﺳﺮﺗﻪ.",
+	["(not installed)"] = "(ﻏﻴﺮ ﻣﺜﺒّﺖ)",
+	["GitHub releases"] = "إﺻﺪارات GitHub",
+	["Roads on closed-off land"] = "ﻃﺮق ﻋﻠﻰ اﻷراﺿﻲ اﻟﻤﻐﻠﻘﺔ",
+	["Build roads across land the map keeps closed."] = "ﺷﻖ اﻟﻄﺮق ﻋﺒﺮ أراض ﺗﺒﻘﻴﻬﺎ اﻟﺨﺮﻳﻄﺔ ﻣﻐﻠﻘﺔ.",
+	["Striped apartments"] = "ﺷﻘﻖ ﻣﺨﻄﻄﺔ",
+	["Gives apartment walls their own colors."] = "ﻳﻤﻨﺢ ﺟﺪران اﻟﺸﻘﻖ أﻟﻮاﻧﻬﺎ اﻟﺨﺎﺻﺔ.",
+	["Borderless full screen"] = "ﻣﻞء اﻟﺸﺎﺷﺔ ﺑﻼ إﻃﺎر",
+	["A window with no frame over the whole screen."] = "ﻧﺎﻓﺬة ﺑﻼ إﻃﺎر ﺗﻐﻄﻲ اﻟﺸﺎﺷﺔ ﻛﻠﻬﺎ.",
+	["Large city crash fix"] = "إﺻﻼح اﻧﻬﻴﺎر اﻟﻤﺪن اﻟﻜﺒﻴﺮة",
+	["Stops a crash in very large cities."] = "ﻳﻤﻨﻊ اﻧﻬﻴﺎر اﻟﻠﻌﺒﺔ ﻓﻲ اﻟﻤﺪن اﻟﻜﺒﻴﺮة ﺟﺪاً.",
+	["Build roads along steeper hillsides."] = "ﺷﻖ اﻟﻄﺮق ﻋﻠﻰ ﺳﻔﻮح أﺷﺪ اﻧﺤﺪاراً.",
+	["Keep old buildings"] = "اﻹﺑﻘﺎء ﻋﻠﻰ اﻟﻤﺒﺎﻧﻲ اﻟﻘﺪﻳﻤﺔ",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "ﻳﻀﻴﻒ راﺑﻄًﺎ ﻓﻲ ﻗﺎﺋﻤﺔ اﻟﺒﻨﺎء ﻟﻠﻤﺒﺎﻧﻲ اﻟﺘﻲ ﺣﻠّﺖ ﻣﺤﻠﻬﺎ ﻣﺒﺎنٍ ﺟﺪﻳﺪة.",
+	["Show old buildings"] = "ﻋﺮض اﻟﻤﺒﺎﻧﻲ اﻟﻘﺪﻳﻤﺔ",
+	["Show new buildings"] = "ﻋﺮض اﻟﻤﺒﺎﻧﻲ اﻟﺠﺪﻳﺪة",
 }
 WORDS["chinese"] = {
 	["Presets"] = "预设",
@@ -4600,6 +4800,21 @@ WORDS["chinese"] = {
 	["Game bug fixes"] = "游戏错误修复",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "熟练的运输工运得更多，犯罪出现在治安差的地方，逮捕会让被捕者自己的家人难过。",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "由一名警察将目标逮捕并关押。关押多久取决于监狱。目标及其家人的尊敬度下降。",
+	["(not installed)"] = "（未安装）",
+	["GitHub releases"] = "GitHub 发布页",
+	["Roads on closed-off land"] = "封闭土地上修路",
+	["Build roads across land the map keeps closed."] = "在地图封闭的土地上修路。",
+	["Striped apartments"] = "彩条公寓楼",
+	["Gives apartment walls their own colors."] = "给公寓外墙涂上不同的颜色。",
+	["Borderless full screen"] = "无边框全屏",
+	["A window with no frame over the whole screen."] = "覆盖整个屏幕的无边框窗口。",
+	["Large city crash fix"] = "大城市崩溃修复",
+	["Stops a crash in very large cities."] = "防止超大城市中的游戏崩溃。",
+	["Build roads along steeper hillsides."] = "在更陡的山坡上修路。",
+	["Keep old buildings"] = "保留旧建筑",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "在建造菜单里加一个链接，可以回到被新建筑替代的旧建筑。",
+	["Show old buildings"] = "显示旧建筑",
+	["Show new buildings"] = "显示新建筑",
 }
 WORDS["french"] = {
 	["Presets"] = "Préréglages",
@@ -4907,6 +5122,21 @@ WORDS["french"] = {
 	["Game bug fixes"] = "Bogues du jeu corrigés",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Les routiers qualifiés transportent davantage, le crime naît là où l'on n'est pas en sécurité, et une arrestation affecte la famille de la personne arrêtée.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Un agent de police arrête la cible et l'emprisonne. La durée dépend de la prison. Cela diminue le respect de la cible et de sa famille.",
+	["(not installed)"] = "(non installé)",
+	["GitHub releases"] = "Versions sur GitHub",
+	["Roads on closed-off land"] = "Routes en terrain interdit",
+	["Build roads across land the map keeps closed."] = "Des routes à travers les terrains interdits.",
+	["Striped apartments"] = "Immeubles à bandes",
+	["Gives apartment walls their own colors."] = "Donne aux immeubles leurs propres couleurs.",
+	["Borderless full screen"] = "Plein écran sans bordure",
+	["A window with no frame over the whole screen."] = "Une fenêtre sans cadre sur tout l'écran.",
+	["Large city crash fix"] = "Plantage des grandes villes",
+	["Stops a crash in very large cities."] = "Évite un plantage dans les très grandes villes.",
+	["Build roads along steeper hillsides."] = "Des routes le long de coteaux plus raides.",
+	["Keep old buildings"] = "Garder les anciens bâtiments",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Ajoute au menu de construction un lien vers les bâtiments remplacés.",
+	["Show old buildings"] = "Voir les anciens bâtiments",
+	["Show new buildings"] = "Voir les nouveaux bâtiments",
 }
 WORDS["german"] = {
 	["Presets"] = "Voreinstellungen",
@@ -5215,6 +5445,21 @@ WORDS["german"] = {
 	["Game bug fixes"] = "Spielfehler behoben",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Geübte Lkw-Fahrer laden mehr, Kriminalität entsteht dort, wo es unsicher ist, und eine Verhaftung trifft die Familie des Verhafteten.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Ein Polizist wird die Zielperson verhaften. Die Dauer der Haft hängt vom Gefängnis ab. Dies verringert das Ansehen bei der Zielperson und ihrer Familie.",
+	["(not installed)"] = "(nicht installiert)",
+	["GitHub releases"] = "Downloads auf GitHub",
+	["Roads on closed-off land"] = "Straßen auf gesperrtem Land",
+	["Build roads across land the map keeps closed."] = "Straßen quer über gesperrtes Land.",
+	["Striped apartments"] = "Gestreifte Wohnblöcke",
+	["Gives apartment walls their own colors."] = "Gibt den Wänden der Wohnblöcke eigene Farben.",
+	["Borderless full screen"] = "Randloser Vollbildmodus",
+	["A window with no frame over the whole screen."] = "Ein Fenster ohne Rahmen über den ganzen Schirm.",
+	["Large city crash fix"] = "Absturz in großen Städten",
+	["Stops a crash in very large cities."] = "Verhindert einen Absturz in sehr großen Städten.",
+	["Build roads along steeper hillsides."] = "Straßen an steileren Hängen.",
+	["Keep old buildings"] = "Alte Gebäude behalten",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Ein Link im Baumenü führt zurück zu den Gebäuden, die ersetzt wurden.",
+	["Show old buildings"] = "Alte Gebäude zeigen",
+	["Show new buildings"] = "Neue Gebäude zeigen",
 }
 WORDS["italian"] = {
 	["Presets"] = "Preimpostazioni",
@@ -5523,6 +5768,21 @@ WORDS["italian"] = {
 	["Game bug fixes"] = "Correzioni dei bug del gioco",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "I camionisti esperti trasportano di più, il crimine nasce dove manca la sicurezza e un arresto turba la famiglia dell'arrestato.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Un poliziotto arresterà l'obiettivo e lo terrà in carcere. La durata dipende dal carcere. Tale atto ridurrà il rispetto di questa persona e della sua famiglia.",
+	["(not installed)"] = "(non installato)",
+	["GitHub releases"] = "Versioni su GitHub",
+	["Roads on closed-off land"] = "Strade sui terreni chiusi",
+	["Build roads across land the map keeps closed."] = "Strade attraverso i terreni chiusi.",
+	["Striped apartments"] = "Condomini a strisce",
+	["Gives apartment walls their own colors."] = "Dà ai muri dei condomini colori propri.",
+	["Borderless full screen"] = "Schermo intero senza bordi",
+	["A window with no frame over the whole screen."] = "Una finestra senza cornice a tutto schermo.",
+	["Large city crash fix"] = "Crash nelle grandi città",
+	["Stops a crash in very large cities."] = "Evita un crash nelle città molto grandi.",
+	["Build roads along steeper hillsides."] = "Strade lungo pendii più ripidi.",
+	["Keep old buildings"] = "Mantieni i vecchi edifici",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Aggiunge al menu di costruzione un link agli edifici sostituiti.",
+	["Show old buildings"] = "Mostra i vecchi edifici",
+	["Show new buildings"] = "Mostra i nuovi edifici",
 }
 WORDS["japanese"] = {
 	["Presets"] = "プリセット",
@@ -5835,6 +6095,21 @@ WORDS["japanese"] = {
 	["Game bug fixes"] = "ゲームの不具合修正",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "熟練したトラック運転手はより多く運び、犯罪は治安の悪い所で生まれ、逮捕されると逮捕された人の家族が心を痛めます。",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "警察官が対象を逮捕して拘留します。拘留の期間は刑務所によって異なります。対象とその家族の敬意が下がります。",
+	["(not installed)"] = "（未導入）",
+	["GitHub releases"] = "GitHubの配布ページ",
+	["Roads on closed-off land"] = "立入禁止の土地の道路",
+	["Build roads across land the map keeps closed."] = "マップが閉ざした土地を通る道路。",
+	["Striped apartments"] = "しま模様のアパート",
+	["Gives apartment walls their own colors."] = "アパートの壁に色を付けます。",
+	["Borderless full screen"] = "ボーダーレス全画面",
+	["A window with no frame over the whole screen."] = "画面全体を覆う枠なしウィンドウ。",
+	["Large city crash fix"] = "大都市のクラッシュ修正",
+	["Stops a crash in very large cities."] = "非常に大きな都市でのクラッシュを防ぎます。",
+	["Build roads along steeper hillsides."] = "より急な斜面に道路を敷きます。",
+	["Keep old buildings"] = "旧式の建物を残す",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "建設メニューに、新しい建物に置き換わった建物へ戻るリンクを追加します。",
+	["Show old buildings"] = "旧式の建物を表示",
+	["Show new buildings"] = "新しい建物を表示",
 }
 WORDS["koreana"] = {
 	["Presets"] = "프리셋",
@@ -6147,6 +6422,21 @@ WORDS["koreana"] = {
 	["Game bug fixes"] = "게임 오류 수정",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "숙련된 운송직원은 더 많이 나르고, 범죄는 안전하지 않은 곳에서 생기며, 체포는 체포된 사람의 가족을 속상하게 합니다.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "경찰관이 대상을 체포해 구금합니다. 구금 기간은 감옥에 따라 다릅니다. 대상과 그 가족의 존경심이 감소합니다.",
+	["(not installed)"] = "(설치 안 됨)",
+	["GitHub releases"] = "GitHub 배포 페이지",
+	["Roads on closed-off land"] = "막힌 땅의 도로",
+	["Build roads across land the map keeps closed."] = "지도가 막아 둔 땅에 도로를 놓습니다.",
+	["Striped apartments"] = "줄무늬 아파트",
+	["Gives apartment walls their own colors."] = "아파트 벽에 저마다의 색을 입힙니다.",
+	["Borderless full screen"] = "테두리 없는 전체 화면",
+	["A window with no frame over the whole screen."] = "화면 전체를 덮는 테두리 없는 창입니다.",
+	["Large city crash fix"] = "대도시 튕김 수정",
+	["Stops a crash in very large cities."] = "아주 큰 도시에서 튕기는 것을 막습니다.",
+	["Build roads along steeper hillsides."] = "더 가파른 비탈에도 도로를 놓습니다.",
+	["Keep old buildings"] = "이전 건물 유지",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "새 건물로 바뀐 이전 건물을 볼 수 있는 링크를 건설 메뉴에 추가합니다.",
+	["Show old buildings"] = "이전 건물 보기",
+	["Show new buildings"] = "새 건물 보기",
 }
 WORDS["polish"] = {
 	["Presets"] = "Gotowe ustawienia",
@@ -6456,6 +6746,21 @@ WORDS["polish"] = {
 	["Game bug fixes"] = "Poprawki błędów gry",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Wprawni kierowcy ciężarówek przewożą więcej, przestępczość rodzi się tam, gdzie jest niebezpiecznie, a aresztowanie martwi rodzinę aresztowanego.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Policjant aresztuje i przetrzyma wybraną osobę. Jak długo, zależy od więzienia. Obniży to szacunek u celu i jego rodziny.",
+	["(not installed)"] = "(nie zainstalowano)",
+	["GitHub releases"] = "Wydania na GitHubie",
+	["Roads on closed-off land"] = "Drogi na zamkniętym terenie",
+	["Build roads across land the map keeps closed."] = "Drogi przez tereny zamknięte na mapie.",
+	["Striped apartments"] = "Bloki w pasy",
+	["Gives apartment walls their own colors."] = "Nadaje ścianom bloków własne kolory.",
+	["Borderless full screen"] = "Pełny ekran bez ramki",
+	["A window with no frame over the whole screen."] = "Okno bez ramki na cały ekran.",
+	["Large city crash fix"] = "Awaria w dużych miastach",
+	["Stops a crash in very large cities."] = "Zapobiega awarii w bardzo dużych miastach.",
+	["Build roads along steeper hillsides."] = "Drogi wzdłuż bardziej stromych zboczy.",
+	["Keep old buildings"] = "Zachowaj stare budynki",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Dodaje w menu budowy link do budynków zastąpionych przez nowe.",
+	["Show old buildings"] = "Pokaż stare budynki",
+	["Show new buildings"] = "Pokaż nowe budynki",
 }
 WORDS["russian"] = {
 	["Presets"] = "Предустановки",
@@ -6768,6 +7073,21 @@ WORDS["russian"] = {
 	["Game bug fixes"] = "Исправления ошибок игры",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Опытные перевозчики возят больше, преступность зарождается там, где небезопасно, а арест огорчает семью самого арестованного.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Полицейский арестует цель и возьмёт её под стражу. Срок зависит от тюрьмы. Это снизит уважение цели и её семьи.",
+	["(not installed)"] = "(не установлено)",
+	["GitHub releases"] = "Релизы на GitHub",
+	["Roads on closed-off land"] = "Дороги на закрытых землях",
+	["Build roads across land the map keeps closed."] = "Дороги через закрытые на карте земли.",
+	["Striped apartments"] = "Полосатые многоквартирные дома",
+	["Gives apartment walls their own colors."] = "Даёт стенам домов свои цвета.",
+	["Borderless full screen"] = "Полный экран без рамки",
+	["A window with no frame over the whole screen."] = "Окно без рамки на весь экран.",
+	["Large city crash fix"] = "Вылет в больших городах",
+	["Stops a crash in very large cities."] = "Убирает вылет в очень больших городах.",
+	["Build roads along steeper hillsides."] = "Дороги вдоль более крутых склонов.",
+	["Keep old buildings"] = "Сохранить старые здания",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Добавляет в меню строительства ссылку на здания, которые заменены новыми.",
+	["Show old buildings"] = "Показать старые здания",
+	["Show new buildings"] = "Показать новые здания",
 }
 WORDS["spanish"] = {
 	["Presets"] = "Preajustes",
@@ -7077,5 +7397,20 @@ WORDS["spanish"] = {
 	["Game bug fixes"] = "Errores del juego corregidos",
 	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Los transportistas hábiles cargan más, el crimen surge donde no hay seguridad y una detención afecta a la familia del detenido.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Un policía detendrá y encarcelará al objetivo. La duración depende de la prisión. Esta acción disminuirá el respeto del objetivo y de su familia.",
+	["(not installed)"] = "(no instalado)",
+	["GitHub releases"] = "Versiones en GitHub",
+	["Roads on closed-off land"] = "Carreteras en terreno cerrado",
+	["Build roads across land the map keeps closed."] = "Carreteras a través del terreno cerrado.",
+	["Striped apartments"] = "Apartamentos a rayas",
+	["Gives apartment walls their own colors."] = "Da a las paredes sus propios colores.",
+	["Borderless full screen"] = "Pantalla completa sin bordes",
+	["A window with no frame over the whole screen."] = "Una ventana sin marco en toda la pantalla.",
+	["Large city crash fix"] = "Fallo en ciudades grandes",
+	["Stops a crash in very large cities."] = "Evita un fallo en ciudades muy grandes.",
+	["Build roads along steeper hillsides."] = "Carreteras en laderas más empinadas.",
+	["Keep old buildings"] = "Conservar edificios antiguos",
+	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Añade al menú de construcción un enlace a los edificios reemplazados.",
+	["Show old buildings"] = "Ver edificios antiguos",
+	["Show new buildings"] = "Ver edificios nuevos",
 }
 -- [words end]

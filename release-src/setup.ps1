@@ -109,7 +109,7 @@ function Say-P([string] $text, [string] $indent = " ") {
 }
 
 if ($UserData -ne "" -and (Test-Path -LiteralPath $UserData -PathType Container)) { $env:APPDATA = $UserData }
-$Version = "1"
+$Version = "2"
 $HomeName = "4K UI Scaling"                      # the mod's own folder inside the game folder
 $Root = Split-Path $PSScriptRoot -Parent            # the 4K UI Scaling folder this script belongs to
 $Patcher = Join-Path $PSScriptRoot "patch-exe.ps1"

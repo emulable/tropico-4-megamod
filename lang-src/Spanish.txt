@@ -344,3 +344,18 @@ Idioma y fuentes
 Errores del juego corregidos
 Los transportistas hábiles cargan más, el crimen surge donde no hay seguridad y una detención afecta a la familia del detenido.
 Un policía detendrá y encarcelará al objetivo. La duración depende de la prisión. Esta acción disminuirá el respeto del objetivo y de su familia.
+(no instalado)
+Versiones en GitHub
+Carreteras en terreno cerrado
+Carreteras a través del terreno cerrado.
+Apartamentos a rayas
+Da a las paredes sus propios colores.
+Pantalla completa sin bordes
+Una ventana sin marco en toda la pantalla.
+Fallo en ciudades grandes
+Evita un fallo en ciudades muy grandes.
+Carreteras en laderas más empinadas.
+Conservar edificios antiguos
+Añade al menú de construcción un enlace a los edificios reemplazados.
+Ver edificios antiguos
+Ver edificios nuevos
