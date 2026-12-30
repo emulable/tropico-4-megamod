@@ -730,7 +730,10 @@ end
 G.apply_shade, G.shade_now = apply_shade, shade_now	-- (for Mod Options)
 
 local function uses_new_level(options)
-	return type(options) == "table" and not not (options.Preset == "Max" or find(VIEW, options.ViewDistance) or find(SHADOWS, options.Shadows))
+	if type(options) ~= "table" then return false end
+	-- (Scene Resolution too: the game knows 64, 80 and 100 percent by itself, and at its start none of the others)
+	local scene = options.RenderSize == "33%" or options.RenderSize == "50%"
+	return not not (options.Preset == "Max" or find(VIEW, options.ViewDistance) or find(SHADOWS, options.Shadows) or scene)
 end
 
 -- What to start with on this computer. The game looks the card up in a list of names that ends in 2010 and calls every
@@ -2104,8 +2107,9 @@ local function choose()
 	end
 	local spot = looked_at()
 	local near = {}
+	local by_map = lamps.by_map	-- (then only a runway has lamps, places_of: the other buildings need not be looked at)
 	for class, list in pairs(ClassBuildingsLists) do
-		if lit_kind(class) then
+		if (not by_map or RUNWAYS[class]) and lit_kind(class) then
 			for i = 1, #list do
 				local bld = list[i]
 				if IsValid(bld) then
@@ -2794,7 +2798,7 @@ function OnMsg.Autorun()
 	if uses_new_level(options) then
 		EngineOptions.ApplyRenderConfig(options)
 		print("[T4GFX] saved options applied again: Visibility Distance " .. tostring(options.ViewDistance) ..
-			", Shadows " .. tostring(options.Shadows))
+			", Shadows " .. tostring(options.Shadows) .. ", Scene Resolution " .. tostring(options.RenderSize))
 	end
 end
 

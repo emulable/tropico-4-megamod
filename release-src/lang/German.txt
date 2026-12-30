@@ -152,3 +152,8 @@ die Steam-Version
 nicht die getestete GOG-Version
 Dieses Fenster kann Ihre Sprache nicht anzeigen, darum erscheinen die Meldungen des Setups auf dem Bildschirm auf Englisch. Dieses Blatt erklärt sein Menü.
 Reserve (faultrep.dll neben der geänderten exe; sie tut nichts, solange die ursprüngliche exe nicht zurückkommt)
+Reserve
+[{0}] = faultrep.dll liegt als Reserve neben der geänderten Tropico4.exe. Sie tut nichts, solange keine Reparatur das ursprüngliche Programm zurückbringt. Geben Sie 12 ein, um darauf zu verzichten. Um Teil 12 anstelle von Teil 10 zu verwenden, schalten Sie zuerst 10 aus.
+[{0}] bei Teil 11 = Dateien einer anderen Mod sind im Weg, und das Setup lässt sie in Ruhe: {1}
+NICHT HINZUGEFÜGT: Dateien einer anderen Mod sind im Weg, und das Setup lässt sie in Ruhe: {0}
+Dieser Teil lässt sich nicht verwenden, solange Dateien einer anderen Mod an seiner Stelle liegen.

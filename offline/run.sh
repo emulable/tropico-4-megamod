@@ -13,6 +13,9 @@ open("offline/words-part.lua","w",encoding="utf-8",newline="\n").write("-- cut o
 PY
 bad=0
 python -I lang-src/build.py --check || bad=1
+built=$(mktemp) && python -I citizens-src/assemble.py "$(cygpath -w "$built")" > /dev/null && cmp -s "$built" mod/t4citizens.lua ||
+	{ echo "mod/t4citizens.lua is not what citizens-src builds"; bad=1; }
+rm -f "$built"
 python -I shader-src/build.py --check || bad=1
 "$SYSTEMROOT/SysWOW64/WindowsPowerShell/v1.0/powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w offline/shaders.ps1)" | grep -v "warning X" || true
 [ "${PIPESTATUS[0]}" = 0 ] || bad=1

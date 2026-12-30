@@ -152,3 +152,8 @@ la versione Steam
 diversa dalla versione GOG provata
 Questa finestra non può mostrare la tua lingua, quindi i messaggi di Setup sullo schermo sono in inglese. Questo foglio ne spiega il menu.
 di riserva (faultrep.dll accanto all'exe modificato; non fa nulla finché non torna l'exe originale)
+riserva
+[{0}] = faultrep.dll sta accanto al Tropico4.exe modificato come riserva. Non fa nulla finché una riparazione non rimette il programma originale. Digita 12 per farne a meno. Per usare la parte 12 al posto della parte 10, disattiva prima la 10.
+[{0}] alla parte 11 = i file di un'altra mod sono d'intralcio, e Setup non li tocca: {1}
+NON AGGIUNTO: i file di un'altra mod sono d'intralcio, e Setup non li tocca: {0}
+Quella parte non può essere usata finché i file di un'altra mod sono al suo posto.

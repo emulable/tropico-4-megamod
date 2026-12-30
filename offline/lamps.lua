@@ -232,6 +232,29 @@ do
 		end
 	end
 	same("runway: above the ground, on both sides, the whole way", high .. " " .. tostring(xs[640] and xs[2040]) .. " " .. y0 .. " " .. y1 .. " " .. green .. " " .. red, "16 true -7000 7000 2 2")
+	-- With the light map at work only a runway keeps its lamps, so only airports are looked at; when the map gives up,
+	-- every building is looked at again and gets its lamps back.
+	local works, looked = G.map.works, 0
+	local function watched(b) local pos = b.GetPos b.GetPos = function(...) looked = looked + 1 return pos(...) end return b end
+	local others = { watched(building("Hotel", "hotel", 0, 0)), watched(building("Nightclub", "kiosk", 3000, 0)), watched(building("Mine", "hotel", 6000, 0)) }
+	ClassBuildingsLists = { Airport = { field }, Hotel = { others[1] }, Nightclub = { others[2] }, Mine = { others[3] } }
+	G.building_lights("all", "medium")
+	tick(40)
+	local without_map = lamps_on_map()
+	same("no map: the others are looked at and lit", looked > 0 and without_map > 16, true)
+	G.map.works = function() return true end
+	tick(8)	-- (the first look puts the old lamps out)
+	looked = 0
+	tick(40)
+	same("the map works: only the runway's sixteen lamps", lamps_on_map() .. " " .. L.count, "16 16")
+	same("the map works: no other building is looked at", looked, 0)
+	local at_runway = 0
+	for l in pairs(on_map) do if l.Pos.Z == 1060 then at_runway = at_runway + 1 end end
+	same("the map works: all sixteen are at the runway", at_runway, 16)
+	G.map.works = function() return false end
+	tick(40)
+	same("the map gives up: every building has its lamps again", lamps_on_map() .. " " .. tostring(looked > 0), without_map .. " true")
+	G.map.works = works
 	ClassBuildingsLists = before
 	G.building_lights("some", "low")
 	tick(60)

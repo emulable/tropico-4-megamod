@@ -1,4 +1,4 @@
-TROPICO 4 MEGAMOD                                                      v3
+TROPICO 4 MEGAMOD                                                      v4
 =========================================================================
 
 Tropico 4 was built for the screens of 2011, so on a 4K monitor its
@@ -90,7 +90,10 @@ part 12 instead or switch both off. Everything else still works, and
 Where part 10 changes the program, Setup also leaves faultrep.dll (see part
 12) beside it as a spare. It does nothing there. If a repair puts the
 original Tropico4.exe back, it makes the same fix in memory, so nothing is
-lost. Taking part 10 out removes it too.
+lost. Taking part 10 out removes it too. Setup's menu shows it as "spare"
+at part 12. If you want part 10 without that file, type 12 in the menu
+before you apply. Setup remembers your choice, and typing 12 again brings
+the spare back.
 
 About part 12. This is the same fix, made in the computer's memory while
 the game runs. It adds one file, faultrep.dll, beside Tropico4.exe and
@@ -99,8 +102,8 @@ already loads a Windows file of that name (the crash reporter), and this
 one passes that on. ReShade and other picture or sound mods leave the name
 alone. Use it if you'd rather keep your Tropico4.exe as it is, and on
 Steam it's the only way, because Steam's program file is locked. Only one
-of parts 10 and 12 is on at a time. It writes what it did to exe-patch.log
-in the game folder, and its source is in the folder patch-dll on the
+of parts 10 and 12 is on at a time. It writes what it did, or why it did
+nothing, to exe-patch.log in the game folder, and its source is in the folder patch-dll on the
 project's page. Some virus scanners distrust any DLL that changes a
 running program.
 
@@ -109,7 +112,9 @@ the apartment pictures and material tables from your own game and writes
 seven new files into the folders Materials and textures. The game's own
 archives aren't changed. With this part on, apartment walls are white and
 gray wherever no color is on them, and switching it off brings the game's
-own walls back. After a game update, run Setup again.
+own walls back. After a game update, run Setup again. If another mod has
+already put files of the same names into those folders, Setup leaves them
+alone and leaves this part out, and the menu names the files.
 
 About parts 7, 8 and 9. Parts 1 to 6 repair or enlarge what the game
 already had, while these three add something of their own. Part 9 leaves
@@ -131,6 +136,11 @@ t4citizens_lang.lua, t4rules.lua, t4walk.lua, t4touch.lua,
 t4fonts.lua, t4_lang.lua, t4_rtl.lua. The "4K UI Scaling" folder that came
 with them holds the fonts and the three added languages, and it can go
 too.
+
+The releases page also has a files-only download, for when Windows or an
+antivirus program won't let the installer or the .dll through. It has no
+program of any kind, so it leaves out more than copying by hand from this
+one does, the bigger interface among it. Its own readme has the list.
 
 
 STEAM DECK, LINUX, MAC, ANDROID
@@ -558,10 +568,11 @@ are in red. "Default" always means the way the game shipped.
   Sharpening             crisper textures and edges, in three levels. The
                          menus and the text are left alone, because they
                          are sharp already
-  Night darkness         Dark, Darker or Darkest, so the city's lights
-                         stand out, and the glow on lit buildings is
-                         turned up to match. The mod starts on Dark, and
-                         Default is the game's own night
+  Night darkness         Slightly dark, Dark, Darker or Darkest, so the
+                         city's lights stand out, and the glow on lit
+                         buildings is turned up to match. The mod starts
+                         on Slightly dark, and Default is the game's own
+                         night
 
   TIME AND WEATHER       (for looks and sound only, since this game's rain
                          waters nothing)

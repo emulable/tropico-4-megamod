@@ -369,3 +369,4 @@ Vous n'avez pas encore enregistré de préréglage.
 Remplacer ce préréglage par vos options actuelles ?
 Supprimer ce préréglage ?
 Mon préréglage
+Un peu sombres

@@ -92,6 +92,48 @@ for i = 1, 20 do
 	G.repaint(house)
 	if house.color == before then same("repaint of a house " .. i, false, true) break end
 end
+-- The look of every second (G.paint(true, true)) leaves a building alone that is as it was left, and still puts right
+-- whatever has happened to one.
+do
+	local asked, names = {}, 0	-- parts asked for, by building; how often the power plant was asked what it is
+	for i = 1, 60 do
+		local b, get = world[i], world[i].GetAttach
+		function b:GetAttach(n) asked[self] = (asked[self] or 0) + 1 return get(self, n) end
+	end
+	local entity = plant.GetEntity
+	function plant:GetEntity() names = names + 1 return entity(self) end
+	local function look() asked, names, changes = {}, 0, 0 G.paint(true, true) end
+	G.paint(true)
+	look()
+	same("every second: a house as it was left is not gone through", all(asked[house], changes), all(nil, 0))
+	same("every second: a striped block always is", asked[block], 1)
+	same("every second: what is never painted is not asked again", names, 0)
+	terrace.color = block.color look()	-- (the game gives all parts one color after a block was lit up)
+	same("a block's part the game recolored is plain again", terrace.color, PLAIN)
+	local was = house.color
+	house.color, roof.color = PLAIN, PLAIN look()
+	same("a house the game made plain has its color again, roof too", all(house.color, roof.color), all(was, was))
+	local porch = thing("Decor")
+	house.parts[#house.parts + 1] = porch look()
+	same("a part it got later (an upgrade) is painted", porch.color, was)
+	house.colorizations, house.default_color, house.color = { mouse = 1 }, was, RGBA(200, 0, 0, 0) look()
+	house.colorizations, house.default_color, house.color, roof.color = false, false, was, PLAIN look()
+	same("after a mark it is gone through once more", all(roof.color, asked[house] ~= nil), all(was, true))
+	look()
+	same("and then left alone again", asked[house], nil)
+	G.repaint(house)
+	same("repaint: the roof follows", all(house.color ~= was, roof.color), all(true, house.color))
+	look()
+	same("and it stays", all(roof.color, asked[house]), all(house.color, nil))
+	local new = thing("House", 900, 900) world[#world + 1] = new look()
+	same("a new house is painted at the next look", new.color ~= PLAIN or new.T4Color ~= nil, true)
+	roof.color = PLAIN look()
+	same("a part alone changed: not seen by the quick look", roof.color, PLAIN)
+	G.paint(true)
+	same("but by the full one, which every tenth look is", roof.color, house.color)
+	world[#world] = nil
+	table.remove(house.parts)
+end
 same("errors so far " .. tostring(G.last_error), G.errors, 0)
 its = house.color
 -- red under the mouse

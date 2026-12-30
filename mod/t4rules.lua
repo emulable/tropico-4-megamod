@@ -1044,12 +1044,19 @@ do
 			if IsValid(a) then tint(a, want, striped) end
 		end
 	end
+	-- The look every second need not go through a building's parts when nothing has happened to it. settled: the tint a
+	-- building and its parts were given last (false: not one to paint); parts: how many parts it had then. It is gone
+	-- through again when its own tint, the tint wanted or the number of its parts is another (an upgrade), after a mark,
+	-- and always if it is a striped block, whose parts the game recolors without a trace on the block itself. Whatever
+	-- else paints (a choice, a save, a load) starts with nothing settled, and so does every tenth look.
+	local settled, parts = setmetatable({}, { __mode = "k" }), setmetatable({}, { __mode = "k" })
 	local function paint_one(bld, on)	-- true when the building's own tint changed
 		local look = on and look_of(bld)
 		local want = look and color_of(bld, look) or neutral
 		if look then ours[want] = true end
 		-- (red under the mouse and the like: the game keeps the color it goes back to)
 		if bld.colorizations then
+			settled[bld] = nil
 			if bld.default_color and (bld.default_color == neutral or ours[bld.default_color]) then bld.default_color = want end
 			local was = bld.colorizations.selection
 			if was and G.selection_color then
@@ -1059,8 +1066,10 @@ do
 			return false
 		end
 		local now = bld:GetColorModifier()
+		if now == want and look ~= "stripes" and settled[bld] == want and parts[bld] == bld:GetNumAttaches() then return false end
 		if now ~= neutral and not ours[now] then return false end
 		tint(bld, want, look == "stripes", true)
+		settled[bld], parts[bld] = want, bld:GetNumAttaches()
 		return now ~= want
 	end
 	-- every tint there can be, for a save of a game that broke off while one was written
@@ -1073,17 +1082,21 @@ do
 			end
 		end
 	end
-	local function paint(on)	-- how many buildings changed
+	local function paint(on, again)	-- how many buildings changed. again: the look of every second
 		know_ours()
+		if not again then settled, parts = setmetatable({}, { __mode = "k" }), setmetatable({}, { __mode = "k" }) end
 		local count = 0
 		for _, bld in ipairs(GetObjects{ classes = "Building", area = "realm" }) do
-			if IsValid(bld) and (share(bld.class) or entity_of(bld):find("^Apartment_0%d$")) and paint_one(bld, on) then count = count + 1 end
+			if settled[bld] ~= false and IsValid(bld) then
+				if not (share(bld.class) or entity_of(bld):find("^Apartment_0%d$")) then settled[bld] = false
+				elseif paint_one(bld, on) then count = count + 1 end
+			end
 		end
 		return count
 	end
 	local function wanted() local v = T4RulesGet("paint") return (v == "blocks" or v == "all") and playing() end
-	local function try(on)
-		local ok, n = pcall(paint, on)
+	local function try(on, again)
+		local ok, n = pcall(paint, on, again)
 		if not ok then failed("building colors", n) end
 		return ok and n
 	end
@@ -1095,9 +1108,11 @@ do
 		if not hold then try(true) end
 		if G.paint_thread and IsValidThread(G.paint_thread) then return end
 		G.paint_thread = CreateRealTimeThread(function()	-- new buildings
+			local looks = 0
 			while wanted() do
 				if hold and RealTime() - hold > 30000 and not IsGameSaving() then hold = false end
-				if not hold and try(true) == false then break end
+				looks = looks % 10 + 1
+				if not hold and try(true, looks > 1) == false then break end
 				Sleep(1000)
 			end
 			G.paint_thread = false
@@ -1639,9 +1654,9 @@ do
 	-- The game's night is a day with a blue sun: one strong moon, hard shadows. So the moon loses more than the light
 	-- from all around (percent left of each), which also leaves its shadows faint. The buildings' glow (t4gfx.lua, the
 	-- light map) is made from what the night leaves of a wall, so it is made stronger to match: quarters on top of once.
-	-- (82 is "Dark", 78 "Darker", 75 "Darkest": the numbers stay so that a saved choice follows them. `all`: what the other
-	-- parts of the light keep. Anything darker than 75 was far too dark in play.)
-	local NIGHTS = { [82] = { moon = 70, sky = 94, lamps = 3, all = 91 }, [78] = { moon = 54, sky = 92, lamps = 5, all = 85 },
+	-- (91 is "Slightly dark", half as dark as 82, "Dark"; 78 is "Darker", 75 "Darkest": the numbers stay so that a saved
+	-- choice follows them. `all`: what the other parts of the light keep. Anything darker than 75 was far too dark in play.)
+	local NIGHTS = { [91] = { moon = 85, sky = 97, lamps = 2, all = 95 }, [82] = { moon = 70, sky = 94, lamps = 3, all = 91 }, [78] = { moon = 54, sky = 92, lamps = 5, all = 85 },
 		[75] = { moon = 45, sky = 90, lamps = 6, all = 82 } }
 	function G.light_boost() local night = NIGHTS[T4RulesGet("dark")] return night and night.lamps or 0 end
 	function G.night_look()
@@ -2079,7 +2094,7 @@ local RULES = {
 		apply = function() nights_chosen() end,
 		note = function(v) return v ~= 0 and T4RulesGet("sky") ~= "game" and "Has no effect while Time of day is set." or nil end },
 	{ id = "dark", group = "graphics", name = "Night darkness", text = "How dark the nights are. Darker nights make the city's lights stand out.",
-		steps = { { 100, "Default" }, { 82, "Dark" }, { 78, "Darker" }, { 75, "Darkest" } }, std = 82, orig = 100,
+		steps = { { 100, "Default" }, { 91, "Slightly dark" }, { 82, "Dark" }, { 78, "Darker" }, { 75, "Darkest" } }, std = 91, orig = 100,
 		apply = function(v)
 			if v < 100 or G.night_changed then G.night_look() end
 		end },
@@ -2982,7 +2997,7 @@ end
 ---------------------------------------------------------------------------------------------------
 -- "Report a Problem": what the report says about the game and the mod. No names, no folders, nothing about the city.
 
-G.mod_version = "3"	-- (tools/build_release.py checks it against the Setup's)
+G.mod_version = "4"	-- (tools/build_release.py checks it against the Setup's)
 local REPORT_PAGE = "https://github.com/emulable/tropico-4-megamod/issues/new"
 
 local function report_details()
@@ -4782,6 +4797,7 @@ WORDS["arabic"] = {
 	["Replace this preset with your options as they are now?"] = "ﻫﻞ ﺗﺮﻳﺪ اﺳﺘﺒﺪال ﻫﺬا اﻹﻋﺪاد ﺑﺨﻴﺎراﺗﻚ اﻟﺤﺎﻟﻴﺔ؟",
 	["Delete this preset?"] = "ﻫﻞ ﺗﺮﻳﺪ ﺣﺬف ﻫﺬا اﻹﻋﺪاد؟",
 	["My preset"] = "إﻋﺪادي",
+	["Slightly dark"] = "داﻛﻦ ﻗﻠﻴﻼً",
 }
 WORDS["chinese"] = {
 	["Presets"] = "预设",
@@ -5119,6 +5135,7 @@ WORDS["chinese"] = {
 	["Replace this preset with your options as they are now?"] = "用当前选项替换这个预设吗？",
 	["Delete this preset?"] = "删除这个预设吗？",
 	["My preset"] = "我的预设",
+	["Slightly dark"] = "稍暗",
 }
 WORDS["french"] = {
 	["Presets"] = "Préréglages",
@@ -5451,6 +5468,7 @@ WORDS["french"] = {
 	["Replace this preset with your options as they are now?"] = "Remplacer ce préréglage par vos options actuelles ?",
 	["Delete this preset?"] = "Supprimer ce préréglage ?",
 	["My preset"] = "Mon préréglage",
+	["Slightly dark"] = "Un peu sombres",
 }
 WORDS["german"] = {
 	["Presets"] = "Voreinstellungen",
@@ -5784,6 +5802,7 @@ WORDS["german"] = {
 	["Replace this preset with your options as they are now?"] = "Diese Voreinstellung durch Ihre jetzigen Optionen ersetzen?",
 	["Delete this preset?"] = "Diese Voreinstellung löschen?",
 	["My preset"] = "Meine Voreinstellung",
+	["Slightly dark"] = "Leicht dunkel",
 }
 WORDS["italian"] = {
 	["Presets"] = "Preimpostazioni",
@@ -6117,6 +6136,7 @@ WORDS["italian"] = {
 	["Replace this preset with your options as they are now?"] = "Sostituire questa preimpostazione con le tue opzioni attuali?",
 	["Delete this preset?"] = "Eliminare questa preimpostazione?",
 	["My preset"] = "La mia preimpostazione",
+	["Slightly dark"] = "Un po' buio",
 }
 WORDS["japanese"] = {
 	["Presets"] = "プリセット",
@@ -6454,6 +6474,7 @@ WORDS["japanese"] = {
 	["Replace this preset with your options as they are now?"] = "このプリセットを今の設定で上書きしますか？",
 	["Delete this preset?"] = "このプリセットを削除しますか？",
 	["My preset"] = "マイプリセット",
+	["Slightly dark"] = "少し暗い",
 }
 WORDS["koreana"] = {
 	["Presets"] = "프리셋",
@@ -6791,6 +6812,7 @@ WORDS["koreana"] = {
 	["Replace this preset with your options as they are now?"] = "이 프리셋을 지금 옵션으로 바꿀까요?",
 	["Delete this preset?"] = "이 프리셋을 삭제할까요?",
 	["My preset"] = "내 프리셋",
+	["Slightly dark"] = "약간 어둡게",
 }
 WORDS["polish"] = {
 	["Presets"] = "Gotowe ustawienia",
@@ -7125,6 +7147,7 @@ WORDS["polish"] = {
 	["Replace this preset with your options as they are now?"] = "Zastąpić ten zestaw bieżącymi opcjami?",
 	["Delete this preset?"] = "Usunąć ten zestaw?",
 	["My preset"] = "Mój zestaw",
+	["Slightly dark"] = "Lekko ciemne",
 }
 WORDS["russian"] = {
 	["Presets"] = "Предустановки",
@@ -7462,6 +7485,7 @@ WORDS["russian"] = {
 	["Replace this preset with your options as they are now?"] = "Заменить эту предустановку вашими текущими настройками?",
 	["Delete this preset?"] = "Удалить эту предустановку?",
 	["My preset"] = "Моя предустановка",
+	["Slightly dark"] = "Слегка темно",
 }
 WORDS["spanish"] = {
 	["Presets"] = "Preajustes",
@@ -7796,5 +7820,6 @@ WORDS["spanish"] = {
 	["Replace this preset with your options as they are now?"] = "¿Sustituir este preajuste por tus opciones actuales?",
 	["Delete this preset?"] = "¿Borrar este preajuste?",
 	["My preset"] = "Mi preajuste",
+	["Slightly dark"] = "Algo oscura",
 }
 -- [words end]

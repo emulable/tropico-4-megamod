@@ -52,6 +52,16 @@ for _, case in ipairs{ { 3840, 2160, "50%", -50 }, { 2560, 1440, "Medium", -80 }
 	same("Intel on " .. case[1] .. "x" .. case[2] .. ": the level's name", O().Preset, case[3] == "High" and "High" or "Custom")
 end
 
+-- The next start: the game sets the saved options before it knows the mod's levels of Scene Resolution, so they are set
+-- again once it does (t4gfx.lua, OnMsg.Autorun).
+start(nil, { gpu = "Intel(R) UHD Graphics 770" })
+local kept = {}
+for k, v in pairs(O()) do kept[k] = v end
+start(kept, { gpu = "Intel(R) UHD Graphics 770" })
+same("Intel on 4K, the second start: still half size", O().RenderSize .. " " .. tostring(NATIVE.set.SceneWidth) .. " " .. tostring(NATIVE.set.SceneHeight), "50% -50 -50")
+start({ Width = 1920, Height = 1080, HardwareDeviceID = "id", Preset = "Custom", ViewDistance = "High", Shadows = "High", RenderSize = "33%", Vsync = "On", Refresh = 60 })
+same("33% chosen by hand, with the game's own distance and shadows", tostring(NATIVE.set.SceneWidth) .. " " .. tostring(NATIVE.set.SceneHeight), "-33 -33")
+
 -- the start that never gets as far as a picture
 local storage = {}
 start(nil)

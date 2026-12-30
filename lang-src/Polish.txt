@@ -369,3 +369,4 @@ Nadpisz
 Zastąpić ten zestaw bieżącymi opcjami?
 Usunąć ten zestaw?
 Mój zestaw
+Lekko ciemne

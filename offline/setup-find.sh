@@ -56,7 +56,7 @@ t6b() { local G="$F/j/Tropico 4"; game "$G"
  powershell -NoProfile -Command "\$f=[IO.File]::Open('$(w "$G")\\Tropico4.exe','Open','Read','Read'); Set-Content '$(w "$F")\\held.txt' x; Start-Sleep 9; \$f.Dispose()" & local h=$!
  for i in 1 2 3 4 5 6 7 8 9 10; do [ -f "$F/held.txt" ] && break; sleep 0.5; done; has "Tropico4.exe held by another program" "cannot be changed right now" "$(run "$P" -Game "$(w "$G")" -Apply)"; wait $h
  has "   and once it is free" "code 0" "$(run "$P" -Game "$(w "$G")" -Apply)"; }
-t8() { local G="$F/i/it's a game/Tropico 4" r; game "$G"; cat > "$F/t8.ps1" <<'PS'
+t8() { local G="$F/i/it's a ’game’/Tropico 4" r; game "$G"; cat > "$F/t8.ps1" <<'PS'
 param([string] $Me, [string] $gameDir)
 $t = $null; $e = $null; $a = [Management.Automation.Language.Parser]::ParseFile($Me, [ref] $t, [ref] $e)
 $f = $a.Find({ param($x) $x -is [Management.Automation.Language.FunctionDefinitionAst] -and $x.Name -eq "Get-AdminCall" }, $true).Extent.Text.Replace('$PSCommandPath', '$Me')
@@ -70,8 +70,24 @@ PS
  r="$(powershell -NoProfile -ExecutionPolicy Bypass -File "$(w "$F/t8.ps1")" "$(w "$P")" "$(w "$G")" 2>&1 | tr -d '\r')"
  has "the call for administrator rights runs (here without them)" "code 0" "$r"
  local n; n="$(ls "$G/game/core" 2>/dev/null | tr '\n' ' ')"; [ "$n" = "t4_lang.lua t4_rtl.lua t4fonts.lua t4rules.lua t4touch.lua t4walk.lua ui4k.lua " ] && echo "  ok       and installs just the parts that were chosen" || echo "  WRONG    installed: $n"; }
+t9() { local G="$F/k/Tropico 4" r; game "$G"; mkdir -p "$G/Materials" "$G/textures"; echo other > "$G/Materials/Structures.mtlbin"; echo other > "$G/textures/f858e51b9931f0d7aeba1bcdc82af292.dds"
+ r="$(run "$P" -Game "$(w "$G")" -Language en -Apply)"; has "another mod's material files: the install goes through" "code 0" "$r"; has "   part 11 is left out, and the files are named" "Setup leaves them alone: Materials\\Structures.mtlbin, textures\\f858" "$(tr -d '\n' <<<"$r" | tr -s ' ')"
+ has "   asked for by name: not added, and no failure" "NOT ADDED: another mod's files" "$(run "$P" -Game "$(w "$G")" -Language en -Apply -Parts ui,paint)"
+ has "   uninstall" "code 0" "$(run "$P" -Game "$(w "$G")" -Language en -Uninstall)"
+ [ "$(cat "$G/Materials/Structures.mtlbin" "$G/textures/f858e51b9931f0d7aeba1bcdc82af292.dds" | tr -d '\r\n')" = "otherother" ] && [ "$(ls "$G/Materials" "$G/textures" | grep -c .)" = 4 ] && echo "  ok       the other mod's files are as they were" || echo "  WRONG    the other mod's files were touched"; }
+t10() { local G="$F/l/Tropico 4" r; game "$G"
+ r="$(run "$P" -Game "$(w "$G")" -Language en -Apply)"; has "part 10 brings faultrep.dll as a spare" "memory    spare" "$r"; has "   and the list says so" "12  [spare]" "$r"
+ r="$(run "$P" -Game "$(w "$G")" -Language en -Apply -Parts ui,exe -NoSpare)"; has "part 10 without the spare" "12  [off  ]" "$r"; [ -f "$G/faultrep.dll" ] && echo "  WRONG    faultrep.dll is still there" || echo "  ok       faultrep.dll is gone"
+ r="$(run "$P" -Game "$(w "$G")" -Language en -Apply)"; has "   remembered at the next run" "12  [off  ]" "$r"; [ -f "$G/faultrep.dll" ] && echo "  WRONG    faultrep.dll came back" || echo "  ok       and no faultrep.dll"
+ has "   12 in the menu brings it back" "memory    spare" "$(printf '12\nA\n' | run "$P" -Game "$(w "$G")" -Language en)"
+ has "   both parts named: the file with its spare" "12  [spare]" "$(run "$P" -Game "$(w "$G")" -Language en -Apply -Parts ui,exe,memory)"
+ r="$(printf '10\n12\nA\n' | run "$P" -Game "$(w "$G")" -Language en)"; has "   10 off and 12 on in the menu: part 12 alone" "memory    on (faultrep.dll added" "$r"; cmp -s "$O" "$G/Tropico4.exe" && echo "  ok       and the program is the original" || echo "  WRONG    the program differs"; }
+t11() { local G="$F/m/Tropico 4" r; game "$G"; mkdir -p "$G/Voodoo/game/core"; echo old > "$G/Voodoo/game/core/ui4k.lua"
+ has "a copy of ours in a DLC folder that is not counted now" "code 0" "$(run "$P" -Game "$(w "$G")" -Language en -Apply -Parts ui)"
+ cmp -s "$D/mod/ui4k.lua" "$G/Voodoo/game/core/ui4k.lua" && echo "  ok       is brought up to date" || echo "  WRONG    the old copy is left"
+ [ "$(ls "$G/Voodoo/game/core")" = "ui4k.lua" ] && echo "  ok       and nothing else is added there" || echo "  WRONG    that folder holds: $(ls "$G/Voodoo/game/core")"; }
 t7() { mkdir -p "$F/drive/Games/Tropico 4" "$F/drive/SteamLibrary/steamapps/common/Tropico 4" "$F/drive/Games/Tropico 5"; powershell -NoProfile -Command "
  \$t=\$null;\$e=\$null;\$a=[Management.Automation.Language.Parser]::ParseFile('$(w "$P")',[ref]\$t,[ref]\$e); foreach(\$n in 'Get-UsualFolders','Get-GameDir','Is-GameDir'){ Invoke-Expression (\$a.Find({param(\$x) \$x -is [Management.Automation.Language.FunctionDefinitionAst] -and \$x.Name -eq \$n},\$true).Extent.Text) }
  \$l=Get-UsualFolders @('$(w "$F/drive")'); if(\$l.Count -eq 3){'  ok    the usual folders of a drive are looked through'}else{'  WRONG usual folders: '+(\$l -join ', ')}
  if((Get-GameDir '$(w "$F/drive/Games/Tropico 5")') -eq ''){'  ok       a Tropico without Tropico4.exe is not taken'}else{'  WRONG Tropico 5 taken'}" | tr -d '\r'; }
-for t in t1 t2 t3 t4 t4b t4c t5 t6 t6b t7 t8; do $t > "$F/$t.txt" 2>&1 & done; wait; cat "$F"/t[0-9]*.txt; grep -q WRONG "$F"/t[0-9]*.txt && echo "SOMETHING IS WRONG" || echo "all right"
+for t in t1 t2 t3 t4 t4b t4c t5 t6 t6b t7 t8 t9 t10 t11; do $t > "$F/$t.txt" 2>&1 & done; wait; cat "$F"/t[0-9]*.txt; grep -q WRONG "$F"/t[0-9]*.txt && echo "SOMETHING IS WRONG" || echo "all right"

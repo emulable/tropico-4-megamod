@@ -524,7 +524,8 @@ local function take_in()
 				detail = detail ~= "" and detail or nil, lacks = lacks, warn = warn ~= "" and warn or nil }
 		end
 	end
-	local caught, new, began = was_busy(), {}, RealTime()
+	local clock = rawget(_G, "GetClock") or RealTime	-- (RealTime stands still within one frame: it times nothing here)
+	local caught, new, began = was_busy(), {}, clock()
 	G.own = {}
 	local all = {}
 	for _, dir in ipairs{ G.shipped_dir, G.own_dir } do	-- (the mod's own first, then the player's, each in the order of the alphabet)
@@ -564,7 +565,7 @@ local function take_in()
 			e = { file = file, size = size, family = "", style = "", trouble = "stopped" }
 			fresh = fresh + 1
 			say(file, "not taken: the game stopped while it was new")
-		elseif not (e and e.size == size) and RealTime() - began > G.longest then
+		elseif not (e and e.size == size) and clock() - began > G.longest then
 			fresh = fresh + 1	-- (the next start goes on from here)
 			G.later = (G.later or 0) + 1
 			e = false

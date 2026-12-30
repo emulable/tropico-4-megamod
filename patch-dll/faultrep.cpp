@@ -132,7 +132,8 @@ static bool write_at(DWORD at, const BYTE *bytes, DWORD len)
     return true;
 }
 
-static bool matches(const Patch *list, int count, bool patched)
+// The first change whose bytes are not as expected, or count if all are.
+static int first_wrong(const Patch *list, int count, bool patched)
 {
     int i;
     for (i = 0; i < count; i++) {
@@ -140,7 +141,12 @@ static bool matches(const Patch *list, int count, bool patched)
         if (patched && !p.repl) continue;
         if (memcmp((void *)p.at, patched ? p.repl : p.orig, p.len) != 0) break;
     }
-    return i == count;
+    return i;
+}
+
+static bool matches(const Patch *list, int count, bool patched)
+{
+    return first_wrong(list, count, patched) == count;
 }
 
 // All or nothing: true when every change is made.
@@ -163,6 +169,18 @@ static bool apply(const Patch *list, int count)
 
 #define COUNT(a) (int)(sizeof a / sizeof a[0])
 
+// Steam's code unscrambles itself within seconds of the start. If it is still not as expected this long after, it is
+// another program than the one known, and the log says where it differs. (Also written if the game is closed sooner.)
+#define PATIENCE 120000
+static DWORD loaded;
+
+static void give_up(void)
+{
+    int i = first_wrong(STEAM, COUNT(STEAM), false);
+    if (i < COUNT(STEAM)) log_line("nothing changed: the program's code is not as expected, first at: ", STEAM[i].name);
+    else log_line("nothing changed: the program ended before the changes could be made", "");
+}
+
 // Steam's: does nothing while the code is not (yet) what is expected, that is, still scrambled.
 static void try_patch(const char *when)
 {
@@ -173,6 +191,9 @@ static void try_patch(const char *when)
             if (*(DWORD *)0x83CD4C == 100) { DWORD frame = 0x10CE0000; write_at(0x83CD4C, (BYTE *)&frame, 4); }
             log_line("patched, all changes made, at ", when);
         }
+        done = 1;
+    } else if (GetTickCount() - loaded > PATIENCE) {
+        give_up();
         done = 1;
     }
     InterlockedExchange(&busy, 0);
@@ -242,8 +263,10 @@ extern "C" int WINAPI p_ReportFault(void *exception, DWORD how)
 
 BOOL WINAPI DllMain(HINSTANCE h, DWORD why, LPVOID)
 {
+    if (why == DLL_PROCESS_DETACH && build() == 1369838862 && !done) give_up();
     if (why != DLL_PROCESS_ATTACH) return TRUE;
     self = h;
+    loaded = GetTickCount();
     DisableThreadLibraryCalls(h);
     if (build() == 1433259298) {
         log_line("Tropico 4, GOG build recognised", "");

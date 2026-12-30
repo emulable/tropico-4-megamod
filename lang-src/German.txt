@@ -369,3 +369,4 @@ Sie haben noch keine Voreinstellungen gespeichert.
 Diese Voreinstellung durch Ihre jetzigen Optionen ersetzen?
 Diese Voreinstellung löschen?
 Meine Voreinstellung
+Leicht dunkel

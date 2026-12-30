@@ -369,3 +369,4 @@ Sobrescribir
 ¿Sustituir este preajuste por tus opciones actuales?
 ¿Borrar este preajuste?
 Mi preajuste
+Algo oscura

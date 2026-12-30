@@ -82,7 +82,7 @@ end
 local take_words	-- set below, where the lines are: puts a language's lines in place, and says whether it could
 local spoken, spoken_with	-- the answer for this game, and the packs it was given with; nil until asked
 local function speaks()
-	local lang = G.test_language	-- only a test sets this
+	local lang = G.test_language or rawget(_G, "g_T4Tongue")	-- (test_language: only a test sets this)
 	if lang == nil then
 		if spoken ~= nil and spoken_with == G.PACKS then return spoken end
 		local ok, name = pcall(rawget(_G, "GetLanguage"))

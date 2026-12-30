@@ -152,3 +152,8 @@ the Steam version
 not the tested GOG version
 This window cannot show your language, so Setup's messages on screen are in English. This sheet explains its menu.
 spare (faultrep.dll beside the changed exe; it does nothing unless the original exe comes back)
+spare
+[{0}] = faultrep.dll lies beside the changed Tropico4.exe as a spare. It does nothing unless a repair puts the original program back. Type 12 to go without it. To use part 12 in place of part 10, switch 10 off first.
+[{0}] at part 11 = another mod's files are in the way, and Setup leaves them alone: {1}
+NOT ADDED: another mod's files are in the way, and Setup leaves them alone: {0}
+That part cannot be used while another mod's files are in its place.

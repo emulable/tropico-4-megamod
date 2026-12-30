@@ -420,7 +420,7 @@ do	-- what a new player starts with that is not the way the game shipped
 		if g_T4RULES.standard(r) ~= g_T4RULES.shipped(r) then t[#t + 1] = r.id .. "=" .. tostring(g_T4RULES.standard(r)) end
 	end
 	table.sort(t)
-	same("the mod's own picks", table.concat(t, " "), "bugs=fix charts=fix dark=82 flash=soft headlights=on lamps=all lampstrength=high names=fix needpage=fix nights=128 oldbuildings=keep openroads=fix paint=blocks placing=finer shade=170 sharp=1 thoughts=fix traffic=fix turning=double")
+	same("the mod's own picks", table.concat(t, " "), "bugs=fix charts=fix dark=91 flash=soft headlights=on lamps=all lampstrength=high names=fix needpage=fix nights=128 oldbuildings=keep openroads=fix paint=blocks placing=finer shade=170 sharp=1 thoughts=fix traffic=fix turning=double")
 	for _, r in ipairs(g_T4RULES.rules) do
 		if (r.group == "rules" or r.group == "economy" or r.group == "weather") and r.id ~= "dark" then same(r.id .. ": the game's rules stay the same", g_T4RULES.standard(r), g_T4RULES.shipped(r)) end
 	end
@@ -570,7 +570,7 @@ do
 	-- night darkness: the night's outside light only, and all of it back again
 	looks.Night.sun_color, looks.Night.sky_color = RGB(112, 126, 127), RGB(60, 62, 64)
 	local sun, sky = looks.Night.sun_color, looks.Night.sky_color
-	for _, case in ipairs{ { 82, RGB(78, 88, 88), RGB(56, 58, 60) }, { 75, RGB(50, 56, 57), RGB(54, 55, 57) }, { 78, RGB(60, 68, 68), RGB(55, 57, 58) } } do
+	for _, case in ipairs{ { 91, RGB(95, 107, 107), RGB(58, 60, 62) }, { 82, RGB(78, 88, 88), RGB(56, 58, 60) }, { 75, RGB(50, 56, 57), RGB(54, 55, 57) }, { 78, RGB(60, 68, 68), RGB(55, 57, 58) } } do
 		T4RulesSet("dark", case[1])
 		same("night darkness " .. case[1] .. ": moonlight, counted from the game's own", looks.Night.sun_color, case[2])
 		same("night darkness " .. case[1] .. ": sky light", looks.Night.sky_color, case[3])

@@ -12,6 +12,8 @@
 #   setup.ps1 -Apply                         install every part, no questions
 #   setup.ps1 -Apply -Parts ui,graphics      install exactly these parts and take the others out
 #                                            (ui cursor graphics startup roads traffic people citizens rules exe paint)
+#   setup.ps1 -Apply -Parts exe -NoSpare     part 10 without the spare faultrep.dll beside it (remembered; naming
+#                                            both, -Parts exe,memory, brings the spare back)
 #   setup.ps1 -Uninstall                     take everything out again, no questions
 #   setup.ps1 -Music                         open the folder for your own music and make the songs in it ready
 #                                            for the game ("Add Your Own Music.cmd"; with -Apply: no questions)
@@ -41,6 +43,7 @@ param(
     [switch] $Apply,
     [string] $Parts = "",
     [switch] $Uninstall,
+    [switch] $NoSpare,
     [switch] $Music,
     [switch] $Status,
     [string] $Language = "",
@@ -109,7 +112,7 @@ function Say-P([string] $text, [string] $indent = " ") {
 }
 
 if ($UserData -ne "" -and (Test-Path -LiteralPath $UserData -PathType Container)) { $env:APPDATA = $UserData }
-$Version = "3"
+$Version = "4"
 $HomeName = "4K UI Scaling"                      # the mod's own folder inside the game folder
 $Root = Split-Path $PSScriptRoot -Parent            # the 4K UI Scaling folder this script belongs to
 $Patcher = Join-Path $PSScriptRoot "patch-exe.ps1"
@@ -431,7 +434,7 @@ function Get-AllPlaces($layout, $state) {
 
 # ---- what this setup remembers between runs (4K UI Scaling\setup-state.json in the game folder) ----
 function Read-State([string] $home4) {
-    $state = [pscustomobject]@{ version = ""; places = @(); folders = @(); first = ""; paint = @(); dll = "" }
+    $state = [pscustomobject]@{ version = ""; places = @(); folders = @(); first = ""; paint = @(); dll = ""; nospare = $false }
     $file = Join-Path $home4 "setup-state.json"
     if (Test-Path -LiteralPath $file) {
         try {
@@ -441,6 +444,7 @@ function Read-State([string] $home4) {
             $state.folders = @($j.folders | Where-Object { $_ -and ([string] $_) -match '^([A-Za-z0-9_\-]+(\\game)?(\\core)?|Packs\\boot\\persist\\Game(\\Game(\\core)?)?)$' })
             $state.first = [string] $j.first
             $state.dll = [string] $j.dll
+            $state.nospare = ($j.nospare -eq $true)     # part 10 without the spare faultrep.dll: the player's choice
             $state.paint = @($j.paint | Where-Object { $_ -and ([string] $_) -match '^(Materials|textures)\\[A-Za-z0-9_.]+\|[0-9A-F]{64}$' })
         } catch { }
     }
@@ -522,16 +526,41 @@ function Get-Painted($state) {
     foreach ($line in @($state.paint)) { $p = ([string] $line).Split('|'); if ($p.Count -eq 2) { $h[$p[0]] = $p[1] } }
     return $h
 }
+# does the game's loose material table name this part's masks? (written by this setup or an earlier one, or copied by hand)
+function Paint-Mark([string] $gameDir) {
+    $f = Join-Path $gameDir "Materials\Structures.mtlbin.strings"
+    return ((Test-Path -LiteralPath $f) -and [IO.File]::ReadAllText($f).Contains("textures/74340000000000000000000000000001.dds"))
+}
 # are there files of this part in the game, written by this setup or copied by hand?
 function Has-Paint([string] $gameDir, $state) {
     if ((Get-Painted $state).Count -gt 0) { return $true }
-    $f = Join-Path $gameDir "Materials\Structures.mtlbin.strings"
-    return ((Test-Path -LiteralPath $f) -and [IO.File]::ReadAllText($f).Contains("textures/74340000000000000000000000000001.dds"))
+    return (Paint-Mark $gameDir)
+}
+# Another mod's files where this part's would go. Those are never overwritten and never deleted. A file is this part's own
+# if it is the one Setup wrote (its hash is remembered), if it is one of the two masks (nobody else has files of that
+# name), or if the material table beside it names the masks: an earlier paint, also one copied by hand or one whose
+# record is lost. A wall picture that Setup wrote and that somebody replaced afterwards is the other mod's.
+$PaintSheets = @("textures\f858e51b9931f0d7aeba1bcdc82af292.dds", "textures\75fca086d20d7f5a9eccc55548c9e9e5.dds")
+function Paint-Others([string] $gameDir, $state) {
+    $made = Get-Painted $state
+    $mark = Paint-Mark $gameDir
+    $others = @()
+    foreach ($rel in @(& $Painter -Game $gameDir -List)) {
+        $f = Join-Path $gameDir $rel
+        if (-not (Test-Path -LiteralPath $f -PathType Leaf)) { continue }
+        if ($rel -like "textures\7434*") { continue }
+        if ($made[$rel] -eq (Hash-Of $f)) { continue }
+        if ($mark -and -not ($made.ContainsKey($rel) -and $PaintSheets -contains $rel)) { continue }
+        $others += $rel
+    }
+    return $others
 }
 function Paint-State([string] $gameDir, $state) {
     $files = @(& $Painter -Game $gameDir -List)
     $have = @($files | Where-Object { Test-Path -LiteralPath (Join-Path $gameDir $_) })
-    if ($have.Count -eq 0 -or -not (Has-Paint $gameDir $state)) { return "off" }
+    if ($have.Count -eq 0) { return "off" }
+    if (@(Paint-Others $gameDir $state).Count -gt 0) { return "n/a" }
+    if (-not (Has-Paint $gameDir $state)) { return "off" }
     $made = Get-Painted $state
     foreach ($rel in $files) {
         $f = Join-Path $gameDir $rel
@@ -540,7 +569,10 @@ function Paint-State([string] $gameDir, $state) {
     return "on"
 }
 function Set-Paint([string] $gameDir, [string] $home4, $state, [bool] $on) {
+    $others = @(Paint-Others $gameDir $state)
     if ($on) {
+        # (not a failure of the run: the other parts go in, and the menu says why this one is left out)
+        if ($others.Count -gt 0) { return ("paint     " + (L "NOT ADDED: another mod's files are in the way, and Setup leaves them alone: {0}" ($others -join ", "))) }
         $temp = Join-Path $home4 "painting"
         try {
             $files = @(& $Painter -Game $gameDir -Out $temp)
@@ -562,6 +594,7 @@ function Set-Paint([string] $gameDir, [string] $home4, $state, [bool] $on) {
     foreach ($rel in @(& $Painter -Game $gameDir -List)) {
         $f = Join-Path $gameDir $rel
         if (-not (Test-Path -LiteralPath $f)) { continue }
+        if ($others -contains $rel) { continue }     # another mod's file: it stays
         if ($made[$rel] -ne (Hash-Of $f)) { Keep-Aside $gameDir $home4 $f }
         Remove-Item -LiteralPath $f -Force
         $n++
@@ -777,6 +810,15 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
                 foreach ($file in $files) { if (Put-File $gameDir $home4 (Join-Path $master $file) (Join-Path (Join-Path $gameDir $p) $file)) { $n++ } }
             }
             $log += ("{0,-9} " -f $part.Key) + (L "on (copies written: {0} of {1}; the others were there already)" $n ($layout.Places.Count * $files.Count))
+            # A copy from an earlier run in a folder that is not counted now (a DLC pack that has gone, or was not seen
+            # this time) is brought up to date too, so that no old version is left to be loaded.
+            foreach ($p in $allPlaces) {
+                if ($layout.Places -contains $p) { continue }
+                foreach ($file in $files) {
+                    $f = Join-Path (Join-Path $gameDir $p) $file
+                    if (Test-Path -LiteralPath $f) { [void] (Put-File $gameDir $home4 (Join-Path $master $file) $f) }
+                }
+            }
         }
         else {
             $n = 0
@@ -855,13 +897,14 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
     # Where the file is changed, the DLL is left beside it too, as a spare: it sees the change and does nothing, and it
     # makes the same fix if a repair (GOG Galaxy's, say) puts the original exe back. Another program's file stays.
     $there = Join-Path $gameDir "faultrep.dll"
-    $spare = $want["exe"] -and (Exe-State $exe $backupDir).State -eq "patched" -and (Dll-Build $exe) -ne "" -and
+    $spare = $want["exe"] -and $script:WantSpare -and (Exe-State $exe $backupDir).State -eq "patched" -and (Dll-Build $exe) -ne "" -and
         (-not (Test-Path -LiteralPath $there) -or (Hash-Of $there) -eq (Hash-Of $Dll) -or (Hash-Of $there) -eq $state.dll)
     if ($spare) {
         [void] (Set-Memory $gameDir $home4 $state $true)
         $log += "memory    " + (L "spare (faultrep.dll beside the changed exe; it does nothing unless the original exe comes back)")
     }
     else { $log += Set-Memory $gameDir $home4 $state ([bool] $want["memory"]) }
+    if ($want["exe"]) { $state.nospare = -not $script:WantSpare }     # remembered for the next run
 
     # 5. remember and write the record
     $state.version = $Version
@@ -869,7 +912,7 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
     $state.folders = @($made | Where-Object { Test-Path -LiteralPath (Join-Path $gameDir $_) })
     if (-not $state.first) { $state.first = (Get-Date -Format "yyyy-MM-dd HH:mm") }
     New-Item -ItemType Directory -Force -Path $home4 | Out-Null
-    $json = [pscustomobject]@{ version = $state.version; first = $state.first; places = @($state.places); folders = @($state.folders); paint = @($state.paint); dll = $state.dll } | ConvertTo-Json
+    $json = [pscustomobject]@{ version = $state.version; first = $state.first; places = @($state.places); folders = @($state.folders); paint = @($state.paint); dll = $state.dll; nospare = [bool] $state.nospare } | ConvertTo-Json
     [IO.File]::WriteAllText((Join-Path $home4 "setup-state.json"), $json, (New-Object Text.ASCIIEncoding))
     Write-Record $gameDir $home4 $layout $allPlaces $state $action
     if ($script:Kept.Count -gt 0) {
@@ -931,8 +974,8 @@ function Get-Now {
     $now["memory"] = Memory-State $gameDir $state
     $es = Exe-State $exe (Join-Path $home4 "backup")
     $now["exe"] = switch ($es.State) { "original" { "off" } "patched" { "on" } "unknown" { "n/a" } default { "part" } }
-    # (beside a changed exe, faultrep.dll is only the spare of part 10, not part 12)
-    if (($now["exe"] -eq "on" -or $now["exe"] -eq "part") -and $now["memory"] -ne "n/a") { $now["memory"] = "off" }
+    # (beside a changed exe, faultrep.dll is only the spare of part 10, not part 12: "spare" if it is there)
+    if (($now["exe"] -eq "on" -or $now["exe"] -eq "part") -and $now["memory"] -ne "n/a") { $now["memory"] = if ($now["memory"] -eq "off") { "off" } else { "spare" } }
     return $now
 }
 
@@ -944,7 +987,7 @@ function Show-State($now, $want) {
     foreach ($n in $layout.Notes) { Say-P (L "Note: {0}" $n) }
     Say ""
     $i = 0
-    $names = @{ "on" = (L "on"); "off" = (L "off"); "part" = (L "part"); "n/a" = (L "n/a") }
+    $names = @{ "on" = (L "on"); "off" = (L "off"); "part" = (L "part"); "n/a" = (L "n/a"); "spare" = (L "spare") }
     $wide = ($names.Values | Measure-Object -Property Length -Maximum).Maximum
     foreach ($part in $PartList) {
         $i++
@@ -953,11 +996,16 @@ function Show-State($now, $want) {
         $line = "  {0,2}  {1}  {2}" -f $i, $mark, $part.Text
         if ($want -and $now[$part.Key] -ne "n/a") {
             $w = if ($want[$part.Key]) { "on" } else { "off" }
+            if ($part.Key -eq "memory" -and $want["exe"] -and $script:WantSpare) { $w = "spare" }
             if ($w -ne $now[$part.Key]) { $line += "   -> " + $names[$w] }
         }
         Say $line
     }
     if (@($now.Values | Where-Object { $_ -eq "part" }).Count -gt 0) { Say-P (L "[{0}] = some copies are missing or are another version; Apply puts that right." $names["part"]) "     " }
+    if ($now["memory"] -eq "spare" -or ($want -and $want["exe"] -and $script:WantSpare -and $now["memory"] -ne "n/a")) {
+        Say-P (L "[{0}] = faultrep.dll lies beside the changed Tropico4.exe as a spare. It does nothing unless a repair puts the original program back. Type 12 to go without it. To use part 12 in place of part 10, switch 10 off first." $names["spare"]) "     "
+    }
+    if ($now["paint"] -eq "n/a") { Say-P (L "[{0}] at part 11 = another mod's files are in the way, and Setup leaves them alone: {1}" $names["n/a"] (@(Paint-Others $gameDir $state) -join ", ")) "     " }
     if ($now["exe"] -eq "n/a" -and $now["memory"] -ne "n/a") { Say-P (L "[{0}] = this Tropico4.exe cannot be changed in the file. Part 12 does the same without changing it." $names["n/a"]) "     " }
     elseif ($now["exe"] -eq "n/a") { Say-P (L "[{0}] = this Tropico4.exe is not one the tool knows; it is left alone. The mod works without it." $names["n/a"]) "     " }
 }
@@ -991,10 +1039,14 @@ function Show-Sheet {
 $now = Get-Now
 if ($Status) { Show-State $now $null; Say ""; exit 0 }
 
-$fresh = (@($LuaParts | Where-Object { $now[$_.Key] -ne "off" }).Count -eq 0) -and ($now["exe"] -ne "on") -and ($now["exe"] -ne "part") -and ($now["paint"] -eq "off") -and ($now["memory"] -ne "on") -and ($now["memory"] -ne "part")
+$fresh = (@($LuaParts | Where-Object { $now[$_.Key] -ne "off" }).Count -eq 0) -and ($now["exe"] -ne "on") -and ($now["exe"] -ne "part") -and ($now["paint"] -eq "off" -or $now["paint"] -eq "n/a") -and ($now["memory"] -ne "on") -and ($now["memory"] -ne "part")
 $want = @{}
 foreach ($part in $PartList) { $want[$part.Key] = if ($fresh) { $true } else { $now[$part.Key] -ne "off" } }
 if ($now["exe"] -eq "n/a") { $want["exe"] = $false }
+if ($now["paint"] -eq "n/a") { $want["paint"] = $false }        # another mod's files are in its place
+if ($now["memory"] -eq "spare") { $want["memory"] = $false }    # the spare belongs to part 10
+# Beside a changed exe Setup leaves faultrep.dll as a spare, unless the player chose to go without it (remembered).
+$script:WantSpare = (-not $state.nospare) -and (-not $NoSpare)
 # Parts 10 and 12 are two ways to the same fix, so only one of them is on: the file is changed where it can be, unless
 # the player has chosen the other.
 function Only-One {
@@ -1015,11 +1067,11 @@ elseif ($Apply) {
         $asked = @($Parts -split '[,; ]+' | Where-Object { $_ } | ForEach-Object { $_.ToLower() })
         foreach ($a in $asked) { if (@($PartList | Where-Object { $_.Key -eq $a }).Count -eq 0) { Stop-Setup (L "Unknown part: {0}. The parts are: {1}" $a (($PartList | ForEach-Object { $_.Key }) -join " ")) } }
         foreach ($part in $PartList) { $want[$part.Key] = ($asked -contains $part.Key) }
-        if ($want["memory"] -and $want["exe"] -and $now["exe"] -ne "n/a") { $want["memory"] = $false }     # both named: the file
+        if ($want["memory"] -and $want["exe"] -and $now["exe"] -ne "n/a") { $want["memory"] = $false; if (-not $NoSpare) { $script:WantSpare = $true } }     # both named: the file, with its spare
     }
     else {      # everything that can be used; of parts 10 and 12, the one that is on already, else the first that works
         foreach ($part in $PartList) { $want[$part.Key] = ($now[$part.Key] -ne "n/a") }
-        $want["memory"] = ($now["memory"] -ne "n/a") -and (($now["memory"] -ne "off") -or ($now["exe"] -eq "n/a"))
+        $want["memory"] = ($now["memory"] -ne "n/a") -and (($now["memory"] -eq "on") -or ($now["memory"] -eq "part") -or ($now["exe"] -eq "n/a"))
         if ($want["memory"]) { $want["exe"] = $false }
     }
     $action = "apply (" + ((@($PartList | Where-Object { $want[$_.Key] }) | ForEach-Object { $_.Key }) -join ", ") + ")"
@@ -1039,7 +1091,9 @@ else {
         Say ""
         if ($a -match '^\d{1,2}$' -and [int] $a -ge 1 -and [int] $a -le $PartList.Count) {
             $key = $PartList[[int] $a - 1].Key
-            if ($now[$key] -eq "n/a") { Say-P (L "That part cannot be used with this Tropico4.exe.") ; Say "" }
+            if ($now[$key] -eq "n/a" -and $key -eq "paint") { Say-P (L "That part cannot be used while another mod's files are in its place.") ; Say "" }
+            elseif ($now[$key] -eq "n/a") { Say-P (L "That part cannot be used with this Tropico4.exe.") ; Say "" }
+            elseif ($key -eq "memory" -and $want["exe"]) { $script:WantSpare = -not $script:WantSpare }     # beside part 10 it is the spare: with it or without
             else {
                 $want[$key] = -not $want[$key]
                 if ($want[$key] -and $key -eq "exe") { $want["memory"] = $false }
@@ -1081,10 +1135,14 @@ function Test-Writing {
 }
 # the same work once more, in a window with administrator rights; the choices made here go along
 function Get-AdminCall {
-    $q = { "'" + ([string] $args[0]).Replace("'", "''") + "'" }
+    # (PowerShell takes the curly apostrophes for quotes too, so they are doubled with the straight one)
+    $q = { "'" + [Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent([string] $args[0]) + "'" }
     $on = @($PartList | Where-Object { $want[$_.Key] } | ForEach-Object { $_.Key })
     $do = if ($action -eq "uninstall" -or $on.Count -eq 0) { "-Uninstall" } else { "-Apply -Parts " + ($on -join ",") }
+    # the spare beside part 10 goes along too: both parts named means with it, -NoSpare without
+    if ($want["exe"] -and $script:WantSpare -and $on -notcontains "memory") { $on += "memory" }
     if ($do -like "-Apply*") { $do = "-Apply -Parts '" + ($on -join ",") + "'" }
+    if ($do -like "-Apply*" -and $want["exe"] -and -not $script:WantSpare) { $do += " -NoSpare" }
     return ("-NoProfile -ExecutionPolicy Bypass -Command ""& " + (& $q $PSCommandPath) + " -Game " + (& $q $gameDir) + " -UserData " + (& $q $env:APPDATA) + " -Language " + $script:Tongue + " " + $do + "; Write-Host ''; [void] (Read-Host " + (& $q ((L "Press Enter to close this window").Replace('"', ""))) + ")""")
 }
 $refused = Test-Writing

@@ -369,3 +369,4 @@ Sovrascrivi
 Sostituire questa preimpostazione con le tue opzioni attuali?
 Eliminare questa preimpostazione?
 La mia preimpostazione
+Un po' buio

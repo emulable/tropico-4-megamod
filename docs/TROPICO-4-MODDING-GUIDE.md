@@ -433,7 +433,7 @@ It is Lua 5.1 with whole numbers.
 - **Wrap class methods in `OnMsg.ClassesGenerate(classdefs)`.** Afterwards the classes are flattened: many hold their own copy of every inherited function, so changing the parent reaches none of them. The 17 car classes are an example. If you come later, loop over `g_Classes` and wrap each descendant. **[measured]** The developers explain it themselves in `HGE/core/classes.lua:511`.
 - **`DefineClass` is gone after loading** (`HGE/core/classes.lua:593`). Define classes when your file loads. **[source]**
 - **A command** runs in the object's own thread and replaces whatever it was doing. When it ends, the object goes `Idle` and picks something by itself. Clean-up belongs in `PushDestructor`. **[source]**
-- **Game-time threads** stop when the game is paused and speed up with it, and **real-time threads** don't. `RealTime()` stands still within one frame, so it cannot time a function. **[measured]**
+- **Game-time threads** stop when the game is paused and speed up with it, and **real-time threads** don't. `RealTime()` stands still within one frame, so it cannot time a function. **[measured]** `GetClock()` counts milliseconds inside a frame too, so use it to time a function or to stop a long job after so many seconds. A limit written with `RealTime()` never runs out, and nothing tells you. **[measured, silent]**
 - **Pausing is by reason.** `Pause("mymod")` holds until `Resume("mymod")`, whatever others do (`HGE/core/pause.lua:6`). **[source]**
 
 ---
@@ -1168,7 +1168,7 @@ Tropico4.exe is a 32-bit Direct3D 9 program. In the GOG release its code is read
 - **The text cache size** needs no edit, since a script can set it.
 - `patch-exe.ps1` in this repository does these edits, explains each one in its comments, keeps a backup and can undo itself.
 - **The same edits can be made in memory.** The game loads a `faultrep.dll` that sits beside `Tropico4.exe` and asks it for one function, `ReportFault`, which gets passed on to Windows' own file. This mod's `patch-dll/` makes the patcher's changes that way, so no file of the game is touched and deleting the DLL takes them out. Setup offers it as part 12, in place of changing the exe (part 10), and it leaves `d3d9.dll`, `dinput8.dll` and `winmm.dll` free for picture and sound mods. **[measured, silent]** on the GOG release
-- **Steam's build** (PE time stamp 1369838862, where GOG 1.06 is 1433259298) has its code scrambled in the file, so it can't be patched on disk. It unscrambles itself in memory, and the DLL patches it at the program's first calls to `GetSystemTimeAsFileTime`, `GetStartupInfoA` or `GetCommandLineA`, with its own addresses and expected bytes in `patches_steam.h`. **[source]** The same changes have been played on Steam from a DLL named `d3d9.dll`, but not yet seen there under `faultrep.dll`. Steam's build also opens a Kalypso launcher before the game. **[measured]**
+- **Steam's build** (PE time stamp 1369838862, where GOG 1.06 is 1433259298) has its code scrambled in the file, so it can't be patched on disk. It unscrambles itself in memory, and the DLL patches it at the program's first calls to `GetSystemTimeAsFileTime`, `GetStartupInfoA` or `GetCommandLineA`, with its own addresses and expected bytes in `patches_steam.h`. **[source]** The same changes have been played on Steam from a DLL named `d3d9.dll`, and seen there off screen under `faultrep.dll`. If the code is still not as expected two minutes on, or when the program closes before that, the DLL writes where it differs to `exe-patch.log` and stops looking. **[run outside the game, on a stand-in program]** Steam's build also opens a Kalypso launcher before the game. **[measured]**
 
 If you write a patch of your own:
 
@@ -1176,6 +1176,7 @@ If you write a patch of your own:
 - Never share a changed exe. Share the patcher.
 - Steam's copy keeps its code scrambled on disk, so a patcher should leave that file alone, say that it doesn't fit and let the rest of the mod work without it, or else make the change in memory as above.
 - Have the mod check at start whether the patch is there, and behave safely if not.
+- A patch that waits for something must give up after a while and say why in a log, or a player with another build can only report that nothing happens.
 
 ---
 
@@ -1427,7 +1428,7 @@ A narrow page at the left edge, so that the island changes beside it while you p
 | Bloom (`bloom`) | **Default**, Off, Low, Medium, High | Default is the game's own, which changes with the time of day and is absent at sunset and in rain. The other choices hold one strength all day. |
 | Haze (`haze`) | **100%**, 50%, 25%, 0% | The distant haze, changed where the light is handed to the engine. |
 | Colorful nights (`nights`) | Off †, Low, Medium, **Max** | The game takes most of the color out of everything at night, and this gives some or all of it back without making the nights brighter. |
-| Night darkness (`dark`) | Default †, **Dark**, Darker, Darkest | Turns down the light of the moon and the sky at night, so lamps, windows and headlights stand out, and makes the building lights stronger to match. |
+| Night darkness (`dark`) | Default †, **Slightly dark**, Dark, Darker, Darkest | Turns down the light of the moon and the sky at night, so lamps, windows and headlights stand out, and makes the building lights stronger to match. |
 | Building lights (`lamps`) City. | Off †, Attractions only, **All buildings** | Light on the walls and the ground around them, from sunset on. All buildings means everywhere people live, work or visit. Wind turbines, substations and the dump stay dark. Starts off on the weakest graphics chips, as do the other costly effects. |
 | Light brightness (`lampstrength`) City. | Low, Medium †, **High** | How bright those lamps are. |
 | Headlights (`headlights`) City. | Off †, **On** | Cars light the road ahead at dusk and night. The cars nearest the view get theirs first. |

@@ -110,7 +110,8 @@ start()
 same("under another name it has another try", files["write/Fonts/own-good again.ttf"] ~= nil, true)
 -- a pile too large for one start
 local clock = 0
-RealTime = function() clock = clock + 4000 return clock end
+RealTime = function() return 0 end	-- (as in the game: it stands still within one frame)
+GetClock = function() clock = clock + 4000 return clock end
 for i = 1, 6 do files[PLACE .. "pile " .. i .. ".ttf"] = files[PLACE .. "good again.ttf"] end
 start()
 local first = g_T4FONTS.later
@@ -128,7 +129,7 @@ UIL.MeasureText = function(text, font)
 end
 g_UI4K = { refont = function() end }
 g_T4RULES = nil
-RealTime = function() return 0 end	-- (no pile: all go in at one start)
+GetClock = function() return 0 end	-- (no pile: all go in at one start)
 start()
 G = g_T4FONTS
 local taken = {}
@@ -162,10 +163,10 @@ for _, n in ipairs{ "UIHei-Regular", "ZhuqueFangsong-Regular" } do
 	files["4K UI Scaling/fonts/" .. n .. ".ttf"] = files[PLACE .. "good again.ttf"]
 end
 local ticks = 0
-RealTime = function() ticks = ticks + 6000 return ticks end
+GetClock = function() ticks = ticks + 6000 return ticks end
 start()
 same("Chinese: UI Hei is taken in at the first start", files["write/Fonts/own-UIHei-Regular.ttf"] ~= nil, true)
-RealTime = function() return 0 end
+GetClock = function() return 0 end
 spoken = "English"
 UIL.AreGlyphsValid = function() return true end
 start()

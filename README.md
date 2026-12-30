@@ -2,7 +2,7 @@
 
 Tropico 4 Megamod is a mod that changes a lot of things about Tropico 4 at once. The game is from 2011, and on a 4K screen its menus and text come out at about a quarter of the size they'd be at 1080p. The mod makes the interface, the text and the mouse cursor big enough to read at 4K, 1440p, ultrawide and 8K, so you don't have to drop the game down to 1080p. It also adds ambient occlusion and a sharpening filter that brings out the textures, lights up the city and the cars at night, gives your buildings more colors, and translates the game into Arabic, Russian and Chinese.
 
-This is **v3**. You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
+This is **v4**. You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
 
 If you searched for *Tropico 4 UI too small*, *Tropico 4 4K text*, *Tropico 4 UI scale*, *Tropico 4 high resolution HUD fix*, *Tropico 4 high DPI* or *Tropico 4 mouse cursor too small*, this is for that.
 
@@ -80,7 +80,7 @@ At sunset and at night the buildings light up from below, and an airport also li
 
 Cars near the camera get headlights that light up the road ahead of them.
 
-As for the dark itself, *Night darkness* on the *Visuals* page has four steps, and the mod starts on the second one so the lights have something to stand out against. The game also goes from sunset straight to morning, so there's a setting called *Nights* that decides how much of each day is night, anywhere from none of it to all of it.
+As for the dark itself, *Night darkness* on the *Visuals* page has five steps, and the mod starts on the second one so the lights have something to stand out against. The game also goes from sunset straight to morning, so there's a setting called *Nights* that decides how much of each day is night, anywhere from none of it to all of it.
 
 ## Building colors and styles
 
@@ -200,9 +200,13 @@ This is on to start with, and you can turn it off under *Mod Options > Building 
 
 ## How to install the mod
 
-1. Quit the game, download the zip from [Releases](../../releases) and unzip it anywhere.
+1. Quit the game, download `Tropico-4-Megamod-v4.zip` from [Releases](../../releases) and unzip it anywhere.
 2. Double-click `Tropico 4 Megamod Setup.cmd`. It finds a GOG or Steam install, or asks you where the game is.
 3. Type `A` and press Enter.
+
+If you have an earlier version, run the new Setup the same way and it'll update it.
+
+There's a second download, `Tropico-4-Megamod-v4-files-only.zip`, for when Windows or an antivirus program won't let the full one through. It has no installer and no program fix, and you copy what's in it straight into your Tropico 4 folder. It doesn't make the interface bigger for 4K screens, and it also leaves out borderless full screen, roads on closed-off land, striped apartments, the large city crash fix and the road right at your feet in First Person.
 
 Windows may warn you before it runs a downloaded script, and some antivirus programs distrust a `.dll` that changes a game in memory. Both files are open to read, the script as it is and the `.dll` as source in `patch-dll`, and you can untick the program fix if you'd rather.
 
@@ -218,7 +222,7 @@ If you'd rather copy files by hand, the zip has a folder called `Manual install 
 
 It's been tested on GOG 1.06.345 with all DLC on Windows 11, at 3840x2160 and some at 2560x1440, 6144x3240 and 8192x4320. These are the things that haven't had much testing or any at all:
 
-- The Steam version has barely been tried, and `faultrep.dll` hasn't been run there under that name.
+- The Steam version has barely been tried. `faultrep.dll` does its job there, but nobody has played a long game with it under that name.
 - Installs with only some of the DLC have only been imitated on one PC.
 - The cursor, ambient occlusion and sharpening have only been seen on one NVIDIA card.
 - Windows 10 and Wine haven't been tried.

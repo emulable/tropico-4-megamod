@@ -369,3 +369,4 @@ Save over
 Replace this preset with your options as they are now?
 Delete this preset?
 My preset
+Slightly dark

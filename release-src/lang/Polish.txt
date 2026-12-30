@@ -152,3 +152,8 @@ wersja Steam
 inna niż testowana wersja GOG
 To okno nie potrafi wyświetlić twojego języka, więc komunikaty instalatora na ekranie są po angielsku. Ta kartka objaśnia jego menu.
 zapas (faultrep.dll obok zmienionego pliku exe; nic nie robi, dopóki nie wróci oryginalny exe)
+zapas
+[{0}] = faultrep.dll leży obok zmienionego pliku Tropico4.exe jako zapas. Nic nie robi, dopóki naprawa nie przywróci oryginalnego programu. Wpisz 12, aby z niego zrezygnować. Aby użyć części 12 zamiast części 10, najpierw wyłącz 10.
+[{0}] przy części 11 = pliki innego moda stoją na przeszkodzie, a instalator ich nie rusza: {1}
+NIE DODANO: pliki innego moda stoją na przeszkodzie, a instalator ich nie rusza: {0}
+Tej części nie można użyć, dopóki na jej miejscu są pliki innego moda.
