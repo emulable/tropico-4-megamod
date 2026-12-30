@@ -359,3 +359,13 @@ Mantieni i vecchi edifici
 Aggiunge al menu di costruzione un link agli edifici sostituiti.
 Mostra i vecchi edifici
 Mostra i nuovi edifici
+I miei preset
+Giocatore:
+Ogni giocatore ha le sue opzioni e preimpostazioni. Lingua e modalità touchscreen valgono per tutti.
+Nome della nuova preimpostazione
+SALVA
+Non hai ancora salvato preimpostazioni.
+Sovrascrivi
+Sostituire questa preimpostazione con le tue opzioni attuali?
+Eliminare questa preimpostazione?
+La mia preimpostazione

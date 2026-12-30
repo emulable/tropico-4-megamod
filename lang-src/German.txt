@@ -359,3 +359,13 @@ Alte Gebäude behalten
 Ein Link im Baumenü führt zurück zu den Gebäuden, die ersetzt wurden.
 Alte Gebäude zeigen
 Neue Gebäude zeigen
+Meine Vorlagen
+Spieler:
+Jeder Spieler hat eigene Optionen und Voreinstellungen. Sprache und Touchscreen-Modus gelten für alle.
+Name für eine neue Voreinstellung
+SPEICHERN
+Sie haben noch keine Voreinstellungen gespeichert.
+Überschreiben
+Diese Voreinstellung durch Ihre jetzigen Optionen ersetzen?
+Diese Voreinstellung löschen?
+Meine Voreinstellung

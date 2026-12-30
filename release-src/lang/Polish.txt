@@ -151,3 +151,4 @@ GOG 1.06.345 z wcześniejszą wersją części exe tego moda
 wersja Steam
 inna niż testowana wersja GOG
 To okno nie potrafi wyświetlić twojego języka, więc komunikaty instalatora na ekranie są po angielsku. Ta kartka objaśnia jego menu.
+zapas (faultrep.dll obok zmienionego pliku exe; nic nie robi, dopóki nie wróci oryginalny exe)

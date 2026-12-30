@@ -57,7 +57,8 @@
 --
 -- A choice takes effect when it is picked and is remembered from then on: it is written to the game's own
 -- settings file (DeveloperStorage, where the graphics options are) and set again in every game that is started
--- or loaded. There is nothing to apply or save. The tutorial and online challenges are left as the game made
+-- or loaded. There is nothing to apply or save. Each of the game's player profiles has its own choices, and on the
+-- page "My Presets" can save them under names, load them again, save over them and delete them. The tutorial and online challenges are left as the game made
 -- them. Using a rule does not mark a game as cheated; using a cheat does, as always.
 --
 -- One thing to know before taking this file out: the game writes its modifiers and its forced lighting into
@@ -131,12 +132,72 @@ local function T(text)
 end
 G.T, G.WORDS, G.ask_language = T, WORDS, function() words = nil end	-- (for the tests)
 
--- The remembered choices: a table in the game's settings file, or one of our own if that file is not there.
-local function choices()
+-- Each of the game's player profiles (the main menu's "New Profile") has choices and saved presets of its own. All of
+-- it stays in the settings file, one entry to a player: T4Players[i] = { name, rules = {...}, presets = {...} }.
+-- T4Rules, where everybody's choices were before, stays for what goes with the computer (SHARED) and for a game with
+-- no profile yet. When the list is first made, the players who are there already each get a copy of those choices;
+-- a player made later starts as the mod starts.
+do
+	local SHARED = { touch = true }	-- (the language is not here: its choice is in a file of its own, t4_lang.lua)
+
+	-- the profile in use; before the main menu has picked one, the one it is about to pick. Nil: there is none.
+	function G.player()
+		local users = rawget(_G, "g_UsersPC")
+		if type(users) ~= "table" then return end
+		for _, name in ipairs({ rawget(_G, "g_CurrentUserPC") or false, users.last_user or false }) do
+			if name and table.find(users, "name", name) then return name end
+		end
+	end
+
+	local function copy(t)
+		local out = {}
+		for k, v in pairs(t) do out[k] = type(v) == "table" and copy(v) or v end
+		return out
+	end
+
+	-- the entry of the player in use, made if there is none yet
+	function G.player_entry()
+		local storage, name = rawget(_G, "DeveloperStorage"), G.player()
+		if not name or type(storage) ~= "table" then return end
+		if type(storage.T4Players) ~= "table" then
+			storage.T4Players = {}
+			for i, user in ipairs(g_UsersPC) do
+				local rules = type(storage.T4Rules) == "table" and copy(storage.T4Rules) or {}
+				for id in pairs(SHARED) do rules[id] = nil end
+				storage.T4Players[i] = { name = user.name, rules = rules, presets = {} }
+			end
+		end
+		local list = storage.T4Players
+		local entry = list[table.find(list, "name", name) or #list + 1]
+		if not entry then
+			entry = { name = name }
+			list[#list + 1] = entry
+		end
+		if type(entry.rules) ~= "table" then entry.rules = {} end
+		if type(entry.presets) ~= "table" then entry.presets = {} end
+		return entry
+	end
+
+	function G.shared(id) return SHARED[id] == true end
+	-- (a deleted profile takes its choices and presets with it: a new one of the same name starts clean)
+	function G.forget_player(name)
+		local storage = rawget(_G, "DeveloperStorage")
+		local list = type(storage) == "table" and storage.T4Players
+		local i = type(list) == "table" and table.find(list, "name", name)
+		if i then
+			table.remove(list, i)
+			if rawget(_G, "SaveDeveloperStorage") then pcall(SaveDeveloperStorage) end
+		end
+	end
+end
+
+-- The remembered choices of a rule: in the player's table, or in the one everybody shares.
+local function choices(id)
 	local storage = rawget(_G, "DeveloperStorage")
 	if G.remember and type(storage) == "table" then
 		if type(storage.T4Rules) ~= "table" then storage.T4Rules = {} end
-		local kept = storage.T4Rules
+		local entry = not G.shared(id) and G.player_entry()
+		local kept = entry and entry.rules or storage.T4Rules
 		if kept.sharp == -1000 then kept.sharp = 2 elseif kept.sharp == -2000 then kept.sharp = 3 end	-- "Sharper" and "Sharpest" of older versions
 		if type(kept.nightfall) == "string" then kept.nightfall = ({ short = 10, medium = 20, long = 30 })[kept.nightfall] end	-- (nights before the percentages)
 		G.older_weather(kept)
@@ -2295,7 +2356,7 @@ function T4RulesGet(id)
 	if not rule then return end
 	if rule.mix then return scene_now() end
 	if rule.get then return rule.get() end
-	local v = choices()[id]
+	local v = choices(id)[id]
 	if v == nil or not step_of(rule, v) then return standard(rule) end
 	return v
 end
@@ -2324,9 +2385,9 @@ function set_rule(id, value)
 		return all
 	end
 	local was = T4RulesGet(id)
-	choices()[id] = value
+	choices(id)[id] = value
 	if not apply(rule, value) then
-		choices()[id] = was
+		choices(id)[id] = was
 		apply(rule, was)
 		return false
 	end
@@ -2384,6 +2445,7 @@ function T4RulesPresetInUse(id) return preset_in_use(preset_of(id)) end
 local function set_many(value_of)
 	local before, all = {}, true
 	for i = 1, #RULES do if not RULES[i].mix then before[RULES[i].id] = T4RulesGet(RULES[i].id) end end
+	before.songs_off = choices().songs_off	-- (the ticks of "Custom": a saved preset brings its own)
 	for i = 1, #RULES do
 		local v = value_of(RULES[i])
 		if v ~= nil and v ~= before[RULES[i].id] and not set_rule(RULES[i].id, v) then all = false end
@@ -2398,7 +2460,100 @@ function T4RulesPreset(id)
 end
 function T4RulesBefore()	-- back to the choices before the last preset; a second time: forward again
 	local before = G.before
-	return before and set_many(function(rule) return before[rule.id] end) or false
+	if not before then return false end
+	local songs = before.songs_off
+	local ok = set_many(function(rule) return before[rule.id] end)
+	choices().songs_off = songs
+	if T4RulesGet("soundtrack") == "pick" then set_rule("soundtrack", "pick") end
+	remember()
+	return ok
+end
+
+---------------------------------------------------------------------------------------------------
+-- A player's own presets (the page "My Presets"): every option as it stands, under a name. Kept in the player's entry
+-- in the settings file, so each profile sees only its own. Language and touchscreen mode are not in them.
+do
+	-- where the list is: the player's entry; with no profile, the settings file itself
+	local function mine()
+		local entry = G.player_entry()
+		if entry then return entry.presets end
+		local storage = rawget(_G, "DeveloperStorage")
+		if type(storage) ~= "table" then
+			G.own_presets = G.own_presets or {}
+			return G.own_presets
+		end
+		if type(storage.T4Presets) ~= "table" then storage.T4Presets = {} end
+		return storage.T4Presets
+	end
+	local function find(name)
+		local list = mine()
+		local i = table.find(list, "name", name)
+		return i and list[i], i, list
+	end
+	local function held(rule) return not (rule.mix or rule.get or G.shared(rule.id)) end
+	local function ticks(t)
+		local out = {}
+		for path, off in pairs(type(t) == "table" and t or {}) do if off then out[path] = true end end
+		return out
+	end
+	local function same_ticks(a, b)
+		for path in pairs(a) do if not b[path] then return false end end
+		for path in pairs(b) do if not a[path] then return false end end
+		return true
+	end
+
+	-- what can be typed as a name: no signs the game's text lines read as commands, no spaces at the ends
+	function G.preset_name(typed)
+		local name = string.gsub(typed or "", "[<>%[%]\r\n\t]", "")
+		return (string.gsub(string.gsub(name, "^%s+", ""), "%s+$", ""))
+	end
+	function T4RulesMyPresets() return mine() end
+	function T4RulesMyPreset(name) return (find(name)) end
+	-- every option as it is now, under this name; a preset of that name is replaced where it stands
+	function T4RulesSavePreset(name)
+		name = G.preset_name(name)
+		if name == "" then return false end
+		local choices_now = {}
+		for i = 1, #RULES do
+			if held(RULES[i]) then choices_now[RULES[i].id] = T4RulesGet(RULES[i].id) end
+		end
+		local preset = { name = name, choices = choices_now }
+		if choices_now.soundtrack == "pick" then preset.songs_off = ticks(choices().songs_off) end
+		local _, i, list = find(name)
+		list[i or #list + 1] = preset
+		remember()
+		return true
+	end
+	function T4RulesDeletePreset(name)
+		local _, i, list = find(name)
+		if not i then return false end
+		table.remove(list, i)
+		remember()
+		return true
+	end
+	-- true: everything the preset holds, and this game still offers, is set like that now
+	function T4RulesMyPresetInUse(name)
+		local preset = find(name)
+		if not preset then return false end
+		for i = 1, #RULES do
+			local rule = RULES[i]
+			local v = preset.choices[rule.id]
+			if v ~= nil and held(rule) and step_of(rule, v) and v ~= T4RulesGet(rule.id) then return false end
+		end
+		if preset.choices.soundtrack == "pick" then return same_ticks(ticks(preset.songs_off), ticks(choices().songs_off)) end
+		return true
+	end
+	function T4RulesLoadPreset(name)
+		local preset = find(name)
+		if not preset then return false end
+		local ok = set_many(function(rule) if held(rule) then return preset.choices[rule.id] end end)
+		if preset.choices.soundtrack == "pick" then
+			choices().songs_off = ticks(preset.songs_off)
+			set_rule("soundtrack", "pick")
+			remember()
+		end
+		return ok
+	end
 end
 local function is_changed(rule) return T4RulesGet(rule.id) ~= standard(rule) end
 G.is_changed = is_changed	-- (for the tests)
@@ -2417,9 +2572,19 @@ local function apply_all()
 	G.gray_menu, G.color_preview, G.gray_thread = false, false, false
 	for i = 1, #RULES do if not RULES[i].mix then apply(RULES[i], T4RulesGet(RULES[i].id)) end end
 	G.loading = nil
+	G.applied_for = G.player() or false
 	if playing() then G.applied = G.applied + 1 end
 end
 G.apply_all = apply_all
+
+-- Another profile was picked on the main menu: its choices are set. (The game loads a profile's own file right
+-- after picking it, and says so with the message below.)
+function G.player_changed()
+	if not G.started or (G.player() or false) == G.applied_for then return end
+	G.before = nil
+	apply_all()
+end
+function OnMsg.AccountStorageChanged() pcall(G.player_changed) end
 
 -- What a used cheat says of itself ("+ 100,000 dollars") is stored in the save in the words of whoever used it
 -- (CheatCodes.lua): in a city from a Russian copy, eight question marks in place of "dollars". How often it was used
@@ -2607,8 +2772,9 @@ local TIGHT = { rules = true, economy = true, building = true, scaling = true, c
 local BOX_INK = RGB(1, 52, 78)	-- the text of the game's drop-down boxes (UI/ControlSets/uiComboBox.lua)
 local SONG_ROWS = 8	-- songs in a column, two columns on a page
 local FONT_ROWS = 6	-- fonts, the same way
+G.MINE = { rows = 8, row = 38, top = 210 }	-- a player's own presets (in G: the file is near Lua's limit of 200 locals)
 local GROUPS = {
-	{ "presets", "Presets" }, { "scaling", "Game Rules" }, { "rules", "People and Politics" }, { "economy", "Economy" }, { "building", "Building" },
+	{ "presets", "Presets" }, { "mine", "My Presets" }, { "scaling", "Game Rules" }, { "rules", "People and Politics" }, { "economy", "Economy" }, { "building", "Building" },
 	{ "graphics", "Visuals" }, { "weather", "Time and Weather" }, { "comfort", "Comfort" }, { "music", "Music" }, { "fonts", "Fonts" },
 	{ "fixes", "Fixes and Extras" }, { "all", "All Options" }, { "changed", "Changed" },
 	{ "report", "Report a Problem" },
@@ -2816,7 +2982,7 @@ end
 ---------------------------------------------------------------------------------------------------
 -- "Report a Problem": what the report says about the game and the mod. No names, no folders, nothing about the city.
 
-G.mod_version = "2"	-- (tools/build_release.py checks it against the Setup's)
+G.mod_version = "3"	-- (tools/build_release.py checks it against the Setup's)
 local REPORT_PAGE = "https://github.com/emulable/tropico-4-megamod/issues/new"
 
 local function report_details()
@@ -3056,7 +3222,7 @@ if rawget(_G, "DefineClass") then
 	{
 		__parents = { "Dialog", "CameraLockDialog" },
 		side = false, wide_group = false, foot = false, warned = false, reread = false, told = false, main_menu = false, paused = false,	-- (named here, or the game's log complains when they are read)
-		finder = false, finder_hint = false, typed = false, before_search = false,
+		finder = false, finder_hint = false, typed = false, before_search = false, name_box = false,
 	}
 
 	function T4RulesList:Init()
@@ -3104,7 +3270,7 @@ if rawget(_G, "DefineClass") then
 			end
 			self.links[i] = link
 		end
-		self.parts, self.rows = {}, {}
+		self.parts, self.rows, self.mine = {}, {}, {}
 		self:Show(G.last_group or "presets")
 		self:SetFocus()
 		self:Place()
@@ -3192,6 +3358,7 @@ if rawget(_G, "DefineClass") then
 		local list, group = {}, self.group
 		if group == "search" then return G.search(self.typed), ROWS end
 		if group == "presets" then return PRESETS, 5 end
+		if group == "mine" then return T4RulesMyPresets(), G.MINE.rows end
 		if group == "changed" then return changed_rules(), ROWS end
 		if group == "music" then
 			for _, t in ipairs(game_songs() or {}) do list[#list + 1] = t.path end
@@ -3243,7 +3410,7 @@ if rawget(_G, "DefineClass") then
 	function T4RulesList:Build()
 		for i = #self.parts, 1, -1 do self.parts[i]:destroy() end
 		self.parts, self.rows, self.ticks, self.uses, self.fonts, self.foot, self.told = {}, {}, {}, {}, {}, false, false
-		self.warned = false
+		self.warned, self.mine, self.name_box = false, {}, false
 		local entries, per_page = self:Entries()
 		self.pages = Max(1, (#entries + per_page - 1) / per_page)
 		self.page = Clamp(self.page, 1, self.pages)
@@ -3257,6 +3424,8 @@ if rawget(_G, "DefineClass") then
 				self:Refresh()
 				return "break"
 			end
+		elseif self.group == "mine" then
+			self:MinePage(entries, first)
 		elseif self.group == "music" then
 			self:RuleRow(rule_of("soundtrack"), W.top)
 			for i = 1, per_page do
@@ -3468,6 +3637,102 @@ if rawget(_G, "DefineClass") then
 		if font.warn then self.warned = true end
 	end
 
+	-- The player's own presets: a name and "SAVE NEW" at the top, then a line for each with what can be done with it.
+	function T4RulesList:MinePage(entries, first)
+		local player = G.player()
+		self:Part(label(self, W.right, W.top, 697, 26, "Pregame18Bold")):SetText(
+			player and T("Player:") .. " " .. G.preset_name(player) or T("My Presets"))
+		self:Part(label(self, W.right, W.top + 28, 697, 44, "Pregame16")):SetText(
+			T("Each player has their own options and presets. Language and touchscreen mode are shared by all."))
+		if rawget(_G, "SingleLineEdit") then
+			local hint = self:Part(label(self, W.right + 4, W.top + 82, 320, 22, "Pregame16"))
+			hint:SetText(T("Name for a new preset"))
+			local box = self:Part(SingleLineEdit:new(self))
+			box:SetPos(self:GetPos() + point(W.right, W.top + 80))
+			box:SetSize(point(330, 26))
+			box:SetFontStyle("Pregame18")
+			box:SetTextColor(BOX_INK)
+			box:SetBackgroundColor(RGBA(1, 52, 78, 28))
+			box:SetMaxLen(28)
+			box.OnChange = function() hint:SetVisible(box:GetText() == "") end
+			self.name_box = box
+		end
+		local save = self:Part(button(self, W.right + 350, T("SAVE NEW")))
+		save:SetPos(self:GetPos() + point(W.right + 350, W.top + 77))
+		save.OnButtonPressed = function() self:SaveNew() end
+		for i = 1, G.MINE.rows do
+			local preset = entries[first + i]
+			if preset then self:MineRow(preset.name, G.MINE.top + (i - 1) * G.MINE.row) end
+		end
+		if #entries == 0 then
+			self:Part(label(self, W.right, G.MINE.top + 6, 697, 26, "Pregame18")):SetText(T("You haven't saved any presets yet."))
+		end
+		self.undo = self:Part(label(self, W.right, G.MINE.top + G.MINE.rows * G.MINE.row + 4, 500, 26, "Pregame18Bold", nil, LinkStaticText))
+		self.undo:SetText(T("Undo"))
+		self.undo.OnClick = function()
+			T4RulesBefore()
+			self:Refresh()
+			return "break"
+		end
+	end
+
+	function T4RulesList:MineRow(preset, y)
+		local name = self:Part(label(self, W.right, y + 4, 270, 26, "Pregame18Bold", nil, LinkStaticText))
+		name:SetText(preset)
+		local use = self:Part(button(self, W.right + 280, "USE THIS"))
+		use:SetPos(self:GetPos() + point(W.right + 280, y))
+		local function take()
+			if not T4RulesMyPresetInUse(preset) then T4RulesLoadPreset(preset) end
+			self:Refresh()
+			return "break"
+		end
+		use.OnButtonPressed, name.OnClick = take, take
+		local over = self:Part(label(self, W.right + 430, y + 5, 165, 26, "Pregame18", nil, LinkStaticText))
+		over:SetText(T("Save over"))
+		over.OnClick = function()
+			self:Ask(T("Replace this preset with your options as they are now?"), preset, T("Save over"), function() T4RulesSavePreset(preset) end)
+			return "break"
+		end
+		local drop = self:Part(label(self, W.right + 600, y + 5, 97, 26, "Pregame18", nil, LinkStaticText))
+		drop:SetText(Translate("[[28568][Delete][]]"))
+		drop.OnClick = function()
+			self:Ask(T("Delete this preset?"), preset, Translate("[[28568][Delete][]]"), function() T4RulesDeletePreset(preset) end)
+			return "break"
+		end
+		self.mine[#self.mine + 1] = { preset = preset, use = use }
+	end
+
+	-- The game's own yes-or-no box. After "yes" the page is made again.
+	function T4RulesList:Ask(question, preset, yes, act)
+		ShowQuestion("", question .. "\n\n" .. preset, function(answer)
+			if answer == "ok" then act() end
+			if not self.destroying then
+				if answer == "ok" and self.group == "mine" then self:Build() end
+				self:SetFocus()
+			end
+		end, yes, Translate("[[28490][CANCEL][]]"))
+	end
+
+	-- The options as they are, under the typed name, or "My preset 1", "My preset 2" and so on.
+	function T4RulesList:SaveNew()
+		if self.group ~= "mine" then return end
+		local name = G.preset_name(self.name_box and self.name_box:GetText())
+		local function again()	-- (made again once the click is over: the button is among what is taken down)
+			CreateRealTimeThread(function() if not self.destroying and self.group == "mine" then self:Build() end end)
+		end
+		if name == "" then
+			local n = 1
+			while T4RulesMyPreset(T("My preset") .. " " .. n) do n = n + 1 end
+			name = T("My preset") .. " " .. n
+		elseif T4RulesMyPreset(name) then
+			self:Ask(T("Replace this preset with your options as they are now?"), name, T("Save over"), function() T4RulesSavePreset(name) end)
+			return
+		end
+		T4RulesSavePreset(name)
+		self.page = 1 + (table.find(T4RulesMyPresets(), "name", name) - 1) / G.MINE.rows
+		again()
+	end
+
 	-- A page that opens GitHub with a report the player only has to finish. Nothing leaves the computer from here.
 	function T4RulesList:ReportPage()
 		self:Part(label(self, W.right, W.top, 690, 76, "Pregame18")):SetText(
@@ -3520,7 +3785,12 @@ if rawget(_G, "DefineClass") then
 			row.use:SetText(T(used and "IN USE" or "USE THIS"))
 			row.use:SetEnabled(not used)
 		end
-		if self.group == "presets" and self.undo then self.undo:SetVisible(G.before and true or false) end
+		if (self.group == "presets" or self.group == "mine") and self.undo then self.undo:SetVisible(G.before and true or false) end
+		for _, row in ipairs(self.mine or {}) do
+			local used = T4RulesMyPresetInUse(row.preset)
+			row.use:SetText(T(used and "IN USE" or "USE THIS"))
+			row.use:SetEnabled(not used)
+		end
 		if self.group == "music" then
 			for _, row in ipairs(self.ticks) do row.tick:SetToggled(song_on(row.path, #(G.own_songs or {}) > 0) and true or false) end
 			local now = current_song()
@@ -3546,6 +3816,10 @@ if rawget(_G, "DefineClass") then
 	function T4RulesList:OnKbdKeyDown(char, virtual_key)
 		if virtual_key == const.vkEsc then
 			self:Close()
+			return "break"
+		end
+		if virtual_key == const.vkEnter and self.group == "mine" then
+			self:SaveNew()
 			return "break"
 		end
 	end
@@ -4144,6 +4418,16 @@ function OnMsg.Autorun()
 	end
 	ok, err = pcall(take_extras)
 	if not ok then failed("options of other mods", err) end
+	G.started = true
+	local delete = rawget(_G, "DeleteUserPC")
+	if delete and delete ~= G.delete_user then
+		G.delete_user = function(name, ...)
+			local done = delete(name, ...)
+			if done then pcall(G.forget_player, name) end
+			return done
+		end
+		rawset(_G, "DeleteUserPC", G.delete_user)
+	end
 	ok, err = pcall(apply_all)
 	if not ok then failed("remembered choices", err) end
 	if rawget(_G, "InGameMainMenu") then
@@ -4488,6 +4772,16 @@ WORDS["arabic"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "ﻳﻀﻴﻒ راﺑﻄًﺎ ﻓﻲ ﻗﺎﺋﻤﺔ اﻟﺒﻨﺎء ﻟﻠﻤﺒﺎﻧﻲ اﻟﺘﻲ ﺣﻠّﺖ ﻣﺤﻠﻬﺎ ﻣﺒﺎنٍ ﺟﺪﻳﺪة.",
 	["Show old buildings"] = "ﻋﺮض اﻟﻤﺒﺎﻧﻲ اﻟﻘﺪﻳﻤﺔ",
 	["Show new buildings"] = "ﻋﺮض اﻟﻤﺒﺎﻧﻲ اﻟﺠﺪﻳﺪة",
+	["My Presets"] = "إﻋﺪاداﺗﻲ اﻟﺠﺎﻫﺰة",
+	["Player:"] = "اﻟﻼﻋﺐ:",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "ﻟﻜﻞ ﻻﻋﺐ ﺧﻴﺎراﺗﻪ وإﻋﺪاداﺗﻪ اﻟﺠﺎﻫﺰة. اﻟﻠﻐﺔ ووﺿﻊ ﺷﺎﺷﺔ اﻟﻠﻤﺲ ﻣﺸﺘﺮﻛﺎن ﺑﻴﻦ اﻟﺠﻤﻴﻊ.",
+	["Name for a new preset"] = "اﺳﻢ اﻹﻋﺪاد اﻟﺠﺪﻳﺪ",
+	["SAVE NEW"] = "ﺣﻔﻆ ﺟﺪﻳﺪ",
+	["You haven't saved any presets yet."] = "ﻟﻢ ﺗﺤﻔﻆ أي إﻋﺪادات ﺑﻌﺪ.",
+	["Save over"] = "اﺳﺘﺒﺪال",
+	["Replace this preset with your options as they are now?"] = "ﻫﻞ ﺗﺮﻳﺪ اﺳﺘﺒﺪال ﻫﺬا اﻹﻋﺪاد ﺑﺨﻴﺎراﺗﻚ اﻟﺤﺎﻟﻴﺔ؟",
+	["Delete this preset?"] = "ﻫﻞ ﺗﺮﻳﺪ ﺣﺬف ﻫﺬا اﻹﻋﺪاد؟",
+	["My preset"] = "إﻋﺪادي",
 }
 WORDS["chinese"] = {
 	["Presets"] = "预设",
@@ -4815,6 +5109,16 @@ WORDS["chinese"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "在建造菜单里加一个链接，可以回到被新建筑替代的旧建筑。",
 	["Show old buildings"] = "显示旧建筑",
 	["Show new buildings"] = "显示新建筑",
+	["My Presets"] = "我的预设",
+	["Player:"] = "玩家：",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "每位玩家都有自己的选项和预设。语言和触屏模式所有人共用。",
+	["Name for a new preset"] = "新预设的名称",
+	["SAVE NEW"] = "存为新预设",
+	["You haven't saved any presets yet."] = "你还没有保存任何预设。",
+	["Save over"] = "覆盖",
+	["Replace this preset with your options as they are now?"] = "用当前选项替换这个预设吗？",
+	["Delete this preset?"] = "删除这个预设吗？",
+	["My preset"] = "我的预设",
 }
 WORDS["french"] = {
 	["Presets"] = "Préréglages",
@@ -5137,6 +5441,16 @@ WORDS["french"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Ajoute au menu de construction un lien vers les bâtiments remplacés.",
 	["Show old buildings"] = "Voir les anciens bâtiments",
 	["Show new buildings"] = "Voir les nouveaux bâtiments",
+	["My Presets"] = "Mes préréglages",
+	["Player:"] = "Joueur :",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "Chaque joueur a ses propres options et préréglages. La langue et le mode tactile sont communs à tous.",
+	["Name for a new preset"] = "Nom du nouveau préréglage",
+	["SAVE NEW"] = "CRÉER",
+	["You haven't saved any presets yet."] = "Vous n'avez pas encore enregistré de préréglage.",
+	["Save over"] = "Écraser",
+	["Replace this preset with your options as they are now?"] = "Remplacer ce préréglage par vos options actuelles ?",
+	["Delete this preset?"] = "Supprimer ce préréglage ?",
+	["My preset"] = "Mon préréglage",
 }
 WORDS["german"] = {
 	["Presets"] = "Voreinstellungen",
@@ -5460,6 +5774,16 @@ WORDS["german"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Ein Link im Baumenü führt zurück zu den Gebäuden, die ersetzt wurden.",
 	["Show old buildings"] = "Alte Gebäude zeigen",
 	["Show new buildings"] = "Neue Gebäude zeigen",
+	["My Presets"] = "Meine Vorlagen",
+	["Player:"] = "Spieler:",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "Jeder Spieler hat eigene Optionen und Voreinstellungen. Sprache und Touchscreen-Modus gelten für alle.",
+	["Name for a new preset"] = "Name für eine neue Voreinstellung",
+	["SAVE NEW"] = "SPEICHERN",
+	["You haven't saved any presets yet."] = "Sie haben noch keine Voreinstellungen gespeichert.",
+	["Save over"] = "Überschreiben",
+	["Replace this preset with your options as they are now?"] = "Diese Voreinstellung durch Ihre jetzigen Optionen ersetzen?",
+	["Delete this preset?"] = "Diese Voreinstellung löschen?",
+	["My preset"] = "Meine Voreinstellung",
 }
 WORDS["italian"] = {
 	["Presets"] = "Preimpostazioni",
@@ -5783,6 +6107,16 @@ WORDS["italian"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Aggiunge al menu di costruzione un link agli edifici sostituiti.",
 	["Show old buildings"] = "Mostra i vecchi edifici",
 	["Show new buildings"] = "Mostra i nuovi edifici",
+	["My Presets"] = "I miei preset",
+	["Player:"] = "Giocatore:",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "Ogni giocatore ha le sue opzioni e preimpostazioni. Lingua e modalità touchscreen valgono per tutti.",
+	["Name for a new preset"] = "Nome della nuova preimpostazione",
+	["SAVE NEW"] = "SALVA",
+	["You haven't saved any presets yet."] = "Non hai ancora salvato preimpostazioni.",
+	["Save over"] = "Sovrascrivi",
+	["Replace this preset with your options as they are now?"] = "Sostituire questa preimpostazione con le tue opzioni attuali?",
+	["Delete this preset?"] = "Eliminare questa preimpostazione?",
+	["My preset"] = "La mia preimpostazione",
 }
 WORDS["japanese"] = {
 	["Presets"] = "プリセット",
@@ -6110,6 +6444,16 @@ WORDS["japanese"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "建設メニューに、新しい建物に置き換わった建物へ戻るリンクを追加します。",
 	["Show old buildings"] = "旧式の建物を表示",
 	["Show new buildings"] = "新しい建物を表示",
+	["My Presets"] = "マイプリセット",
+	["Player:"] = "プレイヤー：",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "オプションとプリセットはプレイヤーごとに保存されます。言語とタッチスクリーンモードは全員共通です。",
+	["Name for a new preset"] = "新しいプリセットの名前",
+	["SAVE NEW"] = "新規保存",
+	["You haven't saved any presets yet."] = "保存したプリセットはまだありません。",
+	["Save over"] = "上書き",
+	["Replace this preset with your options as they are now?"] = "このプリセットを今の設定で上書きしますか？",
+	["Delete this preset?"] = "このプリセットを削除しますか？",
+	["My preset"] = "マイプリセット",
 }
 WORDS["koreana"] = {
 	["Presets"] = "프리셋",
@@ -6437,6 +6781,16 @@ WORDS["koreana"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "새 건물로 바뀐 이전 건물을 볼 수 있는 링크를 건설 메뉴에 추가합니다.",
 	["Show old buildings"] = "이전 건물 보기",
 	["Show new buildings"] = "새 건물 보기",
+	["My Presets"] = "내 프리셋",
+	["Player:"] = "플레이어:",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "옵션과 프리셋은 플레이어마다 따로 저장됩니다. 언어와 터치스크린 모드는 모두 같이 씁니다.",
+	["Name for a new preset"] = "새 프리셋 이름",
+	["SAVE NEW"] = "새로 저장",
+	["You haven't saved any presets yet."] = "아직 저장한 프리셋이 없습니다.",
+	["Save over"] = "덮어쓰기",
+	["Replace this preset with your options as they are now?"] = "이 프리셋을 지금 옵션으로 바꿀까요?",
+	["Delete this preset?"] = "이 프리셋을 삭제할까요?",
+	["My preset"] = "내 프리셋",
 }
 WORDS["polish"] = {
 	["Presets"] = "Gotowe ustawienia",
@@ -6761,6 +7115,16 @@ WORDS["polish"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Dodaje w menu budowy link do budynków zastąpionych przez nowe.",
 	["Show old buildings"] = "Pokaż stare budynki",
 	["Show new buildings"] = "Pokaż nowe budynki",
+	["My Presets"] = "Moje zestawy",
+	["Player:"] = "Gracz:",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "Każdy gracz ma własne opcje i zestawy ustawień. Język i tryb dotykowy są wspólne dla wszystkich.",
+	["Name for a new preset"] = "Nazwa nowego zestawu",
+	["SAVE NEW"] = "ZAPISZ",
+	["You haven't saved any presets yet."] = "Nie masz jeszcze zapisanych zestawów.",
+	["Save over"] = "Nadpisz",
+	["Replace this preset with your options as they are now?"] = "Zastąpić ten zestaw bieżącymi opcjami?",
+	["Delete this preset?"] = "Usunąć ten zestaw?",
+	["My preset"] = "Mój zestaw",
 }
 WORDS["russian"] = {
 	["Presets"] = "Предустановки",
@@ -7088,6 +7452,16 @@ WORDS["russian"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Добавляет в меню строительства ссылку на здания, которые заменены новыми.",
 	["Show old buildings"] = "Показать старые здания",
 	["Show new buildings"] = "Показать новые здания",
+	["My Presets"] = "Мои наборы",
+	["Player:"] = "Игрок:",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "У каждого игрока свои настройки и предустановки. Язык и сенсорный режим общие для всех.",
+	["Name for a new preset"] = "Название новой предустановки",
+	["SAVE NEW"] = "СОХРАНИТЬ",
+	["You haven't saved any presets yet."] = "Вы ещё не сохранили ни одной предустановки.",
+	["Save over"] = "Перезаписать",
+	["Replace this preset with your options as they are now?"] = "Заменить эту предустановку вашими текущими настройками?",
+	["Delete this preset?"] = "Удалить эту предустановку?",
+	["My preset"] = "Моя предустановка",
 }
 WORDS["spanish"] = {
 	["Presets"] = "Preajustes",
@@ -7412,5 +7786,15 @@ WORDS["spanish"] = {
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Añade al menú de construcción un enlace a los edificios reemplazados.",
 	["Show old buildings"] = "Ver edificios antiguos",
 	["Show new buildings"] = "Ver edificios nuevos",
+	["My Presets"] = "Mis preajustes",
+	["Player:"] = "Jugador:",
+	["Each player has their own options and presets. Language and touchscreen mode are shared by all."] = "Cada jugador tiene sus propias opciones y preajustes. El idioma y el modo táctil son comunes a todos.",
+	["Name for a new preset"] = "Nombre del nuevo preajuste",
+	["SAVE NEW"] = "GUARDAR",
+	["You haven't saved any presets yet."] = "Todavía no has guardado ningún preajuste.",
+	["Save over"] = "Sobrescribir",
+	["Replace this preset with your options as they are now?"] = "¿Sustituir este preajuste por tus opciones actuales?",
+	["Delete this preset?"] = "¿Borrar este preajuste?",
+	["My preset"] = "Mi preajuste",
 }
 -- [words end]

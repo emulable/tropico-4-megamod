@@ -359,3 +359,13 @@ Zachowaj stare budynki
 Dodaje w menu budowy link do budynków zastąpionych przez nowe.
 Pokaż stare budynki
 Pokaż nowe budynki
+Moje zestawy
+Gracz:
+Każdy gracz ma własne opcje i zestawy ustawień. Język i tryb dotykowy są wspólne dla wszystkich.
+Nazwa nowego zestawu
+ZAPISZ
+Nie masz jeszcze zapisanych zestawów.
+Nadpisz
+Zastąpić ten zestaw bieżącymi opcjami?
+Usunąć ten zestaw?
+Mój zestaw

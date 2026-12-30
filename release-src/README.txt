@@ -1,4 +1,4 @@
-TROPICO 4 MEGAMOD                                                      v2
+TROPICO 4 MEGAMOD                                                      v3
 =========================================================================
 
 Tropico 4 was built for the screens of 2011, so on a 4K monitor its
@@ -86,6 +86,11 @@ itself. Setup makes a backup copy first and checks it, and it can put the
 original back at any time. If you'd rather leave the program alone, use
 part 12 instead or switch both off. Everything else still works, and
 "Without part 10" below says what you give up.
+
+Where part 10 changes the program, Setup also leaves faultrep.dll (see part
+12) beside it as a spare. It does nothing there. If a repair puts the
+original Tropico4.exe back, it makes the same fix in memory, so nothing is
+lost. Taking part 10 out removes it too.
 
 About part 12. This is the same fix, made in the computer's memory while
 the game runs. It adds one file, faultrep.dll, beside Tropico4.exe and
@@ -399,6 +404,13 @@ have to look at a single one, because the first page has five presets:
 "Undo" takes back the last preset. Cozy leaves the Visuals page and the
 Time and Weather page alone, apart from turning random disasters off, and
 it leaves Zoom out and Building transparency alone too.
+
+You can save presets of your own on the page "My Presets". Type a name, or
+leave the box empty, and press SAVE NEW. Later you can use a preset, save
+over it or delete it. Each of the game's player profiles (you pick one on
+the main menu) has its own options and presets, so two people on one
+computer don't change each other's settings. Language and touchscreen mode
+are the same for everybody.
 
 The rest is sorted into groups, down the left side. "All Options" has
 everything in one list, and "Changed" shows only what you have changed,
@@ -1024,8 +1036,9 @@ repairing the game. Wait a minute and run Setup again. It checks this
 before it changes anything, so nothing is left half done.
 
 GOG Galaxy's "Verify / Repair" or Steam's "Verify integrity of game files"
-puts back the original Tropico4.exe. That undoes part 10 (part 12 is not
-touched), so run Setup and choose A to have it again.
+puts back the original Tropico4.exe. That undoes part 10, and the spare
+faultrep.dll takes over in memory (part 12 is not touched). To have the
+file changed again, run Setup, type 10 and then A.
 
 If a citizen says something that can't be true of them, or the People in
 Need page shows a number you can prove wrong, please report the line or

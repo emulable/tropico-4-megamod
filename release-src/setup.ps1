@@ -109,7 +109,7 @@ function Say-P([string] $text, [string] $indent = " ") {
 }
 
 if ($UserData -ne "" -and (Test-Path -LiteralPath $UserData -PathType Container)) { $env:APPDATA = $UserData }
-$Version = "2"
+$Version = "3"
 $HomeName = "4K UI Scaling"                      # the mod's own folder inside the game folder
 $Root = Split-Path $PSScriptRoot -Parent            # the 4K UI Scaling folder this script belongs to
 $Patcher = Join-Path $PSScriptRoot "patch-exe.ps1"
@@ -852,7 +852,16 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
     }
 
     # 4. the same fix in memory (after part 10, so that a changed exe has been put back first when one replaces the other)
-    $log += Set-Memory $gameDir $home4 $state ([bool] $want["memory"])
+    # Where the file is changed, the DLL is left beside it too, as a spare: it sees the change and does nothing, and it
+    # makes the same fix if a repair (GOG Galaxy's, say) puts the original exe back. Another program's file stays.
+    $there = Join-Path $gameDir "faultrep.dll"
+    $spare = $want["exe"] -and (Exe-State $exe $backupDir).State -eq "patched" -and (Dll-Build $exe) -ne "" -and
+        (-not (Test-Path -LiteralPath $there) -or (Hash-Of $there) -eq (Hash-Of $Dll) -or (Hash-Of $there) -eq $state.dll)
+    if ($spare) {
+        [void] (Set-Memory $gameDir $home4 $state $true)
+        $log += "memory    " + (L "spare (faultrep.dll beside the changed exe; it does nothing unless the original exe comes back)")
+    }
+    else { $log += Set-Memory $gameDir $home4 $state ([bool] $want["memory"]) }
 
     # 5. remember and write the record
     $state.version = $Version
@@ -922,6 +931,8 @@ function Get-Now {
     $now["memory"] = Memory-State $gameDir $state
     $es = Exe-State $exe (Join-Path $home4 "backup")
     $now["exe"] = switch ($es.State) { "original" { "off" } "patched" { "on" } "unknown" { "n/a" } default { "part" } }
+    # (beside a changed exe, faultrep.dll is only the spare of part 10, not part 12)
+    if (($now["exe"] -eq "on" -or $now["exe"] -eq "part") -and $now["memory"] -ne "n/a") { $now["memory"] = "off" }
     return $now
 }
 

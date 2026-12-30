@@ -186,7 +186,7 @@ do
 	local said = PrintedLines(G.take_extras)
 	same("five refused, each one said", #said, 5)
 	PrintedLines(G.take_extras)
-	same("two taken, also after a second time", G.extras .. " " .. #G.rules .. " " .. #G.groups, "2 71 14")
+	same("two taken, also after a second time", G.extras .. " " .. #G.rules .. " " .. #G.groups, "2 71 15")
 	same("its first step until chosen", T4RulesGet("bees"), 0)
 	OpenDialog = nil
 	w = open()
@@ -233,7 +233,7 @@ do
 	w:OnDestroy()
 	T4RulesExtra, own_files = nil, {}
 	G.take_extras()
-	same("all gone: no page", #G.rules .. " " .. #G.groups, "69 13")
+	same("all gone: no page", #G.rules .. " " .. #G.groups, "69 14")
 end
 
 -- the main menu: Mod Options on its empty line, right below Options; the menu waits behind the window and comes back
@@ -271,4 +271,97 @@ same("main menu: a window that does not open leaves the menu there", tostring(me
 G.errors = before
 same("main menu: another menu (no empty line): left alone", main_menu{ "idNewGame", "idOptions", "idExit" }.T4RulesEntry, false)
 same("errors", G.errors, 0)
+-- the player's own presets, one set to each of the game's profiles
+do
+	local asked
+	function ShowQuestion(caption, text, callback, yes, no) asked = { text = text, answer = callback, yes = yes } end
+	DeveloperStorage = { T4Rules = { haze = 50, touch = "on" } }
+	g_UsersPC = { { name = "Ana" }, { name = "Ben" }, last_user = "Ana" }
+	g_CurrentUserPC = false
+	same("before the menu has picked: the last player", G.player(), "Ana")
+	same("who was there before starts with the choices of before", T4RulesGet("haze"), 50)
+	same("what goes with the computer is shared", T4RulesGet("touch"), "on")
+	T4RulesSet("haze", 100)
+	g_CurrentUserPC, g_UsersPC.last_user = "Ben", "Ben"
+	Msg("AccountStorageChanged", 1)
+	same("the other player has their own", T4RulesGet("haze"), 50)
+	same("and the shared one", T4RulesGet("touch"), "on")
+
+	w = open()
+	class("SingleLineEdit", Window)
+	function SingleLineEdit:GetText() return self.words or "" end
+	function SingleLineEdit:SetMaxLen() end
+	local function fits(what)	-- (the grey hint lies in the name box on purpose)
+		for _, c in ipairs(w.children) do if c.words == "Name for a new preset" then c.visible = false end end
+		inside(w, what, 30, 965, 620)
+	end
+	page(w, "mine")
+	same("my presets: the page", w.group .. " " .. #w.mine, "mine 0")
+	fits("my presets, none")
+	w:SaveNew()
+	threads()
+	same("a name when none is typed", T4RulesMyPresets()[1].name, "My preset 1")
+	w.name_box.words = "  Lazy <color 1 2 3> Sunday  "
+	w:SaveNew()
+	threads()
+	same("a typed name, without signs the game would read", T4RulesMyPresets()[2].name, "Lazy color 1 2 3 Sunday")
+	same("a row each", #w.mine, 2)
+	fits("my presets, two")
+	same("in use at once", w.mine[2].use.words, "IN USE")
+
+	T4RulesSet("haze", 100)
+	w:Refresh()
+	same("no longer in use", w.mine[2].use.words, "USE THIS")
+	w.mine[2].use.OnButtonPressed()
+	same("loading brings it back", T4RulesGet("haze"), 50)
+	T4RulesBefore()
+	same("Undo takes it back", T4RulesGet("haze"), 100)
+
+	w.name_box.words = "My preset 1"
+	w:SaveNew()
+	same("the same name asks first", asked.yes, "Save over")
+	asked.answer("cancel")
+	same("no: left as it was", T4RulesMyPreset("My preset 1").choices.haze, 50)
+	w:SaveNew()
+	w.name_box.words = "My preset 1"
+	w:SaveNew()
+	asked.answer("ok")
+	threads()
+	same("yes: saved over, in its place", T4RulesMyPresets()[1].name .. " " .. T4RulesMyPresets()[1].choices.haze, "My preset 1 100")
+	same("language and touch are not in a preset", tostring(T4RulesMyPresets()[1].choices.touch) .. " " .. tostring(T4RulesMyPresets()[1].choices.language), "nil nil")
+
+	-- the ticks of "Custom" go with a preset
+	local song = Playlists.AllTracks[1].path
+	DeveloperStorage.T4Players[2].rules.songs_off = { [song] = true }
+	T4RulesSet("soundtrack", "pick")
+	T4RulesSavePreset("Quiet")
+	DeveloperStorage.T4Players[2].rules.songs_off = {}
+	same("other ticks: not in use", T4RulesMyPresetInUse("Quiet"), false)
+	T4RulesLoadPreset("Quiet")
+	same("its ticks are back", DeveloperStorage.T4Players[2].rules.songs_off[song], true)
+	same("and it is in use", T4RulesMyPresetInUse("Quiet"), true)
+
+	g_CurrentUserPC, g_UsersPC.last_user = "Ana", "Ana"
+	Msg("AccountStorageChanged", 1)
+	same("each sees only their own", #T4RulesMyPresets(), 0)
+	same("and has their own choices", T4RulesGet("haze"), 100)
+	for i = 1, 11 do T4RulesSavePreset("Set " .. i) end
+	page(w, "mine")
+	same("eight to a page", w.pages .. " " .. #w.mine, "2 8")
+	fits("my presets, full")
+	w.idNext.OnButtonPressed()
+	fits("my presets, second page")
+	T4RulesDeletePreset("Set 1")
+	same("deleted", #T4RulesMyPresets(), 10)
+
+	g_UsersPC[3] = { name = "Cy" }
+	g_CurrentUserPC, g_UsersPC.last_user = "Cy", "Cy"
+	Msg("AccountStorageChanged", 1)
+	same("a player made later starts as the mod starts", T4RulesGet("haze") .. " " .. #T4RulesMyPresets(), G.standard(G.rules[table.find(G.rules, "id", "haze")]) .. " 0")
+	G.forget_player("Ben")
+	same("a deleted profile takes its own with it", #DeveloperStorage.T4Players .. " " .. tostring(table.find(DeveloperStorage.T4Players, "name", "Ben")), "2 nil")
+	same("errors after the presets", G.errors, 0)
+	w:OnDestroy()
+	g_UsersPC, g_CurrentUserPC, SingleLineEdit, ShowQuestion = nil, nil, nil, nil
+end
 report("offline/window")

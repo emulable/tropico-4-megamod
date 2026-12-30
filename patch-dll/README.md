@@ -9,6 +9,9 @@ one function, `ReportFault`, which is passed on to Windows' own file. The name w
 | GOG 1.06 | 1433259298 | as the DLL loads; 16 stretches, plain byte swaps |
 | Steam | 1369838862 | the code is scrambled in the file, so at the program's first calls to Windows, once unscrambled |
 
+Where Setup changes the GOG exe itself (part 10), it puts the DLL beside it as a spare: it logs "patched already" and does
+nothing, and makes the fix if a repair puts the original exe back (both seen off screen, 2026-12-29).
+
 All or nothing: every byte is compared first. In any other program it only passes calls on. It writes `exe-patch.log`.
 
 | File | What |

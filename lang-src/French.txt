@@ -359,3 +359,13 @@ Garder les anciens bâtiments
 Ajoute au menu de construction un lien vers les bâtiments remplacés.
 Voir les anciens bâtiments
 Voir les nouveaux bâtiments
+Mes préréglages
+Joueur :
+Chaque joueur a ses propres options et préréglages. La langue et le mode tactile sont communs à tous.
+Nom du nouveau préréglage
+CRÉER
+Vous n'avez pas encore enregistré de préréglage.
+Écraser
+Remplacer ce préréglage par vos options actuelles ?
+Supprimer ce préréglage ?
+Mon préréglage

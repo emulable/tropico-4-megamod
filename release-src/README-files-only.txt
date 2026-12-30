@@ -1,5 +1,5 @@
 TROPICO 4 MEGAMOD
-The files-only download, version 2
+The files-only download, version 3
 
 This mod for Tropico 4 adds more colorful buildings, lights at night,
 darker nights, weather and time of day, ambient occlusion and

@@ -2,7 +2,7 @@
 
 Tropico 4 Megamod is a mod that changes a lot of things about Tropico 4 at once. The game is from 2011, and on a 4K screen its menus and text come out at about a quarter of the size they'd be at 1080p. The mod makes the interface, the text and the mouse cursor big enough to read at 4K, 1440p, ultrawide and 8K, so you don't have to drop the game down to 1080p. It also adds ambient occlusion and a sharpening filter that brings out the textures, lights up the city and the cars at night, gives your buildings more colors, and translates the game into Arabic, Russian and Chinese.
 
-This is **v2**. You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
+This is **v3**. You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
 
 If you searched for *Tropico 4 UI too small*, *Tropico 4 4K text*, *Tropico 4 UI scale*, *Tropico 4 high resolution HUD fix*, *Tropico 4 high DPI* or *Tropico 4 mouse cursor too small*, this is for that.
 
@@ -134,6 +134,8 @@ Everything about difficulty starts at the game's own value. There are five prese
 | Free Building | Buildings and blueprints are free and can go almost anywhere. |
 | Easy on the Eyes | There's no camera shake or lightning flashes, there's less haze, and messages stay longer. |
 
+You can save presets of your own on the *My Presets* page, and load, save over or delete them there. Each of the game's player profiles has its own options and presets, so two people on one computer don't change each other's settings. Language and touchscreen mode are the same for everybody.
+
 The pause menu also gets *Cheats*, which puts the game's own 33 cheats on one page.
 
 ## Weather, time of day and disasters
@@ -202,9 +204,11 @@ This is on to start with, and you can turn it off under *Mod Options > Building 
 2. Double-click `Tropico 4 Megamod Setup.cmd`. It finds a GOG or Steam install, or asks you where the game is.
 3. Type `A` and press Enter.
 
+Windows may warn you before it runs a downloaded script, and some antivirus programs distrust a `.dll` that changes a game in memory. Both files are open to read, the script as it is and the `.dll` as source in `patch-dll`, and you can untick the program fix if you'd rather.
+
 Setup is a PowerShell script you can open and read, and it never goes online. It needs Windows 10 or 11, though it has only been tried on 11.
 
-It copies the mod's script files into the game folder and doesn't modify any `.hpk` archive. The program fix changes the exe after backing it up and checking the backup, or adds `faultrep.dll` next to it, and the painted apartments add a few files made from your own game's files. Everything it did gets written to `what-was-changed.txt`. You can run Setup again to add or remove parts, and uninstalling puts it all back.
+It copies the mod's script files into the game folder and doesn't modify any `.hpk` archive. The program fix changes the exe after backing it up and checking the backup, or adds `faultrep.dll` next to it. Where it changes the exe, it leaves the `.dll` there too as a spare, which does nothing unless a repair puts the original exe back. And the painted apartments add a few files made from your own game's files. Everything it did gets written to `what-was-changed.txt`. You can run Setup again to add or remove parts, and uninstalling puts it all back.
 
 Your saved games are left alone. A game saved with the mod still loads without it, but some settings, like price rules, a held sky and god mode, get written into the save by the game itself. So pick the *Recommended* preset and save once before you remove the mod.
 

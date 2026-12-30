@@ -359,3 +359,13 @@ Conservar edificios antiguos
 Añade al menú de construcción un enlace a los edificios reemplazados.
 Ver edificios antiguos
 Ver edificios nuevos
+Mis preajustes
+Jugador:
+Cada jugador tiene sus propias opciones y preajustes. El idioma y el modo táctil son comunes a todos.
+Nombre del nuevo preajuste
+GUARDAR
+Todavía no has guardado ningún preajuste.
+Sobrescribir
+¿Sustituir este preajuste por tus opciones actuales?
+¿Borrar este preajuste?
+Mi preajuste

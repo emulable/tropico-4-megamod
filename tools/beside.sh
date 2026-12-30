@@ -7,7 +7,7 @@
 R="$(cd "$1" && pwd)"; MIN="$2"; shift 2
 DEV="$(cd "$(dirname "$0")/.." && pwd)"; T="$R/t4copy"; D="$T/ui4k-dev"
 for f in "$DEV"/mod/*.lua; do n="$(basename "$f")"; find "$T" -path "$D" -prune -o -name "$n" -print | while read -r c; do cmp -s "$f" "$c" || cp "$f" "$c"; done; done
-mkdir -p "$D"; cp -r "$DEV"/{harness,walks,tools,mod,run-test.ps1,params.lua} "$D/"
+mkdir -p "$D/settings-backup"; cp -r "$DEV"/{harness,walks,tools,mod,run-test.ps1,params.lua} "$D/"
 export USERPROFILE="$(cygpath -w "$R/t4home")"; export APPDATA="$USERPROFILE\\AppData\\Roaming" LOCALAPPDATA="$USERPROFILE\\AppData\\Local"
 export T4_OWN_HOME=1 T4_QUIET=1 T4_MUTE=1 T4_QUIET_SIZE="${T4_QUIET_SIZE:-1920x1080}"
 # (the copy of the exe has another name for the lock that lets only one game run: "Tropico4Mutez")

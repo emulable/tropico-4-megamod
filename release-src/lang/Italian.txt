@@ -151,3 +151,4 @@ GOG 1.06.345 con una versione precedente della parte exe di questa mod
 la versione Steam
 diversa dalla versione GOG provata
 Questa finestra non può mostrare la tua lingua, quindi i messaggi di Setup sullo schermo sono in inglese. Questo foglio ne spiega il menu.
+di riserva (faultrep.dll accanto all'exe modificato; non fa nulla finché non torna l'exe originale)

@@ -359,3 +359,13 @@ Keep old buildings
 Adds a link in the build menu back to the buildings that new ones replaced.
 Show old buildings
 Show new buildings
+My Presets
+Player:
+Each player has their own options and presets. Language and touchscreen mode are shared by all.
+Name for a new preset
+SAVE NEW
+You haven't saved any presets yet.
+Save over
+Replace this preset with your options as they are now?
+Delete this preset?
+My preset

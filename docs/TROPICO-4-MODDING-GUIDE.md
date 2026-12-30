@@ -549,6 +549,7 @@ For a bot or a test (`walks/lib/sv-bot.lua` is one):
 - **The options screen** has four tabs with the ids 1, 2, 4 and 8: General, Key bindings, Visuals (18 places), Online (nearly empty). A fifth tab has not been tried. **[measured]**
 - **"Auto" and the first start rate the graphics card by name** (`EngineOptions.GetGpuClass`, `HGE/core/EngineOptions.lua`), from a list that ends in 2010. Every later card is Low: no shadows, no grass, small textures. Asked with the game's own code: GTX 460 High; GTX 1070, RTX 4080, RX 580 and Intel all Low. **[source, run outside the game]**
 - **Where settings live**: `DeveloperStorage` is a table written to `%APPDATA%\Tropico 4\DeveloperStorage.lua`, and it's scrambled, so you can't edit it by hand, but if you put your own table inside it and call `SaveDeveloperStorage()`, it'll be there next time. **[measured, silent]** It's global to the program, while `AccountStorage` belongs to the player's profile.
+- **Player profiles on a PC** are the game's own, chosen on the main menu (`Game/UI/uiChooseProfile.lua`). The list is `AppData/users.lua`; each profile has `AppData/users/userN/` with its saved games and its `save.lua` (`AccountStorage`: sound, keys, achievements, progress). `SetCurrentUserPC(name)` switches and `g_CurrentUserPC` names the one in use (`Game/PlayerProfile.lua:124`). Whatever a mod puts in `DeveloperStorage` does not change with the profile. **[source]**
 - **If your mod is removed** while one of its extra video levels is saved, the game starts and falls back to plain defaults until the player picks a level. **[measured]**
 
 ---
@@ -1325,7 +1326,7 @@ Here's all of Mod Options page by page, and then the other places where the mod 
 ### How a choice works
 
 - A choice takes effect at once and is written to the game's settings file. There is nothing to apply or save.
-- It belongs to the player, not to the city. Every game you start or load gets your choices of today, whatever was in force when it was saved.
+- It belongs to the player's profile (Language and Touchscreen mode to the computer), not to the city. Every game you start or load gets your choices of today, whatever was in force when it was saved.
 - **City** in the tables means the option acts on a running city, so from the main menu it is only remembered.
 - The tutorial, online challenges and observer mode are left alone, and Mod Options is gray there.
 - Some things the game itself writes into a save: the price changes (Economy and All costs), the time of day, the weather and god mode. They stay if the mod is removed. To take them out of a city, load it, pick the Recommended preset, and save again. The rest lives only in the running scripts.
@@ -1346,6 +1347,12 @@ Each sets many options at once. **Undo** at the foot puts back what was there be
 | Default | Everything as the game shipped, bugs included. The bigger interface stays. |
 | Free Building | Buildings and blueprints free, build almost anywhere, smallest placing steps, 5-degree turning, random home looks. Nothing else is touched. |
 | Easy on the Eyes | No camera shake or lightning flashes, Haze at 50%, messages twice as long. Nothing else is touched. |
+
+### My Presets
+
+A player's own presets. **SAVE NEW** keeps every option as it stands, under the typed name or as "My preset 1", "My preset 2" and so on. Each saved preset has **USE THIS**, **Save over** and **Delete**, and the last two ask first. A preset holds all options but Language and Touchscreen mode, and with the soundtrack on Custom it holds the song ticks too. Options added to the mod later are left as they are when an older preset is loaded.
+
+Each of the game's player profiles has its own options and presets, in the settings file as `DeveloperStorage.T4Players`, a list of `{ name, rules, presets }`. The first time, every existing profile gets a copy of the choices there were; a profile made later starts as the mod starts. Deleting a profile deletes its entry (the mod wraps `DeleteUserPC`), and `OnMsg.AccountStorageChanged` is where another player's choices are put to work. Code: `G.player_entry`, `T4RulesSavePreset` and `T4RulesList:MinePage` in `t4rules.lua`; test walk `walks/sv-profiles.lua`.
 
 ### Game Rules
 
