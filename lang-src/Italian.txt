@@ -177,7 +177,7 @@ Sempre tramonto, senza pioggia.
 Sempre notte, senza pioggia.
 Opzioni della mod
 Annulla
-Clicca su un brano per ascoltarlo. Vengono riprodotti solo i brani con la spunta. Per aggiungere i tuoi, metti file .ogg o .wav in %APPDATA%\Tropico 4\4K UI Scaling\Music. Il Setup della mod può aggiungere anche .mp3 e altri file.
+Clicca su un brano per ascoltarlo. Vengono riprodotti solo i brani con la spunta. Per aggiungere i tuoi, metti file .ogg o .wav in %APPDATA%\Tropico 4\megamod\Music. Il Setup della mod può aggiungere anche .mp3 e altri file.
 Non hai cambiato nulla.
 IN USO
 SCEGLI
@@ -264,7 +264,7 @@ Per gli altri caratteri. I menu sono disegnati per un carattere stretto: lettere
 Adatte ai menu
 Più grandi
 Dimensioni reali
-Clicca su un carattere per usarlo. Per aggiungere i tuoi, metti file .ttf in %APPDATA%\Tropico 4\4K UI Scaling\Fonts e riavvia il gioco.
+Clicca su un carattere per usarlo. Per aggiungere i tuoi, metti file .ttf in %APPDATA%\Tropico 4\megamod\Fonts e riavvia il gioco.
 Con altri caratteri alcuni testi potrebbero non starci.
 impossibile copiarlo nella cartella del gioco
 non è un carattere TrueType

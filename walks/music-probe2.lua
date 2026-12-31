@@ -1,7 +1,7 @@
 -- Which music files does the game play from an ordinary folder, one at a time? (music-probe.lua started them all
--- at once, but music has two channels only.) Test files "t4test ..." in %APPDATA%\Tropico 4\4K UI Scaling\Music.
+-- at once, but music has two channels only.) Test files "t4test ..." in %APPDATA%\Tropico 4\megamod\Music.
 local function say(s) print("[UI4K] WALK: MUSIC " .. s) FlushLogFile() end
-local DIR = "AppData/4K UI Scaling/Music/"
+local DIR = "AppData/megamod/Music/"
 return {
 	scenario = "game",
 	steps = {

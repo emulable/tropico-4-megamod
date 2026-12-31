@@ -1,7 +1,7 @@
 -- Which music files does the game play from an ordinary folder? Lists the folder and plays each test file (made
--- by hand: "t4test ..." in %APPDATA%\Tropico 4\4K UI Scaling\Music), and says how long each one really played.
+-- by hand: "t4test ..." in %APPDATA%\Tropico 4\megamod\Music), and says how long each one really played.
 local function say(s) print("[UI4K] WALK: MUSIC " .. s) FlushLogFile() end
-local DIR = "AppData/4K UI Scaling/Music/"
+local DIR = "AppData/megamod/Music/"
 return {
 	scenario = "game",
 	steps = {

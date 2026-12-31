@@ -55,7 +55,7 @@ LE PROGRAMME DU JEU, Tropico4.exe
 État actuel : {0} (SHA-256 {1})
 Il est tel que le programme d'installation du jeu l'a laissé, pour autant que cet outil puisse le savoir.
 Jusqu'à dix-neuf petits endroits y sont modifiés : six dans le code qui dessine les lettres (son espace de travail pour une lettre est de 128 x 256 points au lieu de 64 x 64), un dans l'outil de routes (un interrupteur pour les zones interdites peintes), trois dans le code qui ouvre la fenêtre (un interrupteur pour le plein écran sans bordure), trois dans le code qui prépare l'image des routes (pour qu'elles restent visibles près de la caméra) trois dans le code qui charge les shaders (pour que le jeu ne plante pas quand il utilise plus de 2 Go de mémoire) et trois dans la liste des lumières (pour que chaque bâtiment puisse avoir ses lampes la nuit).
-Copie de sauvegarde de l'original : aucune dans 4K UI Scaling\backup. (Setup en fait une quand il modifie un exe d'origine.)
+Copie de sauvegarde de l'original : aucune dans megamod\backup. (Setup en fait une quand il modifie un exe d'origine.)
 Copie de sauvegarde de l'original : {0} (SHA-256 {1})
 LE MÊME CORRECTIF EN MÉMOIRE, faultrep.dll
 Le fichier faultrep.dll a été ajouté dans le dossier du jeu. Le jeu le charge à la place du rapporteur de plantages de Windows ; le fichier transmet les appels à celui-ci et fait les modifications en mémoire. Il écrit exe-patch.log à côté de lui. Supprimez les deux pour vous en débarrasser.
@@ -64,12 +64,12 @@ Un fichier que Setup allait écraser ou supprimer, et qui n'était pas identique
 NON TOUCHÉS
 Vos parties sauvegardées et vos réglages (%APPDATA%\Tropico 4), toutes les archives .hpk, tous les autres fichiers du jeu.
 Tant que le module de démarrage est actif, le mod garde lui-même une copie de réserve des shaders enregistrés par le jeu : %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. La désinstallation la supprime.
-Tant que le module du curseur est actif, le mod crée ses images de curseur agrandies dans %APPDATA%\Tropico 4\4K UI Scaling\*.tga, à partir de celles du jeu. La désinstallation les supprime.
-Tant que le module des graphismes est actif et que la netteté ou l'occlusion ambiante est utilisée, le mod garde ses effets d'image dans %APPDATA%\Tropico 4\4K UI Scaling\picture_*.fx. La désinstallation les supprime.
-Votre musique est dans %APPDATA%\Tropico 4\4K UI Scaling\Music. Setup ne la supprime jamais, la désinstallation non plus.
-Vos polices sont dans %APPDATA%\Tropico 4\4K UI Scaling\Fonts. Setup n'y touche jamais, la désinstallation non plus.
-Le jeu ne peut lire que les polices de son propre dossier : le mod y met donc une copie de chacune, Fonts\own-*.ttf, ainsi que des polices libres fournies avec lui (4K UI Scaling\fonts, chacune avec sa licence). La désinstallation supprime ces copies.
-Les mods faits pour celui-ci sont dans %APPDATA%\Tropico 4\4K UI Scaling\Add-ons. Setup n'y touche jamais, la désinstallation non plus.
+Tant que le module du curseur est actif, le mod crée ses images de curseur agrandies dans %APPDATA%\Tropico 4\megamod\*.tga, à partir de celles du jeu. La désinstallation les supprime.
+Tant que le module des graphismes est actif et que la netteté ou l'occlusion ambiante est utilisée, le mod garde ses effets d'image dans %APPDATA%\Tropico 4\megamod\picture_*.fx. La désinstallation les supprime.
+Votre musique est dans %APPDATA%\Tropico 4\megamod\Music. Setup ne la supprime jamais, la désinstallation non plus.
+Vos polices sont dans %APPDATA%\Tropico 4\megamod\Fonts. Setup n'y touche jamais, la désinstallation non plus.
+Le jeu ne peut lire que les polices de son propre dossier : le mod y met donc une copie de chacune, Fonts\own-*.ttf, ainsi que des polices libres fournies avec lui (megamod\fonts, chacune avec sa licence). La désinstallation supprime ces copies.
+Les mods faits pour celui-ci sont dans %APPDATA%\Tropico 4\megamod\Add-ons. Setup n'y touche jamais, la désinstallation non plus.
 Tant que le module Dans le besoin est actif, une partie que vous sauvegardez contient le décompte de la page (un petit tableau dans la sauvegarde). Une telle sauvegarde se charge sans le mod ; le jeu ne lit alors pas le tableau. Tant que le module des citoyens est actif, les nouveaux arrivants reçoivent leurs noms de ses listes ; ils les gardent sans le mod.
 Tant que le module des règles est actif, les règles choisies dans le jeu sont écrites dans le fichier de réglages du jeu (DeveloperStorage.lua), et les règles de prix, un ciel figé et le mode Dieu dans les parties sauvegardées entre-temps, par le jeu lui-même. Avant de retirer ce module : chargez la sauvegarde, choisissez le préréglage Recommandé dans Options du mod, puis sauvegardez à nouveau.
 COMMENT TOUT REMETTRE EN ÉTAT
@@ -77,9 +77,9 @@ Le plus simple : double-cliquez sur "Tropico 4 Megamod Setup.cmd" dans ce dossie
 À la main :
 Quittez le jeu.
 Supprimez les fichiers de script énumérés ci-dessus. Les dossiers de la deuxième liste peuvent aussi être supprimés une fois vides.
-Si l'exe est modifié : copiez 4K UI Scaling\backup\Tropico4.exe.original par-dessus Tropico4.exe dans le dossier du jeu. (« Vérifier / réparer » de GOG Galaxy et « Vérifier l'intégrité des fichiers du jeu » de Steam remettent aussi l'exe d'origine.)
+Si l'exe est modifié : copiez megamod\backup\Tropico4.exe.original par-dessus Tropico4.exe dans le dossier du jeu. (« Vérifier / réparer » de GOG Galaxy et « Vérifier l'intégrité des fichiers du jeu » de Steam remettent aussi l'exe d'origine.)
 Si faultrep.dll a été ajouté (voir ci-dessus) : supprimez-le du dossier du jeu, ainsi qu'exe-patch.log.
-Supprimez ce dossier 4K UI Scaling, ainsi que le dossier du même nom dans %APPDATA%\Tropico 4 s'il existe.
+Supprimez ce dossier megamod, ainsi que le dossier du même nom dans %APPDATA%\Tropico 4 s'il existe.
 Si Détails était sur Max, ou Dist. Horizon ou Ombres sur Extrême ou Maximum, choisissez ensuite à nouveau un niveau dans Options > Visuels : sans le mod, le jeu ne connaît pas ces noms.
 Setup, README et fichiers du mod copiés dans {0}
 actif (copies écrites : {0} sur {1} ; les autres existaient déjà)
@@ -88,7 +88,7 @@ actif (il était déjà modifié)
 NON MODIFIÉ : l'outil ne connaît pas ce Tropico4.exe, il n'y a donc pas touché.
 Le mod fonctionne sans ce module ; voir README.txt, « Without part 10 ».
 NON MODIFIÉ : l'outil de correctif a refusé :
-actif (modifié maintenant ; copie de sauvegarde dans 4K UI Scaling\backup)
+actif (modifié maintenant ; copie de sauvegarde dans megamod\backup)
 inactif (c'est l'original)
 inactif (inconnu de l'outil ; non touché)
 NON RESTAURÉ : l'outil de correctif a refusé :
@@ -134,9 +134,9 @@ il est en lecture seule (clic droit dessus, Propriétés, et décochez Lecture s
 Tropico4.exe ne peut pas être modifié pour le moment : {0}
 Si un autre programme l'utilise (un antivirus, un débogueur, GOG Galaxy ou Steam qui répare le jeu), attendez qu'il ait fini ou fermez-le, puis relancez ce programme. Ou laissez le module 10 tel quel et utilisez le module 12, qui ne modifie aucun fichier. Rien n'a été modifié.
 ARRÊT sur une erreur :
-Ce qui avait été fait avant reste fait. Relancez Setup pour terminer ou pour désinstaller ; les fichiers remplacés, s'il y en a, sont dans 4K UI Scaling\backup dans le dossier du jeu.
+Ce qui avait été fait avant reste fait. Relancez Setup pour terminer ou pour désinstaller ; les fichiers remplacés, s'il y en a, sont dans megamod\backup dans le dossier du jeu.
 Le relevé de chaque modification, et comment l'annuler à la main : {0}
-Tropico 4 Megamod est retiré du jeu. Le dossier 4K UI Scaling dans le dossier du jeu ne contient plus que le relevé, le programme Setup et les sauvegardes ; supprimez-le quand vous voulez.
+Tropico 4 Megamod est retiré du jeu. Le dossier megamod dans le dossier du jeu ne contient plus que le relevé, le programme Setup et les sauvegardes ; supprimez-le quand vous voulez.
 Si Détails était sur Max, ou Dist. Horizon ou Ombres sur Extrême ou Maximum, choisissez à nouveau un niveau dans Options > Visuels.
 Votre musique a été laissée où elle est : {0}
 Pour changer de modules ou désinstaller plus tard : "Tropico 4 Megamod Setup.cmd" dans {0}

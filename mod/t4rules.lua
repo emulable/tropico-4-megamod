@@ -805,7 +805,7 @@ local SLOPES = { steeper = { 2100, 1800 }, steep = { 2700, 2700 }, any = { 5340,
 -- for the largest buildings). Of 600 places tried on DoroDoro a house could stand on 201 under the game's rule and
 -- on 257, 414 and 503 with these; no limit at all gave 504. Without the closed land opened, the slopes alone gave 217.
 local GROUND = { more = 1, much = 2, all = 4 }
-local LAND_DIR = "AppData/4K UI Scaling/"	-- t4cursor.lua's folder; the empty mask is written there
+local LAND_DIR = "AppData/megamod/"	-- t4cursor.lua's folder; the empty mask is written there
 local GRID = { finer = 100, free = 10 }	-- the invisible grid a building snaps to, in centimetres; the game's is 300
 local GAME_ZOOM = 7500		-- hr.RTSCamera.MaxZoom as the game ships it (Game/config/config.lua)
 
@@ -3046,7 +3046,7 @@ G.groups = GROUPS	-- (for the test walks)
 -- step. T4RulesGet("mymod_vacation") gives the value in force. The choice is kept in the settings file with all the others,
 -- and no preset touches it. What is wrong with an option is said in the game's log, and the rest of the menu stays as it is.
 --
--- Files can go where any loose file can, or into ADDON_DIR (%APPDATA%\Tropico 4\4K UI Scaling\Add-ons). The .lua files in
+-- Files can go where any loose file can, or into ADDON_DIR (%APPDATA%\Tropico 4\megamod\Add-ons). The .lua files in
 -- there are read with this one, at the start of the game, and the page lists them: each can be switched off, and moved up. They
 -- are read from the top of the list down, so where two change the same thing, the lower one wins. The first line of a file, if
 -- it is a comment, says in the list what the file does. The mod's Setup never touches that folder.
@@ -3274,7 +3274,7 @@ end
 -- running, the updater leaves update-request.txt in AppData; this side saves the city, says so in update-ready.txt and
 -- quits. After installing, the updater leaves update-resume.txt and starts the game again, and the save is loaded.
 do
-	local U = { dir = "AppData/4K UI Scaling/", save = "modupdate.sav", program = "4K UI Scaling/Update Tropico 4 Megamod.cmd" }
+	local U = { dir = "AppData/megamod/", save = "modupdate.sav", program = "megamod/Update Tropico 4 Megamod.cmd" }
 	G.update = U
 	local function write(name, text)
 		local f = io.open(U.dir .. name, "w")
@@ -3758,7 +3758,7 @@ if rawget(_G, "DefineClass") then
 			end
 			self.playing = self:Part(label(self, W.right, W.top + 84 + SONG_ROWS * W.song, 700, 24, "Pregame18Bold"))
 			self:Part(label(self, W.right, W.top + 112 + SONG_ROWS * W.song, 700, 66, "Pregame16")):SetText(
-				T("Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."))
+				T("Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."))
 		elseif self.group == "fonts" then
 			local top, rows = W.top, per_page / 2
 			if rule_of("language") then
@@ -3774,7 +3774,7 @@ if rawget(_G, "DefineClass") then
 				end
 			end
 			self:Part(label(self, W.right, top + 2 * W.row + 10 + rows * W.song, 700, 112, "Pregame16")):SetText(
-				T("Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game.") .. "\n" ..
+				T("Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game.") .. "\n" ..
 				T("With other fonts some text may not fit.") ..
 				(self.warned and "\n" .. T("A name in orange, marked (!), may cut off words or letters in your language.") or ""))
 		elseif self.group == "report" then
@@ -4955,7 +4955,7 @@ WORDS["arabic"] = {
 	["Always night, no rain."] = "ﻟﻴﻞ داﺋﻢ، ﺑﻼ ﻣﻄﺮ.",
 	["Mod Options"] = "ﺧﻴﺎرات اﻟﻤﻮد",
 	["Undo"] = "ﺗﺮاﺟُﻊ",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "اﻧﻘﺮ ﻋﻠﻰ أﻏﻨﻴﺔ ﻟﺘﺸﻐﻴﻠﻬﺎ. ﻻ ﺗﺪﺧﻞ ﻓﻲ اﻟﺘﻨﺎوب إﻻ اﻷﻏﺎﻧﻲ اﻟﻤﺆﺷَّﺮ ﻋﻠﻴﻬﺎ. ﻹﺿﺎﻓﺔ أﻏﺎﻧﻴﻚ، ﺿﻊ ﻣﻠﻔﺎت .ogg أو .wav ﻓﻲ %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. وﻳﻤﻜﻦ ﻟﺒﺮﻧﺎﻣﺞ إﻋﺪاد اﻟﻤﻮد أﻳﻀﺎ إﺿﺎﻓﺔ ﻣﻠﻔﺎت .mp3 وﻏﻴﺮﻫﺎ.",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "اﻧﻘﺮ ﻋﻠﻰ أﻏﻨﻴﺔ ﻟﺘﺸﻐﻴﻠﻬﺎ. ﻻ ﺗﺪﺧﻞ ﻓﻲ اﻟﺘﻨﺎوب إﻻ اﻷﻏﺎﻧﻲ اﻟﻤﺆﺷَّﺮ ﻋﻠﻴﻬﺎ. ﻹﺿﺎﻓﺔ أﻏﺎﻧﻴﻚ، ﺿﻊ ﻣﻠﻔﺎت .ogg أو .wav ﻓﻲ %APPDATA%\\Tropico 4\\megamod\\Music. وﻳﻤﻜﻦ ﻟﺒﺮﻧﺎﻣﺞ إﻋﺪاد اﻟﻤﻮد أﻳﻀﺎ إﺿﺎﻓﺔ ﻣﻠﻔﺎت .mp3 وﻏﻴﺮﻫﺎ.",
 	["You haven't changed anything."] = "ﻟﻢ ﺗﻐﻴّﺮ ﺷﻴﺌﺎ.",
 	["IN USE"] = "ﻗﻴﺪ اﻻﺳﺘﺨﺪام",
 	["USE THIS"] = "اﺳﺘﺨﺪِم ﻫﺬا",
@@ -5025,7 +5025,7 @@ WORDS["arabic"] = {
 	["Fit to menus"] = "ﻣﻼءﻣﺔ اﻟﻘﻮاﺋﻢ",
 	["Larger"] = "أﻛﺒﺮ",
 	["Full size"] = "اﻟﺤﺠﻢ اﻟﻜﺎﻣﻞ",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "اﻧﻘﺮ ﻋﻠﻰ ﺧﻂ ﻻﺳﺘﺨﺪاﻣﻪ. ﻹﺿﺎﻓﺔ ﺧﻄﻮﻃﻚ، ﺿﻊ ﻣﻠﻔﺎت .ttf ﻓﻲ %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts وأﻋﺪ ﺗﺸﻐﻴﻞ اﻟﻠﻌﺒﺔ.",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "اﻧﻘﺮ ﻋﻠﻰ ﺧﻂ ﻻﺳﺘﺨﺪاﻣﻪ. ﻹﺿﺎﻓﺔ ﺧﻄﻮﻃﻚ، ﺿﻊ ﻣﻠﻔﺎت .ttf ﻓﻲ %APPDATA%\\Tropico 4\\megamod\\Fonts وأﻋﺪ ﺗﺸﻐﻴﻞ اﻟﻠﻌﺒﺔ.",
 	["With other fonts some text may not fit."] = "ﻗﺪ ﻻ ﺗﺘﺴﻊ ﺑﻌﺾ اﻟﻨﺼﻮص ﻣﻊ اﻟﺨﻄﻮط اﻷﺧﺮى.",
 	["Updates and Reporting Problems"] = "اﻟﺘﺤﺪﻳﺜﺎت واﻹﺑﻼغ ﻋﻦ اﻟﻤﺸﻜﻼت",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "ﻳﻔﺘﺢ GitHub ﻓﻲ ﻣﺘﺼﻔﺢ اﻹﻧﺘﺮﻧﺖ ﻟﺪﻳﻚ ﻣﻊ ﺗﻘﺮﻳﺮ ﻟﺘﻜﻤﻠﻪ. ﻻ ﻳُﺮﺳَﻞ ﺷﻲء ﺣﺘﻰ ﺗﺮﺳﻠﻪ أﻧﺖ ﻣﻦ ﻫﻨﺎك. ﺗﺤﺘﺎج إﻟﻰ ﺣﺴﺎب GitHub ﻣﺠﺎﻧﻲ.",
@@ -5303,7 +5303,7 @@ WORDS["chinese"] = {
 	["Always night, no rain."] = "永远是夜晚，不下雨。",
 	["Mod Options"] = "模组选项",
 	["Undo"] = "撤销",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "点击歌曲即可播放。只有勾选的歌曲会进入轮播。要添加自己的歌曲，请把 .ogg 或 .wav 文件放进 %APPDATA%\\Tropico 4\\4K UI Scaling\\Music。模组的 Setup 程序还能添加 .mp3 和其他文件。",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "点击歌曲即可播放。只有勾选的歌曲会进入轮播。要添加自己的歌曲，请把 .ogg 或 .wav 文件放进 %APPDATA%\\Tropico 4\\megamod\\Music。模组的 Setup 程序还能添加 .mp3 和其他文件。",
 	["You haven't changed anything."] = "你还没有做任何更改。",
 	["IN USE"] = "使用中",
 	["USE THIS"] = "使用这个",
@@ -5373,7 +5373,7 @@ WORDS["chinese"] = {
 	["Fit to menus"] = "适应菜单",
 	["Larger"] = "较大",
 	["Full size"] = "原始大小",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "点击字体即可使用。要添加自己的字体，请把 .ttf 文件放进 %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts，然后重新启动游戏。",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "点击字体即可使用。要添加自己的字体，请把 .ttf 文件放进 %APPDATA%\\Tropico 4\\megamod\\Fonts，然后重新启动游戏。",
 	["With other fonts some text may not fit."] = "使用其他字体时，有些文字可能放不下。",
 	["Updates and Reporting Problems"] = "更新与问题报告",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "在网页浏览器中打开 GitHub，里面有一份等你填完的报告。在你在那里提交之前，什么都不会发送。你需要一个免费的 GitHub 账户。",
@@ -5647,7 +5647,7 @@ WORDS["french"] = {
 	["Always night, no rain."] = "Toujours la nuit, sans pluie.",
 	["Mod Options"] = "Options du mod",
 	["Undo"] = "Annuler",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "Cliquez sur un morceau pour l'écouter. Seuls les morceaux cochés sont joués. Pour ajouter les vôtres, mettez des fichiers .ogg ou .wav dans %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. Le programme Setup du mod peut aussi ajouter des .mp3 et d'autres fichiers.",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "Cliquez sur un morceau pour l'écouter. Seuls les morceaux cochés sont joués. Pour ajouter les vôtres, mettez des fichiers .ogg ou .wav dans %APPDATA%\\Tropico 4\\megamod\\Music. Le programme Setup du mod peut aussi ajouter des .mp3 et d'autres fichiers.",
 	["You haven't changed anything."] = "Vous n'avez rien modifié.",
 	["IN USE"] = "ACTIF",
 	["USE THIS"] = "UTILISER",
@@ -5716,7 +5716,7 @@ WORDS["french"] = {
 	["Fit to menus"] = "Adaptée aux menus",
 	["Larger"] = "Plus grande",
 	["Full size"] = "Taille réelle",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Cliquez sur une police pour l'utiliser. Pour ajouter les vôtres, mettez des fichiers .ttf dans %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts et redémarrez le jeu.",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "Cliquez sur une police pour l'utiliser. Pour ajouter les vôtres, mettez des fichiers .ttf dans %APPDATA%\\Tropico 4\\megamod\\Fonts et redémarrez le jeu.",
 	["With other fonts some text may not fit."] = "Avec d'autres polices, certains textes peuvent déborder.",
 	["Updates and Reporting Problems"] = "Mises à jour et problèmes",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Ouvre GitHub dans votre navigateur avec un rapport à compléter. Rien n'est envoyé avant que vous ne le validiez là-bas. Il vous faut un compte GitHub gratuit.",
@@ -5990,7 +5990,7 @@ WORDS["german"] = {
 	["Always night, no rain."] = "Immer Nacht, kein Regen.",
 	["Mod Options"] = "Mod-Optionen",
 	["Undo"] = "Rückgängig",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "Klicken Sie auf ein Lied, um es abzuspielen. Nur angehakte Lieder werden gespielt. Eigene Musik: Legen Sie .ogg- oder .wav-Dateien in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. Das Setup der Mod kann auch .mp3 und andere Dateien hinzufügen.",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "Klicken Sie auf ein Lied, um es abzuspielen. Nur angehakte Lieder werden gespielt. Eigene Musik: Legen Sie .ogg- oder .wav-Dateien in %APPDATA%\\Tropico 4\\megamod\\Music. Das Setup der Mod kann auch .mp3 und andere Dateien hinzufügen.",
 	["You haven't changed anything."] = "Sie haben nichts geändert.",
 	["IN USE"] = "AKTIV",
 	["USE THIS"] = "VERWENDEN",
@@ -6060,7 +6060,7 @@ WORDS["german"] = {
 	["Fit to menus"] = "Passend",
 	["Larger"] = "Größer",
 	["Full size"] = "Volle Größe",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Klicken Sie auf eine Schrift, um sie zu verwenden. Eigene Schriften: Legen Sie .ttf-Dateien in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts und starten Sie das Spiel neu.",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "Klicken Sie auf eine Schrift, um sie zu verwenden. Eigene Schriften: Legen Sie .ttf-Dateien in %APPDATA%\\Tropico 4\\megamod\\Fonts und starten Sie das Spiel neu.",
 	["With other fonts some text may not fit."] = "Mit anderen Schriften passen manche Texte vielleicht nicht.",
 	["Updates and Reporting Problems"] = "Updates und Problemberichte",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Öffnet GitHub im Browser mit einem vorbereiteten Bericht. Gesendet wird erst, wenn Sie ihn dort abschicken. Sie brauchen ein kostenloses GitHub-Konto.",
@@ -6334,7 +6334,7 @@ WORDS["italian"] = {
 	["Always night, no rain."] = "Sempre notte, senza pioggia.",
 	["Mod Options"] = "Opzioni della mod",
 	["Undo"] = "Annulla",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "Clicca su un brano per ascoltarlo. Vengono riprodotti solo i brani con la spunta. Per aggiungere i tuoi, metti file .ogg o .wav in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. Il Setup della mod può aggiungere anche .mp3 e altri file.",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "Clicca su un brano per ascoltarlo. Vengono riprodotti solo i brani con la spunta. Per aggiungere i tuoi, metti file .ogg o .wav in %APPDATA%\\Tropico 4\\megamod\\Music. Il Setup della mod può aggiungere anche .mp3 e altri file.",
 	["You haven't changed anything."] = "Non hai cambiato nulla.",
 	["IN USE"] = "IN USO",
 	["USE THIS"] = "SCEGLI",
@@ -6404,7 +6404,7 @@ WORDS["italian"] = {
 	["Fit to menus"] = "Adatte ai menu",
 	["Larger"] = "Più grandi",
 	["Full size"] = "Dimensioni reali",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Clicca su un carattere per usarlo. Per aggiungere i tuoi, metti file .ttf in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts e riavvia il gioco.",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "Clicca su un carattere per usarlo. Per aggiungere i tuoi, metti file .ttf in %APPDATA%\\Tropico 4\\megamod\\Fonts e riavvia il gioco.",
 	["With other fonts some text may not fit."] = "Con altri caratteri alcuni testi potrebbero non starci.",
 	["Updates and Reporting Problems"] = "Aggiornamenti e segnalazioni",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Apre GitHub nel browser con una segnalazione da completare. Non viene inviato nulla finché non la invii da lì. Serve un account GitHub gratuito.",
@@ -6682,7 +6682,7 @@ WORDS["japanese"] = {
 	["Always night, no rain."] = "いつも夜で、雨は降りません。",
 	["Mod Options"] = "MOD設定",
 	["Undo"] = "元に戻す",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "曲をクリックすると再生します。チェックした曲だけが流れます。自分の曲を追加するには、.oggか.wavのファイルを %APPDATA%\\Tropico 4\\4K UI Scaling\\Music に入れてください。MODのSetupなら.mp3などのファイルも追加できます。",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "曲をクリックすると再生します。チェックした曲だけが流れます。自分の曲を追加するには、.oggか.wavのファイルを %APPDATA%\\Tropico 4\\megamod\\Music に入れてください。MODのSetupなら.mp3などのファイルも追加できます。",
 	["You haven't changed anything."] = "何も変更していません。",
 	["IN USE"] = "使用中",
 	["USE THIS"] = "使う",
@@ -6752,7 +6752,7 @@ WORDS["japanese"] = {
 	["Fit to menus"] = "メニューに合わせる",
 	["Larger"] = "大きめ",
 	["Full size"] = "原寸",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "フォントをクリックすると切り替わります。自分のフォントを追加するには、.ttfファイルを %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts に入れて、ゲームを再起動してください。",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "フォントをクリックすると切り替わります。自分のフォントを追加するには、.ttfファイルを %APPDATA%\\Tropico 4\\megamod\\Fonts に入れて、ゲームを再起動してください。",
 	["With other fonts some text may not fit."] = "ほかのフォントでは文字が収まらないことがあります。",
 	["Updates and Reporting Problems"] = "更新と問題の報告",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "ブラウザーでGitHubを開き、報告の下書きを表示します。そこで送信するまで何も送られません。GitHubの無料アカウントが必要です。",
@@ -7030,7 +7030,7 @@ WORDS["koreana"] = {
 	["Always night, no rain."] = "항상 밤이고 비가 오지 않습니다.",
 	["Mod Options"] = "모드 옵션",
 	["Undo"] = "되돌리기",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "곡을 클릭하면 재생됩니다. 체크한 곡만 나옵니다. 내 음악을 추가하려면 .ogg 또는 .wav 파일을 %APPDATA%\\Tropico 4\\4K UI Scaling\\Music 폴더에 넣으세요. 모드의 설치 프로그램으로 .mp3 등 다른 파일도 추가할 수 있습니다.",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "곡을 클릭하면 재생됩니다. 체크한 곡만 나옵니다. 내 음악을 추가하려면 .ogg 또는 .wav 파일을 %APPDATA%\\Tropico 4\\megamod\\Music 폴더에 넣으세요. 모드의 설치 프로그램으로 .mp3 등 다른 파일도 추가할 수 있습니다.",
 	["You haven't changed anything."] = "변경한 옵션이 없습니다.",
 	["IN USE"] = "사용 중",
 	["USE THIS"] = "사용하기",
@@ -7100,7 +7100,7 @@ WORDS["koreana"] = {
 	["Fit to menus"] = "메뉴에 맞춤",
 	["Larger"] = "크게",
 	["Full size"] = "원래 크기",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "글꼴을 클릭하면 적용됩니다. 내 글꼴을 추가하려면 .ttf 파일을 %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts 폴더에 넣고 게임을 다시 시작하세요.",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "글꼴을 클릭하면 적용됩니다. 내 글꼴을 추가하려면 .ttf 파일을 %APPDATA%\\Tropico 4\\megamod\\Fonts 폴더에 넣고 게임을 다시 시작하세요.",
 	["With other fonts some text may not fit."] = "다른 글꼴에서는 일부 글자가 잘릴 수 있습니다.",
 	["Updates and Reporting Problems"] = "업데이트 및 문제 신고",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "브라우저에서 GitHub를 열고 작성할 신고서를 준비합니다. 그곳에서 제출하기 전에는 아무것도 전송되지 않습니다. 무료 GitHub 계정이 필요합니다.",
@@ -7375,7 +7375,7 @@ WORDS["polish"] = {
 	["Always night, no rain."] = "Zawsze noc, bez deszczu.",
 	["Mod Options"] = "Opcje moda",
 	["Undo"] = "Cofnij",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "Kliknij utwór, aby go odtworzyć. Grane są tylko zaznaczone utwory. Aby dodać własne, umieść pliki .ogg lub .wav w %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. Instalator moda (Setup) może też dodać pliki .mp3 i inne.",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "Kliknij utwór, aby go odtworzyć. Grane są tylko zaznaczone utwory. Aby dodać własne, umieść pliki .ogg lub .wav w %APPDATA%\\Tropico 4\\megamod\\Music. Instalator moda (Setup) może też dodać pliki .mp3 i inne.",
 	["You haven't changed anything."] = "Nic nie zmieniono.",
 	["IN USE"] = "W UŻYCIU",
 	["USE THIS"] = "UŻYJ",
@@ -7445,7 +7445,7 @@ WORDS["polish"] = {
 	["Fit to menus"] = "Dopasowany",
 	["Larger"] = "Większy",
 	["Full size"] = "Pełny rozmiar",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Kliknij czcionkę, aby jej użyć. Aby dodać własne, umieść pliki .ttf w %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts i uruchom grę ponownie.",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "Kliknij czcionkę, aby jej użyć. Aby dodać własne, umieść pliki .ttf w %APPDATA%\\Tropico 4\\megamod\\Fonts i uruchom grę ponownie.",
 	["With other fonts some text may not fit."] = "Z innymi czcionkami część tekstu może się nie zmieścić.",
 	["Updates and Reporting Problems"] = "Aktualizacje i zgłaszanie problemów",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Otwiera GitHub w przeglądarce ze zgłoszeniem do uzupełnienia. Nic nie zostanie wysłane, dopóki go tam nie zatwierdzisz. Potrzebne jest darmowe konto GitHub.",
@@ -7723,7 +7723,7 @@ WORDS["russian"] = {
 	["Always night, no rain."] = "Всегда ночь, без дождя.",
 	["Mod Options"] = "Настройки мода",
 	["Undo"] = "Отменить",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "Нажмите на песню, чтобы её включить. Играют только отмеченные песни. Чтобы добавить свои, положите файлы .ogg или .wav в %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. Через Setup мода можно добавить и .mp3, и другие файлы.",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "Нажмите на песню, чтобы её включить. Играют только отмеченные песни. Чтобы добавить свои, положите файлы .ogg или .wav в %APPDATA%\\Tropico 4\\megamod\\Music. Через Setup мода можно добавить и .mp3, и другие файлы.",
 	["You haven't changed anything."] = "Вы ничего не меняли.",
 	["IN USE"] = "ВЫБРАНО",
 	["USE THIS"] = "ВЫБРАТЬ",
@@ -7793,7 +7793,7 @@ WORDS["russian"] = {
 	["Fit to menus"] = "Под меню",
 	["Larger"] = "Крупнее",
 	["Full size"] = "Полный размер",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Нажмите на шрифт, чтобы его выбрать. Чтобы добавить свои, положите файлы .ttf в %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts и перезапустите игру.",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "Нажмите на шрифт, чтобы его выбрать. Чтобы добавить свои, положите файлы .ttf в %APPDATA%\\Tropico 4\\megamod\\Fonts и перезапустите игру.",
 	["With other fonts some text may not fit."] = "С другими шрифтами часть текста может не поместиться.",
 	["Updates and Reporting Problems"] = "Обновления и сообщения о проблемах",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Открывает GitHub в браузере с готовой заготовкой отчёта. Ничего не отправляется, пока вы не отправите его там. Нужна бесплатная учётная запись GitHub.",
@@ -8068,7 +8068,7 @@ WORDS["spanish"] = {
 	["Always night, no rain."] = "Siempre de noche, sin lluvia.",
 	["Mod Options"] = "Opciones del mod",
 	["Undo"] = "Deshacer",
-	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. The mod's Setup can also add .mp3 and other files."] = "Haz clic en una canción para oírla. Solo suenan las canciones marcadas. Para añadir las tuyas, pon archivos .ogg o .wav en %APPDATA%\\Tropico 4\\4K UI Scaling\\Music. El instalador del mod (Setup) también puede añadir .mp3 y otros archivos.",
+	["Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\\Tropico 4\\megamod\\Music. The mod's Setup can also add .mp3 and other files."] = "Haz clic en una canción para oírla. Solo suenan las canciones marcadas. Para añadir las tuyas, pon archivos .ogg o .wav en %APPDATA%\\Tropico 4\\megamod\\Music. El instalador del mod (Setup) también puede añadir .mp3 y otros archivos.",
 	["You haven't changed anything."] = "No has cambiado nada.",
 	["IN USE"] = "EN USO",
 	["USE THIS"] = "USAR",
@@ -8138,7 +8138,7 @@ WORDS["spanish"] = {
 	["Fit to menus"] = "Según los menús",
 	["Larger"] = "Más grande",
 	["Full size"] = "Tamaño real",
-	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Haz clic en una fuente para usarla. Para añadir las tuyas, pon archivos .ttf en %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts y reinicia el juego.",
+	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\megamod\\Fonts and restart the game."] = "Haz clic en una fuente para usarla. Para añadir las tuyas, pon archivos .ttf en %APPDATA%\\Tropico 4\\megamod\\Fonts y reinicia el juego.",
 	["With other fonts some text may not fit."] = "Con otras fuentes, algunos textos pueden no caber.",
 	["Updates and Reporting Problems"] = "Actualizaciones y problemas",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Abre GitHub en el navegador con un informe para que lo completes. No se envía nada hasta que lo publiques allí. Necesitas una cuenta gratuita de GitHub.",

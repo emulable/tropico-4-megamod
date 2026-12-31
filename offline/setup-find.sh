@@ -26,9 +26,9 @@ t1() { local G="$F/a/Tropico 4"; game "$G"
  has "a drive that is not there" "There is no Tropico4.exe in" "$(run "$P" -Game 'Q:\Nothing\Here' -Status)"; }
 t2() { local G="$F/b/Tropico 4"; game "$G"; cp -r "$F/Downloads/pkg/." "$G/"
  local r; r="$(run "$G/scripts/setup.ps1" -Apply)"; has "files put right beside Tropico4.exe: installs" "code 0" "$r"; has "   into that game" "copies written" "$r"
- [ -f "$G/4K UI Scaling/scripts/setup.ps1" ] && echo "  ok       and its own folder is made" || echo "  WRONG    its own folder is missing"
+ [ -f "$G/megamod/scripts/setup.ps1" ] && echo "  ok       and its own folder is made" || echo "  WRONG    its own folder is missing"
  mkdir -p "$G/Fonts"; echo x > "$G/Fonts/own-one.ttf"; echo x > "$G/Fonts/else.ttf"
- r="$(run "$G/4K UI Scaling/scripts/setup.ps1" -Uninstall)"; has "   uninstall from there" "code 0" "$r"
+ r="$(run "$G/megamod/scripts/setup.ps1" -Uninstall)"; has "   uninstall from there" "code 0" "$r"
  [ "$(ls "$G/Fonts")" = "else.ttf" ] && echo "  ok       the copies of fonts are gone, a font of somebody else's stays" || echo "  WRONG    Fonts holds: $(ls "$G/Fonts")"
  cmp -s "$O" "$G/Tropico4.exe" && echo "  ok       the program is the original again" || echo "  WRONG    the program differs"; }
 t3() { local r; r="$(run "$P" -Status)"	# (a PC with two installed games, GOG and Steam, is asked which)
@@ -48,7 +48,7 @@ t4c() { local G="$F/h/Tropico 4"; game "$G"
 t5() { local G="$F/e/Tropico 4" r; game "$G"; local me; me="$(whoami | tr -d '\r')"; icacls "$(w "$G")" //deny "$USERNAME:(OI)(CI)(WD,AD)" >/dev/null
  r="$(run "$P" -Game "$(w "$G")" -Apply)"; has "a folder Windows guards: said, with what to do" "Run as administrator" "$r"; has "   nothing changed" "Nothing was changed" "$r"
  r="$(printf 'A\nN\n' | run "$P" -Game "$(w "$G")")"; has "   the menu offers administrator rights; N" "Controlled folder access" "$r"
- icacls "$(w "$G")" //remove:d "$USERNAME" >/dev/null; [ -d "$G/4K UI Scaling" ] && echo "  WRONG    something was written" || echo "  ok       nothing was written"; }
+ icacls "$(w "$G")" //remove:d "$USERNAME" >/dev/null; [ -d "$G/megamod" ] && echo "  WRONG    something was written" || echo "  ok       nothing was written"; }
 t6() { local G="$F/f/Tropico 4" r; game "$G"; attrib +R "$(w "$G")\\Tropico4.exe"; r="$(run "$P" -Game "$(w "$G")" -Apply)"; has "a read-only Tropico4.exe" "marked read-only" "$r"
  has "   the other parts alone still go in" "code 0" "$(run "$P" -Game "$(w "$G")" -Apply -Parts ui,rules)"; attrib -R "$(w "$G")\\Tropico4.exe"
  :; }

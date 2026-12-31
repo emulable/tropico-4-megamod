@@ -169,7 +169,7 @@ do
 	end
 	PP_Rebuild()
 	local name, text = next(files)
-	same("one file", name == G.picture_file and next(files, name) == nil and string.find(name, "^AppData/4K UI Scaling/picture_%x+%.fx$") ~= nil, true)
+	same("one file", name == G.picture_file and next(files, name) == nil and string.find(name, "^AppData/megamod/picture_%x+%.fx$") ~= nil, true)
 	for _, w in ipairs{ { "shade", "#depth", "ssao" }, { "spread_x", "ssao", "hsao0" }, { "spread_y", "hsao0", "hsao1" } } do
 		local s = stage(w[1])
 		same("step " .. w[1], s and s.shader .. " " .. table.concat(s.inputs, ",") .. " " .. s.output, name .. " " .. w[2] .. " " .. w[3])

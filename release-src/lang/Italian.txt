@@ -55,7 +55,7 @@ IL PROGRAMMA DEL GIOCO, Tropico4.exe
 Stato attuale: {0} (SHA-256 {1})
 Per quanto questo strumento possa stabilire, è come lo ha lasciato il programma di installazione del gioco.
 Vi vengono modificati fino a diciannove piccoli punti: sei nel codice che disegna le lettere (il suo spazio di lavoro per una lettera è di 128 x 256 punti invece di 64 x 64), uno nello strumento delle strade (un interruttore per le zone vietate dipinte), tre nel codice che apre la finestra (un interruttore per lo schermo intero senza bordi), tre nel codice che prepara l'immagine delle strade (così restano visibili vicino alla telecamera) tre nel codice che carica gli shader (così il gioco non va in crash quando usa più di 2 GB di memoria) e tre nell'elenco delle luci (così ogni edificio può avere le sue lampade di notte).
-Copia di riserva dell'originale: nessuna in 4K UI Scaling\backup. (Setup ne crea una quando modifica un exe originale.)
+Copia di riserva dell'originale: nessuna in megamod\backup. (Setup ne crea una quando modifica un exe originale.)
 Copia di riserva dell'originale: {0} (SHA-256 {1})
 LA STESSA CORREZIONE IN MEMORIA, faultrep.dll
 È stato aggiunto faultrep.dll nella cartella del gioco. Il gioco lo carica al posto del segnalatore di arresti anomali di Windows; il file passa le chiamate a quest'ultimo e fa le modifiche in memoria. Scrive exe-patch.log accanto a sé. Elimina entrambi per liberartene.
@@ -64,12 +64,12 @@ Un file che Setup stava per sovrascrivere o eliminare, e che non era identico al
 NON TOCCATI
 Le tue partite salvate e le impostazioni (%APPDATA%\Tropico 4), tutti gli archivi .hpk, tutti gli altri file del gioco.
 Finché la parte dell'avvio è attiva, la mod stessa conserva una copia di riserva degli shader salvati dal gioco: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. La disinstallazione la elimina.
-Finché la parte del cursore è attiva, la mod crea le sue immagini del cursore ingrandite in %APPDATA%\Tropico 4\4K UI Scaling\*.tga, da quelle del gioco. La disinstallazione le elimina.
-Finché la parte della grafica è attiva e si usano la nitidezza o l'occlusione ambientale, la mod tiene i suoi effetti d'immagine in %APPDATA%\Tropico 4\4K UI Scaling\picture_*.fx. La disinstallazione li elimina.
-La tua musica è in %APPDATA%\Tropico 4\4K UI Scaling\Music. Setup non la elimina mai, e nemmeno la disinstallazione.
-I tuoi caratteri sono in %APPDATA%\Tropico 4\4K UI Scaling\Fonts. Setup non li tocca mai, e nemmeno la disinstallazione.
-Il gioco può leggere i caratteri solo dalla propria cartella, quindi la mod vi mette una copia di ognuno, Fonts\own-*.ttf, e dei caratteri gratuiti forniti con la mod (4K UI Scaling\fonts, ciascuno con la sua licenza). La disinstallazione elimina queste copie.
-Le mod fatte per questa sono in %APPDATA%\Tropico 4\4K UI Scaling\Add-ons. Setup non le tocca mai, e nemmeno la disinstallazione.
+Finché la parte del cursore è attiva, la mod crea le sue immagini del cursore ingrandite in %APPDATA%\Tropico 4\megamod\*.tga, da quelle del gioco. La disinstallazione le elimina.
+Finché la parte della grafica è attiva e si usano la nitidezza o l'occlusione ambientale, la mod tiene i suoi effetti d'immagine in %APPDATA%\Tropico 4\megamod\picture_*.fx. La disinstallazione li elimina.
+La tua musica è in %APPDATA%\Tropico 4\megamod\Music. Setup non la elimina mai, e nemmeno la disinstallazione.
+I tuoi caratteri sono in %APPDATA%\Tropico 4\megamod\Fonts. Setup non li tocca mai, e nemmeno la disinstallazione.
+Il gioco può leggere i caratteri solo dalla propria cartella, quindi la mod vi mette una copia di ognuno, Fonts\own-*.ttf, e dei caratteri gratuiti forniti con la mod (megamod\fonts, ciascuno con la sua licenza). La disinstallazione elimina queste copie.
+Le mod fatte per questa sono in %APPDATA%\Tropico 4\megamod\Add-ons. Setup non le tocca mai, e nemmeno la disinstallazione.
 Finché la parte Persone in difficoltà è attiva, una partita che salvi porta con sé il conteggio della pagina (una piccola tabella dentro il salvataggio). Un salvataggio così si carica senza la mod; in quel caso il gioco non legge la tabella. Finché la parte dei cittadini è attiva, i nuovi arrivati ricevono i nomi dalle sue liste; li conservano senza la mod.
 Finché la parte delle regole è attiva, le regole scelte nel gioco vengono scritte nel file delle impostazioni del gioco (DeveloperStorage.lua), e le regole dei prezzi, un cielo fisso e la modalità Dio nelle partite salvate nel frattempo, dal gioco stesso. Prima di togliere quella parte: carica il salvataggio, scegli la preimpostazione Consigliato in Opzioni della mod e salvalo di nuovo.
 COME RIMETTERE TUTTO A POSTO
@@ -77,9 +77,9 @@ Il modo facile: fai doppio clic su "Tropico 4 Megamod Setup.cmd" in questa carte
 A mano:
 Esci dal gioco.
 Elimina i file di script elencati sopra. Anche le cartelle del secondo elenco possono essere eliminate una volta vuote.
-Se l'exe è modificato: copia 4K UI Scaling\backup\Tropico4.exe.original sopra Tropico4.exe nella cartella del gioco. (Anche «Verifica/Ripara» di GOG Galaxy e «Verifica integrità dei file del gioco» di Steam riportano l'exe originale.)
+Se l'exe è modificato: copia megamod\backup\Tropico4.exe.original sopra Tropico4.exe nella cartella del gioco. (Anche «Verifica/Ripara» di GOG Galaxy e «Verifica integrità dei file del gioco» di Steam riportano l'exe originale.)
 Se è stato aggiunto faultrep.dll (vedi sopra): eliminalo dalla cartella del gioco, insieme a exe-patch.log.
-Elimina questa cartella 4K UI Scaling, e la cartella con lo stesso nome in %APPDATA%\Tropico 4 se c'è.
+Elimina questa cartella megamod, e la cartella con lo stesso nome in %APPDATA%\Tropico 4 se c'è.
 Se Qualità era su Max, o Distanza di visibilità o Ombre su Estremo o Massimo+, dopo scegli di nuovo un livello in Opzioni > Grafici: senza la mod il gioco non conosce quei nomi.
 Setup, README e file della mod copiati in {0}
 attivo (copie scritte: {0} di {1}; le altre c'erano già)
@@ -88,7 +88,7 @@ attivo (era già stato modificato)
 NON MODIFICATO: questo Tropico4.exe non è tra quelli che lo strumento conosce, quindi è stato lasciato com'era.
 La mod funziona senza questa parte; vedi README.txt, "Without part 10".
 NON MODIFICATO: lo strumento di correzione ha rifiutato:
-attivo (modificato ora; copia di riserva in 4K UI Scaling\backup)
+attivo (modificato ora; copia di riserva in megamod\backup)
 disattivo (è l'originale)
 disattivo (sconosciuto allo strumento; non toccato)
 NON RIPRISTINATO: lo strumento di correzione ha rifiutato:
@@ -134,9 +134,9 @@ Sul disco del gioco ci sono solo {0} MB liberi. A Setup servono circa 200 MB per
 Tropico4.exe non può essere modificato in questo momento: {0}
 Se un altro programma lo sta usando (un antivirus, un debugger, GOG Galaxy o Steam che riparano il gioco), aspetta che finisca o chiudilo, e avvia di nuovo questo programma. Oppure lascia la parte 10 com'è e usa la parte 12, che non modifica nessun file. Non è stato modificato nulla.
 INTERROTTO per un errore:
-Quello che è stato fatto prima resta fatto. Avvia di nuovo Setup per finire o per disinstallare; gli eventuali file sostituiti sono in 4K UI Scaling\backup nella cartella del gioco.
+Quello che è stato fatto prima resta fatto. Avvia di nuovo Setup per finire o per disinstallare; gli eventuali file sostituiti sono in megamod\backup nella cartella del gioco.
 Un registro di ogni modifica, e di come annullarla a mano: {0}
-Tropico 4 Megamod è stato tolto dal gioco. La cartella 4K UI Scaling nella cartella del gioco contiene ora solo il registro, il programma Setup e le copie di riserva; eliminala quando vuoi.
+Tropico 4 Megamod è stato tolto dal gioco. La cartella megamod nella cartella del gioco contiene ora solo il registro, il programma Setup e le copie di riserva; eliminala quando vuoi.
 Se Qualità era su Max, o Distanza di visibilità o Ombre su Estremo o Massimo+, scegli di nuovo un livello in Opzioni > Grafici.
 La tua musica è stata lasciata dov'è: {0}
 Per cambiare parti o disinstallare più avanti: "Tropico 4 Megamod Setup.cmd" in {0}

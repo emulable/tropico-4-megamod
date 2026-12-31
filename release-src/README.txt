@@ -128,7 +128,7 @@ To remove them later, delete these fifteen files wherever they appear
 inside the game folder: ui4k.lua, t4cursor.lua, t4gfx.lua, t4start.lua,
 t4roads.lua, t4traffic.lua, t4people.lua, t4citizens.lua,
 t4citizens_lang.lua, t4rules.lua, t4walk.lua, t4touch.lua,
-t4fonts.lua, t4_lang.lua, t4_rtl.lua. The "4K UI Scaling" folder that came
+t4fonts.lua, t4_lang.lua, t4_rtl.lua. The "megamod" folder that came
 with them holds the fonts and the three added languages, and it can go
 too.
 
@@ -267,12 +267,12 @@ going quicker and jams thin out. Your saved games aren't changed, so a
 save made with the mod loads without it, and the other way round.
 
 UPDATES. The last page in Mod Options, Updates and Reporting Problems, has
-a Check for updates button, and "4K UI Scaling\Update Tropico 4
+a Check for updates button, and "megamod\Update Tropico 4
 Megamod.cmd" in the game folder does the same. It looks for the latest
 release on the project's page. If the game is running it asks before it
 saves your city, closes the game, installs the update and opens the city
 again. It keeps the parts you picked, and the version you had goes into
-"4K UI Scaling\previous".
+"megamod\previous".
 
 Twitter and Facebook. Their buttons, logos, names and settings are gone,
 and the edict against social networks names no company. Mod Options >
@@ -313,7 +313,7 @@ To have the game's own graphs back, turn off Chart fixes in Mod Options,
 which takes the color-blind colors with it. To switch one at a time,
 change fix_housing_graph, fix_graph_history, fix_graph_lines,
 fix_graph_years or fit_graphs to false near the top of
-4K UI Scaling\mod\ui4k.lua, save, run Setup again and choose A.
+megamod\mod\ui4k.lua, save, run Setup again and choose A.
 
 Saves from other countries. A saved game keeps a few almanac lines in the
 language of whoever saved it, so if you load a Russian island in an
@@ -666,7 +666,7 @@ and .flac Setup makes a .wav copy with the converter that is already in
 Windows. Nothing is downloaded and nothing leaves your PC. In the game the
 songs are on the Music page, to play along with the game's own or, with
 "My music only", instead of them. By hand, the folder is
-%APPDATA%\Tropico 4\4K UI Scaling\Music. If you want to make .ogg files
+%APPDATA%\Tropico 4\megamod\Music. If you want to make .ogg files
 yourself, Audacity and fre:ac are free and do it well. And if you have no
 music to add, the Free Music Archive, Incompetech and the Internet Archive
 all have music whose makers let you use it. Search for son, mambo or
@@ -696,7 +696,7 @@ Fangsong, which is shaped like the letters in printed books. "Default"
 means UI Hei.
 
 For more, copy .ttf files into
-%APPDATA%\Tropico 4\4K UI Scaling\Fonts and start the game again. The game
+%APPDATA%\Tropico 4\megamod\Fonts and start the game again. The game
 is particular about font files, so the mod puts a copy it can read into
 the game's Fonts folder, and your own file stays as it is.
 
@@ -727,13 +727,13 @@ three, so the mod brings the whole game's texts in them, along with the
 letters. Pick one under Mod Options > Fonts > Language and it counts from
 the next start. The voices stay English and Arabic is laid out right to
 left. The texts are chinese.lua, russian.lua and arabic.lua in
-4K UI Scaling\language inside the game folder, plain text that anyone can
+megamod\language inside the game folder, plain text that anyone can
 correct, and Setup keeps a copy of a file you changed before it writes a
 newer one over it.
 
 Your own translations. Every translation in here was made by a machine,
 and here and there it shows. To put your own words in, make the folder
-%APPDATA%\Tropico 4\4K UI Scaling\Translations\German
+%APPDATA%\Tropico 4\megamod\Translations\German
 (or French, Spanish, Italian, Polish, Russian, Japanese, Koreana, Chinese
 or Arabic, the game's own names for its languages) and put a text file in
 it, with any name that ends in .txt. Each change takes two lines, first
@@ -758,7 +758,7 @@ it. You need a free GitHub account. If the game doesn't start at all,
 "Report a Problem.url" next to this file opens the same page.
 
 Other Mods. Small mods made for this one go into the folder
-%APPDATA%\Tropico 4\4K UI Scaling\Add-ons, and the page Other Mods in Mod
+%APPDATA%\Tropico 4\megamod\Add-ons, and the page Other Mods in Mod
 Options then lists them. There you can switch each one off, or move it up.
 Where two of them change the same thing, the lower one wins. Changes to
 the list count from the next start of the game. Mods that replace the
@@ -852,8 +852,8 @@ worse than last year they say that, and when it is better they say that
 too. A child may have something to say about where Papa is.
 
 Fine tuning. The road and traffic rules each have a few plain switches,
-explained in words at the top of two files in the game folder, 4K UI
-Scaling\mod\t4roads.lua and 4K UI Scaling\mod\t4traffic.lua. Parts 7, 8
+explained in words at the top of two files in the game folder, 
+megamod\mod\t4roads.lua and megamod\mod\t4traffic.lua. Parts 7, 8
 and 9 keep theirs the same way, in t4people.lua, t4citizens.lua and
 t4rules.lua, on the lines that start with "default(". The lightning has
 four such lines in t4gfx.lua: how bright a flash is (30, in percent of
@@ -891,8 +891,8 @@ any_language to true in t4people.lua and t4citizens.lua.
 Every language except English is a machine translation. Where a line
 didn't sound right it was left out, so some languages have a few lines
 fewer. If something reads oddly, please say so, or put it right yourself,
-since the thoughts are plain text in 4K UI
-Scaling\mod\t4citizens_lang.lua.
+since the thoughts are plain text in 
+megamod\mod\t4citizens_lang.lua.
 
 Without part 10. The untouched game crashes when it has to draw text
 taller than 64 dots (see "The letter that didn't fit in its box"), so
@@ -911,7 +911,7 @@ CHANGING YOUR MIND
 ------------------
 
 After installing, your game folder has a folder for the mod, called
-"4K UI Scaling". In it:
+"megamod". In it:
 
   Tropico 4 Megamod Setup.cmd
                          run it again any time to switch parts on or off
@@ -951,7 +951,7 @@ cursor is a job some older cards hand back to Windows.
 
 If Setup can't find the game, a window opens in which you point at
 Tropico4.exe, and that is all it needs to know. You can also put the
-whole 4K UI Scaling folder into your Tropico 4 folder and start Setup
+whole megamod folder into your Tropico 4 folder and start Setup
 there. If it picked the wrong Tropico 4, choose G in its menu.
 
 If Setup says Windows doesn't let it write to the game folder, answer Y
@@ -980,7 +980,7 @@ still install, so say which version you have and what Setup printed.
 
 A useful bug report says GOG or Steam, which DLC, your resolution, what
 you saw and, if you can, the newest file from %APPDATA%\Tropico 4\logs
-and what-was-changed.txt from the "4K UI Scaling" folder in your game
+and what-was-changed.txt from the "megamod" folder in your game
 folder. @REPORT@
 
 
@@ -1221,7 +1221,7 @@ It turned out the engine will take a cursor picture of any size, from any
 folder, so the mod makes bigger ones. It can't bring them along, because
 the cursor art belongs to the game. Instead it paints them on your PC,
 from your own copy of the game, the first time each one is needed, and
-keeps them in %APPDATA%\Tropico 4\4K UI Scaling.
+keeps them in %APPDATA%\Tropico 4\megamod.
 
 The enlarging is done in the game's own script language, and here that
 language has only whole numbers and no fractions at all. "Three and a

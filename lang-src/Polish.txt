@@ -177,7 +177,7 @@ Zawsze zachód słońca, bez deszczu.
 Zawsze noc, bez deszczu.
 Opcje moda
 Cofnij
-Kliknij utwór, aby go odtworzyć. Grane są tylko zaznaczone utwory. Aby dodać własne, umieść pliki .ogg lub .wav w %APPDATA%\Tropico 4\4K UI Scaling\Music. Instalator moda (Setup) może też dodać pliki .mp3 i inne.
+Kliknij utwór, aby go odtworzyć. Grane są tylko zaznaczone utwory. Aby dodać własne, umieść pliki .ogg lub .wav w %APPDATA%\Tropico 4\megamod\Music. Instalator moda (Setup) może też dodać pliki .mp3 i inne.
 Nic nie zmieniono.
 W UŻYCIU
 UŻYJ
@@ -264,7 +264,7 @@ Dla innych czcionek. Menu zaprojektowano dla wąskiej czcionki, więc większe l
 Dopasowany
 Większy
 Pełny rozmiar
-Kliknij czcionkę, aby jej użyć. Aby dodać własne, umieść pliki .ttf w %APPDATA%\Tropico 4\4K UI Scaling\Fonts i uruchom grę ponownie.
+Kliknij czcionkę, aby jej użyć. Aby dodać własne, umieść pliki .ttf w %APPDATA%\Tropico 4\megamod\Fonts i uruchom grę ponownie.
 Z innymi czcionkami część tekstu może się nie zmieścić.
 nie udało się skopiować do folderu gry
 to nie jest czcionka TrueType

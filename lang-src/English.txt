@@ -177,7 +177,7 @@ Always sunset, no rain.
 Always night, no rain.
 Mod Options
 Undo
-Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\Tropico 4\4K UI Scaling\Music. The mod's Setup can also add .mp3 and other files.
+Click a song to play it. Only checked songs are in the rotation. To add your own, put .ogg or .wav files in %APPDATA%\Tropico 4\megamod\Music. The mod's Setup can also add .mp3 and other files.
 You haven't changed anything.
 IN USE
 USE THIS
@@ -264,7 +264,7 @@ For other fonts. The menus were drawn for a narrow font, so larger letters may n
 Fit to menus
 Larger
 Full size
-Click a font to use it. To add your own, put .ttf files in %APPDATA%\Tropico 4\4K UI Scaling\Fonts and restart the game.
+Click a font to use it. To add your own, put .ttf files in %APPDATA%\Tropico 4\megamod\Fonts and restart the game.
 With other fonts some text may not fit.
 couldn't be copied into the game's folder
 not a TrueType font

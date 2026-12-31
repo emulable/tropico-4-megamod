@@ -9,7 +9,7 @@
 -- game's own, the first time each one is needed:
 --   * reads the game's picture and its hotspot picture
 --   * enlarges it smoothly and, if wanted, puts a soft shadow under it
---   * writes the result to AppData/4K UI Scaling/ (that is %APPDATA%\Tropico 4\4K UI Scaling) and hands the
+--   * writes the result to AppData/megamod/ (that is %APPDATA%\Tropico 4\megamod) and hands the
 --     engine that file in place of the original
 -- No file of the game is replaced, and the pictures are made on the player's own PC from their own game files.
 -- A picture is made once and used again in later sessions; its file name carries a check sum of the game's
@@ -62,7 +62,7 @@ end
 
 local dev = rawget(_G, "g_UI4KParams") -- test runs only: cursor_size, cursor_shadow
 
-local DIR = "AppData/4K UI Scaling/"
+local DIR = "AppData/megamod/"
 local MAX = 256      -- no picture is made larger than this
 local VERSION = 1    -- of the way the pictures are made; part of their file names, so a change here makes new ones
 local SIZES = {

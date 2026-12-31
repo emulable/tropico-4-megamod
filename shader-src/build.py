@@ -2,7 +2,7 @@
 
     python -I shader-src/build.py          (--check: change nothing, only say whether it is up to date)
 
-The mod writes the text to a file of its own when it is needed (AppData/4K UI Scaling/picture_<sum>.fx) and the game
+The mod writes the text to a file of its own when it is needed (AppData/megamod/picture_<sum>.fx) and the game
 compiles it. The sum in the name is the text's own, so a changed effect is a new file and never meets a saved shader
 of the old one.
 """

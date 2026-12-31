@@ -60,7 +60,7 @@ The whole interface comes out at its 1080p size on any screen taller than 1200 l
 
 The mouse cursor grows along with the interface and gets a soft shadow. You can change that under *Options > General*, with *Cursor Size* and *Cursor Shadow*. It works out the size from the resolution the game renders at, so it grows under NVIDIA DSR and AMD VSR as well.
 
-If you'd like other lettering, the *Language and Fonts* page in *Mod Options* changes the font for the whole game. You can use the game's own faces, the fonts that come with the mod, or any `.ttf` you drop into `%APPDATA%\Tropico 4\4K UI Scaling\Fonts`.
+If you'd like other lettering, the *Language and Fonts* page in *Mod Options* changes the font for the whole game. You can use the game's own faces, the fonts that come with the mod, or any `.ttf` you drop into `%APPDATA%\Tropico 4\megamod\Fonts`.
 
 ## Ambient occlusion, sharpening and other graphics settings
 
@@ -117,9 +117,9 @@ The game wasn't sold in these three languages, and now its texts can be read in 
 
 The mod's own menus come in English, German, French, Spanish, Italian, Polish, Korean, Russian, Japanese, Chinese and Arabic. The new almanac page has all of those except Chinese and Arabic, and the new citizen thoughts are in English, German, French, Spanish, Italian, Polish and Korean.
 
-Every language except English is a machine translation. Corrections are welcome, one line at a time, and you can write to us in your own language. The files are ordinary text in `language/` here, or `4K UI Scaling\language` in the game folder, and anyone can change them.
+Every language except English is a machine translation. Corrections are welcome, one line at a time, and you can write to us in your own language. The files are ordinary text in `language/` here, or `megamod\language` in the game folder, and anyone can change them.
 
-If you'd rather keep your changes separate from the mod's files, put `.txt` files in `%APPDATA%\Tropico 4\4K UI Scaling\Translations\<language>\` (like `German` or `French`). Write the old line first and the new one right under it, leave an empty line before the next pair, and start a note with `#`. This works on what the mod itself writes, and not on the game's own texts.
+If you'd rather keep your changes separate from the mod's files, put `.txt` files in `%APPDATA%\Tropico 4\megamod\Translations\<language>\` (like `German` or `French`). Write the old line first and the new one right under it, leave an empty line before the next pair, and start a note with `#`. This works on what the mod itself writes, and not on the game's own texts.
 
 ## Difficulty and game rule settings
 
@@ -200,7 +200,7 @@ Cars keep junctions clear and pull away sooner, and they plan a new route around
 - The three opening screens skip themselves.
 - There's less stutter from the second time you play, because the game was throwing its saved shaders away every time it started.
 - A first start uses your desktop's resolution instead of 1024x768.
-- Other people can add their own options to *Mod Options* by putting `.lua` files in `%APPDATA%\Tropico 4\4K UI Scaling\Add-ons`.
+- Other people can add their own options to *Mod Options* by putting `.lua` files in `%APPDATA%\Tropico 4\megamod\Add-ons`.
 
 ## Bug fixes in the game
 
@@ -255,7 +255,7 @@ If you'd rather copy files by hand, the zip has a folder called `Manual install 
 
 ## Updates
 
-Open *Mod Options > Updates and Reporting Problems* and click *Check for updates*, or double-click `Update Tropico 4 Megamod.cmd` in the game's `4K UI Scaling` folder. It looks for the latest release here on GitHub and tells you if there's a newer one. If the game is running, it asks before it saves your city, closes the game, installs the update and opens your city again. It keeps the parts you picked, and the version you had goes into `4K UI Scaling\previous`.
+Open *Mod Options > Updates and Reporting Problems* and click *Check for updates*, or double-click `Update Tropico 4 Megamod.cmd` in the game's `megamod` folder. It looks for the latest release here on GitHub and tells you if there's a newer one. If the game is running, it asks before it saves your city, closes the game, installs the update and opens your city again. It keeps the parts you picked, and the version you had goes into `megamod\previous`.
 
 ## Reporting problems and translation mistakes
 

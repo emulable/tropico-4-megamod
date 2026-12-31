@@ -2,7 +2,7 @@
 -- The part under test is cut out of ui4k.lua into offline/words-part.lua by offline/run.sh.
 dofile("offline/lib.lua")
 
-local DIR = "AppData/4K UI Scaling/Translations/"
+local DIR = "AppData/megamod/Translations/"
 local files = {
 	[DIR .. "german/a.txt"] = "\239\187\191# a note\r\nMusic\r\nMusike\r\n\r\nWeather\r\nDas Wetter\r\n\r\n\r\nWas {name} here?\r\nWar {name} da?\r\n\r\n" ..
 		"Lonely line\r\n\r\nYes\r\nJa {money}\r\n",

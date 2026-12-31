@@ -643,8 +643,8 @@ For a bot or a test (`walks/lib/sv-bot.lua` is one):
 
 ### The Language option (Chinese, Russian and Arabic)
 
-- The game wasn't sold in these three, so `mod/t4_lang.lua` puts them in itself. It reads `chinese.lua`, `russian.lua` and `arabic.lua` from `4K UI Scaling/language/` in the game folder, and each one returns `{ [text number] = text }`. **[source]**
-- The choice is made in Mod Options > Language and Fonts, kept in `%APPDATA%\Tropico 4\4K UI Scaling\language.txt` and read at the next start, and the option only shows up when at least one of the files is there. **[source]**
+- The game wasn't sold in these three, so `mod/t4_lang.lua` puts them in itself. It reads `chinese.lua`, `russian.lua` and `arabic.lua` from `megamod/language/` in the game folder, and each one returns `{ [text number] = text }`. **[source]**
+- The choice is made in Mod Options > Language and Fonts, kept in `%APPDATA%\Tropico 4\megamod\language.txt` and read at the next start, and the option only shows up when at least one of the files is there. **[source]**
 - The game still takes itself for English, so the voices stay English, and the mod's other files ask `g_T4Tongue` which language is really on. **[source]**
 - For Chinese it turns on `config.alwaysWrap` and keeps numbers, Latin words and closing marks from being broken across lines, and for Arabic `mod/t4_rtl.lua` turns the text round and mirrors the screen. **[source]**
 - The three files are in the repository's `language/` folder and in the download, and Setup copies them into the game folder. They hold translations only, keyed by number, and are made from the game's own writing, which belongs to its publisher.
@@ -718,7 +718,7 @@ This comes from putting 346 menu texts into ten languages and about 3,250 lines 
 4. Let a script check what a script can check: numbers and order, filled-in words that appeared or went missing, letters the game's fonts may lack, lines that are too long, two lines that came out alike.
 5. Say openly that a translation is a machine's, and how to send in a better line.
 
-**Let players put their own lines in.** This mod reads `.txt` files from `AppData/4K UI Scaling/Translations/<GetLanguage()>/` (`T4OwnWords` in `mod/ui4k.lua`): pairs of lines, the old one as shown or in English and then the new one, an empty line between pairs. Each file's `T` asks it before showing a text, and `citizens-src/engine.lua` puts the lines into the citizens' tables once. A replacement that asks for a `{word}` the old line does not have is dropped, so a slip cannot put braces on the screen. The engine can't read a zip, so it has to be unpacked.
+**Let players put their own lines in.** This mod reads `.txt` files from `AppData/megamod/Translations/<GetLanguage()>/` (`T4OwnWords` in `mod/ui4k.lua`): pairs of lines, the old one as shown or in English and then the new one, an empty line between pairs. Each file's `T` asks it before showing a text, and `citizens-src/engine.lua` puts the lines into the citizens' tables once. A replacement that asks for a `{word}` the old line does not have is dropped, so a slip cannot put braces on the screen. The engine can't read a zip, so it has to be unpacked.
 
 ---
 
@@ -1505,7 +1505,7 @@ For looks and sound, except Random disasters.
 
 ### Music
 
-Below the Soundtrack list the page names every song with its length. A click plays it, and the box beside it says whether it's in the rotation, and ticking one makes the Soundtrack list show Custom. Own music goes in `%APPDATA%\Tropico 4\4K UI Scaling\Music` as .ogg or .wav (Setup can convert .mp3, .m4a, .wma and .flac).
+Below the Soundtrack list the page names every song with its length. A click plays it, and the box beside it says whether it's in the rotation, and ticking one makes the Soundtrack list show Custom. Own music goes in `%APPDATA%\Tropico 4\megamod\Music` as .ogg or .wav (Setup can convert .mp3, .m4a, .wma and .flac).
 
 | Option | Choices | What it does, and what to know |
 |---|---|---|
@@ -1513,7 +1513,7 @@ Below the Soundtrack list the page names every song with its length. A click pla
 
 ### Language and Fonts
 
-The page is called just Fonts when there are no language files. Below the lists, each font is written in itself. Two are the game's, others come with the mod, and a .ttf put in `%APPDATA%\Tropico 4\4K UI Scaling\Fonts` appears at the next start. A font that fails the checks is listed with the reason.
+The page is called just Fonts when there are no language files. Below the lists, each font is written in itself. Two are the game's, others come with the mod, and a .ttf put in `%APPDATA%\Tropico 4\megamod\Fonts` appears at the next start. A font that fails the checks is listed with the reason.
 
 | Option | Choices | What it does, and what to know |
 |---|---|---|
@@ -1641,7 +1641,7 @@ T4RulesExtra[#T4RulesExtra + 1] =
 
 `T4RulesGet("example_vacation")` gives the value in force, for the rest of your code.
 
-**Where the file goes.** `%APPDATA%\Tropico 4\4K UI Scaling\Add-ons`. Every `.lua` file there is read when the game starts, before the menus are made, so classes and `OnMsg` handlers work as in any loose file. The page Other Mods lists the files:
+**Where the file goes.** `%APPDATA%\Tropico 4\megamod\Add-ons`. Every `.lua` file there is read when the game starts, before the menus are made, so classes and `OnMsg` handlers work as in any loose file. The page Other Mods lists the files:
 
 - Each one can be switched off, and moved up. It takes effect at the next start, because the game reads its scripts only then.
 - They are read from the top down. Where two change the same thing, the lower one wins.

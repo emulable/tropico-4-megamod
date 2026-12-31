@@ -1,7 +1,7 @@
 -- T4FONTS: another typeface for all of the game's texts, one of the game's own or one the player brings along.
 --
 -- How it works
---   * The player puts a .ttf file into AppData/4K UI Scaling/Fonts (that is %APPDATA%\Tropico 4\4K UI Scaling\Fonts).
+--   * The player puts a .ttf file into AppData/megamod/Fonts (that is %APPDATA%\Tropico 4\megamod\Fonts).
 --     When the game starts, this file reads it, puts right what the engine would stumble over, and writes the
 --     result into the folder Fonts beside Tropico4.exe, the only place where the engine looks. The player's file is
 --     never changed.
@@ -28,9 +28,9 @@ if rawget(_G, "const") and const.XBOX then return end
 local G = rawget(_G, "g_T4FONTS")
 if not G then
 	G = {
-		own_dir = "AppData/4K UI Scaling/Fonts/",	-- what the player puts in
-		shipped_dir = "4K UI Scaling/fonts/",	-- free fonts that come with the mod (each with its licence), beside Tropico4.exe
-		book = "AppData/4K UI Scaling/fonts.txt",	-- what was made of it: one line for each file
+		own_dir = "AppData/megamod/Fonts/",	-- what the player puts in
+		shipped_dir = "megamod/fonts/",	-- free fonts that come with the mod (each with its licence), beside Tropico4.exe
+		book = "AppData/megamod/fonts.txt",	-- what was made of it: one line for each file
 		out_dir = "write/Fonts/",	-- the folder beside the exe, under the only name the engine lets a script write to
 		in_dir = "Fonts/",			-- the same folder for reading
 		prefix = "own-",			-- our files in it
@@ -46,7 +46,7 @@ end
 G.note_end = " - not used.txt"	-- what the name of a note ends in; it begins with the font's file name
 G.too_big = 40	-- megabytes; the game has room for two or three thousand in all
 G.longest = 15000	-- milliseconds in one start; what is left then has its turn at the next one
-G.busy = "AppData/4K UI Scaling/fonts-now.txt"	-- the font being worked on, and those that are new to the engine in this start
+G.busy = "AppData/megamod/fonts-now.txt"	-- the font being worked on, and those that are new to the engine in this start
 
 -- fonts that are in the game already: family name for the engine, name for the player
 G.built_in = {
@@ -611,7 +611,7 @@ local function take_in()
 		end
 	end
 	if fresh > 0 then
-		pcall(io.createpath, "AppData/4K UI Scaling/")
+		pcall(io.createpath, "AppData/megamod/")
 		write(G.book, table.concat(lines, "\r\n") .. "\r\n")
 		write(G.busy, table.concat(new, "\r\n"))
 	end

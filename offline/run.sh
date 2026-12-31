@@ -8,7 +8,7 @@ open("offline/charts-part.lua","w",newline="\n").write("-- cut out of mod/ui4k.l
 PY
 python -I - <<'PY'
 s=open("mod/ui4k.lua",encoding="utf-8").read().replace("\r\n","\n")
-i=s.index("do\n\tlocal DIR = \"AppData/4K UI Scaling/Translations/\""); j=s.index("\nlocal dev = ",i)
+i=s.index("do\n\tlocal DIR = \"AppData/megamod/Translations/\""); j=s.index("\nlocal dev = ",i)
 open("offline/words-part.lua","w",encoding="utf-8",newline="\n").write("-- cut out of mod/ui4k.lua by offline/run.sh, do not edit\n"+s[i:j])
 PY
 bad=0

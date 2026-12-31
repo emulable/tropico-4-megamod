@@ -177,7 +177,7 @@ Siempre al atardecer, sin lluvia.
 Siempre de noche, sin lluvia.
 Opciones del mod
 Deshacer
-Haz clic en una canción para oírla. Solo suenan las canciones marcadas. Para añadir las tuyas, pon archivos .ogg o .wav en %APPDATA%\Tropico 4\4K UI Scaling\Music. El instalador del mod (Setup) también puede añadir .mp3 y otros archivos.
+Haz clic en una canción para oírla. Solo suenan las canciones marcadas. Para añadir las tuyas, pon archivos .ogg o .wav en %APPDATA%\Tropico 4\megamod\Music. El instalador del mod (Setup) también puede añadir .mp3 y otros archivos.
 No has cambiado nada.
 EN USO
 USAR
@@ -264,7 +264,7 @@ Para otras fuentes. Los menús se dibujaron para una fuente estrecha, así que l
 Según los menús
 Más grande
 Tamaño real
-Haz clic en una fuente para usarla. Para añadir las tuyas, pon archivos .ttf en %APPDATA%\Tropico 4\4K UI Scaling\Fonts y reinicia el juego.
+Haz clic en una fuente para usarla. Para añadir las tuyas, pon archivos .ttf en %APPDATA%\Tropico 4\megamod\Fonts y reinicia el juego.
 Con otras fuentes, algunos textos pueden no caber.
 no se pudo copiar en la carpeta del juego
 no es una fuente TrueType

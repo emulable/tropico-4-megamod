@@ -1,15 +1,15 @@
 -- Tropico 4 Megamod: the game's texts in Chinese, Russian or Arabic.
 --
--- The texts are files in "4K UI Scaling/language/" in the game folder: chinese.lua, russian.lua, arabic.lua, each
+-- The texts are files in "megamod/language/" in the game folder: chinese.lua, russian.lua, arabic.lua, each
 -- returning { [text's number] = text }. With no such file this does nothing. Which one is used: Mod Options > Fonts >
--- Language, kept in AppData/4K UI Scaling/language.txt and read when the game starts. The game itself still takes itself
+-- Language, kept in AppData/megamod/language.txt and read when the game starts. The game itself still takes itself
 -- for English (its voices stay English); the mod's other files ask g_T4Tongue. t4fonts.lua brings the letters.
 --
 -- (The name begins with "t4_" so that it is read before the mod's other files, which ask for the language at once.)
 if rawget(_G, "const") and const.XBOX then return end
 
-local DIR = "4K UI Scaling/language/"
-local PICK = "AppData/4K UI Scaling/language.txt"
+local DIR = "megamod/language/"
+local PICK = "AppData/megamod/language.txt"
 local ORDER = { "chinese", "russian", "arabic" }
 local NAMES = { chinese = "Chinese", russian = "Russian", arabic = "Arabic" }
 
@@ -60,7 +60,7 @@ function T4LanguagePick(id)
 	local word = NAMES[id] and id or ""
 	if (saved() or "") == word then return true end
 	local ok, err = pcall(function()
-		pcall(io.createpath, "AppData/4K UI Scaling/")
+		pcall(io.createpath, "AppData/megamod/")
 		local f = io.open(PICK, "w")
 		f:write(word)
 		f:close()

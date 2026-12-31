@@ -64,12 +64,12 @@ end
 -- translations of the player's own
 --
 -- Anybody may replace the mod's translated lines, without touching the mod's files: .txt files (any names, in folders or
--- not) in AppData/4K UI Scaling/Translations/<the game's name for the language: German, French, Koreana, ...>/.
+-- not) in AppData/megamod/Translations/<the game's name for the language: German, French, Koreana, ...>/.
 -- A file holds pairs of lines with an empty line between pairs: first the old line, in English or as the mod shows it,
 -- then the new one. Lines that start with # are notes. Read once, when a text is first wanted. Said in the readme only.
 --   T4OwnWords(language, shown, english) -> the player's line for this one, or nothing
 do
-	local DIR = "AppData/4K UI Scaling/Translations/"
+	local DIR = "AppData/megamod/Translations/"
 	local LARGEST = 2000000	-- bytes in one file
 	local read = {}		-- language, in small letters -> { old line = new line }, or false for none
 

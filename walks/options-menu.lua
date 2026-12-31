@@ -1,6 +1,6 @@
 -- The Mod Options window (mod\t4rules.lua) worked with real clicks: the pause menu entry, groups, drop-down lists,
 -- Previous / Next, the list of what is changed, the presets and "Put back what I had", the songs. Needs nothing;
--- with own music in %APPDATA%\Tropico 4\4K UI Scaling\Music it tests that too. Saves nothing.
+-- with own music in %APPDATA%\Tropico 4\megamod\Music it tests that too. Saves nothing.
 local function say(s) print("[UI4K] WALK: OPTIONS " .. s) FlushLogFile() end
 local G	-- the mod's table; this file is read before the mod is
 local function group(h, dlg, id)

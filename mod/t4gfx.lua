@@ -586,7 +586,7 @@ technique t0 {
 }
 ]==]
 -- [glow end]
-local DIR = "AppData/4K UI Scaling/"	-- t4cursor.lua's folder
+local DIR = "AppData/megamod/"	-- t4cursor.lua's folder
 local function read(name)
 	local f = io.exists(name) and io.open(name, "rb")
 	if not f then return nil end
@@ -3542,7 +3542,7 @@ G.headlights = headlights	-- (for Mod Options)
 -- it, no higher than a palm. The plume is a second stream in the same definition, larger, slower to go and carried off to
 -- one side. So there is nothing new in the city or in a save, a fierce fire smokes more than a small one, and when the
 -- fire is out the plume thins and drifts away like the rest.
-local PLUME = "4K UI Scaling: plume"	-- the label by which its parts are known
+local PLUME = "megamod: plume"	-- the label by which its parts are known
 local function plume_parts()
 	local parts = {}
 	local function add(class, t)

@@ -160,7 +160,7 @@ same("back from there: the presets", w.group, "presets")
 
 -- add-ons of other people: the page with the files in the folder, on, off and their order, and the options they bring along
 do
-	local DIR, disk = "AppData/4K UI Scaling/Add-ons/", {}
+	local DIR, disk = "AppData/megamod/Add-ons/", {}
 	io.exists = function(path) return disk[path] ~= nil end
 	io.open = function(path, mode)
 		if mode == "wb" then disk[path] = "" end

@@ -1,6 +1,6 @@
 -- Tourists can stay longer before they fly home. An example to copy: one option in Mod Options, page Other Mods.
 --
--- Put this file into %APPDATA%\Tropico 4\4K UI Scaling\Add-ons and start the game. The line above is what the page shows
+-- Put this file into %APPDATA%\Tropico 4\megamod\Add-ons and start the game. The line above is what the page shows
 -- about the file. Everything else about options is in TROPICO-4-MODDING-GUIDE.md, "Adding an option to Mod Options".
 
 T4RulesExtra = rawget(_G, "T4RulesExtra") or {}

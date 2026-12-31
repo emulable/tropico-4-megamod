@@ -55,7 +55,7 @@ DAS SPIELPROGRAMM, Tropico4.exe
 Aktueller Zustand: {0} (SHA-256 {1})
 Sie ist so, wie das Installationsprogramm des Spiels sie hinterlassen hat, soweit dieses Werkzeug das erkennen kann.
 Bis zu neunzehn kleine Stellen darin sind geändert: sechs im Code, der Buchstaben zeichnet (seine Arbeitsfläche für einen Buchstaben ist 128 x 256 Punkte groß, nicht 64 x 64), eine im Straßenwerkzeug (ein Schalter für die eingezeichneten Sperrgebiete), drei im Code, der das Fenster öffnet (ein Schalter für randloses Vollbild), drei im Code, der das Bild der Straßen vorbereitet (damit sie nahe an der Kamera sichtbar bleiben), drei im Code, der Shader lädt (damit das Spiel nicht abstürzt, wenn es mehr als 2 GB Speicher belegt) und drei in der Liste der Lichter (damit jedes Gebäude nachts seine Lampen haben kann).
-Sicherungskopie des Originals: keine in 4K UI Scaling\backup. (Das Setup legt eine an, wenn es eine originale exe ändert.)
+Sicherungskopie des Originals: keine in megamod\backup. (Das Setup legt eine an, wenn es eine originale exe ändert.)
 Sicherungskopie des Originals: {0} (SHA-256 {1})
 DIESELBE KORREKTUR IM ARBEITSSPEICHER, faultrep.dll
 faultrep.dll wurde im Spielordner hinzugefügt. Das Spiel lädt sie anstelle der Absturzmeldung von Windows, sie leitet an diese weiter und macht die Änderungen im Arbeitsspeicher. Neben sich schreibt sie exe-patch.log. Löschen Sie beide, um sie loszuwerden.
@@ -64,12 +64,12 @@ Eine Datei, die das Setup überschreiben oder löschen wollte und die nicht mit 
 NICHT ANGERÜHRT
 Ihre Spielstände und Einstellungen (%APPDATA%\Tropico 4), alle .hpk-Archive, alle anderen Spieldateien.
 Solange der Start-Teil an ist, behält die Mod selbst eine Reservekopie der gespeicherten Shader des Spiels: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. Die Deinstallation löscht sie.
-Solange der Mauszeiger-Teil an ist, erzeugt die Mod ihre vergrößerten Mauszeigerbilder aus denen des Spiels in %APPDATA%\Tropico 4\4K UI Scaling\*.tga. Die Deinstallation löscht sie.
-Solange der Grafik-Teil an ist und Schärfe oder Umgebungsverdeckung benutzt wird, legt die Mod ihre Bildeffekte in %APPDATA%\Tropico 4\4K UI Scaling\picture_*.fx ab. Die Deinstallation löscht sie.
-Eigene Musik liegt in %APPDATA%\Tropico 4\4K UI Scaling\Music. Das Setup löscht sie nie, die Deinstallation auch nicht.
-Eigene Schriften liegen in %APPDATA%\Tropico 4\4K UI Scaling\Fonts. Das Setup rührt sie nie an, die Deinstallation auch nicht.
-Das Spiel kann Schriften nur aus seinem eigenen Ordner lesen, darum legt die Mod dort von jeder eine Kopie an, Fonts\own-*.ttf, ebenso von den mitgelieferten freien Schriften (4K UI Scaling\fonts, jede mit ihrer Lizenz). Die Deinstallation löscht diese Kopien.
-Mods, die für diese Mod gemacht sind, liegen in %APPDATA%\Tropico 4\4K UI Scaling\Add-ons. Das Setup rührt sie nie an, die Deinstallation auch nicht.
+Solange der Mauszeiger-Teil an ist, erzeugt die Mod ihre vergrößerten Mauszeigerbilder aus denen des Spiels in %APPDATA%\Tropico 4\megamod\*.tga. Die Deinstallation löscht sie.
+Solange der Grafik-Teil an ist und Schärfe oder Umgebungsverdeckung benutzt wird, legt die Mod ihre Bildeffekte in %APPDATA%\Tropico 4\megamod\picture_*.fx ab. Die Deinstallation löscht sie.
+Eigene Musik liegt in %APPDATA%\Tropico 4\megamod\Music. Das Setup löscht sie nie, die Deinstallation auch nicht.
+Eigene Schriften liegen in %APPDATA%\Tropico 4\megamod\Fonts. Das Setup rührt sie nie an, die Deinstallation auch nicht.
+Das Spiel kann Schriften nur aus seinem eigenen Ordner lesen, darum legt die Mod dort von jeder eine Kopie an, Fonts\own-*.ttf, ebenso von den mitgelieferten freien Schriften (megamod\fonts, jede mit ihrer Lizenz). Die Deinstallation löscht diese Kopien.
+Mods, die für diese Mod gemacht sind, liegen in %APPDATA%\Tropico 4\megamod\Add-ons. Das Setup rührt sie nie an, die Deinstallation auch nicht.
 Solange der Teil mit den Menschen in Not an ist, enthält ein gespeicherter Spielstand die Zählung der Seite (eine kleine Tabelle im Spielstand). Ein solcher Spielstand lädt auch ohne die Mod; das Spiel liest die Tabelle dann nicht. Solange der Bürger-Teil an ist, bekommen Neuankömmlinge ihre Namen aus seinen Listen; sie behalten sie auch ohne die Mod.
 Solange der Regel-Teil an ist, werden die im Spiel gewählten Regeln in die Einstellungsdatei des Spiels (DeveloperStorage.lua) geschrieben, und Preisregeln, ein angehaltener Himmel und der Gottmodus in die währenddessen gespeicherten Spielstände, und zwar vom Spiel selbst. Bevor Sie diesen Teil entfernen: Spielstand laden, in den Mod-Optionen die Voreinstellung "Empfohlen" wählen, neu speichern.
 SO MACHEN SIE ALLES RÜCKGÄNGIG
@@ -77,9 +77,9 @@ Der einfache Weg: Doppelklick auf "Tropico 4 Megamod Setup.cmd" in diesem Ordner
 Von Hand:
 Beenden Sie das Spiel.
 Löschen Sie die oben aufgeführten Skriptdateien. Die Ordner aus der zweiten Liste können auch weg, sobald sie leer sind.
-Falls die exe geändert ist: Kopieren Sie 4K UI Scaling\backup\Tropico4.exe.original im Spielordner über Tropico4.exe. ("Überprüfen / Reparieren" in GOG Galaxy und "Spieldateien auf Fehler überprüfen" in Steam bringen die originale exe auch zurück.)
+Falls die exe geändert ist: Kopieren Sie megamod\backup\Tropico4.exe.original im Spielordner über Tropico4.exe. ("Überprüfen / Reparieren" in GOG Galaxy und "Spieldateien auf Fehler überprüfen" in Steam bringen die originale exe auch zurück.)
 Falls faultrep.dll hinzugefügt wurde (siehe oben): Löschen Sie sie und exe-patch.log aus dem Spielordner.
-Löschen Sie diesen Ordner 4K UI Scaling und den gleichnamigen Ordner in %APPDATA%\Tropico 4, falls er da ist.
+Löschen Sie diesen Ordner megamod und den gleichnamigen Ordner in %APPDATA%\Tropico 4, falls er da ist.
 Wenn "Details" auf "Max" oder "Sichtweite" oder "Schatten" auf "Extrem" oder "Maximum" stand, wählen Sie danach unter Optionen > Grafik wieder eine Stufe: Ohne die Mod kennt das Spiel diese Namen nicht.
 Setup, Readme und die Dateien der Mod nach {0} kopiert
 an (geschriebene Kopien: {0} von {1}; die übrigen waren schon da)
@@ -88,7 +88,7 @@ an (war schon geändert)
 NICHT GEÄNDERT: Diese Tropico4.exe ist dem Werkzeug nicht bekannt, darum wurde sie in Ruhe gelassen.
 Die Mod funktioniert auch ohne diesen Teil; siehe README.txt, "Without part 10".
 NICHT GEÄNDERT: Das Patch-Werkzeug hat abgelehnt:
-an (jetzt geändert; Sicherung in 4K UI Scaling\backup)
+an (jetzt geändert; Sicherung in megamod\backup)
 aus (es ist das Original)
 aus (dem Werkzeug nicht bekannt; in Ruhe gelassen)
 NICHT WIEDERHERGESTELLT: Das Patch-Werkzeug hat abgelehnt:
@@ -134,9 +134,9 @@ sie ist schreibgeschützt (Rechtsklick auf die Datei, "Eigenschaften", und den H
 Tropico4.exe kann gerade nicht geändert werden: {0}
 Wenn ein anderes Programm die Datei benutzt (ein Virenscanner, ein Debugger, GOG Galaxy oder Steam beim Reparieren des Spiels), warten Sie darauf oder schließen Sie es und führen Sie dies erneut aus. Oder lassen Sie Teil 10, wie er ist, und nehmen Sie Teil 12, der keine Datei ändert. Nichts wurde geändert.
 WEGEN EINES FEHLERS ABGEBROCHEN:
-Was vorher schon getan war, bleibt getan. Führen Sie das Setup erneut aus, um fertigzustellen oder zu deinstallieren; ersetzte Dateien, falls es welche gibt, liegen in 4K UI Scaling\backup im Spielordner.
+Was vorher schon getan war, bleibt getan. Führen Sie das Setup erneut aus, um fertigzustellen oder zu deinstallieren; ersetzte Dateien, falls es welche gibt, liegen in megamod\backup im Spielordner.
 Eine Liste aller Änderungen, und wie man sie von Hand rückgängig macht: {0}
-Tropico 4 Megamod ist aus dem Spiel entfernt. Im Ordner 4K UI Scaling im Spielordner liegen jetzt nur noch die Liste der Änderungen, das Setup und die Sicherungen; löschen Sie ihn, wann Sie möchten.
+Tropico 4 Megamod ist aus dem Spiel entfernt. Im Ordner megamod im Spielordner liegen jetzt nur noch die Liste der Änderungen, das Setup und die Sicherungen; löschen Sie ihn, wann Sie möchten.
 Wenn "Details" auf "Max" oder "Sichtweite" oder "Schatten" auf "Extrem" oder "Maximum" stand, wählen Sie unter Optionen > Grafik wieder eine Stufe.
 Ihre eigene Musik ist geblieben, wo sie ist: {0}
 Um später Teile zu ändern oder zu deinstallieren: "Tropico 4 Megamod Setup.cmd" in {0}

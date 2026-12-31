@@ -177,7 +177,7 @@ Toujours le crépuscule, sans pluie.
 Toujours la nuit, sans pluie.
 Options du mod
 Annuler
-Cliquez sur un morceau pour l'écouter. Seuls les morceaux cochés sont joués. Pour ajouter les vôtres, mettez des fichiers .ogg ou .wav dans %APPDATA%\Tropico 4\4K UI Scaling\Music. Le programme Setup du mod peut aussi ajouter des .mp3 et d'autres fichiers.
+Cliquez sur un morceau pour l'écouter. Seuls les morceaux cochés sont joués. Pour ajouter les vôtres, mettez des fichiers .ogg ou .wav dans %APPDATA%\Tropico 4\megamod\Music. Le programme Setup du mod peut aussi ajouter des .mp3 et d'autres fichiers.
 Vous n'avez rien modifié.
 ACTIF
 UTILISER
@@ -264,7 +264,7 @@ Pour les autres polices. Les menus ont été dessinés pour une police étroite 
 Adaptée aux menus
 Plus grande
 Taille réelle
-Cliquez sur une police pour l'utiliser. Pour ajouter les vôtres, mettez des fichiers .ttf dans %APPDATA%\Tropico 4\4K UI Scaling\Fonts et redémarrez le jeu.
+Cliquez sur une police pour l'utiliser. Pour ajouter les vôtres, mettez des fichiers .ttf dans %APPDATA%\Tropico 4\megamod\Fonts et redémarrez le jeu.
 Avec d'autres polices, certains textes peuvent déborder.
 copie impossible dans le dossier du jeu
 pas une police TrueType

@@ -2,7 +2,7 @@
 local WARNS = { ["wide.ttf"] = "broad", ["tall.ttf"] = "tall" }	-- used, with a warning
 dofile("offline/lib.lua")
 local files = {}	-- the player's folder and what is written, in memory
-local PLACE = "AppData/4K UI Scaling/Fonts/"
+local PLACE = "AppData/megamod/Fonts/"
 for _, c in ipairs(CASES) do
 	files[PLACE .. c[1]] = ReadWholeFile(FOLDER .. c[1])
 end
@@ -85,7 +85,7 @@ start()
 same("back in English the note goes", files[PLACE .. "good.ttf - not used.txt"], nil)
 -- the mod's own that serve one language only
 local good = files[PLACE .. "good.ttf"]
-files["4K UI Scaling/fonts/Andika-Regular.ttf"], files["4K UI Scaling/fonts/Arimo-Variable.ttf"] = good, good
+files["megamod/fonts/Andika-Regular.ttf"], files["megamod/fonts/Arimo-Variable.ttf"] = good, good
 start()
 same("English: the Russian font stays out", files["write/Fonts/own-Andika-Regular.ttf"], nil)
 same("English: the common one goes in", files["write/Fonts/own-Arimo-Variable.ttf"] ~= nil, true)
@@ -95,7 +95,7 @@ same("Russian: it goes in", files["write/Fonts/own-Andika-Regular.ttf"] ~= nil, 
 spoken = "English"
 start()
 same("English again: it is taken out", files["write/Fonts/own-Andika-Regular.ttf"], nil)
-files["4K UI Scaling/fonts/Andika-Regular.ttf"], files["4K UI Scaling/fonts/Arimo-Variable.ttf"] = nil, nil
+files["megamod/fonts/Andika-Regular.ttf"], files["megamod/fonts/Arimo-Variable.ttf"] = nil, nil
 -- the catch: the last start ended while a font was new
 same("the catch is empty once the game is up", files[g_T4FONTS.busy], "")
 files[g_T4FONTS.busy] = "another.ttf\r\ngood.ttf"
@@ -120,7 +120,7 @@ same("a pile: some wait for the next start, then all are in", (first or 0) > 0 a
 -- a game in Arabic: the mod's two Arabic fonts go in, with the tighter line, and Noto Sans stands in as "Default"
 spoken = "Arabic"
 for _, n in ipairs{ "NotoSansArabic-SemiCondensed", "NotoSansArabic-SemiCondensedBold", "NotoNaskhArabic-Regular", "NotoNaskhArabic-Bold" } do
-	files["4K UI Scaling/fonts/" .. n .. ".ttf"] = ReadWholeFile("fonts-src/" .. n .. ".ttf")
+	files["megamod/fonts/" .. n .. ".ttf"] = ReadWholeFile("fonts-src/" .. n .. ".ttf")
 end
 UIL.AreGlyphsValid = function(font) return string.find(font, "^T4") ~= nil end	-- (the game's own fonts have no Arabic)
 UIL.MeasureText = function(text, font)
@@ -160,7 +160,7 @@ same("Arabic: both are on the list", offered, 2)
 -- a game in Chinese: the default goes first, so that a short time budget cannot leave it for the next start
 spoken = "Chinese"
 for _, n in ipairs{ "UIHei-Regular", "ZhuqueFangsong-Regular" } do
-	files["4K UI Scaling/fonts/" .. n .. ".ttf"] = files[PLACE .. "good again.ttf"]
+	files["megamod/fonts/" .. n .. ".ttf"] = files[PLACE .. "good again.ttf"]
 end
 local ticks = 0
 GetClock = function() ticks = ticks + 6000 return ticks end

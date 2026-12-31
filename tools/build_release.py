@@ -1,4 +1,4 @@
-"""Builds the release package: release/4K UI Scaling/ and release/Tropico-4-Megamod-v<version>.zip.
+"""Builds the release package: release/megamod/ and release/Tropico-4-Megamod-v<version>.zip.
 
   python -I tools/build_release.py
 
@@ -12,7 +12,7 @@ DEV = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(DEV, "release-src")
 OUT = os.path.join(DEV, "release")
 NAME = "Tropico 4 Megamod"
-HOME = "4K UI Scaling"                  # the mod's folder inside the game folder (setup.ps1 $HomeName)
+HOME = "megamod"                  # the mod's folder inside the game folder (setup.ps1 $HomeName)
 PKG = os.path.join(OUT, NAME)
 LUA = ["ui4k.lua", "t4cursor.lua", "t4gfx.lua", "t4start.lua", "t4roads.lua", "t4traffic.lua", "t4people.lua", "t4citizens.lua",
        "t4citizens_lang.lua", "t4rules.lua", "t4walk.lua", "t4touch.lua", "t4fonts.lua",

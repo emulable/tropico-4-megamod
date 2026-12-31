@@ -55,7 +55,7 @@ THE GAME PROGRAM, Tropico4.exe
 State now: {0} (SHA-256 {1})
 It is as the game's installer left it, as far as this tool can tell.
 Up to nineteen small places in it are changed: six in the code that draws letters (its work space for one letter is 128 x 256 dots, not 64 x 64), one in the road tool (a switch for the painted no-go areas), three in the code that opens the window (a switch for borderless full screen), three in the code that prepares the picture of the roads (so that they stay visible close to the camera) three in the code that loads shaders (so that the game does not crash when it uses more than 2 GB of memory) and three in the list of lights (so that every building can have its lamps at night).
-Backup copy of the original: none in 4K UI Scaling\backup. (Setup makes one when it changes an original exe.)
+Backup copy of the original: none in megamod\backup. (Setup makes one when it changes an original exe.)
 Backup copy of the original: {0} (SHA-256 {1})
 THE SAME FIX IN MEMORY, faultrep.dll
 faultrep.dll in the game folder was added. The game loads it in place of Windows' crash reporter, passes that on, and makes the changes in memory. It writes exe-patch.log beside itself. Delete both to be rid of it.
@@ -64,12 +64,12 @@ A file Setup was about to overwrite or delete that was not identical to its own 
 NOT TOUCHED
 Your saved games and settings (%APPDATA%\Tropico 4), every .hpk archive, every other game file.
 While the start-up part is on, the mod itself keeps one spare copy of the game's saved shaders: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. Uninstall deletes it.
-While the cursor part is on, the mod makes its enlarged cursor pictures in %APPDATA%\Tropico 4\4K UI Scaling\*.tga, from the game's own. Uninstall deletes them.
-While the graphics part is on and sharpening or ambient occlusion is used, the mod keeps its picture effects in %APPDATA%\Tropico 4\4K UI Scaling\picture_*.fx. Uninstall deletes them.
-Music of your own is in %APPDATA%\Tropico 4\4K UI Scaling\Music. Setup never deletes it, Uninstall neither.
-Fonts of your own are in %APPDATA%\Tropico 4\4K UI Scaling\Fonts. Setup never touches them, Uninstall neither.
-The game can only read fonts from its own folder, so the mod puts a copy of each there, Fonts\own-*.ttf, and of the free fonts that come with it (4K UI Scaling\fonts, each with its licence). Uninstall deletes those copies.
-Mods made for this one are in %APPDATA%\Tropico 4\4K UI Scaling\Add-ons. Setup never touches them, Uninstall neither.
+While the cursor part is on, the mod makes its enlarged cursor pictures in %APPDATA%\Tropico 4\megamod\*.tga, from the game's own. Uninstall deletes them.
+While the graphics part is on and sharpening or ambient occlusion is used, the mod keeps its picture effects in %APPDATA%\Tropico 4\megamod\picture_*.fx. Uninstall deletes them.
+Music of your own is in %APPDATA%\Tropico 4\megamod\Music. Setup never deletes it, Uninstall neither.
+Fonts of your own are in %APPDATA%\Tropico 4\megamod\Fonts. Setup never touches them, Uninstall neither.
+The game can only read fonts from its own folder, so the mod puts a copy of each there, Fonts\own-*.ttf, and of the free fonts that come with it (megamod\fonts, each with its licence). Uninstall deletes those copies.
+Mods made for this one are in %APPDATA%\Tropico 4\megamod\Add-ons. Setup never touches them, Uninstall neither.
 While the people part is on, a game you save carries the page's count (one small table inside the save). Such a save loads without the mod; the game does not read the table then. While the citizens part is on, new arrivals get their names from its lists; they keep them without the mod.
 While the rules part is on, the rules picked in the game are written into the game's settings file (DeveloperStorage.lua), and price rules, a held sky and god mode into the games saved meanwhile, by the game itself. Before taking that part out: load the save, choose the preset Recommended in Mod Options, save it again.
 HOW TO PUT IT ALL BACK
@@ -77,9 +77,9 @@ The easy way: double-click "Tropico 4 Megamod Setup.cmd" in this folder and choo
 By hand:
 Quit the game.
 Delete the script files listed above. Folders in the second list can go too once they are empty.
-If the exe is changed: copy 4K UI Scaling\backup\Tropico4.exe.original over Tropico4.exe in the game folder. (GOG Galaxy's "Verify / Repair" and Steam's "Verify integrity of game files" also bring the original exe back.)
+If the exe is changed: copy megamod\backup\Tropico4.exe.original over Tropico4.exe in the game folder. (GOG Galaxy's "Verify / Repair" and Steam's "Verify integrity of game files" also bring the original exe back.)
 If faultrep.dll was added (see above): delete it and exe-patch.log from the game folder.
-Delete this 4K UI Scaling folder, and the folder of the same name in %APPDATA%\Tropico 4 if it is there.
+Delete this megamod folder, and the folder of the same name in %APPDATA%\Tropico 4 if it is there.
 If Detail was set to Max, or Visibility Distance or Shadows to Extreme or Maximum, choose a level again in Options > Visuals afterwards: the game does not know those names without the mod.
 Setup, readme and the mod's files copied to {0}
 on (copies written: {0} of {1}; the others were there already)
@@ -88,7 +88,7 @@ on (it was changed already)
 NOT CHANGED: this Tropico4.exe is not one the tool knows, so it was left alone.
 The mod works without this part; see README.txt, "Without part 10".
 NOT CHANGED: the patch tool refused:
-on (changed now; backup in 4K UI Scaling\backup)
+on (changed now; backup in megamod\backup)
 off (it is the original)
 off (not one the tool knows; left alone)
 NOT RESTORED: the patch tool refused:
@@ -134,9 +134,9 @@ it is marked read-only (right-click it, Properties, and take the tick at Read-on
 Tropico4.exe cannot be changed right now: {0}
 If another program is using it (a virus scanner, a debugger, GOG Galaxy or Steam repairing the game), wait for it or close it, and run this again. Or leave part 10 the way it is and use part 12, which changes no file. Nothing was changed.
 STOPPED on an error:
-What had been done before it stays done. Run Setup again to finish or to uninstall; files that were replaced, if any, are in 4K UI Scaling\backup in the game folder.
+What had been done before it stays done. Run Setup again to finish or to uninstall; files that were replaced, if any, are in megamod\backup in the game folder.
 A record of every change, and how to undo it by hand: {0}
-Tropico 4 Megamod is out of the game. The 4K UI Scaling folder in the game folder holds only the record, the setup and the backups now; delete it when you like.
+Tropico 4 Megamod is out of the game. The megamod folder in the game folder holds only the record, the setup and the backups now; delete it when you like.
 If Detail was on Max, or Visibility Distance or Shadows on Extreme or Maximum, choose a level again in Options > Visuals.
 Your own music was left where it is: {0}
 To change parts or uninstall later: "Tropico 4 Megamod Setup.cmd" in {0}

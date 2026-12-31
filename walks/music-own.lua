@@ -5,7 +5,7 @@ return {
 	scenario = "game",
 	steps = {
 		function(h)
-			local dir = "AppData/4K UI Scaling/Music/"
+			local dir = "AppData/megamod/Music/"
 			local list = io.listfiles(dir, "*", "")
 			table.sort(list)
 			say("files " .. #list)

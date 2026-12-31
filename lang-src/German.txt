@@ -177,7 +177,7 @@ Immer Sonnenuntergang, kein Regen.
 Immer Nacht, kein Regen.
 Mod-Optionen
 Rückgängig
-Klicken Sie auf ein Lied, um es abzuspielen. Nur angehakte Lieder werden gespielt. Eigene Musik: Legen Sie .ogg- oder .wav-Dateien in %APPDATA%\Tropico 4\4K UI Scaling\Music. Das Setup der Mod kann auch .mp3 und andere Dateien hinzufügen.
+Klicken Sie auf ein Lied, um es abzuspielen. Nur angehakte Lieder werden gespielt. Eigene Musik: Legen Sie .ogg- oder .wav-Dateien in %APPDATA%\Tropico 4\megamod\Music. Das Setup der Mod kann auch .mp3 und andere Dateien hinzufügen.
 Sie haben nichts geändert.
 AKTIV
 VERWENDEN
@@ -264,7 +264,7 @@ Für andere Schriften. Die Menüs sind für eine schmale Schrift gemacht, größ
 Passend
 Größer
 Volle Größe
-Klicken Sie auf eine Schrift, um sie zu verwenden. Eigene Schriften: Legen Sie .ttf-Dateien in %APPDATA%\Tropico 4\4K UI Scaling\Fonts und starten Sie das Spiel neu.
+Klicken Sie auf eine Schrift, um sie zu verwenden. Eigene Schriften: Legen Sie .ttf-Dateien in %APPDATA%\Tropico 4\megamod\Fonts und starten Sie das Spiel neu.
 Mit anderen Schriften passen manche Texte vielleicht nicht.
 ließ sich nicht in den Spielordner kopieren
 keine TrueType-Schrift

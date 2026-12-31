@@ -5,8 +5,8 @@
 # (-CheckUpdate: the mod's own releases on GitHub). It changes nothing outside
 # the Tropico 4 folder, except that taking a part out also deletes what that part made for itself in
 # %APPDATA%\Tropico 4: the spare copy of the game's saved shaders (ShaderCache\*.hpk.keep, start-up part) and
-# the enlarged cursor pictures (the folder "4K UI Scaling", cursor part). Your own music, in the folder
-# "4K UI Scaling\Music" there, is only ever added to: it is yours, and it stays. So do the mods in "Add-ons" beside it.
+# the enlarged cursor pictures (the folder "megamod", cursor part). Your own music, in the folder
+# "megamod\Music" there, is only ever added to: it is yours, and it stays. So do the mods in "Add-ons" beside it.
 #
 #   double-click "Tropico 4 Megamod Setup.cmd"            a small menu
 #   setup.ps1 -Status                        only show what is installed
@@ -35,12 +35,12 @@
 #     and <DLC>\game\core for every DLC pack that is installed. The game reads loose script files from there.
 #     No .hpk archive and no original game file is opened for writing.
 #   * part "exe" only: has patch-exe.ps1 change nineteen small places in Tropico4.exe, after a checked backup copy
-#     (4K UI Scaling\backup\Tropico4.exe.original). Switching the part off puts the original bytes back.
+#     (megamod\backup\Tropico4.exe.original). Switching the part off puts the original bytes back.
 #   * part "paint" only: has paint.ps1 read the apartment textures and material tables from your game and write
 #     nine new files into Materials and textures in the game folder. Switching the part off deletes them.
 #   * a file it would overwrite or delete that is not identical to its own copy is first kept in
-#     4K UI Scaling\backup\replaced-<date>-<time>\.
-#   * writes 4K UI Scaling\what-was-changed.txt in the game folder: every file added, every folder made, the state of
+#     megamod\backup\replaced-<date>-<time>\.
+#   * writes megamod\what-was-changed.txt in the game folder: every file added, every folder made, the state of
 #     the exe, and how to put it all back by hand.
 param(
     [string] $Game = "",
@@ -120,8 +120,8 @@ function Say-P([string] $text, [string] $indent = " ") {
 
 if ($UserData -ne "" -and (Test-Path -LiteralPath $UserData -PathType Container)) { $env:APPDATA = $UserData }
 $Version = "5"
-$HomeName = "4K UI Scaling"                      # the mod's own folder inside the game folder
-$Root = Split-Path $PSScriptRoot -Parent            # the 4K UI Scaling folder this script belongs to
+$HomeName = "megamod"                      # the mod's own folder inside the game folder
+$Root = Split-Path $PSScriptRoot -Parent            # the megamod folder this script belongs to
 $Patcher = Join-Path $PSScriptRoot "patch-exe.ps1"
 $Painter = Join-Path $PSScriptRoot "paint.ps1"
 $Interactive = -not ($Apply -or $Uninstall -or $Status -or $Update)
@@ -440,7 +440,7 @@ function Get-AllPlaces($layout, $state) {
     return @($all | Select-Object -Unique)
 }
 
-# ---- what this setup remembers between runs (4K UI Scaling\setup-state.json in the game folder) ----
+# ---- what this setup remembers between runs (megamod\setup-state.json in the game folder) ----
 function Read-State([string] $home4) {
     $state = [pscustomobject]@{ version = ""; places = @(); folders = @(); first = ""; paint = @(); dll = ""; nospare = $false }
     $file = Join-Path $home4 "setup-state.json"
@@ -624,7 +624,7 @@ function Game-Processes([string] $gameDir) {
 # Asks the running game (the mod's t4rules.lua watches for the file) to save the city and close. Returns the save's
 # name, "-" if no city was being played, "" if it did not happen.
 function Close-Game([string] $gameDir) {
-    $dir = Join-Path $env:APPDATA "Tropico 4\4K UI Scaling"
+    $dir = Join-Path $env:APPDATA "Tropico 4\megamod"
     [void] [IO.Directory]::CreateDirectory($dir)
     $ready = Join-Path $dir "update-ready.txt"
     Remove-Item -LiteralPath $ready -Force -ErrorAction SilentlyContinue
@@ -644,7 +644,7 @@ function Close-Game([string] $gameDir) {
     return $save
 }
 function Start-Game([string] $gameDir, [string] $save) {
-    if ($save -ne "" -and $save -ne "-") { [IO.File]::WriteAllText((Join-Path $env:APPDATA "Tropico 4\4K UI Scaling\update-resume.txt"), $save) }
+    if ($save -ne "" -and $save -ne "-") { [IO.File]::WriteAllText((Join-Path $env:APPDATA "Tropico 4\megamod\update-resume.txt"), $save) }
     Say-P (L "Starting the game again.")
     if ($gameDir -like "*\steamapps\*") { Start-Process "steam://rungameid/57690" }
     else { Start-Process -FilePath (Join-Path $gameDir "Tropico4.exe") -WorkingDirectory $gameDir }
@@ -655,7 +655,7 @@ function Update-Mod([string] $gameDir, $state) {
     [void] [IO.Directory]::CreateDirectory($work)
     try {
         $zip = Join-Path $work "release.zip"
-        # A player's own address, if the mod's page ever goes: 4K UI Scaling\update-address.txt holds one https line, either
+        # A player's own address, if the mod's page ever goes: megamod\update-address.txt holds one https line, either
         # a zip of this mod or a list of releases shaped like GitHub's. No file: the mod's own page.
         $address = $Releases
         $own = Join-Path (Join-Path $gameDir $HomeName) "update-address.txt"
@@ -700,7 +700,7 @@ function Update-Mod([string] $gameDir, $state) {
             $save = Close-Game $gameDir
             if ($save -eq "") { Say-P (L "The game did not save and close, so nothing was changed. Save your game, quit it, and run this again."); return }
         }
-        # the version that is there now is kept, in 4K UI Scaling\previous
+        # the version that is there now is kept, in megamod\previous
         $home4 = Join-Path $gameDir $HomeName
         $previous = Join-Path $home4 "previous"
         Remove-Item -LiteralPath $previous -Recurse -Force -ErrorAction SilentlyContinue
@@ -712,6 +712,31 @@ function Update-Mod([string] $gameDir, $state) {
     }
     catch { Say-P (L "The update did not work: {0}" $_.Exception.GetBaseException().Message) }
     finally { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# ---- the folders under their first name ----
+# Up to v5 the mod's two folders, in the game folder and in %APPDATA%\Tropico 4, were called "4K UI Scaling". What is
+# in one moves to the new name, with the backup of the program and the player's music and fonts. A file that is there
+# under both names keeps the new one. An old folder goes only when everything in it has arrived.
+function Move-OldFolder([string] $parent) {
+    $old = Join-Path $parent "4K UI Scaling"
+    $new = Join-Path $parent $HomeName
+    if (-not (Test-Path -LiteralPath $old -PathType Container)) { return }
+    try {
+        if (-not (Test-Path -LiteralPath $new)) {
+            try { [IO.Directory]::Move($old, $new); return } catch { }     # (something has it open: copy instead)
+        }
+        $from = (Resolve-Path -LiteralPath $old).ProviderPath.TrimEnd('\')
+        foreach ($f in @(Get-ChildItem -LiteralPath $old -Recurse -File -Force -ErrorAction Stop)) {
+            $to = Join-Path $new $f.FullName.Substring($from.Length + 1)
+            if (-not (Test-Path -LiteralPath $to)) {
+                [void] [IO.Directory]::CreateDirectory((Split-Path $to -Parent))
+                Copy-Item -LiteralPath $f.FullName -Destination $to -ErrorAction Stop
+            }
+        }
+        Remove-Item -LiteralPath $old -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    catch { Say-P (L "The update did not work: {0}" $_.Exception.GetBaseException().Message); exit 1 }
 }
 
 # ---- changes ----
@@ -822,8 +847,8 @@ function Write-Record([string] $gameDir, [string] $home4, $layout, $allPlaces, $
     if ($es.State -eq "patched" -or $es.State -eq "older patch" -or $es.State -eq "partly patched") {
         $t += "  " + (L "Up to nineteen small places in it are changed: six in the code that draws letters (its work space for one letter is 128 x 256 dots, not 64 x 64), one in the road tool (a switch for the painted no-go areas), three in the code that opens the window (a switch for borderless full screen), three in the code that prepares the picture of the roads (so that they stay visible close to the camera) three in the code that loads shaders (so that the game does not crash when it uses more than 2 GB of memory) and three in the list of lights (so that every building can have its lamps at night).")
     }
-    if ($backups.Count -eq 0) { $t += "  " + (L "Backup copy of the original: none in 4K UI Scaling\backup. (Setup makes one when it changes an original exe.)") }
-    foreach ($b in $backups) { $t += "  " + (L "Backup copy of the original: {0} (SHA-256 {1})" ("4K UI Scaling\backup\" + $b.Name) (Hash-Of $b.FullName)) }
+    if ($backups.Count -eq 0) { $t += "  " + (L "Backup copy of the original: none in megamod\backup. (Setup makes one when it changes an original exe.)") }
+    foreach ($b in $backups) { $t += "  " + (L "Backup copy of the original: {0} (SHA-256 {1})" ("megamod\backup\" + $b.Name) (Hash-Of $b.FullName)) }
     $t += ""
     $t += (L "THE SAME FIX IN MEMORY, faultrep.dll")
     if ($state.dll -and (Test-Path -LiteralPath (Join-Path $gameDir "faultrep.dll"))) {
@@ -835,19 +860,19 @@ function Write-Record([string] $gameDir, [string] $home4, $layout, $allPlaces, $
     $t += "  " + (L "A file Setup was about to overwrite or delete that was not identical to its own copy was kept first.")
     if ($asides.Count -eq 0) { $t += "  " + (L "none") }
     foreach ($a in $asides) {
-        $t += "  4K UI Scaling\backup\" + $a.Name + "\"
+        $t += "  megamod\backup\" + $a.Name + "\"
         foreach ($f in @(Get-ChildItem -LiteralPath $a.FullName -Recurse -File)) { $t += "      " + $f.FullName.Substring($a.FullName.Length + 1) }
     }
     $t += ""
     $t += (L "NOT TOUCHED")
     $t += "  " + (L "Your saved games and settings (%APPDATA%\Tropico 4), every .hpk archive, every other game file.")
     $t += "  " + (L "While the start-up part is on, the mod itself keeps one spare copy of the game's saved shaders: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. Uninstall deletes it.")
-    $t += "  " + (L "While the cursor part is on, the mod makes its enlarged cursor pictures in %APPDATA%\Tropico 4\4K UI Scaling\*.tga, from the game's own. Uninstall deletes them.")
-    $t += "  " + (L "While the graphics part is on and sharpening or ambient occlusion is used, the mod keeps its picture effects in %APPDATA%\Tropico 4\4K UI Scaling\picture_*.fx. Uninstall deletes them.")
-    $t += "  " + (L "Music of your own is in %APPDATA%\Tropico 4\4K UI Scaling\Music. Setup never deletes it, Uninstall neither.")
-    $t += "  " + (L "Fonts of your own are in %APPDATA%\Tropico 4\4K UI Scaling\Fonts. Setup never touches them, Uninstall neither.")
-    $t += "  " + (L "The game can only read fonts from its own folder, so the mod puts a copy of each there, Fonts\own-*.ttf, and of the free fonts that come with it (4K UI Scaling\fonts, each with its licence). Uninstall deletes those copies.")
-    $t += "  " + (L "Mods made for this one are in %APPDATA%\Tropico 4\4K UI Scaling\Add-ons. Setup never touches them, Uninstall neither.")
+    $t += "  " + (L "While the cursor part is on, the mod makes its enlarged cursor pictures in %APPDATA%\Tropico 4\megamod\*.tga, from the game's own. Uninstall deletes them.")
+    $t += "  " + (L "While the graphics part is on and sharpening or ambient occlusion is used, the mod keeps its picture effects in %APPDATA%\Tropico 4\megamod\picture_*.fx. Uninstall deletes them.")
+    $t += "  " + (L "Music of your own is in %APPDATA%\Tropico 4\megamod\Music. Setup never deletes it, Uninstall neither.")
+    $t += "  " + (L "Fonts of your own are in %APPDATA%\Tropico 4\megamod\Fonts. Setup never touches them, Uninstall neither.")
+    $t += "  " + (L "The game can only read fonts from its own folder, so the mod puts a copy of each there, Fonts\own-*.ttf, and of the free fonts that come with it (megamod\fonts, each with its licence). Uninstall deletes those copies.")
+    $t += "  " + (L "Mods made for this one are in %APPDATA%\Tropico 4\megamod\Add-ons. Setup never touches them, Uninstall neither.")
     $t += "  " + (L "While the people part is on, a game you save carries the page's count (one small table inside the save). Such a save loads without the mod; the game does not read the table then. While the citizens part is on, new arrivals get their names from its lists; they keep them without the mod.")
     $t += "  " + (L "While the rules part is on, the rules picked in the game are written into the game's settings file (DeveloperStorage.lua), and price rules, a held sky and god mode into the games saved meanwhile, by the game itself. Before taking that part out: load the save, choose the preset Recommended in Mod Options, save it again.")
     $t += ""
@@ -856,9 +881,9 @@ function Write-Record([string] $gameDir, [string] $home4, $layout, $allPlaces, $
     $t += "  " + (L "By hand:")
     $t += "    1. " + (L "Quit the game.")
     $t += "    2. " + (L "Delete the script files listed above. Folders in the second list can go too once they are empty.")
-    $t += "    3. " + (L "If the exe is changed: copy 4K UI Scaling\backup\Tropico4.exe.original over Tropico4.exe in the game folder. (GOG Galaxy's ""Verify / Repair"" and Steam's ""Verify integrity of game files"" also bring the original exe back.)")
+    $t += "    3. " + (L "If the exe is changed: copy megamod\backup\Tropico4.exe.original over Tropico4.exe in the game folder. (GOG Galaxy's ""Verify / Repair"" and Steam's ""Verify integrity of game files"" also bring the original exe back.)")
     $t += "    4. " + (L "If faultrep.dll was added (see above): delete it and exe-patch.log from the game folder.")
-    $t += "    5. " + (L "Delete this 4K UI Scaling folder, and the folder of the same name in %APPDATA%\Tropico 4 if it is there.")
+    $t += "    5. " + (L "Delete this megamod folder, and the folder of the same name in %APPDATA%\Tropico 4 if it is there.")
     $t += "  " + (L "If Detail was set to Max, or Visibility Distance or Shadows to Extreme or Maximum, choose a level again in Options > Visuals afterwards: the game does not know those names without the mod.")
     $script:Words = $screen
     $t = @($t | ForEach-Object { Right-To-Left $_ })
@@ -875,7 +900,7 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
     $made = New-Object System.Collections.ArrayList
     foreach ($f in @($state.folders)) { [void] $made.Add([string] $f) }
 
-    # 1. this 4K UI Scaling folder into the game folder, so the game folder holds its own setup, record and backups
+    # 1. this megamod folder into the game folder, so the game folder holds its own setup, record and backups
     $here = (Resolve-Path -LiteralPath $Root).ProviderPath.TrimEnd('\')
     $sameFolder = ($here -eq $home4)
     if (-not $sameFolder -and (Test-Path -LiteralPath (Join-Path $home4 "scripts\setup.ps1"))) {
@@ -984,7 +1009,7 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
         else {
             $out = @(& $Patcher -Exe $exe -BackupDir $backupDir 2>&1 | ForEach-Object { [string] $_ })
             if ($LASTEXITCODE -ne 0) { $script:Failed++; $log += "exe       " + (L "NOT CHANGED: the patch tool refused:"); foreach ($l in $out) { $log += "            " + $l } }
-            else { $log += "exe       " + (L "on (changed now; backup in 4K UI Scaling\backup)") }
+            else { $log += "exe       " + (L "on (changed now; backup in megamod\backup)") }
         }
     }
     else {
@@ -1049,6 +1074,12 @@ Say ""
 Say (" Tropico 4 Megamod - " + (L "version {0}, setup" $Version))
 Say ""
 $gameDir = Choose-Game
+if (-not $Status) {
+    Move-OldFolder $gameDir
+    Move-OldFolder (Join-Path $env:APPDATA "Tropico 4")
+    # (the v5 updater, which starts this with -Update, still writes one note to the old place afterwards)
+    if ($Update) { [void] [IO.Directory]::CreateDirectory((Join-Path $env:APPDATA "Tropico 4\4K UI Scaling")) }
+}
 $home4 = Join-Path $gameDir $HomeName
 $exe = Join-Path $gameDir "Tropico4.exe"
 $layout = Get-Places $gameDir
@@ -1299,7 +1330,7 @@ try { $log = Invoke-Changes $gameDir $home4 $layout $state $want $action }
 catch {
     Say-P (L "STOPPED on an error:")
     Say ("   " + $_.Exception.Message)
-    Say-P (L "What had been done before it stays done. Run Setup again to finish or to uninstall; files that were replaced, if any, are in 4K UI Scaling\backup in the game folder.")
+    Say-P (L "What had been done before it stays done. Run Setup again to finish or to uninstall; files that were replaced, if any, are in megamod\backup in the game folder.")
     exit 1
 }
 foreach ($l in $log) { Say (" " + $l) }
@@ -1309,7 +1340,7 @@ Show-State $now $null
 Say ""
 Say-P (L "A record of every change, and how to undo it by hand: {0}" (Join-Path $home4 "what-was-changed.txt"))
 if ($action -eq "uninstall") {
-    Say-P (L "Tropico 4 Megamod is out of the game. The 4K UI Scaling folder in the game folder holds only the record, the setup and the backups now; delete it when you like.")
+    Say-P (L "Tropico 4 Megamod is out of the game. The megamod folder in the game folder holds only the record, the setup and the backups now; delete it when you like.")
     Say-P (L "If Detail was on Max, or Visibility Distance or Shadows on Extreme or Maximum, choose a level again in Options > Visuals.")
     if (Test-Path -LiteralPath $MusicDir) { Say-P (L "Your own music was left where it is: {0}" $MusicDir) }
 }

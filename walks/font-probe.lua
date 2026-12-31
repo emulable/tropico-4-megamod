@@ -4,7 +4,7 @@ return {
 	steps = {
 		function(h)
 			local function say(...) local t = { ... } for i = 1, select("#", ...) do t[i] = tostring(t[i]) end print("[UI4K] WALK: " .. table.concat(t, " ")) FlushLogFile() end
-			local src = "AppData/4K UI Scaling/Fonts/verdana.ttf"
+			local src = "AppData/megamod/Fonts/verdana.ttf"
 			local a = io.open(src, "rb")
 			local m = {} for k in pairs(getmetatable(a) and (getmetatable(a).__index or getmetatable(a)) or {}) do m[#m + 1] = tostring(k) end table.sort(m) say("handle", table.concat(m, " "))
 			say("seek", pcall(function() return a:seek("set", 12) end)) say("4 bytes", pcall(function() return a:read(4) end)) a:close()
