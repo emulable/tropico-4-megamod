@@ -377,6 +377,4 @@ Medio bajo
 BUSCAR ACTUALIZACIONES
 Antes de la actualización
 Quitar Twitter y Facebook
-Sus botones, logotipos y nombres.
-Prohíbe las redes sociales para aumentar la productividad general.
-La mensajería privada, el microblogging y los cotilleos en el trabajo quedarán prohibidos en cuanto promulgues este edicto. Esta avanzada política liberará enormes cantidades de horas de trabajo y aumentará toda la producción un 5%%. La prohibición de las redes sociales es tan estricta que ni siquiera tú, Presidente, podrás cotillear.
+Sus botones y enlaces en los menús.

@@ -377,6 +377,4 @@ Wymaga poprawki programu gry z instalatora (Setup). Bez niej oświetlone są tyl
 SPRAWDŹ AKTUALIZACJE
 Przed aktualizacją
 Usuń Twittera i Facebooka
-Ich przyciski, logo i nazwy.
-Zakaż sieci społecznościowych, aby zwiększyć ogólną wydajność.
-Po wydaniu tego edyktu prywatne komunikatory, mikroblogi i plotki w miejscach pracy będą zakazane. Ta postępowa polityka uwolni ogromną liczbę roboczogodzin i zwiększy całą produkcję o 5%%. Zakaz sieci społecznościowych jest tak surowy, że nawet ty, Presidente, nie będziesz mógł plotkować.
+Ich przyciski i odnośniki w menu.

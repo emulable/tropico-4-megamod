@@ -377,6 +377,4 @@ Assez faible
 MISES À JOUR
 Avant la mise à jour
 Retirer Twitter et Facebook
-Leurs boutons, logos et noms.
-Interdisez les réseaux sociaux pour augmenter la productivité générale.
-Les messageries privées, le micro-blogging et les commérages au travail seront interdits dès que vous promulguerez cet édit. Cette politique avancée libérera d'innombrables heures de travail, ce qui augmentera toute la production de 5%%. L'interdiction des réseaux sociaux est si stricte que même vous, Presidente, ne pourrez plus papoter.
+Leurs boutons et liens dans les menus.

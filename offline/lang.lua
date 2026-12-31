@@ -62,4 +62,30 @@ same("and no tongue", g_T4Tongue, nil)
 files["AppData/megamod/language.txt"] = "klingon"
 start()
 same("a word that is none of them", T4LanguageChosen(), "game")
+-- the game's own languages
+local registry = {}
+function RegistryRead(name) return registry[name] end
+function RegistryWrite(name, value) registry[name] = value end
+files = {}
+registry.language = "English"
+files["Local/English.hpk"] = "here"
+start()
+same("one pack: nothing to pick between", #T4LanguageList(), 0)
+same("one pack: the game's own", T4LanguageChosen(), "game")
+T4LanguagePick("french")
+same("a pack that is not there is not picked", registry.language, "English")
+files["Local/French.hpk"] = "here"
+files["megamod/language/russian.lua"] = "here"
+start()
+same("two packs: both and the mod's", #T4LanguageList(), 3)
+same("the game's own language is the pick", T4LanguageChosen(), "english")
+T4LanguagePick("french")
+same("a game language goes to the registry", registry.language, "French")
+same("and is the pick", T4LanguageChosen(), "french")
+T4LanguagePick("russian")
+same("one of the mod's puts the game in English", registry.language, "English")
+same("and is the pick", T4LanguageChosen(), "russian")
+T4LanguagePick("french")
+same("back to a game language: the mod's is dropped", files["AppData/megamod/language.txt"], "")
+same("and the pick is it", T4LanguageChosen(), "french")
 report("offline/lang")

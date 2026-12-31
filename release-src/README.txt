@@ -274,8 +274,8 @@ saves your city, closes the game, installs the update and opens the city
 again. It keeps the parts you picked, and the version you had goes into
 "megamod\previous".
 
-Twitter and Facebook. Their buttons, logos, names and settings are gone,
-and the edict against social networks names no company. Mod Options >
+Twitter and Facebook. Their buttons, account settings and links are gone
+from the menus. The game itself is as it was. Mod Options >
 Comfort > Remove Twitter and Facebook switches it off.
 
 Four old bugs. Part 9 also puts right four mistakes of the game's own.
@@ -630,7 +630,7 @@ are in red. "Default" always means the way the game shipped.
                          and the camera holds still
   Lightning flashes      the game's full white, soft, a slow gentle glow,
                          or none at all
-  Remove Twitter and     their buttons, logos and names (on)
+  Remove Twitter and     their buttons and links (on)
   Facebook
   Message time           messages stay two or three times as long
   Fastest speed          8x or 16x instead of 4x
@@ -872,10 +872,12 @@ graphics options) come in the language of your game: German, French,
 Spanish, Italian, Polish, Korean, Russian, Japanese, Chinese or Arabic. In
 any other language they are in English.
 
-The game has no language setting in its menus, since it takes the language
-from Windows when it starts. The GOG version has a small program for
-choosing another one, language_setup.exe, in the game's folder. The mod
-follows whatever the game is set to.
+The game has no language setting of its own in its menus, so the mod adds
+one: Mod Options > Language and Fonts > Language lists the languages that
+are installed, along with Chinese, Russian and Arabic. It counts from the
+next start. A game language picked there is written where GOG's
+language_setup.exe writes it. On Steam only the language Steam has
+downloaded is there.
 
 The citizens' thoughts (part 8) are there in English, German, French,
 Spanish, Italian, Polish and Korean. In any other language the citizens

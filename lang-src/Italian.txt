@@ -377,6 +377,4 @@ Medio-basso
 CERCA AGGIORNAMENTI
 Prima dell'aggiornamento
 Rimuovi Twitter e Facebook
-I loro pulsanti, loghi e nomi.
-Vieta i social network per aumentare la produttività generale.
-La messaggistica privata, il microblogging e i pettegolezzi sul lavoro saranno vietati non appena emanerai questo editto. Questa politica avanzata libererà un'enorme quantità di ore di lavoro, aumentando tutta la produzione del 5%%. Il divieto dei social network è così severo che nemmeno tu, Presidente, potrai spettegolare.
+I loro pulsanti e collegamenti nei menu.

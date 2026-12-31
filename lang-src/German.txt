@@ -377,6 +377,4 @@ Mittel-niedrig
 NACH UPDATES SUCHEN
 Vor dem Update
 Twitter und Facebook entfernen
-Ihre Knöpfe, Logos und Namen.
-Verbieten Sie soziale Netzwerke, um die Produktivität zu steigern.
-Private Nachrichtendienste, Mikroblogging und Klatsch am Arbeitsplatz sind verboten, sobald Sie diesen Erlass verkünden. Diese fortschrittliche Politik setzt Unmengen an Arbeitsstunden frei und steigert die gesamte Produktion um 5%%. Das Verbot sozialer Netzwerke ist so streng, dass nicht einmal Sie, Presidente, noch klatschen dürfen.
+Ihre Knöpfe und Links in den Menüs.

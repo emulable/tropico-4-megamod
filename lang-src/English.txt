@@ -377,6 +377,4 @@ Medium low
 CHECK FOR UPDATES
 Before the update
 Remove Twitter and Facebook
-Their buttons, logos and names.
-Ban Social Networks to increase overall productivity.
-Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip.
+Their buttons and links in the menus.

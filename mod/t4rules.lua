@@ -2045,17 +2045,11 @@ end
 
 end	-- (of the block)
 
--- "Twitter and Facebook: Removed": no button or logo of theirs, no account rows in the game's options, and their names
--- out of the Ban Social Networks edict (which stays) and off the radio. The game's own "Hide Facebook/Twitter Buttons"
--- is ticked once to begin with, whatever this is set to.
+-- "Twitter and Facebook: Removed": no button or logo of theirs, no account rows in the game's options. Menus and links
+-- only: the game itself (the edict, its picture, its words, the radio) stays as it is. The game's own "Hide
+-- Facebook/Twitter Buttons" is ticked once to begin with, whatever this is set to.
 do
 	local ROWS_GONE = { "idOnlineTab", "idHideFacebookTwitter", "idFacebook", "idTwitter", "idFacebookUser", "idTwitterUser", "idFacebookLink", "idTwitterLink" }
-	local EDICT = {
-		icon = function() return "UI/edicts/wiretapping.tga" end,	-- (the game's own picture of a telephone, in place of a crossed-out logo)
-		rollover = function() return T("Ban Social Networks to increase overall productivity.") end,
-		description = function() return T("Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip.") end,
-	}
-	local game_edict = {}
 	local function wrap(name, method, make)
 		local cls = rawget(_G, name)
 		if not (cls and cls[method]) or rawget(cls, "T4N_" .. method) then return end
@@ -2084,25 +2078,6 @@ do
 					if not ok then failed("social rows", err) end
 				end
 			end)
-		end
-		local play = rawget(_G, "PlayAnnouncement")
-		if play and play ~= G.social_play then
-			G.social_play = function(name, ...)
-				if G.social_gone and name == "Exp Ban Social Networks" then return end
-				return play(name, ...)
-			end
-			rawset(_G, "PlayAnnouncement", G.social_play)
-		end
-		local cls = rawget(_G, "EdictBanSocialNetworks")
-		local issued = rawget(_G, "ActiveEdicts")
-		issued = issued and issued.BanSocialNetworks
-		for field, value in pairs(EDICT) do
-			if cls then
-				if game_edict[field] == nil then game_edict[field] = cls[field] end
-				local shown = gone and value() or game_edict[field]
-				cls[field] = shown
-				if type(issued) == "table" and rawget(issued, field) ~= nil then issued[field] = shown end
-			end
 		end
 		local account = rawget(_G, "AccountStorage")
 		local online = account and account.Online
@@ -2506,7 +2481,7 @@ local RULES = {
 	{ id = "names", group = "fixes", name = "More names", text = "Adds Caribbean names for new citizens.",
 		steps = { { "fix", "On" }, { "made", "Off" } }, orig = "made", needs = "g_T4CITIZENS", english = "names",
 		apply = function(v) switch("g_T4CITIZENS", { "names" }, v == "fix") end },
-	{ id = "social", group = "comfort", name = "Remove Twitter and Facebook", text = "Their buttons, logos and names.",
+	{ id = "social", group = "comfort", name = "Remove Twitter and Facebook", text = "Their buttons and links in the menus.",
 		steps = { { "gone", "On" }, { "game", "Off" } }, orig = "game",
 		apply = function(v) G.social(v == "gone") end },
 }
@@ -2575,9 +2550,20 @@ end
 function G.language_steps()
 	local rule = rule_of("language")
 	if not rule or not rawget(_G, "T4LanguageList") then return end
-	rule.steps = { { "game", "Default" } }
 	local named = { chinese = "Chinese", russian = "Russian", arabic = "Arabic" }
-	for _, one in ipairs(T4LanguageList()) do rule.steps[#rule.steps + 1] = { one.id, named[one.id] or one.name } end
+	local list = T4LanguageList()
+	-- (with one language of the game's own, "Default" stands for it; with several, each has its name)
+	rule.steps = list[1] and list[1].game and {} or { { "game", "Default" } }
+	for _, one in ipairs(list) do rule.steps[#rule.steps + 1] = { one.id, named[one.id] or one.name } end
+	-- (going back to standard: the language the game is in now, never just the first of the list)
+	rule.std = nil
+	if list[1] and list[1].game then
+		local ok, now = pcall(rawget(_G, "GetLanguage"))
+		now = ok and type(now) == "string" and string.lower(now)
+		for _, one in ipairs(list) do
+			if one.id == now then rule.std = now end
+		end
+	end
 end
 
 -- The choice in force for a rule: the remembered one if it is still one of the steps, else the standard one.
@@ -5119,9 +5105,7 @@ WORDS["arabic"] = {
 	["CHECK FOR UPDATES"] = "اﻟﺒﺤﺚ ﻋﻦ ﺗﺤﺪﻳﺜﺎت",
 	["Before the update"] = "ﻗﺒﻞ اﻟﺘﺤﺪﻳﺚ",
 	["Remove Twitter and Facebook"] = "إزاﻟﺔ Twitter و Facebook",
-	["Their buttons, logos and names."] = "أزرارﻫﻤﺎ وﺷﻌﺎراﺗﻬﻤﺎ واﺳﻤﺎﻫﻤﺎ.",
-	["Ban Social Networks to increase overall productivity."] = "اﺣﻈﺮ اﻟﺸﺒﻜﺎت اﻻﺟﺘﻤﺎﻋﻴﺔ ﻟﺰﻳﺎدة اﻹﻧﺘﺎﺟﻴﺔ اﻟﻌﺎﻣﺔ.",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "ﺳﺘُﺤﻈﺮ اﻟﻤﺮاﺳﻠﺔ اﻟﺨﺎﺻﺔ واﻟﺘﺪوﻳﻦ اﻟﻤﺼﻐﺮ واﻟﻨﻤﻴﻤﺔ ﻓﻲ أﻣﺎﻛﻦ اﻟﻌﻤﻞ ﺑﻤﺠﺮد إﺻﺪارك ﻫﺬا اﻟﻤﺮﺳﻮم. ﺳﺘﻮﻓﺮ ﻫﺬه اﻟﺴﻴﺎﺳﺔ اﻟﻤﺘﻘﺪﻣﺔ ﺳﺎﻋﺎت ﻋﻤﻞ ﻫﺎﺋﻠﺔ وﺗﺰﻳﺪ اﻹﻧﺘﺎج ﻛﻠﻪ ﺑﻨﺴﺒﺔ 5%%. وﺣﻈﺮ اﻟﺸﺒﻜﺎت اﻻﺟﺘﻤﺎﻋﻴﺔ ﺻﺎرم إﻟﻰ ﺣﺪ أﻧﻚ أﻧﺖ ﻧﻔﺴﻚ، أﻳﻬﺎ اﻟﺮﺋﻴﺲ، ﻟﻦ ﺗﺴﺘﻄﻴﻊ اﻟﻨﻤﻴﻤﺔ.",
+	["Their buttons and links in the menus."] = "أزرارﻫﻤﺎ ورواﺑﻄﻬﻤﺎ ﻓﻲ اﻟﻘﻮاﺋﻢ.",
 }
 WORDS["chinese"] = {
 	["Presets"] = "预设",
@@ -5467,9 +5451,7 @@ WORDS["chinese"] = {
 	["CHECK FOR UPDATES"] = "检查更新",
 	["Before the update"] = "更新之前",
 	["Remove Twitter and Facebook"] = "移除 Twitter 和 Facebook",
-	["Their buttons, logos and names."] = "它们的按钮、标志和名称。",
-	["Ban Social Networks to increase overall productivity."] = "禁止社交网络，以提高整体生产力。",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "颁布这项法令后，工作场所的私人聊天、微博和闲话都将被禁止。这项先进政策将腾出大量工时，使所有产量提高5%%。社交网络禁令极为严格，就连您，总统先生，也不能说闲话。",
+	["Their buttons and links in the menus."] = "菜单里它们的按钮和链接。",
 }
 WORDS["french"] = {
 	["Presets"] = "Préréglages",
@@ -5810,9 +5792,7 @@ WORDS["french"] = {
 	["CHECK FOR UPDATES"] = "MISES À JOUR",
 	["Before the update"] = "Avant la mise à jour",
 	["Remove Twitter and Facebook"] = "Retirer Twitter et Facebook",
-	["Their buttons, logos and names."] = "Leurs boutons, logos et noms.",
-	["Ban Social Networks to increase overall productivity."] = "Interdisez les réseaux sociaux pour augmenter la productivité générale.",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "Les messageries privées, le micro-blogging et les commérages au travail seront interdits dès que vous promulguerez cet édit. Cette politique avancée libérera d'innombrables heures de travail, ce qui augmentera toute la production de 5%%. L'interdiction des réseaux sociaux est si stricte que même vous, Presidente, ne pourrez plus papoter.",
+	["Their buttons and links in the menus."] = "Leurs boutons et liens dans les menus.",
 }
 WORDS["german"] = {
 	["Presets"] = "Voreinstellungen",
@@ -6154,9 +6134,7 @@ WORDS["german"] = {
 	["CHECK FOR UPDATES"] = "NACH UPDATES SUCHEN",
 	["Before the update"] = "Vor dem Update",
 	["Remove Twitter and Facebook"] = "Twitter und Facebook entfernen",
-	["Their buttons, logos and names."] = "Ihre Knöpfe, Logos und Namen.",
-	["Ban Social Networks to increase overall productivity."] = "Verbieten Sie soziale Netzwerke, um die Produktivität zu steigern.",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "Private Nachrichtendienste, Mikroblogging und Klatsch am Arbeitsplatz sind verboten, sobald Sie diesen Erlass verkünden. Diese fortschrittliche Politik setzt Unmengen an Arbeitsstunden frei und steigert die gesamte Produktion um 5%%. Das Verbot sozialer Netzwerke ist so streng, dass nicht einmal Sie, Presidente, noch klatschen dürfen.",
+	["Their buttons and links in the menus."] = "Ihre Knöpfe und Links in den Menüs.",
 }
 WORDS["italian"] = {
 	["Presets"] = "Preimpostazioni",
@@ -6498,9 +6476,7 @@ WORDS["italian"] = {
 	["CHECK FOR UPDATES"] = "CERCA AGGIORNAMENTI",
 	["Before the update"] = "Prima dell'aggiornamento",
 	["Remove Twitter and Facebook"] = "Rimuovi Twitter e Facebook",
-	["Their buttons, logos and names."] = "I loro pulsanti, loghi e nomi.",
-	["Ban Social Networks to increase overall productivity."] = "Vieta i social network per aumentare la produttività generale.",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "La messaggistica privata, il microblogging e i pettegolezzi sul lavoro saranno vietati non appena emanerai questo editto. Questa politica avanzata libererà un'enorme quantità di ore di lavoro, aumentando tutta la produzione del 5%%. Il divieto dei social network è così severo che nemmeno tu, Presidente, potrai spettegolare.",
+	["Their buttons and links in the menus."] = "I loro pulsanti e collegamenti nei menu.",
 }
 WORDS["japanese"] = {
 	["Presets"] = "プリセット",
@@ -6846,9 +6822,7 @@ WORDS["japanese"] = {
 	["CHECK FOR UPDATES"] = "更新を確認",
 	["Before the update"] = "更新の前",
 	["Remove Twitter and Facebook"] = "TwitterとFacebookを削除",
-	["Their buttons, logos and names."] = "そのボタン、ロゴ、名前。",
-	["Ban Social Networks to increase overall productivity."] = "ソーシャルネットワークを禁止して、全体の生産性を上げます。",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "この布告を出すと、職場での私的なメッセージ、ミニブログ、噂話が禁止されます。この先進的な政策により膨大な労働時間が生まれ、すべての生産が5%%増加します。ソーシャルネットワークの禁止は非常に厳しく、プレジデンテでさえ噂話はできません。",
+	["Their buttons and links in the menus."] = "メニュー内のそれらのボタンとリンク。",
 }
 WORDS["koreana"] = {
 	["Presets"] = "프리셋",
@@ -7194,9 +7168,7 @@ WORDS["koreana"] = {
 	["CHECK FOR UPDATES"] = "업데이트 확인",
 	["Before the update"] = "업데이트 전",
 	["Remove Twitter and Facebook"] = "Twitter와 Facebook 제거",
-	["Their buttons, logos and names."] = "해당 버튼, 로고, 이름.",
-	["Ban Social Networks to increase overall productivity."] = "소셜 네트워크를 금지해 전반적인 생산성을 높입니다.",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "이 칙령을 내리면 직장에서의 개인 메신저, 마이크로블로그, 잡담이 금지됩니다. 이 선진 정책으로 엄청난 노동 시간이 확보되어 모든 생산량이 5%% 늘어납니다. 소셜 네트워크 금지는 매우 엄격해서 프레지덴테인 당신조차 잡담을 할 수 없습니다.",
+	["Their buttons and links in the menus."] = "메뉴에 있는 해당 버튼과 링크.",
 }
 WORDS["polish"] = {
 	["Presets"] = "Gotowe ustawienia",
@@ -7539,9 +7511,7 @@ WORDS["polish"] = {
 	["CHECK FOR UPDATES"] = "SPRAWDŹ AKTUALIZACJE",
 	["Before the update"] = "Przed aktualizacją",
 	["Remove Twitter and Facebook"] = "Usuń Twittera i Facebooka",
-	["Their buttons, logos and names."] = "Ich przyciski, logo i nazwy.",
-	["Ban Social Networks to increase overall productivity."] = "Zakaż sieci społecznościowych, aby zwiększyć ogólną wydajność.",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "Po wydaniu tego edyktu prywatne komunikatory, mikroblogi i plotki w miejscach pracy będą zakazane. Ta postępowa polityka uwolni ogromną liczbę roboczogodzin i zwiększy całą produkcję o 5%%. Zakaz sieci społecznościowych jest tak surowy, że nawet ty, Presidente, nie będziesz mógł plotkować.",
+	["Their buttons and links in the menus."] = "Ich przyciski i odnośniki w menu.",
 }
 WORDS["russian"] = {
 	["Presets"] = "Предустановки",
@@ -7887,9 +7857,7 @@ WORDS["russian"] = {
 	["CHECK FOR UPDATES"] = "ПРОВЕРИТЬ ОБНОВЛЕНИЯ",
 	["Before the update"] = "Перед обновлением",
 	["Remove Twitter and Facebook"] = "Убрать Twitter и Facebook",
-	["Their buttons, logos and names."] = "Их кнопки, логотипы и названия.",
-	["Ban Social Networks to increase overall productivity."] = "Запретите социальные сети, чтобы повысить общую производительность.",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "Личные мессенджеры, микроблоги и сплетни на рабочих местах будут запрещены, как только вы издадите этот указ. Эта передовая политика освободит огромное количество человеко-часов и увеличит всё производство на 5%%. Запрет социальных сетей настолько строг, что даже вы, Президенте, не сможете посплетничать.",
+	["Their buttons and links in the menus."] = "Их кнопки и ссылки в меню.",
 }
 WORDS["spanish"] = {
 	["Presets"] = "Preajustes",
@@ -8232,8 +8200,6 @@ WORDS["spanish"] = {
 	["CHECK FOR UPDATES"] = "BUSCAR ACTUALIZACIONES",
 	["Before the update"] = "Antes de la actualización",
 	["Remove Twitter and Facebook"] = "Quitar Twitter y Facebook",
-	["Their buttons, logos and names."] = "Sus botones, logotipos y nombres.",
-	["Ban Social Networks to increase overall productivity."] = "Prohíbe las redes sociales para aumentar la productividad general.",
-	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "La mensajería privada, el microblogging y los cotilleos en el trabajo quedarán prohibidos en cuanto promulgues este edicto. Esta avanzada política liberará enormes cantidades de horas de trabajo y aumentará toda la producción un 5%%. La prohibición de las redes sociales es tan estricta que ni siquiera tú, Presidente, podrás cotillear.",
+	["Their buttons and links in the menus."] = "Sus botones y enlaces en los menús.",
 }
 -- [words end]

@@ -1,6 +1,6 @@
 # Tropico 4 Megamod
 
-Tropico 4 Megamod is a mod that changes a lot of things about Tropico 4 at once. The game is from 2011, and on a 4K screen its menus and text come out at about a quarter of the size they'd be at 1080p. The mod makes the interface, the text and the mouse cursor big enough to read at 4K, 1440p, ultrawide and 8K, so you don't have to drop the game down to 1080p. It also adds ambient occlusion and a sharpening filter that brings out the textures, lights up the city and the cars at night, gives your buildings more colors and lit windows, takes Twitter and Facebook out of the game, updates itself, and translates the game into Arabic, Russian and Chinese.
+Tropico 4 Megamod is a mod that changes a lot of things about Tropico 4 at once. The game is from 2011, and on a 4K screen its menus and text come out at about a quarter of the size they'd be at 1080p. The mod makes the interface, the text and the mouse cursor big enough to read at 4K, 1440p, ultrawide and 8K, so you don't have to drop the game down to 1080p. It also adds ambient occlusion and a sharpening filter that brings out the textures, lights up the city and the cars at night, gives your buildings more colors and lit windows, takes the Twitter and Facebook buttons out of the menus, updates itself, and translates the game into Arabic, Russian and Chinese.
 
 You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
 
@@ -44,7 +44,7 @@ The mod adds *Mod Options* and *Cheats* to the game's menus, and these are their
 - There's a [modding guide](#modding-guide-for-future-modders) that lays bare what we found inside the game, for anyone who wants to make their own mod or fix a bug in this one.
 - There are [technical improvements](#technical-improvements), like a borderless window, less stutter and no more clicking through the opening logos.
 - A lot of the game's own [bugs are fixed](#bug-fixes-in-the-game), including some we couldn't find anyone reporting.
-- [Twitter and Facebook are gone](#twitter-and-facebook-removal), with their buttons, logos and names.
+- [The Twitter and Facebook buttons are gone](#twitter-and-facebook-removal) from the menus.
 - The mod [updates itself](#updates) when you ask it to.
 - You can [keep building the old buildings](#old-buildings-in-modern-times) after Modern Times brings in new ones.
 
@@ -113,7 +113,9 @@ Here are some of the game's messages in Arabic, Chinese and Russian.
 
 ![An in-game message in Russian](screenshots/russian.jpg)
 
-The game wasn't sold in these three languages, and now its texts can be read in them. Pick one under *Mod Options > Language and Fonts > Language*, and it takes effect the next time you start the game. Arabic reads from right to left, and the voices stay in English.
+The game wasn't sold in these three languages, and now its texts can be read in them. Pick one under *Mod Options > Language and Fonts > Language*, and it takes effect the next time you start the game. Arabic reads from right to left, and the voices are English.
+
+The same list has the game's own languages too, as many as you have installed, so you can switch between, say, English, French and German without leaving the game's menus to run another program. On Steam, which downloads one language at a time, choose that one in Steam's settings for the game.
 
 The mod's own menus come in English, German, French, Spanish, Italian, Polish, Korean, Russian, Japanese, Chinese and Arabic. The new almanac page has all of those except Chinese and Arabic, and the new citizen thoughts are in English, German, French, Spanish, Italian, Polish and Korean.
 
@@ -173,7 +175,7 @@ Your own `.ogg` and `.wav` files can play along with the game's songs or instead
 
 ## Twitter and Facebook removal
 
-The buttons that posted to Twitter and Facebook are gone, along with their logos, their names and their settings. The edict that banned social networks is still there, with an old telephone for its picture and no company named. It's on to start with, and you can switch it off under *Mod Options > Comfort > Remove Twitter and Facebook*.
+The buttons that posted to Twitter and Facebook are gone from the menus, along with the account settings and links. The game itself, edicts included, is as it was. It's on to start with, and you can switch it off under *Mod Options > Comfort > Remove Twitter and Facebook*.
 
 ## New almanac pages and chart fixes
 

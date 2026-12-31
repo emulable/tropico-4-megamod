@@ -1,9 +1,12 @@
--- Tropico 4 Megamod: the game's texts in Chinese, Russian or Arabic.
+-- Tropico 4 Megamod: the language of the game's texts.
 --
--- The texts are files in "megamod/language/" in the game folder: chinese.lua, russian.lua, arabic.lua, each
+-- The game's own languages: the packs that are installed, "Local/<name>.hpk". The game reads which one from the registry
+-- value "language" at every start, the value GOG's Language Setup writes, and a pick writes it too.
+--
+-- Chinese, Russian and Arabic, which the game does not have: the texts are files in "megamod/language/" in the game folder: chinese.lua, russian.lua, arabic.lua, each
 -- returning { [text's number] = text }. With no such file this does nothing. Which one is used: Mod Options > Fonts >
--- Language, kept in AppData/megamod/language.txt and read when the game starts. The game itself still takes itself
--- for English (its voices stay English); the mod's other files ask g_T4Tongue. t4fonts.lua brings the letters.
+-- Language, kept in AppData/megamod/language.txt and read when the game starts. The game itself then takes itself
+-- for English (its voices are English); the mod's other files ask g_T4Tongue. t4fonts.lua brings the letters.
 --
 -- (The name begins with "t4_" so that it is read before the mod's other files, which ask for the language at once.)
 if rawget(_G, "const") and const.XBOX then return end
@@ -31,9 +34,43 @@ local function there(id)
 	return ok and yes and true or false
 end
 
--- the languages whose texts are here
-function T4LanguageList()
+-- the game's own: { id, the registry's word (and the pack's name), the name shown }
+local GAME = { { "english", "English", "English" }, { "french", "French", "Français" }, { "german", "German", "Deutsch" },
+	{ "italian", "Italian", "Italiano" }, { "spanish", "Spanish", "Español" }, { "polish", "Polish", "Polski" },
+	{ "koreana", "Koreana", "Korean" }, { "japanese", "Japanese", "Japanese" } }
+
+local function installed()
 	local list = {}
+	for _, one in ipairs(GAME) do
+		local ok, yes = pcall(io.exists, "Local/" .. one[2] .. ".hpk")
+		if ok and yes then list[#list + 1] = one end
+	end
+	return list
+end
+
+local function game_word(id)
+	for _, one in ipairs(installed()) do
+		if one[1] == id then return one[2] end
+	end
+end
+
+-- the game's language from the next start on
+local function registry(word)
+	if word then
+		local ok, value = pcall(RegistryRead, "language")
+		if ok and value == word then return true end
+		return pcall(RegistryWrite, "language", word)
+	end
+	local ok, value = pcall(RegistryRead, "language")
+	return ok and type(value) == "string" and string.lower(value)
+end
+
+-- what can be picked: the game's languages (if there is more than one), then those whose text files are here
+function T4LanguageList()
+	local list, own = {}, installed()
+	if #own > 1 then
+		for _, one in ipairs(own) do list[#list + 1] = { id = one[1], name = one[3], game = true } end
+	end
 	for _, id in ipairs(ORDER) do
 		if there(id) then list[#list + 1] = { id = id, name = NAMES[id] } end
 	end
@@ -52,12 +89,21 @@ local function saved()
 	return ok and word and NAMES[word] and word or false
 end
 
-function T4LanguageChosen() return saved() or "game" end
+-- The pick in force from the next start: "russian", "french", ..., or "game" where there is nothing to pick between.
+function T4LanguageChosen()
+	local word = saved()
+	if word then return word end
+	local now = #installed() > 1 and registry()
+	return now and game_word(now) and now or "game"
+end
 if #T4LanguageList() > 0 then rawset(_G, "g_T4LANGFILES", true) end	-- (t4rules.lua offers the option only then)
 
 -- Saves a choice; it counts from the next start.
 function T4LanguagePick(id)
 	local word = NAMES[id] and id or ""
+	-- (with one of the mod's languages the game itself goes to English, voices and all)
+	local game = game_word(id) or word ~= "" and #installed() > 1 and game_word("english")
+	if game then registry(game) end
 	if (saved() or "") == word then return true end
 	local ok, err = pcall(function()
 		pcall(io.createpath, "AppData/megamod/")
