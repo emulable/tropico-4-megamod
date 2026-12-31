@@ -81,6 +81,7 @@ default("remember", true)	-- false: choices last until the game program is close
 default("changes", 0)		-- rules changed since the game program started
 default("orders", 0)		-- robbers the police rule decided about
 default("applied", 0)		-- times the remembered choices were set in a started or loaded game
+default("relit", 0)		-- times only those about sky, light and camera were set again, after a load
 default("errors", 0)		-- times something here failed (the game went on without it); last_error says how
 
 local SOURCE = "t4rules"	-- our name in the game's modifier table and forced-lighting list
@@ -1044,12 +1045,17 @@ do
 			if IsValid(a) then tint(a, want, striped) end
 		end
 	end
-	-- The look every second need not go through a building's parts when nothing has happened to it. settled: the tint a
-	-- building and its parts were given last (false: not one to paint); parts: how many parts it had then. It is gone
-	-- through again when its own tint, the tint wanted or the number of its parts is another (an upgrade), after a mark,
-	-- and always if it is a striped block, whose parts the game recolors without a trace on the block itself. Whatever
-	-- else paints (a choice, a save, a load) starts with nothing settled, and so does every tenth look.
+	-- A building is painted once, and again when the game says it did something to it (G.paint_hooks). settled: the tint
+	-- a building and its parts were given last (false: not one to paint); parts: how many parts it had then. It is gone
+	-- through again when its own tint, the tint wanted or the number of its parts is another (an upgrade), and after a
+	-- mark. Whatever else paints (a choice, a save, a load) starts with nothing settled.
+	-- watch: the buildings to look at in the next second (due), and the safety pass, which comes by every building at
+	-- least once in `looks` seconds, a few at a time (round, at).
+	-- Where the game's recolor step cannot be caught (G.paint_caught), everything is looked at every second as before:
+	-- a striped block always, whose parts the game recolors without a trace on the block itself, and every tenth
+	-- look starts with nothing settled.
 	local settled, parts = setmetatable({}, { __mode = "k" }), setmetatable({}, { __mode = "k" })
+	local watch = { due = setmetatable({}, { __mode = "k" }), round = {}, at = 0, looks = 60 }
 	local function paint_one(bld, on)	-- true when the building's own tint changed
 		local look = on and look_of(bld)
 		local want = look and color_of(bld, look) or neutral
@@ -1066,7 +1072,7 @@ do
 			return false
 		end
 		local now = bld:GetColorModifier()
-		if now == want and look ~= "stripes" and settled[bld] == want and parts[bld] == bld:GetNumAttaches() then return false end
+		if now == want and (look ~= "stripes" or G.paint_caught) and settled[bld] == want and parts[bld] == bld:GetNumAttaches() then return false end
 		if now ~= neutral and not ours[now] then return false end
 		tint(bld, want, look == "stripes", true)
 		settled[bld], parts[bld] = want, bld:GetNumAttaches()
@@ -1082,40 +1088,142 @@ do
 			end
 		end
 	end
+	local function look_at(bld, on, afresh)	-- true when the building's own tint changed. afresh: its parts too, whatever is settled
+		if settled[bld] == false or not IsValid(bld) then return false end
+		if not (share(bld.class) or entity_of(bld):find("^Apartment_0%d$")) then settled[bld] = false return false end
+		if afresh then settled[bld] = nil end
+		return paint_one(bld, on)
+	end
 	local function paint(on, again)	-- how many buildings changed. again: the look of every second
 		know_ours()
-		if not again then settled, parts = setmetatable({}, { __mode = "k" }), setmetatable({}, { __mode = "k" }) end
+		if not again then
+			settled, parts = setmetatable({}, { __mode = "k" }), setmetatable({}, { __mode = "k" })
+			watch.due, watch.round, watch.at = setmetatable({}, { __mode = "k" }), {}, 0
+		end
 		local count = 0
 		for _, bld in ipairs(GetObjects{ classes = "Building", area = "realm" }) do
-			if settled[bld] ~= false and IsValid(bld) then
-				if not (share(bld.class) or entity_of(bld):find("^Apartment_0%d$")) then settled[bld] = false
-				elseif paint_one(bld, on) then count = count + 1 end
-			end
+			if look_at(bld, on) then count = count + 1 end
 		end
 		return count
 	end
 	local function wanted() local v = T4RulesGet("paint") return (v == "blocks" or v == "all") and playing() end
+	-- The look of every second with the game's recolor caught: the buildings something happened to, and the next few of
+	-- the safety pass (for what nothing told of: a part that came later, a building put up some other way).
+	local function quick_look()
+		if not neutral then know_ours() end
+		local due = {}
+		for bld in pairs(watch.due) do due[#due + 1] = bld end
+		watch.due = setmetatable({}, { __mode = "k" })
+		for i = 1, #due do look_at(due[i], true, true) end
+		if watch.at >= #watch.round then watch.round, watch.at = GetObjects{ classes = "Building", area = "realm" }, 0 end
+		local to = Min(#watch.round, watch.at + (#watch.round + watch.looks - 1) / watch.looks)
+		for i = watch.at + 1, to do look_at(watch.round[i], true, true) end
+		watch.at = to
+	end
+	-- The game has just given a building and all its parts one color (Colorizable.SetColorInternal): a mark, which is
+	-- left alone, or the tint it had before the mark. Then a striped block's other parts are made plain again, and a
+	-- part that came under the mark (an upgrade) has its color.
+	function G.paint_recolored(bld, color)
+		if hold or color ~= neutral and not ours[color] or settled[bld] == false then return end
+		if not bld:IsKindOf("Building") or not wanted() then return end
+		if not (share(bld.class) or entity_of(bld):find("^Apartment_0%d$")) then settled[bld] = false return end
+		local look = look_of(bld)
+		if not look and color == neutral then return end
+		local want = look and color_of(bld, look) or neutral
+		if look then ours[want] = true end
+		tint(bld, want, look == "stripes", true)
+		settled[bld], parts[bld] = want, bld:GetNumAttaches()
+	end
+	-- A building that has just been put up: painted now, and looked at once more for what it gets in its first second.
+	function G.paint_new(bld)
+		if not (bld and IsValid(bld) and bld:IsKindOf("Building")) then return end
+		watch.due[bld] = true
+		if not hold and wanted() then
+			if not neutral then know_ours() end
+			look_at(bld, true)
+		end
+	end
+	-- A painted building goes into another state: the game takes the parts of the old one off and puts up new ones.
+	function G.paint_state(bld, state)
+		local tinted = settled[bld]
+		if tinted and tinted ~= neutral and bld:GetStateText() ~= state then watch.due[bld] = true end
+	end
 	local function try(on, again)
 		local ok, n = pcall(paint, on, again)
 		if not ok then failed("building colors", n) end
 		return ok and n
 	end
 	G.paint = try	-- (for the tests)
+	-- One look of the thread; false: no more of them. again: not the tenth, which matters only where nothing is caught.
+	function G.paint_look(again)
+		if G.paint_caught then
+			local ok, err = pcall(quick_look)
+			if ok then return true end
+			G.paint_caught = false	-- (the old way from here on)
+			failed("building colors", err)
+		end
+		return try(true, again)
+	end
 	function paint_chosen()
 		if not playing() then return end
 		hook_selection()
 		if not wanted() then try(false) return end
 		if not hold then try(true) end
 		if G.paint_thread and IsValidThread(G.paint_thread) then return end
-		G.paint_thread = CreateRealTimeThread(function()	-- new buildings
+		G.paint_thread = CreateRealTimeThread(function()
 			local looks = 0
 			while wanted() do
 				if hold and RealTime() - hold > 30000 and not IsGameSaving() then hold = false end
 				looks = looks % 10 + 1
-				if not hold and try(true, looks > 1) == false then break end
+				if not hold and G.paint_look(looks > 1) == false then break end
 				Sleep(1000)
 			end
 			G.paint_thread = false
+		end)
+	end
+	-- The game's own steps that change how a building looks, caught at OnMsg.ClassesGenerate: after it classes hold
+	-- copies of what they inherit (HGE/core/classes.lua), and a change to Colorizable need not reach a building. Ours are
+	-- asked for by name each time, so a script that is read again brings its own. Only the first does anything after
+	-- the game's routine, which never waits; the other two hand over with a last call. So no thread that a save keeps
+	-- is ever inside one of these.
+	local function tell(name, ...)
+		if not G.paint_caught then return end
+		local ok, err = pcall(G[name], ...)
+		if not ok then
+			G.paint_caught = false	-- (everything is looked at every second again)
+			failed("building colors", err)
+		end
+	end
+	function OnMsg.PlaceObject(bld) tell("paint_new", bld) end	-- (a building site is finished: Classes/Construct.lua)
+	function G.paint_hooks(classdefs)
+		G.paint_caught = false
+		if type(classdefs) ~= "table" then return end
+		local function wrap_once(def, name, make)
+			if type(def) ~= "table" or type(rawget(def, name)) ~= "function" then return false end
+			if not rawget(def, "T4Paint_" .. name) then
+				def["T4Paint_" .. name] = true
+				def[name] = make(def[name])
+			end
+			return true
+		end
+		G.paint_caught = wrap_once(classdefs.Colorizable, "SetColorInternal", function(set)
+			return function(self, color, ...)
+				set(self, color, ...)
+				tell("paint_recolored", self, color)
+			end
+		end)
+		if not G.paint_caught then return end
+		wrap_once(classdefs.Building, "GameInit", function(init)	-- (each class has its own, and all of them are called: this is Building's)
+			return function(self, ...)
+				tell("paint_new", self)
+				return init(self, ...)
+			end
+		end)
+		wrap_once(classdefs.AutoAttachObject, "SetState", function(set)
+			return function(self, state, ...)
+				tell("paint_state", self, state)
+				return set(self, state, ...)
+			end
 		end)
 	end
 	function OnMsg.Presave()
@@ -1172,6 +1280,11 @@ do
 end
 
 function OnMsg.ClassesGenerate(classdefs)
+	local ok, err = pcall(G.paint_hooks, classdefs)
+	if not ok then
+		G.paint_caught = false
+		failed("building colors", err)
+	end
 	local panel = classdefs and classdefs.InfoPanel
 	if panel and panel.SetTabSize and not rawget(panel, "T4PaintLink") then
 		local own = panel.SetTabSize
@@ -1723,10 +1836,29 @@ G.gamma_waiting = false
 function OnMsg.AccountStorageChanged() pcall(show_gamma) end	-- (the game puts 1000 back there, HGE/core/EngineOptions.lua)
 function OnMsg.SystemActivate() pcall(G.gamma_again) end	-- (back from another program)
 
--- Building lights: which buildings, and how bright (t4gfx.lua).
+-- What several rules end with (the prices, the building lights) is done once, after the last of them, while all rules
+-- are set in one go (apply_all), and at once at any other time.
+function G.once(name, work)
+	if not G.loading then return work() end
+	G.put_off = G.put_off or {}
+	if not G.put_off[name] then G.put_off[#G.put_off + 1] = name end
+	G.put_off[name] = work
+end
+function G.do_put_off()
+	local list = G.put_off or {}
+	G.put_off = nil
+	for i = 1, #list do
+		local ok, err = pcall(list[list[i]])
+		if not ok then failed(list[i], err) end
+	end
+end
+
+-- Building lights: which buildings, how bright, and whether those far from the camera get by with fewer (t4gfx.lua).
 local function lights_chosen()
-	local gfx = rawget(_G, "g_T4GFX")
-	if gfx and gfx.building_lights then gfx.building_lights(T4RulesGet("lamps"), T4RulesGet("lampstrength")) end
+	G.once("building lights", function()
+		local gfx = rawget(_G, "g_T4GFX")
+		if gfx and gfx.building_lights then gfx.building_lights(T4RulesGet("lamps"), T4RulesGet("lampstrength"), T4RulesGet("lampdetail")) end
+	end)
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -1789,7 +1921,7 @@ local function rescale()
 	SetModifier(over("blueprint"), "BlueprintCost", "", SCALE.source)
 	SetModifier(over("edicts"), "EdictCost", "", SCALE.source)
 end
-SCALE.rescale = rescale
+function SCALE.rescale() G.once("scaling", rescale) end	-- (ten rules end with it)
 
 local function scale_payment(amount, kind)
 	if not amount or amount == 0 or not playing() then return amount end
@@ -1913,11 +2045,83 @@ end
 
 end	-- (of the block)
 
+-- "Twitter and Facebook: Removed": no button or logo of theirs, no account rows in the game's options, and their names
+-- out of the Ban Social Networks edict (which stays) and off the radio. The game's own "Hide Facebook/Twitter Buttons"
+-- is ticked once to begin with, whatever this is set to.
+do
+	local ROWS_GONE = { "idOnlineTab", "idHideFacebookTwitter", "idFacebook", "idTwitter", "idFacebookUser", "idTwitterUser", "idFacebookLink", "idTwitterLink" }
+	local EDICT = {
+		icon = function() return "UI/edicts/wiretapping.tga" end,	-- (the game's own picture of a telephone, in place of a crossed-out logo)
+		rollover = function() return T("Ban Social Networks to increase overall productivity.") end,
+		description = function() return T("Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip.") end,
+	}
+	local game_edict = {}
+	local function wrap(name, method, make)
+		local cls = rawget(_G, name)
+		if not (cls and cls[method]) or rawget(cls, "T4N_" .. method) then return end
+		cls["T4N_" .. method] = true
+		cls[method] = make(cls[method])
+	end
+	local function hide_rows(dlg)
+		if not G.social_gone then return end
+		for _, id in ipairs(ROWS_GONE) do
+			local win = rawget(dlg, id)
+			if win then win:SetVisible(false) end
+		end
+	end
+	function G.social(gone)
+		G.social_gone = gone
+		for _, name in ipairs{ "TropicoFacebookTwitterButton", "TropicoFacebookButton" } do
+			wrap(name, "SetVisible", function(orig)
+				return function(self, visible, ...) return orig(self, visible and not G.social_gone, ...) end
+			end)
+		end
+		for _, method in ipairs{ "InitOnline", "PostInit" } do
+			wrap("OptionsTropico4", method, function(orig)
+				return function(self, ...)
+					orig(self, ...)
+					local ok, err = pcall(hide_rows, self)
+					if not ok then failed("social rows", err) end
+				end
+			end)
+		end
+		local play = rawget(_G, "PlayAnnouncement")
+		if play and play ~= G.social_play then
+			G.social_play = function(name, ...)
+				if G.social_gone and name == "Exp Ban Social Networks" then return end
+				return play(name, ...)
+			end
+			rawset(_G, "PlayAnnouncement", G.social_play)
+		end
+		local cls = rawget(_G, "EdictBanSocialNetworks")
+		local issued = rawget(_G, "ActiveEdicts")
+		issued = issued and issued.BanSocialNetworks
+		for field, value in pairs(EDICT) do
+			if cls then
+				if game_edict[field] == nil then game_edict[field] = cls[field] end
+				local shown = gone and value() or game_edict[field]
+				cls[field] = shown
+				if type(issued) == "table" and rawget(issued, field) ~= nil then issued[field] = shown end
+			end
+		end
+		local account = rawget(_G, "AccountStorage")
+		local online = account and account.Online
+		if online and not online.T4SocialHidden then
+			online.T4SocialHidden, online.HideFacebookTwitter = true, true
+			local save = rawget(_G, "SaveAccountStorage")
+			if save then save(1000) end
+		end
+		local update = rawget(_G, "UpdateFacebookTwitterButtons")
+		if update and online then update() end
+	end
+end
+
 -- Each rule: steps { value, text }, the first one the game's own way; orig = the game's own where that is another
 -- step (the fixes); std = what the mod starts with, where that is not the first step; small = the same on a card that
 -- can do little; group: the page it is on; city = true if it changes the city being played (set again in every
 -- game); needs: the table of the mod's file it works through; apply(value) makes it so and may be called any
--- number of times.
+-- number of times; again = true if it is about the sky, the light or the camera, which the game's own loading
+-- handles after OnMsg.LoadGame (see OnMsg.EnteringGameplay).
 local RULES = {
 	{ id = "allcosts", group = "scaling", name = "All costs", text = "Everything the government pays for.",
 		steps = SCALE.steps(50, 75, 125, 150, 200, 300, 500, 1000), city = true, apply = function() SCALE.rescale() end },
@@ -2032,7 +2236,7 @@ local RULES = {
 			end
 		end },
 	{ id = "score", group = "rules", name = "Keep score when cheating", text = "Normally, using a cheat drops your mission score to 0.",
-		steps = { { "game", "Off" }, { "keep", "On" } },
+		std = "keep", steps = { { "game", "Off" }, { "keep", "On" } },
 		apply = function() end },	-- read where the game asks (wrap_score)
 	{ id = "roads", group = "building", name = "Road slopes", text = "How steep a road can be.",
 		steps = { { "normal", "Default" }, { "steeper", "Steeper" }, { "steep", "Very steep" }, { "any", "No limit" } },
@@ -2058,7 +2262,7 @@ local RULES = {
 			if v == "game" and game_data().land_kept then return "The extra land stays open in this city, because you built on it." end
 		end },
 	{ id = "placing", group = "building", name = "Placing buildings", text = "Move buildings in smaller steps.",
-		steps = { { "game", "Default" }, { "finer", "Smaller steps" }, { "free", "Tiny steps" } }, std = "finer",
+		steps = { { "game", "Default" }, { "finer", "Smaller steps" }, { "free", "Tiny steps" } }, std = "free",
 		apply = function() rawset(construction, "snap_grid", GRID[placing("placing")]) end },
 	{ id = "turning", group = "building", name = "Rotating buildings", text = "How far a building turns each time.",
 		steps = { { "game", "Default" }, { "double", "Half as far" }, { "fine", "5 degrees" } }, std = "double",
@@ -2088,46 +2292,46 @@ local RULES = {
 	{ id = "sky", group = "weather", name = "Time of day", text = "Stops the clock at one time of day.",
 		steps = { { "game", "Default" }, { "h0", "12 AM" }, { "h2", "2 AM" }, { "h4", "4 AM" }, { "h6", "6 AM" }, { "h8", "8 AM" }, { "h10", "10 AM" },
 			{ "h12", "12 PM" }, { "h14", "2 PM" }, { "h16", "4 PM" }, { "h18", "6 PM" }, { "h20", "8 PM" }, { "h22", "10 PM" } }, city = true,
-		apply = function() rain_chosen() end },
+		again = true, apply = function() rain_chosen() end },
 	{ id = "nightfall", group = "weather", name = "Nights", text = "How much of each day is night. Goes well with building lights.",
 		steps = { { 0, "0%" }, { 10, "10%" }, { 20, "20%" }, { 30, "30%" }, { 40, "40%" }, { 50, "50%" }, { 60, "60%" }, { 70, "70%" }, { 80, "80%" }, { 90, "90%" }, { 100, "100%" } }, city = true,
-		apply = function() nights_chosen() end,
+		again = true, apply = function() nights_chosen() end,
 		note = function(v) return v ~= 0 and T4RulesGet("sky") ~= "game" and "Has no effect while Time of day is set." or nil end },
 	{ id = "dark", group = "graphics", name = "Night darkness", text = "How dark the nights are. Darker nights make the city's lights stand out.",
-		steps = { { 100, "Default" }, { 91, "Slightly dark" }, { 82, "Dark" }, { 78, "Darker" }, { 75, "Darkest" } }, std = 91, orig = 100,
-		apply = function(v)
+		steps = { { 100, "Default" }, { 91, "Slightly dark" }, { 82, "Dark" }, { 78, "Darker" }, { 75, "Darkest" } }, std = 82, orig = 100,	-- (Dark from the start: the owner, 2026-12-30; a step already picked stays)
+		again = true, apply = function(v)
 			if v < 100 or G.night_changed then G.night_look() end
 		end },
 	{ id = "weather", group = "weather", name = "Weather", text = "Keeps the same weather at every time of day.",
 		steps = { { "game", "Default" }, { "clear", "Clear" }, { "cloudy", "Cloudy" }, { "light", "Light rain" }, { "rain", "Rain" },
 			{ "heavy", "Heavy rain" }, { "storm", "Storm" } }, city = true,
-		apply = function() rain_chosen() end,
+		again = true, apply = function() rain_chosen() end,
 		note = function(v) return v == "storm" and "Thunder more often, and it rains through disasters too." or nil end },
 	{ id = "rainshow", group = "weather", name = "Rain effects", text = "See and hear the rain, or leave some of it out.",
 		steps = { { "both", "Default" }, { "nodrops", "No raindrops" }, { "sound", "Sound only" }, { "picture", "Visuals only" } }, city = true,
-		apply = function() rain_chosen() end },
+		again = true, apply = function() rain_chosen() end },
 	{ id = "bright", group = "graphics", name = "Brightness", text = "How bright the island is.",
 		steps = { { 100, "Default" }, { 70, "70%" }, { 80, "80%" }, { 90, "90%" }, { 110, "110%" }, { 120, "120%" }, { 130, "130%" } },
-		apply = light_again },
+		again = true, apply = light_again },
 	{ id = "contrast", group = "graphics", name = "Contrast", text = "The difference between light and dark.",
 		steps = { { 100, "Default" }, { 80, "80%" }, { 90, "90%" }, { 110, "110%" }, { 120, "120%" }, { 130, "130%" } },
-		apply = light_again },
+		again = true, apply = light_again },
 	{ id = "color", group = "graphics", name = "Color", text = "How strong the colors are.",
 		steps = { { 100, "Default" }, { 0, "Black and white" }, { 50, "50%" }, { 75, "75%" }, { 110, "110%" }, { 120, "120%" }, { 130, "130%" }, { 150, "150%" } },
-		apply = function() show_color() end },
+		again = true, apply = function() show_color() end },
 	{ id = "nights", group = "graphics", name = "Colorful nights", text = "Nights are less gray but just as dark.",
 		steps = { { 0, "Off" }, { 188, "Low" }, { 168, "Medium" }, { 128, "Max" } }, std = 128,	-- 47%, 32% and 0% gray instead of 64%
-		apply = function(v)
+		again = true, apply = function(v)
 			if v > 0 or G.nights_on then color_nights(v) end
 		end },
 	{ id = "bloom", group = "graphics", name = "Bloom", text = "The glow around bright things.",
-		steps = { { "game", "Default" }, { 0, "Off" }, { 30, "Low" }, { 60, "Medium" }, { 100, "High" } },
-		apply = function(v)
+		steps = { { "game", "Default" }, { 0, "Off" }, { 30, "Low" }, { 60, "Medium" }, { 100, "High" } }, std = 30, orig = "game",
+		again = true, apply = function(v)
 			if v ~= "game" or G.bloom_on then set_bloom(v) end
 		end },
 	{ id = "gamma", group = "graphics", name = "Gamma", text = "Brightness for the whole screen, menus too. Full screen only.",
 		steps = { { 100, "Default" }, { 70, "70%" }, { 80, "80%" }, { 90, "90%" }, { 110, "110%" }, { 120, "120%" }, { 130, "130%" }, { 150, "150%" } },
-		apply = function()
+		again = true, apply = function()
 			show_gamma()
 			if G.loading then G.gamma_again() end
 		end,
@@ -2137,10 +2341,10 @@ local RULES = {
 		end },
 	{ id = "haze", group = "graphics", name = "Haze", text = "The haze in the distance.",
 		steps = { { 100, "100%" }, { 50, "50%" }, { 25, "25%" }, { 0, "0%" } },
-		apply = light_again },	-- read where the lighting goes to the engine (wrap_haze)
+		again = true, apply = light_again },	-- read where the lighting goes to the engine (wrap_haze)
 	{ id = "zoom", group = "comfort", name = "Zoom out", text = "How far out the camera can zoom.",
 		steps = { { 100, "100%" }, { 125, "125%" }, { 150, "150%" }, { 200, "200%" } },
-		apply = function(v)
+		again = true, apply = function(v)
 			-- the limit is one number in the camera's table of settings; the camera takes the table as a whole
 			-- (the game hands it over itself whenever a map has loaded)
 			local max = GAME_ZOOM * v / 100
@@ -2172,7 +2376,7 @@ local RULES = {
 			if touch and touch.switch then touch.switch(v == "on") end
 		end },
 	{ id = "shake", group = "comfort", name = "Camera shake", text = "The camera shakes during earthquakes, eruptions and explosions.", two_lines = "translated",
-		steps = { { "game", "Default" }, { "gentle", "Gentler" }, { "off", "Off" } },
+		std = "gentle", steps = { { "game", "Default" }, { "gentle", "Gentler" }, { "off", "Off" } },
 		apply = function() end },	-- read when it happens (OnMsg.ClassesGenerate, wrap_shake)
 	{ id = "flash", group = "comfort", name = "Lightning flashes", text = "Dimmer flashes, and fewer of them.",
 		steps = { { "full", "Default" }, { "soft", "Soft" }, { "glow", "Gentle glow" }, { "off", "Off" } }, std = "soft", needs = "g_T4GFX",
@@ -2195,9 +2399,17 @@ local RULES = {
 		apply = function() lights_chosen() end,
 		note = function(v) return v == "some" and "Attractions, hotels, restaurants, pubs, landmarks and airports." or nil end },
 	{ id = "lampstrength", group = "graphics", name = "Light brightness", text = "How bright the building lights are.",
-		steps = { { "low", "Low" }, { "medium", "Medium" }, { "high", "High" } }, std = "high", orig = "medium", needs = "g_T4GFX", city = true,
+		steps = { { "low", "Low" }, { "mediumlow", "Medium low" }, { "medium", "Medium" }, { "high", "High" } }, std = "medium", orig = "medium", needs = "g_T4GFX", city = true,
 		apply = function() lights_chosen() end,
 		note = function() return T4RulesGet("lamps") == "off" and "Building lights are off right now." or nil end },
+	{ id = "lampdetail", group = "graphics", name = "Light detail", text = "Low uses fewer, wider lights and is faster in large cities.",
+		steps = { { "max", "Max" }, { "off", "High" }, { "on", "Low" } }, std = "off", orig = "off", needs = "g_T4GFX", city = true,
+		apply = function() lights_chosen() end,
+		note = function()	-- (only the long list of lights has lamps far away: t4gfx.lua, many)
+			if T4RulesGet("lamps") == "off" then return "Building lights are off right now." end
+			local n = rawget(_G, "g_T4GFX") and g_T4GFX.many_lamps
+			if n ~= nil and not (type(n) == "number" and n > 200) then return "Needs Setup's game program fix. Without it only nearby buildings are lit." end
+		end },
 	{ id = "headlights", group = "graphics", name = "Headlights", text = "Cars light up the road at sunset and at night.",
 		steps = { { "off", "Off" }, { "on", "On" } }, std = "on", small = "off", needs = "g_T4GFX", city = true,
 		apply = function(v)
@@ -2205,19 +2417,19 @@ local RULES = {
 			if gfx and gfx.headlights then gfx.headlights(v == "on") end
 		end },
 	{ id = "clear", group = "comfort", name = "Building transparency", text = "How close you can get before a building turns see-through.", two_lines = "translated",
-		steps = { { "game", "Default" }, { "nearer", "Nearer" }, { "farther", "Farther" }, { "never", "Never" } }, needs = "g_T4GFX",
+		std = "nearer", steps = { { "game", "Default" }, { "nearer", "Nearer" }, { "farther", "Farther" }, { "never", "Never" } }, needs = "g_T4GFX",
 		apply = function(v)
 			local gfx = rawget(_G, "g_T4GFX")
 			if gfx then gfx.see_through = v end
 		end },
 	{ id = "looks", group = "building", name = "Building style automation", text = "A different style for each new apartment building.",
-		steps = { { "game", "Default" }, { "vary", "Random" }, { "color", "Random, no gray" } },
+		std = "vary", steps = { { "game", "Default" }, { "vary", "Random" }, { "color", "Random, no gray" } },
 		apply = function(v)
 			rawset(construction, "Place", v ~= "game" and place_and_change or nil)
 			rawset(construction, "Activate", v ~= "game" and activate_in_color or nil)
 		end },
 	{ id = "paint", group = "building", name = "Building color automation", text = "Paints buildings in different colors for you. Repaint picks another color.", two_lines = "translated",
-		steps = { { "off", "Off" }, { "blocks", "Apartments" }, { "all", "Homes and public" } }, std = "blocks", city = true,
+		steps = { { "off", "Off" }, { "blocks", "Apartments" }, { "all", "Homes and public" } }, std = "all", city = true,
 		apply = function() paint_chosen() end },
 	{ id = "pollution", group = "rules", name = "Pollution", text = "How much your island pollutes. A change takes a few months to show.",
 		steps = cost_steps(), city = true,
@@ -2294,6 +2506,9 @@ local RULES = {
 	{ id = "names", group = "fixes", name = "More names", text = "Adds Caribbean names for new citizens.",
 		steps = { { "fix", "On" }, { "made", "Off" } }, orig = "made", needs = "g_T4CITIZENS", english = "names",
 		apply = function(v) switch("g_T4CITIZENS", { "names" }, v == "fix") end },
+	{ id = "social", group = "comfort", name = "Remove Twitter and Facebook", text = "Their buttons, logos and names.",
+		steps = { { "gone", "On" }, { "game", "Off" } }, orig = "game",
+		apply = function(v) G.social(v == "gone") end },
 }
 do	-- the order they are shown in
 	local order = {}
@@ -2303,9 +2518,9 @@ do	-- the order they are shown in
 		"cost", "buildtime", "upkeep", "blueprint", "edicts", "exports", "aid", "spending", "turbine",	-- Economy
 		"ground", "openroads", "roads", "placing", "turning", "oldbuildings", "looks", "paint",	-- Building
 		"bright", "contrast", "color", "gamma", "sharp", "shade", "bloom", "haze", "nights",	-- Visuals: the picture,
-		"dark", "lamps", "lampstrength", "headlights",	-- and the night
+		"dark", "lamps", "lampstrength", "lampdetail", "headlights",	-- and the night
 		"scene", "sky", "nightfall", "weather", "rainshow", "disasters",	-- Time and Weather
-		"zoom", "clear", "speed", "messages", "shake", "flash", "touch",	-- Comfort
+		"zoom", "clear", "speed", "messages", "shake", "flash", "touch", "social",	-- Comfort
 		"soundtrack",
 		"language", "font", "fontsize",	-- Language and Fonts
 		"traffic", "charts", "bugs", "needpage", "thoughts", "names",	-- Fixes and Extras
@@ -2427,7 +2642,7 @@ local PRESETS = {
 		set = { ground = "much", roads = "steeper", turning = "fine", looks = "color", pollution = 25, travel = "less", happiness = 10, turbine = 200,
 			god = "on", disasters = "off", speed = 8000, soundtrack = "chill", shake = "off", flash = "glow", messages = 200 } },
 	{ id = "standard", name = "Recommended", rest = "standard",
-		text = "All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with." },
+		text = "All the fixes, better graphics and freer building. This is what you start with." },
 	{ id = "original", name = "Default", rest = "orig",
 		text = "Everything the way the game shipped, bugs included, except that the bigger interface stays." },
 	{ id = "free", name = "Free Building",
@@ -2582,13 +2797,20 @@ end
 
 -- Every remembered choice, set in the game that just started or loaded (or, with nothing loaded, the rules that
 -- need no city). A save made under other choices comes out under today's.
-local function apply_all()
-	G.loading = true
+-- light_only: just the rules about the sky, the light and the camera (again), and those of other mods, whose
+-- needs are not known here.
+local function apply_all(light_only)
+	G.loading, G.put_off = true, nil
 	G.gray_menu, G.color_preview, G.gray_thread = false, false, false
-	for i = 1, #RULES do if not RULES[i].mix then apply(RULES[i], T4RulesGet(RULES[i].id)) end end
+	for i = 1, #RULES do
+		local rule = RULES[i]
+		if not rule.mix and (not light_only or rule.again or rule.extra) then apply(rule, T4RulesGet(rule.id)) end
+	end
 	G.loading = nil
+	G.do_put_off()
 	G.applied_for = G.player() or false
-	if playing() then G.applied = G.applied + 1 end
+	if not playing() then return end
+	if light_only then G.relit = G.relit + 1 else G.applied = G.applied + 1 end
 end
 G.apply_all = apply_all
 
@@ -2629,8 +2851,18 @@ function OnMsg.LoadGame()
 	pcall(own_look)
 	pcall(write_cheats_again)
 	apply_all()
+	G.loaded = true
 end
-function OnMsg.EnteringGameplay() apply_all() end
+-- A new city comes here only, so everything is set. A loaded one comes here a moment after OnMsg.LoadGame
+-- (UI/uiLoadGameDlg.lua), with everything set already. In between the game has done its own part of loading: its
+-- routines for OnMsg.LoadGame, which run after ours (this file is read before the game's), start the lighting and the
+-- music afresh and hand the camera its settings, and then the sky of the hour is put up once more. Nothing there
+-- touches prices, rules, buildings or lamps, so only the rules about sky, light and camera are set a second time.
+function OnMsg.EnteringGameplay(from)
+	local loaded = G.loaded and from == "LoadGame"
+	G.loaded = nil
+	apply_all(loaded)
+end
 
 -- The mission score. Three places ask this one question and show or store 0 after a yes (Mission.lua, the
 -- victory screen twice). The cheats themselves, and everything else that reads them, are left alone.
@@ -2792,7 +3024,7 @@ local GROUPS = {
 	{ "presets", "Presets" }, { "mine", "My Presets" }, { "scaling", "Game Rules" }, { "rules", "People and Politics" }, { "economy", "Economy" }, { "building", "Building" },
 	{ "graphics", "Visuals" }, { "weather", "Time and Weather" }, { "comfort", "Comfort" }, { "music", "Music" }, { "fonts", "Fonts" },
 	{ "fixes", "Fixes and Extras" }, { "all", "All Options" }, { "changed", "Changed" },
-	{ "report", "Report a Problem" },
+	{ "report", "Updates and Reporting Problems" },
 }
 G.groups = GROUPS	-- (for the test walks)
 
@@ -2997,7 +3229,7 @@ end
 ---------------------------------------------------------------------------------------------------
 -- "Report a Problem": what the report says about the game and the mod. No names, no folders, nothing about the city.
 
-G.mod_version = "4"	-- (tools/build_release.py checks it against the Setup's)
+G.mod_version = "5"	-- (tools/build_release.py checks it against the Setup's)
 local REPORT_PAGE = "https://github.com/emulable/tropico-4-megamod/issues/new"
 
 local function report_details()
@@ -3036,6 +3268,81 @@ G.report_address = report_address	-- (for the tests)
 local function open_report()
 	local ok, err = pcall(OpenAddress, report_address())
 	if not ok then failed("opening GitHub", err) end
+end
+
+-- Updating. "Check for updates" starts Setup's updater (update.ps1, which the mod's folder holds). With the game
+-- running, the updater leaves update-request.txt in AppData; this side saves the city, says so in update-ready.txt and
+-- quits. After installing, the updater leaves update-resume.txt and starts the game again, and the save is loaded.
+do
+	local U = { dir = "AppData/4K UI Scaling/", save = "modupdate.sav", program = "4K UI Scaling/Update Tropico 4 Megamod.cmd" }
+	G.update = U
+	local function write(name, text)
+		local f = io.open(U.dir .. name, "w")
+		if f then f:write(text) f:close() end
+		return f and true or false
+	end
+	local function read(name)
+		local f = io.open(U.dir .. name)
+		if not f then return end
+		local text = f:read("*a")
+		f:close()
+		os.remove(U.dir .. name)
+		return text
+	end
+	function U.installed() return io.exists(U.program) and true or false end
+	function U.open()
+		if not U.installed() then return pcall(OpenAddress, G.releases) end
+		return pcall(OpenAddress, ConvertToOSPath(U.program))
+	end
+	function U.close_for_update()
+		local game = rawget(_G, "GetInGameInterface")
+		local save = game and game() and rawget(_G, "ExecuteSaveGame") and not rawget(_G, "g_ObserverMode") and not IsDemo()
+		if save then
+			U.saved = false
+			if not ExecuteSaveGame(U.save, T("Before the update") .. " (" .. GetDateTranslated() .. ")") then
+				return write("update-ready.txt", "failed")
+			end
+			for i = 1, 600 do
+				if U.saved then break end
+				Sleep(200)
+			end
+			if not U.saved then return write("update-ready.txt", "failed") end
+			Sleep(2000)
+		end
+		if write("update-ready.txt", save and U.save or "-") then _G.quit() end
+	end
+	local function watch()
+		-- The note is only taken up at the moment of loading: the game reads the mod twice on its way up, and the first
+		-- reading's watcher is thrown away.
+		if io.exists(U.dir .. "update-resume.txt") then
+			-- the main menu comes first: asked for before it, a load is dropped without a word
+			for i = 1, 600 do
+				if GetDialog("MainMenuWizard") then break end
+				local asleep = RealTime()
+				Sleep(200)
+				if RealTime() == asleep then return end
+			end
+			Sleep(2000)
+			if string.find(read("update-resume.txt") or "", "%.sav") then
+				ExecuteLoadGame(save_folder_path .. "/" .. U.save)
+			end
+		end
+		while true do
+			local asleep = RealTime()
+			Sleep(1000)
+			if RealTime() == asleep then return end	-- (no clock: the tests stand in for the game)
+			if io.exists(U.dir .. "update-request.txt") then
+				os.remove(U.dir .. "update-request.txt")
+				U.close_for_update()	-- (no pcall: it sleeps)
+			end
+		end
+	end
+	function OnMsg.Postsave() U.saved = true end
+	if rawget(_G, "CreateRealTimeThread") and rawget(_G, "ConvertToOSPath") then
+		local old = rawget(_G, "g_T4UPDATE_THREAD")
+		if old and IsValidThread(old) then DeleteThread(old) end
+		rawset(_G, "g_T4UPDATE_THREAD", CreateRealTimeThread(watch))
+	end
 end
 
 -- What needs the program fix or Setup's painted apartments is listed all the same when it isn't there, with
@@ -3276,8 +3583,8 @@ if rawget(_G, "DefineClass") then
 		self.star:SetSize(point(22, 22))
 		self.links = {}
 		for i = 1, #GROUPS do
-			local tall = Min(W.group, 464 / #GROUPS)	-- (one more group than usual: closer together)
-			local link = label(self, W.left, W.top + (i - 1) * tall + 6, W.right - W.left - 26, tall - 2, "Pregame20", nil, LinkStaticText)
+			local tall = Min(W.group, 450 / #GROUPS)	-- (one more group than usual: closer together)
+			local link = label(self, W.left, W.top + (i - 1) * tall + 6, W.right - W.left - 26, i == #GROUPS and 2 * tall + 4 or tall - 2, "Pregame20", nil, LinkStaticText)	-- (the last name takes two lines)
 			link.OnClick = function()
 				self:ForgetSearch()
 				self:Show(GROUPS[i][1])
@@ -3762,6 +4069,13 @@ if rawget(_G, "DefineClass") then
 		copy.OnButtonPressed = function()
 			local ok, err = pcall(CopyToClipboard, report_text())
 			if not ok then failed("copying the report", err) end
+		end
+		local newer = self:Part(button(self, W.right + 340, T("CHECK FOR UPDATES")))
+		newer:SetPos(self:GetPos() + point(W.right + 340, W.top + 410))
+		newer:SetSize(point(260, 32))
+		newer.OnButtonPressed = function()
+			local ok, err = G.update.open()
+			if not ok then failed("starting the updater", err) end
 		end
 	end
 
@@ -4624,7 +4938,7 @@ WORDS["arabic"] = {
 	["Cozy"] = "ﻣﺮﻳﺢ",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "ﻟﻌﺒﺔ ﻫﺎدﺋﺔ اﻟﺒﺎل. ﻻ ﻛﻮارث وﻻ ﻫﻤﻮم ﻣﺎﻟﻴﺔ، وﻫﻮاء أﻧﻈﻒ، وﺑﻴﻮت ﻣﻠﻮﻧﺔ، وﻣﻮﺳﻴﻘﻰ ﻫﺎدﺋﺔ. ﻳﻌﻄّﻞ اﻹﻧﺠﺎزات.",
 	["Recommended"] = "اﻟﻤﻮﺻﻰ ﺑﻪ",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "ﻛﻞ اﻹﺻﻼﺣﺎت، ورﺳﻮم أﻓﻀﻞ، ووﺿﻊ أدق ﻟﻠﻤﺒﺎﻧﻲ. ﻗﻮاﻋﺪ اﻟﻠﻌﺒﺔ ﺗﺒﻘﻰ ﻛﻤﺎ ﻫﻲ. ﻫﺬا ﻣﺎ ﺗﺒﺪأ ﺑﻪ.",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "ﻛﻞ اﻹﺻﻼﺣﺎت ورﺳﻮم أﻓﻀﻞ وﺑﻨﺎء أﻛﺜﺮ ﺣﺮﻳﺔ. ﻫﺬا ﻣﺎ ﺗﺒﺪأ ﺑﻪ.",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "ﻛﻞ ﺷﻲء ﻛﻤﺎ ﺻﺪرت اﻟﻠﻌﺒﺔ، ﺑﺄﺧﻄﺎﺋﻬﺎ، إﻻ أن اﻟﻮاﺟﻬﺔ اﻷﻛﺒﺮ ﺗﺒﻘﻰ.",
 	["Free Building"] = "اﻟﺒﻨﺎء اﻟﻤﺠﺎﻧﻲ",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "اﻟﻤﺒﺎﻧﻲ واﻟﻤﺨﻄﻄﺎت ﻣﺠﺎﻧﻴﺔ، وﻳﻤﻜﻦ اﻟﺒﻨﺎء ﻓﻲ أي ﻣﻜﺎن ﺗﻘﺮﻳﺒﺎ. ﻻ ﻳﻐﻴﺮ ﺷﻴﺌﺎ آﺧﺮ.",
@@ -4713,7 +5027,7 @@ WORDS["arabic"] = {
 	["Full size"] = "اﻟﺤﺠﻢ اﻟﻜﺎﻣﻞ",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "اﻧﻘﺮ ﻋﻠﻰ ﺧﻂ ﻻﺳﺘﺨﺪاﻣﻪ. ﻹﺿﺎﻓﺔ ﺧﻄﻮﻃﻚ، ﺿﻊ ﻣﻠﻔﺎت .ttf ﻓﻲ %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts وأﻋﺪ ﺗﺸﻐﻴﻞ اﻟﻠﻌﺒﺔ.",
 	["With other fonts some text may not fit."] = "ﻗﺪ ﻻ ﺗﺘﺴﻊ ﺑﻌﺾ اﻟﻨﺼﻮص ﻣﻊ اﻟﺨﻄﻮط اﻷﺧﺮى.",
-	["Report a Problem"] = "اﻹﺑﻼغ ﻋﻦ ﻣﺸﻜﻠﺔ",
+	["Updates and Reporting Problems"] = "اﻟﺘﺤﺪﻳﺜﺎت واﻹﺑﻼغ ﻋﻦ اﻟﻤﺸﻜﻼت",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "ﻳﻔﺘﺢ GitHub ﻓﻲ ﻣﺘﺼﻔﺢ اﻹﻧﺘﺮﻧﺖ ﻟﺪﻳﻚ ﻣﻊ ﺗﻘﺮﻳﺮ ﻟﺘﻜﻤﻠﻪ. ﻻ ﻳُﺮﺳَﻞ ﺷﻲء ﺣﺘﻰ ﺗﺮﺳﻠﻪ أﻧﺖ ﻣﻦ ﻫﻨﺎك. ﺗﺤﺘﺎج إﻟﻰ ﺣﺴﺎب GitHub ﻣﺠﺎﻧﻲ.",
 	["The report will include:"] = "ﺳﻴﺘﻀﻤﻦ اﻟﺘﻘﺮﻳﺮ:",
 	["OPEN GITHUB"] = "ﻓﺘﺢ GitHub",
@@ -4798,6 +5112,16 @@ WORDS["arabic"] = {
 	["Delete this preset?"] = "ﻫﻞ ﺗﺮﻳﺪ ﺣﺬف ﻫﺬا اﻹﻋﺪاد؟",
 	["My preset"] = "إﻋﺪادي",
 	["Slightly dark"] = "داﻛﻦ ﻗﻠﻴﻼً",
+	["Light detail"] = "دﻗﺔ اﻹﺿﺎءة",
+	["Low uses fewer, wider lights and is faster in large cities."] = "اﻟﺪﻗﺔ اﻟﻤﻨﺨﻔﻀﺔ أﺿﻮاء أﻗﻞ وأوﺳﻊ، وأﺳﺮع ﻓﻲ اﻟﻤﺪن اﻟﻜﺒﻴﺮة.",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "ﻳﺘﻄﻠﺐ إﺻﻼح ﺑﺮﻧﺎﻣﺞ اﻟﻠﻌﺒﺔ ﻣﻦ ﺑﺮﻧﺎﻣﺞ إﻋﺪاد اﻟﻤﻮد. ﺑﺪوﻧﻪ ﻻ ﺗُﻀﺎء إﻻ اﻟﻤﺒﺎﻧﻲ اﻟﻘﺮﻳﺒﺔ.",
+	["Medium low"] = "ﻣﺘﻮﺳﻂ ﻣﻨﺨﻔﺾ",
+	["CHECK FOR UPDATES"] = "اﻟﺒﺤﺚ ﻋﻦ ﺗﺤﺪﻳﺜﺎت",
+	["Before the update"] = "ﻗﺒﻞ اﻟﺘﺤﺪﻳﺚ",
+	["Remove Twitter and Facebook"] = "إزاﻟﺔ Twitter و Facebook",
+	["Their buttons, logos and names."] = "أزرارﻫﻤﺎ وﺷﻌﺎراﺗﻬﻤﺎ واﺳﻤﺎﻫﻤﺎ.",
+	["Ban Social Networks to increase overall productivity."] = "اﺣﻈﺮ اﻟﺸﺒﻜﺎت اﻻﺟﺘﻤﺎﻋﻴﺔ ﻟﺰﻳﺎدة اﻹﻧﺘﺎﺟﻴﺔ اﻟﻌﺎﻣﺔ.",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "ﺳﺘُﺤﻈﺮ اﻟﻤﺮاﺳﻠﺔ اﻟﺨﺎﺻﺔ واﻟﺘﺪوﻳﻦ اﻟﻤﺼﻐﺮ واﻟﻨﻤﻴﻤﺔ ﻓﻲ أﻣﺎﻛﻦ اﻟﻌﻤﻞ ﺑﻤﺠﺮد إﺻﺪارك ﻫﺬا اﻟﻤﺮﺳﻮم. ﺳﺘﻮﻓﺮ ﻫﺬه اﻟﺴﻴﺎﺳﺔ اﻟﻤﺘﻘﺪﻣﺔ ﺳﺎﻋﺎت ﻋﻤﻞ ﻫﺎﺋﻠﺔ وﺗﺰﻳﺪ اﻹﻧﺘﺎج ﻛﻠﻪ ﺑﻨﺴﺒﺔ 5%%. وﺣﻈﺮ اﻟﺸﺒﻜﺎت اﻻﺟﺘﻤﺎﻋﻴﺔ ﺻﺎرم إﻟﻰ ﺣﺪ أﻧﻚ أﻧﺖ ﻧﻔﺴﻚ، أﻳﻬﺎ اﻟﺮﺋﻴﺲ، ﻟﻦ ﺗﺴﺘﻄﻴﻊ اﻟﻨﻤﻴﻤﺔ.",
 }
 WORDS["chinese"] = {
 	["Presets"] = "预设",
@@ -4962,7 +5286,7 @@ WORDS["chinese"] = {
 	["Cozy"] = "温馨",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "轻松的游戏。没有灾害，不用为钱发愁，空气更干净，住宅色彩缤纷，音乐平静。会关闭成就。",
 	["Recommended"] = "推荐",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "全部修复、更好的画面和更精细的建筑摆放。游戏规则保持不变。一开始用的就是这一套。",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "全部修复、更好的画面和更自由的建造。游戏一开始就是这套设置。",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "一切照游戏原版，连程序错误也一样，只是保留放大的界面。",
 	["Free Building"] = "自由建造",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "建筑和图纸免费，而且几乎哪里都能建。其他一律不变。",
@@ -5051,7 +5375,7 @@ WORDS["chinese"] = {
 	["Full size"] = "原始大小",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "点击字体即可使用。要添加自己的字体，请把 .ttf 文件放进 %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts，然后重新启动游戏。",
 	["With other fonts some text may not fit."] = "使用其他字体时，有些文字可能放不下。",
-	["Report a Problem"] = "报告问题",
+	["Updates and Reporting Problems"] = "更新与问题报告",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "在网页浏览器中打开 GitHub，里面有一份等你填完的报告。在你在那里提交之前，什么都不会发送。你需要一个免费的 GitHub 账户。",
 	["The report will include:"] = "报告将包含：",
 	["OPEN GITHUB"] = "打开 GITHUB",
@@ -5136,6 +5460,16 @@ WORDS["chinese"] = {
 	["Delete this preset?"] = "删除这个预设吗？",
 	["My preset"] = "我的预设",
 	["Slightly dark"] = "稍暗",
+	["Light detail"] = "灯光细节",
+	["Low uses fewer, wider lights and is faster in large cities."] = "“低”使用更少、更宽的灯光，在大城市里更流畅。",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "需要 Setup 的游戏程序修复。没有它，只有近处的建筑会亮灯。",
+	["Medium low"] = "中低",
+	["CHECK FOR UPDATES"] = "检查更新",
+	["Before the update"] = "更新之前",
+	["Remove Twitter and Facebook"] = "移除 Twitter 和 Facebook",
+	["Their buttons, logos and names."] = "它们的按钮、标志和名称。",
+	["Ban Social Networks to increase overall productivity."] = "禁止社交网络，以提高整体生产力。",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "颁布这项法令后，工作场所的私人聊天、微博和闲话都将被禁止。这项先进政策将腾出大量工时，使所有产量提高5%%。社交网络禁令极为严格，就连您，总统先生，也不能说闲话。",
 }
 WORDS["french"] = {
 	["Presets"] = "Préréglages",
@@ -5296,7 +5630,7 @@ WORDS["french"] = {
 	["Cozy"] = "Cosy",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "Une partie tranquille. Ni catastrophes ni soucis d'argent, un air plus pur, des logements colorés et une musique calme. Désactive les Succès.",
 	["Recommended"] = "Recommandé",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "Toutes les corrections, de meilleurs graphismes et un placement plus précis des bâtiments. Les règles du jeu ne changent pas. C'est le réglage de départ.",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "Toutes les corrections, de meilleurs graphismes et une construction plus libre. C'est le réglage de départ.",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "Tout comme dans le jeu d'origine, bugs compris. Seule l'interface agrandie reste.",
 	["Free Building"] = "Construction libre",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "Les bâtiments et les plans sont gratuits et se placent presque partout. Ne change rien d'autre.",
@@ -5384,7 +5718,7 @@ WORDS["french"] = {
 	["Full size"] = "Taille réelle",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Cliquez sur une police pour l'utiliser. Pour ajouter les vôtres, mettez des fichiers .ttf dans %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts et redémarrez le jeu.",
 	["With other fonts some text may not fit."] = "Avec d'autres polices, certains textes peuvent déborder.",
-	["Report a Problem"] = "Signaler un problème",
+	["Updates and Reporting Problems"] = "Mises à jour et problèmes",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Ouvre GitHub dans votre navigateur avec un rapport à compléter. Rien n'est envoyé avant que vous ne le validiez là-bas. Il vous faut un compte GitHub gratuit.",
 	["The report will include:"] = "Le rapport contiendra :",
 	["OPEN GITHUB"] = "OUVRIR GITHUB",
@@ -5469,6 +5803,16 @@ WORDS["french"] = {
 	["Delete this preset?"] = "Supprimer ce préréglage ?",
 	["My preset"] = "Mon préréglage",
 	["Slightly dark"] = "Un peu sombres",
+	["Light detail"] = "Détail des lumières",
+	["Low uses fewer, wider lights and is faster in large cities."] = "Faible : des lumières moins nombreuses et plus larges, plus rapide en grande ville.",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "Nécessite le correctif du programme du jeu (Setup). Sans lui, seuls les bâtiments proches sont éclairés.",
+	["Medium low"] = "Assez faible",
+	["CHECK FOR UPDATES"] = "MISES À JOUR",
+	["Before the update"] = "Avant la mise à jour",
+	["Remove Twitter and Facebook"] = "Retirer Twitter et Facebook",
+	["Their buttons, logos and names."] = "Leurs boutons, logos et noms.",
+	["Ban Social Networks to increase overall productivity."] = "Interdisez les réseaux sociaux pour augmenter la productivité générale.",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "Les messageries privées, le micro-blogging et les commérages au travail seront interdits dès que vous promulguerez cet édit. Cette politique avancée libérera d'innombrables heures de travail, ce qui augmentera toute la production de 5%%. L'interdiction des réseaux sociaux est si stricte que même vous, Presidente, ne pourrez plus papoter.",
 }
 WORDS["german"] = {
 	["Presets"] = "Voreinstellungen",
@@ -5629,7 +5973,7 @@ WORDS["german"] = {
 	["Cozy"] = "Gemütlich",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "Ein entspanntes Spiel. Keine Katastrophen, keine Geldsorgen, sauberere Luft, bunte Häuser und ruhige Musik. Deaktiviert Erfolge.",
 	["Recommended"] = "Empfohlen",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "Alle Korrekturen, bessere Grafik und genaueres Platzieren von Gebäuden. Die Spielregeln bleiben gleich. Damit fangen Sie an.",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "Alle Fehlerbehebungen, bessere Grafik und freieres Bauen. Damit beginnen Sie.",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "Alles wie im Originalspiel, auch die Fehler. Nur die größere Oberfläche bleibt.",
 	["Free Building"] = "Freies Bauen",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "Gebäude und Baupläne sind kostenlos, und Sie können fast überall bauen. Sonst ändert sich nichts.",
@@ -5718,7 +6062,7 @@ WORDS["german"] = {
 	["Full size"] = "Volle Größe",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Klicken Sie auf eine Schrift, um sie zu verwenden. Eigene Schriften: Legen Sie .ttf-Dateien in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts und starten Sie das Spiel neu.",
 	["With other fonts some text may not fit."] = "Mit anderen Schriften passen manche Texte vielleicht nicht.",
-	["Report a Problem"] = "Problem melden",
+	["Updates and Reporting Problems"] = "Updates und Problemberichte",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Öffnet GitHub im Browser mit einem vorbereiteten Bericht. Gesendet wird erst, wenn Sie ihn dort abschicken. Sie brauchen ein kostenloses GitHub-Konto.",
 	["The report will include:"] = "Der Bericht enthält:",
 	["OPEN GITHUB"] = "GITHUB ÖFFNEN",
@@ -5803,6 +6147,16 @@ WORDS["german"] = {
 	["Delete this preset?"] = "Diese Voreinstellung löschen?",
 	["My preset"] = "Meine Voreinstellung",
 	["Slightly dark"] = "Leicht dunkel",
+	["Light detail"] = "Lichtdetails",
+	["Low uses fewer, wider lights and is faster in large cities."] = "Niedrig: weniger, breitere Lichter, schneller in großen Städten.",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "Braucht die Korrektur am Spielprogramm aus dem Setup. Ohne sie sind nur nahe Gebäude beleuchtet.",
+	["Medium low"] = "Mittel-niedrig",
+	["CHECK FOR UPDATES"] = "NACH UPDATES SUCHEN",
+	["Before the update"] = "Vor dem Update",
+	["Remove Twitter and Facebook"] = "Twitter und Facebook entfernen",
+	["Their buttons, logos and names."] = "Ihre Knöpfe, Logos und Namen.",
+	["Ban Social Networks to increase overall productivity."] = "Verbieten Sie soziale Netzwerke, um die Produktivität zu steigern.",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "Private Nachrichtendienste, Mikroblogging und Klatsch am Arbeitsplatz sind verboten, sobald Sie diesen Erlass verkünden. Diese fortschrittliche Politik setzt Unmengen an Arbeitsstunden frei und steigert die gesamte Produktion um 5%%. Das Verbot sozialer Netzwerke ist so streng, dass nicht einmal Sie, Presidente, noch klatschen dürfen.",
 }
 WORDS["italian"] = {
 	["Presets"] = "Preimpostazioni",
@@ -5963,7 +6317,7 @@ WORDS["italian"] = {
 	["Cozy"] = "Relax",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "Una partita rilassata. Niente disastri né problemi di soldi, aria più pulita, case colorate e musica calma. Disattiva gli obiettivi.",
 	["Recommended"] = "Consigliato",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "Tutte le correzioni, grafica migliore e posizionamento più preciso degli edifici. Le regole del gioco non cambiano. È da qui che parti.",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "Tutte le correzioni, grafica migliore e costruzione più libera. È l'impostazione iniziale.",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "Tutto come nel gioco originale, bug compresi. Resta solo l'interfaccia più grande.",
 	["Free Building"] = "Costruzione libera",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "Edifici e progetti sono gratis e vanno quasi ovunque. Non cambia nient'altro.",
@@ -6052,7 +6406,7 @@ WORDS["italian"] = {
 	["Full size"] = "Dimensioni reali",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Clicca su un carattere per usarlo. Per aggiungere i tuoi, metti file .ttf in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts e riavvia il gioco.",
 	["With other fonts some text may not fit."] = "Con altri caratteri alcuni testi potrebbero non starci.",
-	["Report a Problem"] = "Segnala un problema",
+	["Updates and Reporting Problems"] = "Aggiornamenti e segnalazioni",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Apre GitHub nel browser con una segnalazione da completare. Non viene inviato nulla finché non la invii da lì. Serve un account GitHub gratuito.",
 	["The report will include:"] = "La segnalazione conterrà:",
 	["OPEN GITHUB"] = "APRI GITHUB",
@@ -6137,6 +6491,16 @@ WORDS["italian"] = {
 	["Delete this preset?"] = "Eliminare questa preimpostazione?",
 	["My preset"] = "La mia preimpostazione",
 	["Slightly dark"] = "Un po' buio",
+	["Light detail"] = "Dettaglio luci",
+	["Low uses fewer, wider lights and is faster in large cities."] = "Basso: meno luci e più ampie, più veloce nelle grandi città.",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "Richiede la correzione del programma del gioco (Setup). Senza, sono illuminati solo gli edifici vicini.",
+	["Medium low"] = "Medio-basso",
+	["CHECK FOR UPDATES"] = "CERCA AGGIORNAMENTI",
+	["Before the update"] = "Prima dell'aggiornamento",
+	["Remove Twitter and Facebook"] = "Rimuovi Twitter e Facebook",
+	["Their buttons, logos and names."] = "I loro pulsanti, loghi e nomi.",
+	["Ban Social Networks to increase overall productivity."] = "Vieta i social network per aumentare la produttività generale.",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "La messaggistica privata, il microblogging e i pettegolezzi sul lavoro saranno vietati non appena emanerai questo editto. Questa politica avanzata libererà un'enorme quantità di ore di lavoro, aumentando tutta la produzione del 5%%. Il divieto dei social network è così severo che nemmeno tu, Presidente, potrai spettegolare.",
 }
 WORDS["japanese"] = {
 	["Presets"] = "プリセット",
@@ -6301,7 +6665,7 @@ WORDS["japanese"] = {
 	["Cozy"] = "のんびり",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "のんびり遊ぶ設定です。災害もお金の心配もなく、空気はきれいで家はカラフル、音楽は穏やか。実績は無効です。",
 	["Recommended"] = "推奨",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "すべての修正に加え、映像がきれいになり、建物も細かく配置できます。ルールは変わりません。最初はこの設定です。",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "すべての修正、より良いグラフィック、より自由な建設。最初はこの設定です。",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "バグも含めて、すべて元のゲームのままです。大きくしたUIだけが残ります。",
 	["Free Building"] = "自由に建設",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "建物と設計図が無料になり、ほぼどこにでも建てられます。ほかは変わりません。",
@@ -6390,7 +6754,7 @@ WORDS["japanese"] = {
 	["Full size"] = "原寸",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "フォントをクリックすると切り替わります。自分のフォントを追加するには、.ttfファイルを %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts に入れて、ゲームを再起動してください。",
 	["With other fonts some text may not fit."] = "ほかのフォントでは文字が収まらないことがあります。",
-	["Report a Problem"] = "問題を報告",
+	["Updates and Reporting Problems"] = "更新と問題の報告",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "ブラウザーでGitHubを開き、報告の下書きを表示します。そこで送信するまで何も送られません。GitHubの無料アカウントが必要です。",
 	["The report will include:"] = "報告に含まれる内容:",
 	["OPEN GITHUB"] = "GITHUBを開く",
@@ -6475,6 +6839,16 @@ WORDS["japanese"] = {
 	["Delete this preset?"] = "このプリセットを削除しますか？",
 	["My preset"] = "マイプリセット",
 	["Slightly dark"] = "少し暗い",
+	["Light detail"] = "ライトの細かさ",
+	["Low uses fewer, wider lights and is faster in large cities."] = "「低」はライトを減らして広げます。大きな都市で速くなります。",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "Setupの「ゲームプログラムの修正」が必要です。ない場合は近くの建物しか照らされません。",
+	["Medium low"] = "やや低い",
+	["CHECK FOR UPDATES"] = "更新を確認",
+	["Before the update"] = "更新の前",
+	["Remove Twitter and Facebook"] = "TwitterとFacebookを削除",
+	["Their buttons, logos and names."] = "そのボタン、ロゴ、名前。",
+	["Ban Social Networks to increase overall productivity."] = "ソーシャルネットワークを禁止して、全体の生産性を上げます。",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "この布告を出すと、職場での私的なメッセージ、ミニブログ、噂話が禁止されます。この先進的な政策により膨大な労働時間が生まれ、すべての生産が5%%増加します。ソーシャルネットワークの禁止は非常に厳しく、プレジデンテでさえ噂話はできません。",
 }
 WORDS["koreana"] = {
 	["Presets"] = "프리셋",
@@ -6639,7 +7013,7 @@ WORDS["koreana"] = {
 	["Cozy"] = "느긋하게",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "느긋한 게임입니다. 재해와 돈 걱정이 없고, 공기가 더 맑고, 집은 다채롭고, 음악은 차분합니다. 도전과제를 달성할 수 없습니다.",
 	["Recommended"] = "권장",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "모든 수정 사항, 향상된 그래픽, 더 세밀한 건물 배치가 포함됩니다. 게임 규칙은 그대로입니다. 처음에는 이 설정으로 시작합니다.",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "모든 수정, 더 나은 그래픽, 더 자유로운 건설. 처음에는 이 설정입니다.",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "버그까지 모두 원래 게임 그대로입니다. 커진 인터페이스만 남습니다.",
 	["Free Building"] = "자유 건설",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "건물과 설계도가 무료이고 거의 어디에나 지을 수 있습니다. 다른 것은 바뀌지 않습니다.",
@@ -6728,7 +7102,7 @@ WORDS["koreana"] = {
 	["Full size"] = "원래 크기",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "글꼴을 클릭하면 적용됩니다. 내 글꼴을 추가하려면 .ttf 파일을 %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts 폴더에 넣고 게임을 다시 시작하세요.",
 	["With other fonts some text may not fit."] = "다른 글꼴에서는 일부 글자가 잘릴 수 있습니다.",
-	["Report a Problem"] = "문제 신고",
+	["Updates and Reporting Problems"] = "업데이트 및 문제 신고",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "브라우저에서 GitHub를 열고 작성할 신고서를 준비합니다. 그곳에서 제출하기 전에는 아무것도 전송되지 않습니다. 무료 GitHub 계정이 필요합니다.",
 	["The report will include:"] = "신고서에 포함되는 내용:",
 	["OPEN GITHUB"] = "GITHUB 열기",
@@ -6813,6 +7187,16 @@ WORDS["koreana"] = {
 	["Delete this preset?"] = "이 프리셋을 삭제할까요?",
 	["My preset"] = "내 프리셋",
 	["Slightly dark"] = "약간 어둡게",
+	["Light detail"] = "조명 품질",
+	["Low uses fewer, wider lights and is faster in large cities."] = "낮음은 더 적고 넓은 조명을 써서 큰 도시에서 더 빠릅니다.",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "설치 프로그램의 게임 프로그램 수정이 필요합니다. 없으면 가까운 건물만 조명이 켜집니다.",
+	["Medium low"] = "중간 낮음",
+	["CHECK FOR UPDATES"] = "업데이트 확인",
+	["Before the update"] = "업데이트 전",
+	["Remove Twitter and Facebook"] = "Twitter와 Facebook 제거",
+	["Their buttons, logos and names."] = "해당 버튼, 로고, 이름.",
+	["Ban Social Networks to increase overall productivity."] = "소셜 네트워크를 금지해 전반적인 생산성을 높입니다.",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "이 칙령을 내리면 직장에서의 개인 메신저, 마이크로블로그, 잡담이 금지됩니다. 이 선진 정책으로 엄청난 노동 시간이 확보되어 모든 생산량이 5%% 늘어납니다. 소셜 네트워크 금지는 매우 엄격해서 프레지덴테인 당신조차 잡담을 할 수 없습니다.",
 }
 WORDS["polish"] = {
 	["Presets"] = "Gotowe ustawienia",
@@ -6974,7 +7358,7 @@ WORDS["polish"] = {
 	["Cozy"] = "Przytulnie",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "Spokojna gra. Bez katastrof i kłopotów z pieniędzmi, czystsze powietrze, kolorowe domy i łagodna muzyka. Wyłącza osiągnięcia.",
 	["Recommended"] = "Zalecane",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "Wszystkie poprawki, lepsza grafika i dokładniejsze ustawianie budynków. Zasady gry się nie zmieniają. Od tego zaczynasz.",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "Wszystkie poprawki, lepsza grafika i swobodniejsze budowanie. Od tego się zaczyna.",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "Wszystko jak w oryginalnej grze, razem z błędami. Zostaje tylko większy interfejs.",
 	["Free Building"] = "Swobodne budowanie",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "Budynki i plany są darmowe i można je stawiać prawie wszędzie. Nic więcej się nie zmienia.",
@@ -7063,7 +7447,7 @@ WORDS["polish"] = {
 	["Full size"] = "Pełny rozmiar",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Kliknij czcionkę, aby jej użyć. Aby dodać własne, umieść pliki .ttf w %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts i uruchom grę ponownie.",
 	["With other fonts some text may not fit."] = "Z innymi czcionkami część tekstu może się nie zmieścić.",
-	["Report a Problem"] = "Zgłoś problem",
+	["Updates and Reporting Problems"] = "Aktualizacje i zgłaszanie problemów",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Otwiera GitHub w przeglądarce ze zgłoszeniem do uzupełnienia. Nic nie zostanie wysłane, dopóki go tam nie zatwierdzisz. Potrzebne jest darmowe konto GitHub.",
 	["The report will include:"] = "Zgłoszenie będzie zawierać:",
 	["OPEN GITHUB"] = "OTWÓRZ GITHUB",
@@ -7148,6 +7532,16 @@ WORDS["polish"] = {
 	["Delete this preset?"] = "Usunąć ten zestaw?",
 	["My preset"] = "Mój zestaw",
 	["Slightly dark"] = "Lekko ciemne",
+	["Light detail"] = "Szczegóły świateł",
+	["Low uses fewer, wider lights and is faster in large cities."] = "Niskie: mniej świateł o szerszym zasięgu, szybciej w dużych miastach.",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "Wymaga poprawki programu gry z instalatora (Setup). Bez niej oświetlone są tylko pobliskie budynki.",
+	["Medium low"] = "Średnio niskie",
+	["CHECK FOR UPDATES"] = "SPRAWDŹ AKTUALIZACJE",
+	["Before the update"] = "Przed aktualizacją",
+	["Remove Twitter and Facebook"] = "Usuń Twittera i Facebooka",
+	["Their buttons, logos and names."] = "Ich przyciski, logo i nazwy.",
+	["Ban Social Networks to increase overall productivity."] = "Zakaż sieci społecznościowych, aby zwiększyć ogólną wydajność.",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "Po wydaniu tego edyktu prywatne komunikatory, mikroblogi i plotki w miejscach pracy będą zakazane. Ta postępowa polityka uwolni ogromną liczbę roboczogodzin i zwiększy całą produkcję o 5%%. Zakaz sieci społecznościowych jest tak surowy, że nawet ty, Presidente, nie będziesz mógł plotkować.",
 }
 WORDS["russian"] = {
 	["Presets"] = "Предустановки",
@@ -7312,7 +7706,7 @@ WORDS["russian"] = {
 	["Cozy"] = "Уютная игра",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "Без бедствий и забот о деньгах: воздух чище, дома ярче, музыка спокойнее. Без достижений.",
 	["Recommended"] = "Оптимальные",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "Все исправления, графика получше и точная расстановка зданий. Правила те же. Это стартовый набор.",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "Все исправления, улучшенная графика и более свободное строительство. С этого всё начинается.",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "Всё как в оригинальной игре, вместе с ошибками. Остаётся только увеличенный интерфейс.",
 	["Free Building"] = "Свободное строительство",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "Здания и чертежи бесплатны, а строить можно почти везде. Больше ничего не меняется.",
@@ -7401,7 +7795,7 @@ WORDS["russian"] = {
 	["Full size"] = "Полный размер",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Нажмите на шрифт, чтобы его выбрать. Чтобы добавить свои, положите файлы .ttf в %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts и перезапустите игру.",
 	["With other fonts some text may not fit."] = "С другими шрифтами часть текста может не поместиться.",
-	["Report a Problem"] = "Нашли ошибку?",
+	["Updates and Reporting Problems"] = "Обновления и сообщения о проблемах",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Открывает GitHub в браузере с готовой заготовкой отчёта. Ничего не отправляется, пока вы не отправите его там. Нужна бесплатная учётная запись GitHub.",
 	["The report will include:"] = "В отчёт войдёт:",
 	["OPEN GITHUB"] = "ОТКРЫТЬ GITHUB",
@@ -7486,6 +7880,16 @@ WORDS["russian"] = {
 	["Delete this preset?"] = "Удалить эту предустановку?",
 	["My preset"] = "Моя предустановка",
 	["Slightly dark"] = "Слегка темно",
+	["Light detail"] = "Детализация света",
+	["Low uses fewer, wider lights and is faster in large cities."] = "Низкое: меньше ламп, но шире; быстрее в больших городах.",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "Нужно исправление программы игры из Setup. Без него подсвечены только ближние здания.",
+	["Medium low"] = "Ниже среднего",
+	["CHECK FOR UPDATES"] = "ПРОВЕРИТЬ ОБНОВЛЕНИЯ",
+	["Before the update"] = "Перед обновлением",
+	["Remove Twitter and Facebook"] = "Убрать Twitter и Facebook",
+	["Their buttons, logos and names."] = "Их кнопки, логотипы и названия.",
+	["Ban Social Networks to increase overall productivity."] = "Запретите социальные сети, чтобы повысить общую производительность.",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "Личные мессенджеры, микроблоги и сплетни на рабочих местах будут запрещены, как только вы издадите этот указ. Эта передовая политика освободит огромное количество человеко-часов и увеличит всё производство на 5%%. Запрет социальных сетей настолько строг, что даже вы, Президенте, не сможете посплетничать.",
 }
 WORDS["spanish"] = {
 	["Presets"] = "Preajustes",
@@ -7647,7 +8051,7 @@ WORDS["spanish"] = {
 	["Cozy"] = "Acogedor",
 	["A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements."] = "Una partida relajada. Sin desastres ni apuros de dinero, con aire más limpio, casas de colores y música tranquila. Desactiva los logros.",
 	["Recommended"] = "Recomendado",
-	["All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with."] = "Todas las correcciones, mejores gráficos y colocación de edificios más precisa. Las reglas del juego no cambian. Es el ajuste inicial.",
+	["All the fixes, better graphics and freer building. This is what you start with."] = "Todas las correcciones, mejores gráficos y construcción más libre. Con esto se empieza.",
 	["Everything the way the game shipped, bugs included, except that the bigger interface stays."] = "Todo como en el juego original, errores incluidos. Solo se mantiene la interfaz más grande.",
 	["Free Building"] = "Construcción libre",
 	["Buildings and blueprints are free and can go almost anywhere. Changes nothing else."] = "Los edificios y los planos son gratis y caben casi en cualquier sitio. No cambia nada más.",
@@ -7736,7 +8140,7 @@ WORDS["spanish"] = {
 	["Full size"] = "Tamaño real",
 	["Click a font to use it. To add your own, put .ttf files in %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts and restart the game."] = "Haz clic en una fuente para usarla. Para añadir las tuyas, pon archivos .ttf en %APPDATA%\\Tropico 4\\4K UI Scaling\\Fonts y reinicia el juego.",
 	["With other fonts some text may not fit."] = "Con otras fuentes, algunos textos pueden no caber.",
-	["Report a Problem"] = "Informar de un fallo",
+	["Updates and Reporting Problems"] = "Actualizaciones y problemas",
 	["Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account."] = "Abre GitHub en el navegador con un informe para que lo completes. No se envía nada hasta que lo publiques allí. Necesitas una cuenta gratuita de GitHub.",
 	["The report will include:"] = "El informe incluirá:",
 	["OPEN GITHUB"] = "ABRIR GITHUB",
@@ -7821,5 +8225,15 @@ WORDS["spanish"] = {
 	["Delete this preset?"] = "¿Borrar este preajuste?",
 	["My preset"] = "Mi preajuste",
 	["Slightly dark"] = "Algo oscura",
+	["Light detail"] = "Detalle de las luces",
+	["Low uses fewer, wider lights and is faster in large cities."] = "Bajo: menos luces y más amplias, más rápido en ciudades grandes.",
+	["Needs Setup's game program fix. Without it only nearby buildings are lit."] = "Requiere la corrección del programa del juego (Setup). Sin ella solo se iluminan los edificios cercanos.",
+	["Medium low"] = "Medio bajo",
+	["CHECK FOR UPDATES"] = "BUSCAR ACTUALIZACIONES",
+	["Before the update"] = "Antes de la actualización",
+	["Remove Twitter and Facebook"] = "Quitar Twitter y Facebook",
+	["Their buttons, logos and names."] = "Sus botones, logotipos y nombres.",
+	["Ban Social Networks to increase overall productivity."] = "Prohíbe las redes sociales para aumentar la productividad general.",
+	["Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip."] = "La mensajería privada, el microblogging y los cotilleos en el trabajo quedarán prohibidos en cuanto promulgues este edicto. Esta avanzada política liberará enormes cantidades de horas de trabajo y aumentará toda la producción un 5%%. La prohibición de las redes sociales es tan estricta que ni siquiera tú, Presidente, podrás cotillear.",
 }
 -- [words end]

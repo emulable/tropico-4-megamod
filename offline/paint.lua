@@ -1,4 +1,6 @@
 -- Building colors (mod/t4rules.lua, paint): who is painted, what is left alone, saves, switching off.
+-- Here the game's recolor step is not caught (no OnMsg.ClassesGenerate), so everything is looked at every second, the way
+-- of a game whose classes are others. With the catch: offline/paint-caught.lua.
 dofile("offline/lib.lua")
 io = { exists = function() return false end, createpath = function() end, listfiles = function() return {} end }
 -- (as in the engine: RGB() is opaque, a tint read from an object is not)
@@ -58,7 +60,9 @@ local function all(...) local t = { ... } for i = 1, #t do t[i] = tostring(t[i])
 local function colors(from) local n, seen = 0, {} for i = from or 1, 60, 2 do if not seen[world[i].color] then seen[world[i].color] = true n = n + 1 end end return n end
 local function plain_street() for i = 1, 60 do if world[i].color ~= PLAIN then return false end end return tenement.color == PLAIN and palace.color == PLAIN end
 
-same("on by default", T4RulesGet("paint"), "blocks")
+same("on by default", T4RulesGet("paint"), "all")
+T4RulesSet("paint", "blocks")
+same("nothing is caught here", G.paint_caught, nil)
 G.paint(true)
 same("apartments have many colors", colors(1) >= 5, true)
 same("a tenement has one", tenement.color ~= PLAIN or tenement.T4Color ~= nil, true)
@@ -131,6 +135,10 @@ do
 	same("a part alone changed: not seen by the quick look", roof.color, PLAIN)
 	G.paint(true)
 	same("but by the full one, which every tenth look is", roof.color, house.color)
+	roof.color = PLAIN
+	for i = 1, 9 do same("the thread's look " .. i .. " is the quick one", G.paint_look(true) ~= false and roof.color, PLAIN) end
+	G.paint_look(false)
+	same("and its tenth the full one", roof.color, house.color)
 	world[#world] = nil
 	table.remove(house.parts)
 end

@@ -1,7 +1,8 @@
 # Tropico 4 Megamod - setup.
 #
 # Installs the mod, switches its parts on or off, or takes everything out again.
-# It is plain text: read it before you run it if you like. It never goes online. It changes nothing outside
+# It is plain text: read it before you run it if you like. It goes online only when asked to look for an update
+# (-CheckUpdate: the mod's own releases on GitHub). It changes nothing outside
 # the Tropico 4 folder, except that taking a part out also deletes what that part made for itself in
 # %APPDATA%\Tropico 4: the spare copy of the game's saved shaders (ShaderCache\*.hpk.keep, start-up part) and
 # the enlarged cursor pictures (the folder "4K UI Scaling", cursor part). Your own music, in the folder
@@ -15,6 +16,9 @@
 #   setup.ps1 -Apply -Parts exe -NoSpare     part 10 without the spare faultrep.dll beside it (remembered; naming
 #                                            both, -Parts exe,memory, brings the spare back)
 #   setup.ps1 -Uninstall                     take everything out again, no questions
+#   setup.ps1 -CheckUpdate                   look for a newer release, download it and install it ("Update Tropico 4
+#                                            Megamod.cmd"; the game may be running: it is saved, closed and started again)
+#   setup.ps1 -Update                        install, keeping the choice of parts that is there (what an update runs)
 #   setup.ps1 -Music                         open the folder for your own music and make the songs in it ready
 #                                            for the game ("Add Your Own Music.cmd"; with -Apply: no questions)
 #   -Game "D:\Games\Tropico 4"               the game folder, if it is not found by itself
@@ -33,7 +37,7 @@
 #   * part "exe" only: has patch-exe.ps1 change nineteen small places in Tropico4.exe, after a checked backup copy
 #     (4K UI Scaling\backup\Tropico4.exe.original). Switching the part off puts the original bytes back.
 #   * part "paint" only: has paint.ps1 read the apartment textures and material tables from your game and write
-#     seven new files into Materials and textures in the game folder. Switching the part off deletes them.
+#     nine new files into Materials and textures in the game folder. Switching the part off deletes them.
 #   * a file it would overwrite or delete that is not identical to its own copy is first kept in
 #     4K UI Scaling\backup\replaced-<date>-<time>\.
 #   * writes 4K UI Scaling\what-was-changed.txt in the game folder: every file added, every folder made, the state of
@@ -45,6 +49,9 @@ param(
     [switch] $Uninstall,
     [switch] $NoSpare,
     [switch] $Music,
+    [switch] $CheckUpdate,
+    [switch] $Update,
+    [string] $From = "",        # -CheckUpdate: take this zip as the newest release (for tests)
     [switch] $Status,
     [string] $Language = "",
     [string] $UserData = ""     # set by Setup itself when it starts again as administrator: the player's own %APPDATA%
@@ -112,12 +119,12 @@ function Say-P([string] $text, [string] $indent = " ") {
 }
 
 if ($UserData -ne "" -and (Test-Path -LiteralPath $UserData -PathType Container)) { $env:APPDATA = $UserData }
-$Version = "4"
+$Version = "5"
 $HomeName = "4K UI Scaling"                      # the mod's own folder inside the game folder
 $Root = Split-Path $PSScriptRoot -Parent            # the 4K UI Scaling folder this script belongs to
 $Patcher = Join-Path $PSScriptRoot "patch-exe.ps1"
 $Painter = Join-Path $PSScriptRoot "paint.ps1"
-$Interactive = -not ($Apply -or $Uninstall -or $Status)
+$Interactive = -not ($Apply -or $Uninstall -or $Status -or $Update)
 
 $PartList = @(
     [pscustomobject]@{ Key = "ui";       File = "ui4k.lua";      Text = (L "Bigger interface on high-resolution screens (adds Options > Visuals > UI Size)"); Plain = "Bigger interface on high-resolution screens (adds Options > Visuals > UI Size)" },
@@ -446,7 +453,7 @@ function Read-State([string] $home4) {
             $state.first = [string] $j.first
             $state.dll = [string] $j.dll
             $state.nospare = ($j.nospare -eq $true)     # part 10 without the spare faultrep.dll: the player's choice
-            $state.paint = @($j.paint | Where-Object { $_ -and ([string] $_) -match '^(Materials|textures)\\[A-Za-z0-9_.]+\|[0-9A-F]{64}$' })
+            $state.paint = @($j.paint | Where-Object { $_ -and ([string] $_) -match '^(Materials|textures)\\(LightMasks\\)?[A-Za-z0-9_.]+\|[0-9A-F]{64}$' })
         } catch { }
     }
     return $state
@@ -549,7 +556,7 @@ function Paint-Others([string] $gameDir, $state) {
     foreach ($rel in @(& $Painter -Game $gameDir -List)) {
         $f = Join-Path $gameDir $rel
         if (-not (Test-Path -LiteralPath $f -PathType Leaf)) { continue }
-        if ($rel -like "textures\7434*") { continue }
+        if ($rel -like "textures\7434*" -or $rel -like "textures\LightMasks\t4*") { continue }
         if ($made[$rel] -eq (Hash-Of $f)) { continue }
         if ($mark -and -not ($made.ContainsKey($rel) -and $PaintSheets -contains $rel)) { continue }
         $others += $rel
@@ -600,12 +607,111 @@ function Set-Paint([string] $gameDir, [string] $home4, $state, [bool] $on) {
         Remove-Item -LiteralPath $f -Force
         $n++
     }
-    foreach ($d in "Materials", "textures") {
+    foreach ($d in "Materials", "textures\LightMasks", "textures") {
         $full = Join-Path $gameDir $d
         if ((Test-Path -LiteralPath $full -PathType Container) -and -not (Get-ChildItem -LiteralPath $full -Force | Select-Object -First 1)) { Remove-Item -LiteralPath $full }
     }
     $state.paint = @()
     return ("paint     " + (L "off (files removed: {0})" $n))
+}
+
+# ---- updates ----
+$Releases = "https://api.github.com/repos/emulable/tropico-4-megamod/releases/latest"
+function Game-Processes([string] $gameDir) {
+    $exe = Join-Path $gameDir "Tropico4.exe"
+    return @(Get-Process -Name Tropico4 -ErrorAction SilentlyContinue | Where-Object { -not $_.HasExited -and (-not $_.Path -or $_.Path -eq $exe) })
+}
+# Asks the running game (the mod's t4rules.lua watches for the file) to save the city and close. Returns the save's
+# name, "-" if no city was being played, "" if it did not happen.
+function Close-Game([string] $gameDir) {
+    $dir = Join-Path $env:APPDATA "Tropico 4\4K UI Scaling"
+    [void] [IO.Directory]::CreateDirectory($dir)
+    $ready = Join-Path $dir "update-ready.txt"
+    Remove-Item -LiteralPath $ready -Force -ErrorAction SilentlyContinue
+    [IO.File]::WriteAllText((Join-Path $dir "update-request.txt"), "save and close")
+    Say-P (L "Saving your city and closing the game. If nothing happens, click the game's window once.")
+    $until = (Get-Date).AddMinutes(5)
+    while (-not (Test-Path -LiteralPath $ready) -and (Get-Date) -lt $until -and @(Game-Processes $gameDir).Count -gt 0) { Start-Sleep -Milliseconds 500 }
+    Remove-Item -LiteralPath (Join-Path $dir "update-request.txt") -Force -ErrorAction SilentlyContinue
+    if (-not (Test-Path -LiteralPath $ready)) { return "" }
+    $save = ([IO.File]::ReadAllText($ready)).Trim()
+    Remove-Item -LiteralPath $ready -Force
+    if ($save -eq "failed") { return "" }
+    $until = (Get-Date).AddSeconds(60)
+    while (@(Game-Processes $gameDir).Count -gt 0 -and (Get-Date) -lt $until) { Start-Sleep -Milliseconds 500 }
+    # the city is saved: a game that hangs on its way out may be ended
+    foreach ($p in @(Game-Processes $gameDir)) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(10000) | Out-Null }
+    return $save
+}
+function Start-Game([string] $gameDir, [string] $save) {
+    if ($save -ne "" -and $save -ne "-") { [IO.File]::WriteAllText((Join-Path $env:APPDATA "Tropico 4\4K UI Scaling\update-resume.txt"), $save) }
+    Say-P (L "Starting the game again.")
+    if ($gameDir -like "*\steamapps\*") { Start-Process "steam://rungameid/57690" }
+    else { Start-Process -FilePath (Join-Path $gameDir "Tropico4.exe") -WorkingDirectory $gameDir }
+}
+function Update-Mod([string] $gameDir, $state) {
+    $have = 0; [void] [int]::TryParse($state.version, [ref] $have)
+    $work = Join-Path ([IO.Path]::GetTempPath()) ("t4mm-update-" + [Guid]::NewGuid().ToString("N"))
+    [void] [IO.Directory]::CreateDirectory($work)
+    try {
+        $zip = Join-Path $work "release.zip"
+        # A player's own address, if the mod's page ever goes: 4K UI Scaling\update-address.txt holds one https line, either
+        # a zip of this mod or a list of releases shaped like GitHub's. No file: the mod's own page.
+        $address = $Releases
+        $own = Join-Path (Join-Path $gameDir $HomeName) "update-address.txt"
+        if (Test-Path -LiteralPath $own) {
+            $line = ([string] (Get-Content -LiteralPath $own -TotalCount 1)).Trim()
+            if ($line -ne "") { $address = $line }
+        }
+        if ($From -eq "" -and $address -ne $Releases) {
+            if ($address -notlike "https://*") { throw ("not an https address: " + $address) }
+            Say-P (L "This update comes from an address set in update-address.txt: {0}" $address)
+            if ((Ask (" " + (L "What comes from there is a program that will run on this computer. Go on? (Y / N)"))).ToUpper() -ne "Y") { Say-P (L "Nothing was changed."); return }
+        }
+        if ($From -ne "") { Copy-Item -LiteralPath $From -Destination $zip }
+        elseif ($address -like "*.zip") {
+            $ProgressPreference = "SilentlyContinue"
+            Invoke-WebRequest -Uri $address -OutFile $zip -UseBasicParsing -Headers @{ "User-Agent" = "t4mm-setup" }
+        }
+        else {
+            Say-P (L "Looking for a newer version on GitHub...")
+            [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+            $rel = Invoke-RestMethod -Uri $address -UseBasicParsing -Headers @{ "User-Agent" = "t4mm-setup" }
+            $newest = 0; [void] [int]::TryParse(([string] $rel.tag_name).TrimStart("v"), [ref] $newest)
+            if ($newest -le $have) { Say-P (L "You have the newest version ({0}). Nothing was changed." $have); return }
+            $asset = @($rel.assets | Where-Object { $_.name -eq ("Tropico-4-Megamod-v" + $newest + ".zip") })[0]
+            if (-not $asset -or $asset.browser_download_url -notlike "https://*" -or ($address -eq $Releases -and $asset.browser_download_url -notlike "https://github.com/emulable/tropico-4-megamod/releases/download/*")) { throw ("no download in release " + $rel.tag_name) }
+            Say-P (L "Version {0} is out (you have {1}). Downloading it..." $newest $have)
+            $ProgressPreference = "SilentlyContinue"
+            Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip -UseBasicParsing -Headers @{ "User-Agent" = "t4mm-setup" }
+            if ($asset.digest -like "sha256:*" -and (Hash-Of $zip) -ne $asset.digest.Substring(7)) { throw "the download does not match the release (checksum)" }
+        }
+        Expand-Archive -LiteralPath $zip -DestinationPath $work
+        $setup = @(Get-ChildItem -LiteralPath $work -Recurse -Filter setup.ps1 | Where-Object { $_.Directory.Name -eq "scripts" })[0]
+        if (-not $setup) { throw "the download holds no setup" }
+        $theirs = 0
+        $m = [regex]::Match([IO.File]::ReadAllText($setup.FullName), '(?m)^\$Version = "(\d+)"')
+        if ($m.Success) { $theirs = [int] $m.Groups[1].Value }
+        if ($theirs -le $have) { Say-P (L "You have the newest version ({0}). Nothing was changed." $have); return }
+        $running = @(Game-Processes $gameDir).Count -gt 0
+        $save = ""
+        if ($running) {
+            if ((Ask (" " + (L "The game is running. Save your city, close the game, update and start it again? (Y / N)"))).ToUpper() -ne "Y") { Say-P (L "Nothing was changed."); return }
+            $save = Close-Game $gameDir
+            if ($save -eq "") { Say-P (L "The game did not save and close, so nothing was changed. Save your game, quit it, and run this again."); return }
+        }
+        # the version that is there now is kept, in 4K UI Scaling\previous
+        $home4 = Join-Path $gameDir $HomeName
+        $previous = Join-Path $home4 "previous"
+        Remove-Item -LiteralPath $previous -Recurse -Force -ErrorAction SilentlyContinue
+        [void] [IO.Directory]::CreateDirectory($previous)
+        Get-ChildItem -LiteralPath $home4 | Where-Object { @("backup", "previous") -notcontains $_.Name } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $previous -Recurse -Force }
+        & (Join-Path $PSHOME "powershell.exe") -NoProfile -ExecutionPolicy Bypass -File $setup.FullName -Update -Game $gameDir -Language $script:Tongue | Out-Host
+        if ($LASTEXITCODE -ne 0) { Say-P (L "The update did not go through cleanly. See the lines above.") }
+        if ($running) { Start-Game $gameDir $save }
+    }
+    catch { Say-P (L "The update did not work: {0}" $_.Exception.GetBaseException().Message) }
+    finally { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
 # ---- changes ----
@@ -780,7 +886,7 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
     }
     if (-not $sameFolder) {
         New-Item -ItemType Directory -Force -Path (Join-Path $home4 "mod"), (Join-Path $home4 "scripts\lang") | Out-Null
-        foreach ($f in "Tropico 4 Megamod Setup.cmd", "Add Your Own Music.cmd", "README.txt", "Report a Problem.url") {
+        foreach ($f in "Tropico 4 Megamod Setup.cmd", "Update Tropico 4 Megamod.cmd", "Add Your Own Music.cmd", "README.txt", "Report a Problem.url") {
             if (Test-Path -LiteralPath (Join-Path $Root $f)) { Copy-Item -LiteralPath (Join-Path $Root $f) -Destination (Join-Path $home4 $f) -Force }
         }
         if (Test-Path -LiteralPath (Join-Path $Root "fonts") -PathType Container) {    # the free fonts that come with the mod, with their licences
@@ -948,6 +1054,7 @@ $exe = Join-Path $gameDir "Tropico4.exe"
 $layout = Get-Places $gameDir
 $state = Read-State $home4
 $allPlaces = Get-AllPlaces $layout $state
+if ($CheckUpdate) { Update-Mod $gameDir $state; Say ""; exit 0 }
 function Get-Build {
     $b = $KnownExe[(Hash-Of $exe)]
     if (-not $b) { $b = if ((Dll-Build $exe) -eq "Steam") { "the Steam version" } else { "another version" } }
@@ -1062,6 +1169,9 @@ $action = ""
 if ($Uninstall) {
     if ($fresh -and -not (Test-Path -LiteralPath $home4)) { Say-P (L "Nothing of Tropico 4 Megamod is installed in this game folder. Nothing was changed."); exit 0 }
     foreach ($k in @($want.Keys)) { $want[$k] = $false }; $action = "uninstall"
+}
+elseif ($Update) {
+    $action = "apply (" + ((@($PartList | Where-Object { $want[$_.Key] }) | ForEach-Object { $_.Key }) -join ", ") + ")"
 }
 elseif ($Apply) {
     if ($Parts -ne "" -and $Parts -ne "all") {

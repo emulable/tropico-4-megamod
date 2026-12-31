@@ -156,3 +156,14 @@ reserva
 [{0}] en la parte 11 = los archivos de otro mod estorban, y Setup no los toca: {1}
 NO AÑADIDO: los archivos de otro mod estorban, y Setup no los toca: {0}
 Esa parte no se puede usar mientras los archivos de otro mod estén en su lugar.
+Guardando tu ciudad y cerrando el juego. Si no pasa nada, haz clic una vez en la ventana del juego.
+Iniciando el juego de nuevo.
+Buscando una versión más nueva en GitHub...
+Tienes la versión más nueva ({0}). No se ha cambiado nada.
+Ha salido la versión {0} (tienes la {1}). Descargando...
+El juego está abierto. ¿Guardar la ciudad, cerrar el juego, actualizar y volver a iniciarlo? (Y / N)
+El juego no guardó ni se cerró, así que no se ha cambiado nada. Guarda la partida, sal del juego y vuelve a ejecutar esto.
+La actualización no terminó bien. Mira las líneas de arriba.
+La actualización no funcionó: {0}
+Esta actualización viene de una dirección puesta en update-address.txt: {0}
+Lo que venga de ahí es un programa que se ejecutará en este equipo. ¿Seguir? (Y / N)

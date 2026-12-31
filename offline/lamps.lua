@@ -5,7 +5,13 @@ local P = getmetatable(point(0, 0))
 local function root(n) local x = Min(n, 46340) while x * x > n do x = (x + n / x) / 2 end return x end	-- (whole numbers, as in the game)
 P.__add = function(a, b) return point(a.X + b.X, a.Y + b.Y, a.Z and b.Z and a.Z + b.Z or a.Z) end
 P.__unm = function(a) return point(-a.X, -a.Y) end
-function P:Len() local x, y = abs(self.X), abs(self.Y) if x + y == 0 then return 0 end if x == 0 or y == 0 then return x + y end return root(x * x + y * y) end
+function P:Len()
+	local x, y = abs(self.X), abs(self.Y)
+	if x + y == 0 then return 0 end
+	if x == 0 or y == 0 then return x + y end
+	if x + y > 40000 then x, y = x / 100, y / 100 return root(x * x + y * y) * 100 end	-- (in meters: the squares of more would not fit)
+	return root(x * x + y * y)
+end
 function P:Dist2D(o) return (self - o):Len() end
 local clock, saving, dead = 100000, false, {}
 function RealTime() return clock end
@@ -25,6 +31,7 @@ for _, name in ipairs{ "Flags", "Pos", "Shadow", "ShadowRadius", "Specular", "Co
 	Lamp["Set" .. name] = function(self, v) self[name] = v end
 	Lamp["Get" .. name] = function(self) return self[name] end
 end
+for _, name in ipairs{ "Axis", "Angle", "SpotAngle", "BoxWidth", "BoxHeight", "BoxDepth", "Mask", "ScaleMask" } do Lamp["Set" .. name] = function(self, v) self[name] = v end end
 function PlaceObject(class) placed = placed + 1 local l = setmetatable({ class = class }, Lamp) on_map[l] = true return l end
 function DoneObject(o) dead[o] = true on_map[o] = nil end
 local function lamps_on_map() local n = 0 for _ in pairs(on_map) do n = n + 1 end return n end
@@ -139,6 +146,103 @@ for _, case in ipairs{ { "a pool", 2500, 2500, 4 }, { "a water park", 3600, 5400
 end
 same("a house that fills its ground: no lamps in a yard", #G.ground_places(box(3000, 3000, 0), { box(2800, 2800, 1000) }, false, 12), 0)
 
+-- a monument's floodlights: at the foot of its walls, pointing up them, warm, no two quite alike
+do
+	local S = G.SHAPE
+	local U = S.drama.up
+	local function box_at(x, y, w, d, h) return { x = x, y = y, ux = w, uy = 0, vx = 0, vy = d, u = w, v = d, h = h } end
+	-- a church: a nave, a tower that stands well above it at one end, and a porch too low to be lit
+	local nave, steeple, porch = box_at(0, 0, 3000, 1600, 1200), box_at(2400, 500, 600, 600, 3000), box_at(-300, 500, 300, 600, U.low - 100)
+	local out = { { "kept" } }
+	G.uplights({ steeple, nave, porch }, out)
+	same("floodlights: added to what is there", out[1][1], "kept")
+	table.remove(out, 1)
+	local function floor_of(p) for _, b in ipairs{ steeple, nave, porch } do if p.x > b.x and p.x < b.x + b.u and p.y > b.y and p.y < b.y + b.v then return b.h end end return 0 end
+	local roof, ground, wrong, least, most, weak, strong = 0, 0, 0, 100000, 0, 1000, 0
+	for i, p in ipairs(out) do
+		local warm = false
+		for _, c in ipairs(S.floods) do warm = warm or p.tint == c end
+		if p.up > 100 then roof = roof + 1 else ground = ground + 1 end
+		if not (warm and p.flood and p.fixed and p.high and p.beam.cone == U.cone and p.beam.aim[3] > p.up and p.reach >= 700 and p.reach <= 6000) then wrong = wrong + 1 end
+		if abs(floor_of(p) + 30 - p.up) > 0 then wrong = wrong + 1 end	-- (on the ground or on a roof, never inside a part)
+		least, most, weak, strong = Min(least, p.reach), Max(most, p.reach), Min(weak, p.part), Max(strong, p.part)
+		for k = 1, i - 1 do
+			if abs(out[k].x - p.x) + abs(out[k].y - p.y) < U.every / 2 and abs(out[k].up - p.up) < 400 then wrong = wrong + 1 end
+		end
+	end
+	same("floodlights: at the foot of the nave and the tower, and on the roof beside the tower", tostring(ground >= 4) .. tostring(roof >= 1), "truetrue")
+	same("floodlights: warm, upward, outside the walls, apart from each other", wrong, 0)
+	same("floodlights: not all alike (" .. least .. " to " .. most .. " cm, " .. weak .. " to " .. strong .. ")", most > least * 11 / 10 and strong > weak * 12 / 10, true)
+	same("floodlights: never stronger than set", strong <= U.power * (100 + U.vary) / 100 and weak >= U.power * (100 - U.vary) / 100, true)
+	local again = {}
+	G.uplights({ steeple, nave, porch }, again)
+	local differ = #again - #out
+	for i, p in ipairs(again) do if p.x ~= out[i].x or p.y ~= out[i].y or p.reach ~= out[i].reach or p.part ~= out[i].part or p.tint ~= out[i].tint then differ = differ + 1 end end
+	same("floodlights: the same every night", differ, 0)
+	local none = {}
+	G.uplights({ porch }, none)
+	same("floodlights: none for a part that low", #none, 0)
+	local plain, own = {}, {}
+	G.uplights({ nave }, plain)
+	G.uplights({ nave }, own, "Mausoleum")
+	local its = S.stone.Mausoleum
+	local deeper = 0
+	for i, p in ipairs(own) do
+		if abs(p.beam.aim[1] - p.x) + abs(p.beam.aim[2] - p.y) > abs(plain[i].beam.aim[1] - plain[i].x) + abs(plain[i].beam.aim[2] - plain[i].y) then deeper = deeper + 1 end
+	end
+	same("floodlights: a mausoleum's aim farther in and are stronger", tostring(deeper == #own) .. " " .. tostring(abs(own[1].part * 100 / plain[1].part - its.power) <= 2), "true true")
+	local huge = {}
+	G.uplights({ box_at(0, 0, 20000, 20000, 2000), box_at(30000, 0, 20000, 20000, 2000), box_at(60000, 0, 20000, 20000, 2000) }, huge)
+	same("floodlights: no more than " .. U.all .. " at one building", #huge, U.all)
+	g_Classes.Cathedral = kind("Landmarks", "Workplace")
+	same("floodlights: a cathedral is a monument", G.show("Cathedral", 3000), 100)
+	g_Classes.Cathedral = nil
+end
+
+-- the lamps at the walls point into them
+do
+	local S = G.SHAPE
+	local house = { { x = 0, y = 0, ux = 1000, uy = 0, vx = 0, vy = 800, u = 1000, v = 800, h = 900 } }
+	local function way(x, y) local a, b = S.inward(house, x, y) if not a then return "none" end return (a > 0 and 1 or a < 0 and -1 or 0) .. " " .. (b > 0 and 1 or b < 0 and -1 or 0) end
+	same("before each wall a lamp points into it", way(500, -200) .. ", " .. way(500, 1000) .. ", " .. way(-200, 400) .. ", " .. way(1200, 400), "0 1, 0 -1, 1 0, -1 0")
+	same("at a corner on the slant, far from any wall nowhere", way(-200, -200) .. ", " .. way(5000, 5000), "1 1, none")
+	same("tipped toward the wall, with little past the lamp", S.aimed.lean > 0 and S.aimed.cone / 2 - S.aimed.lean < 40, true)
+end
+
+-- above people's heads: the cones up the walls, and one soft lamp for the building
+do
+	local A = G.SHAPE.aimed
+	local places = { { x = 500, y = -100, part = 135, beam = { soft = true } }, { x = -500, y = 300, part = 87, beam = { soft = true } }, { x = 9, y = 9 } }
+	G.SHAPE.raise(places)
+	same("raised: the tipped lamps go up, the other stays", places[1].up .. " " .. places[2].up .. " " .. tostring(places[3].up), A.up .. " " .. A.up .. " nil")
+	same("raised: above people's heads", A.up > 200, true)
+	G.SHAPE.glow(places)
+	local glow = places[4]
+	same("one soft lamp for the building, round and out far away", #places .. " " .. tostring(glow.beam) .. " " .. tostring(glow.far), "4 nil false")
+	same("before the middle of the front", glow.x .. " " .. glow.y .. " " .. glow.up, (500 + A.out) .. " 100 " .. A.high)
+	same("as strong and as wide as set", glow.part .. " " .. glow.reach, A.glow .. " " .. A.wide)
+	same("it is counted apart", G.SHAPE.faint(places), 1)
+	local bare = { { x = 1, y = 1 } }
+	G.SHAPE.glow(bare)
+	same("no tipped lamps, no soft one", #bare, 1)
+end
+
+-- what floats
+do
+	local F = G.SHAPE.float
+	local function box(x1, x2, y, top) return { sizex = function() return x2 - x1 end, sizey = function() return 2 * y end, minx = function() return x1 end, maxz = function() return top end } end
+	local big, small = F.places(box(-3000, 3000, 740, 1700)), F.places(box(-233, 238, 79, 75))
+	same("a freighter: three over the deck and three off each side", #big, 9)
+	local out = true
+	for _, p in ipairs(big) do out = out and (p[2] == 0 or p[2] * p[2] > 740 * 740) end
+	same("the side lamps stand off the hull", out, true)
+	same("a rowboat has one small one", #small .. " " .. small[1][4], "1 471")
+	same("the liner has its own places, lamps over the dance floor among them", F.LuxuryLiner[2][3] > 1093, true)
+	local warm = true
+	for _, p in ipairs(F.LuxuryLiner) do warm = warm and p[4] >= 900 and p[5] <= 90 end
+	same("the liner's lamps are wide and none is strong", warm, true)
+end
+
 -- which buildings, and when
 local function tick(n) for i = 1, n or 1 do local soon = G.lamps_tick() clock = clock + (soon and 40 or 250) end end
 local hotel, club, mine = building("Hotel", "hotel", 0, 0), building("Nightclub", "kiosk", 5000, 0), building("Mine", "hotel", 3000, 0)
@@ -169,7 +273,7 @@ tick(30)
 local wrong_ones, colors = 0, {}
 for l in pairs(on_map) do
 	local foot, up = l.Pos.Z >= 800 and l.Pos.Z <= 950, l.Pos.Z >= 2300 and l.Pos.Z <= 2700	-- (no two alike in height)
-	if l.class ~= "PointLight" or not foot and not up or l.Shadow or l.Specular or l.Flags ~= 1 then wrong_ones = wrong_ones + 1 end
+	if l.class ~= "PointLight" and l.class ~= "SpotLight" or not foot and not up or l.Shadow or l.Specular or l.Flags ~= 1 then wrong_ones = wrong_ones + 1 end
 	colors[l.Color] = true
 end
 same("half a meter down or halfway up, no shadows", wrong_ones, 0)
@@ -267,8 +371,40 @@ dead[hotel] = true
 clock = clock + 1000 tick(1)
 same("a building that is gone takes its lamps along", lamps_on_map() .. " " .. L.count, "2 2")
 DoneObject((next(on_map)))
-clock = clock + 1000 tick(2)
-same("a lamp that is gone comes again", lamps_on_map() .. " " .. L.count, "2 2")
+clock = clock + 31000 tick(2)
+same("a lamp that is gone comes again, within half a minute", lamps_on_map() .. " " .. L.count, "2 2")
+
+-- the look at every building: only when something was built, torn down or changed
+do
+	local looked = 0
+	local function watched(b) local pos = b.GetPos b.GetPos = function(...) looked = looked + 1 return pos(...) end return b end
+	ClassBuildingsLists = { Nightclub = { watched(club) } }
+	tick(60)
+	looked, L.looked = 0, clock	-- (not to meet the half-minute look)
+	for i = 1, 20 do clock = clock + 1000 tick(1) end
+	same("nothing changed for 20 s: no look at the buildings", looked, 0)
+	ClassBuildingsLists.Nightclub[2] = watched(building("Nightclub", "kiosk", 8000, 0))
+	clock = clock + 1000 tick(2)
+	same("one is built: a look, and it is lit", tostring(looked > 0) .. " " .. L.count, "true 4")
+	ClassBuildingsLists.Nightclub[2] = nil
+	ClassBuildingsLists.Nightclub[1] = watched(building("Nightclub", "kiosk", 11000, 0))
+	clock = clock + 1000 tick(40)
+	same("one gives way to another: the other is lit", L.count .. " " .. tostring(L.lit[ClassBuildingsLists.Nightclub[1]] ~= nil), "2 true")
+	for _, name in ipairs{ "Axis", "Angle", "SpotAngle" } do Lamp["Set" .. name] = function(self, v) self[name] = v end end
+	function InvalidPos() return "nowhere" end
+	g_Classes.Museum = { category = "Entertainment" }
+	local museum = building("Museum", "kiosk", 15000, 0)
+	museum.workers = {}
+	ClassBuildingsLists.Museum = { museum }
+	clock = clock + 1000 tick(40)
+	same("a museum without staff is dark", L.lit[museum], nil)
+	museum.workers[1] = true
+	clock = clock + 1000 tick(2)
+	same("its staff arrive: lit within a second", L.lit[museum] ~= nil, true)
+	g_Classes.Museum = nil
+	ClassBuildingsLists = { Nightclub = { club } }
+	clock = clock + 1000 tick(40)
+end
 
 -- a big city: the number of lamps, the nearest first, moving the camera
 local many = {}
@@ -366,6 +502,14 @@ do
 	DayNightCycle.current = "Day" clock = clock + 10000 go(4000)
 	same("dusk: none by day", lamps_on_map(), 0)
 	DayNightCycle.current = "Sunset" go(1200)
+	do
+		local one, writes = next(on_map), 0
+		one.SetIntensity = function(self, v) writes = writes + 1 self.Intensity = v end
+		for i = 1, 100 do G.lamps_tick() clock = clock + 40 time = time + 40 end
+		one.SetIntensity = nil
+		same("dusk: a lamp is written about four times a second (" .. writes .. " in 4 s)", writes >= 10 and writes <= 17, true)
+	end
+	DayNightCycle.current = "Day" clock = clock + 10000 go(4000) DayNightCycle.current = "Sunset" go(1200)
 	same("dusk: all lamps are in their places at once", lamps_on_map() > 100, true)
 	same("dusk: hardly any light yet", select(2, levels()) <= 8, true)
 	local steps, last, jump, back, apart = {}, select(2, levels()), 0, 0, 0
@@ -419,6 +563,143 @@ do
 	GameTime, AsyncRand, paused = old_time, old_random, true
 	G.building_lights("some", "medium")
 	ClassBuildingsLists = { Pub = many }
+	tick(80)
+end
+
+-- fewer lamps far away: only where the list of lights is long; the building keeps light at all its walls, the same from
+-- every side; and close up, on foot and with the option off it has every lamp
+do
+	G.building_lights("off") G.all_lamps_off()
+	G.many_lamps = 9500
+	G.SHAPE.aimed.glow = 0	-- (the faint all-round lamps have their own checks, above)
+	const.efVisible = 2
+	function Lamp:SetEnumFlags(f) if f == const.efVisible then self.hidden = nil end end
+	function Lamp:ClearEnumFlags(f) if f == const.efVisible then self.hidden = true end end
+	function P:Len2D() return self:Len() end
+	local eye = point(0, 0, 4000)
+	camera = { GetEye = function() return eye end }
+	shapes.villa = { point(-600, 500, 0), point(600, -500, 0), point(-600, -500, 600) }	-- 12 x 10 m, 6 m high: one lamp at each wall
+	shapes.hall = { point(-2000, 1500, 0), point(2000, -1500, 0), point(-2000, -1500, 1200) }	-- 40 x 30 m, 12 m high: three at each wall
+	shapes.tower = { point(-750, 750, 0), point(750, -750, 0), point(-750, -750, 5400) }	-- 15 x 15 m, 54 m high: rings of lamps higher up
+	g_Classes.Villa, g_Classes.Hall, g_Classes.Tower = kind("Housing", "Home"), kind("Education", "Workplace"), kind("Housing", "Home")
+	local villa, hall, tower = building("Villa", "villa", 0, 0), building("Hall", "hall", 9000, 0), building("Tower", "tower", 0, 9000)
+	hall.entrances = { { name = "Door", waypoints = { 1 } } }	-- (a door halfway between two wall lamps: it has a lamp of its own)
+	hall.GetSpotPos = function() return point(9000 + 667, 1500) end
+	ClassBuildingsLists = { Villa = { villa }, Hall = { hall }, Tower = { tower } }
+	DayNightCycle.current = "Night"
+	G.building_lights("all", "medium", "on")
+	tick(60)
+	-- the lamps of a building that are in the picture: how many, how far off its middle they are together, the widest,
+	-- and those that are up on a tower
+	local function seen(bld)
+		local e, mid, n, x, y, wide, high = L.lit[bld], bld:GetPos(), 0, 0, 0, 0, 0
+		for i, l in ipairs(e.lamps) do
+			if not l.hidden and l.Intensity > 0 then
+				n, x, y, wide = n + 1, x + l.Pos.X - mid.X, y + l.Pos.Y - mid.Y, Max(wide, l.Radius.to)
+				if e.place[i].high then high = high + 1 end
+			end
+		end
+		return n, abs(x) + abs(y), wide, high
+	end
+	local function state(bld)	-- every lamp's place, reach and strength, to hold against later
+		local t = {}
+		for i, l in ipairs(L.lit[bld].lamps) do t[i] = l.Pos.X .. " " .. l.Pos.Y .. " " .. l.Pos.Z .. " " .. l.Radius.to .. " " .. l.Intensity .. " " .. tostring(l.hidden) end
+		return table.concat(t, ", ")
+	end
+	local function corners(bld, w, d)	-- how many of its lamps in the picture stand at a corner of a box so wide and so deep
+		local n, mid = 0, bld:GetPos()
+		for i, l in ipairs(L.lit[bld].lamps) do
+			if not l.hidden and not L.lit[bld].place[i].high and abs(abs(l.Pos.X - mid.X) - w) < 5 and abs(abs(l.Pos.Y - mid.Y) - d) < 5 then n = n + 1 end
+		end
+		return n
+	end
+	G.building_lights("all", "medium", "off") tick(40)	-- (high detail first: every lamp)
+	local villa_near, hall_near, tower_near = state(villa), state(hall), state(tower)
+	local n, off, wide, high = seen(villa)
+	same("close up: a house has a lamp at each wall", n .. " " .. off, "4 0")
+	local near_wide = wide
+	same("close up: the hall has three at each wall and one at its door", (seen(hall)), 13)
+	n, off, wide, high = seen(tower)
+	same("close up: a tower has four at its foot and twelve higher up", n .. " " .. high, "16 12")
+	same("close up: all " .. L.count .. " lamps are in the picture", lamps_on_map(), 4 + 13 + 16)
+	-- low detail: the lamps slide and fade, none jumps
+	G.building_lights("all", "medium", "on")
+	local start = state(villa)
+	tick(2)
+	local e = L.lit[villa]
+	same("going far: under way", e.far and e.lod > 0 and e.lod < 20, true)
+	local dimmer, between, hidden = 0, 0, 0
+	for i, l in ipairs(e.lamps) do
+		if e.far_at[i] == false then
+			if l.Intensity > 0 and l.Intensity < e.shown * e.part[i] / 100 then dimmer = dimmer + 1 end
+		else	-- (each goes along its wall: one of the two numbers changes)
+			local from, to, at = e.at[i].X + e.at[i].Y, e.far_at[i].X + e.far_at[i].Y, l.Pos.X + l.Pos.Y
+			if from ~= to and at ~= from and at ~= to and (at - from) * (to - at) > 0 then between = between + 1 end
+		end
+		if l.hidden then hidden = hidden + 1 end
+	end
+	same("going far: two fade, two are on their way to a corner, none is gone yet", dimmer .. " " .. between .. " " .. hidden, "2 2 0")
+	tick(40)
+	n, off, wide, high = seen(villa)
+	same("far away: a house has two lamps, at opposite corners", n .. " " .. off .. " " .. corners(villa, 750, 650), "2 0 2")
+	same("far away: they reach wider (" .. near_wide .. " to " .. wide .. ")", wide >= near_wide * 12 / 10, true)
+	hidden = 0
+	for _, l in ipairs(L.lit[villa].lamps) do if l.hidden and l.Intensity == 0 then hidden = hidden + 1 end end
+	same("far away: the other two are out and not drawn", hidden, 2)
+	n, off = seen(hall)
+	same("far away: the hall has its four corners and the middle of each wall, no door lamp", n .. " " .. off .. " " .. corners(hall, 2200, 1700), "8 0 4")
+	n, off, wide, high = seen(tower)
+	same("far away: a tower keeps every ring higher up, and two at its foot", n .. " " .. high .. " " .. corners(tower, 1150, 1150), "14 12 2")
+	same("far away: no lamp is taken off the map", lamps_on_map() .. " " .. L.count, "33 33")
+	-- the zoom changes nothing
+	local low = state(villa) .. state(hall) .. state(tower)
+	eye = point(0, 0, 4000) tick(40)
+	same("close to it: still the same lamps, as wide and as strong", state(villa) .. state(hall) .. state(tower) == low, true)
+	eye = point(0, 0, 60000) tick(40)
+	same("and far from it", state(villa) .. state(hall) .. state(tower) == low, true)
+	-- a building that is built while the eye is far away comes in with few lamps
+	eye = point(0, 0, 60000) tick(40)
+	local second = building("Villa", "villa", -9000, 0)
+	ClassBuildingsLists.Villa[2] = second
+	clock = clock + 1000 tick(1)
+	local shown, drawn = 0, 0
+	for _, l in ipairs(L.lit[second].lamps) do
+		if l.Intensity > 0 then shown = shown + 1 end
+		if not l.hidden then drawn = drawn + 1 end
+	end
+	same("built far away: only its two corner lamps come on", shown .. " " .. drawn .. " " .. corners(second, 750, 650), "2 2 2")
+	tick(40)
+	same("built far away: and so it stays", (seen(second)), 2)
+	-- on foot the city has every lamp, however far the eye is
+	g_T4WALK = { state = {} } tick(40)
+	same("in first person: all lamps", seen(villa) + seen(hall) + seen(tower) + seen(second), 4 + 13 + 16 + 4)
+	g_T4WALK.state = false tick(40)
+	same("back above: few again", seen(villa) + seen(hall) + seen(tower) + seen(second), 2 + 8 + 14 + 2)
+	-- high detail: all of them; and low again
+	G.building_lights("all", "medium", "off") tick(40)
+	same("high: all lamps", seen(villa) + seen(hall) + seen(tower) + seen(second), 4 + 13 + 16 + 4)
+	same("high: every lamp where it was", state(villa), villa_near)
+	G.building_lights("all", "medium") tick(40)
+	same("nothing said about it: as it was", (seen(villa)), 4)
+	G.building_lights("all", "medium", "on") tick(40)
+	same("low again: few", seen(villa) + seen(hall), 2 + 8)
+	-- a save and what follows: back in the far formation at once
+	save_begins() tick(3) save_ends() tick(1)
+	same("after a save: few lamps at once", seen(villa) + seen(hall) + seen(tower), 2 + 8 + 14)
+	-- the short list of lights: nothing of all this
+	G.building_lights("off") G.all_lamps_off()
+	G.many_lamps = false
+	g_Classes.Lodge = kind("Housing", "Home")
+	ClassBuildingsLists = { Lodge = { building("Lodge", "villa", 0, 0) } }
+	G.building_lights("all", "medium", "on") tick(60)
+	local out = 0
+	for l in pairs(on_map) do if l.hidden or l.Intensity == 0 then out = out + 1 end end
+	same("the short list: all of a house's lamps, far away too", lamps_on_map() > 0 and out, 0)
+	G.building_lights("off") G.all_lamps_off()
+	g_T4WALK, camera = nil, nil
+	ClassBuildingsLists = { Pub = many }
+	DayNightCycle.current = "Sunset"
+	G.building_lights("some", "medium")
 	tick(80)
 end
 
@@ -476,6 +757,8 @@ do
 		return c
 	end
 	local lamps_only = GetObjects
+	local was_fewer = G.lamps.fewer
+	G.lamps.fewer = false	-- (two beams close by: High and Max)
 	GetObjects = function(q) if q and q.classes == "RoadVehicle" then return cars end return lamps_only() end
 	local eye = point(0, 0, 5000)
 	spot = point(0, 0, 1000)
@@ -510,6 +793,9 @@ do
 	same("headlights: two become one slowly", e.split > 0 and e.two and e.two.Intensity < B.power_two and true, true)
 	run(14) same("headlights: far away one is left", tostring(e.two) .. " " .. H.count, "false 2")
 	eye = point(0, 0, 5000) run(16) same("headlights: close by two again", H.count, 3)
+	G.lamps.fewer = true run(16)
+	same("headlights: low detail has one wide cone, close by too", tostring(e.two) .. " " .. e.one.SpotAngle .. " " .. H.count, "false " .. B.wide_low .. " 2")
+	G.lamps.fewer = false run(16)
 	-- a car that goes into a garage, and one that is gone altogether
 	near.at = "nowhere" run(1) same("headlights: none in a garage", tostring(H.lit[near]) .. " " .. H.count, "nil 1")
 	dead[far] = true run(1) same("headlights: none without a car", H.count .. " " .. lamps_on_map(), "0 0")
@@ -562,6 +848,41 @@ do
 	local out = PrintedLines(H.thread)
 	same("headlights: three failures and they stop", #out .. " " .. tostring(H.on) .. " " .. lamps_on_map(), "3 false 0")
 	GetObjects, GetEntityBoundingBox = lamps_only, old_box
+	G.lamps.fewer = was_fewer
+end
+
+-- the apartment houses with lit windows: three lamps up the blank walls and one box with an oval mask
+do
+	local F = G.SHAPE.flats
+	same("no glow picture: the houses keep their ring", F.on(), false)
+	local old_box = GetEntityBoundingBox
+	GetEntityBoundingBox = function(entity)
+		return { minx = function() return -600 end, maxx = function() return 800 end, miny = function() return -1000 end, maxy = function() return 1000 end,
+			sizex = function() return 1400 end, sizey = function() return 2000 end, sizez = function() return 1900 end }
+	end
+	local places = F.places({ GetEntity = function() return "flats" end })
+	GetEntityBoundingBox = old_box
+	same("three wall lamps and one box", #places .. " " .. tostring(places[1].beam and places[2].beam and places[3].beam and places[4].box and true), "4 true")
+	same("each wall lamp stands outside its wall and leans back to it", places[1].y .. " " .. places[1].beam.y .. " " .. places[2].y .. " " .. places[2].beam.y .. " " .. places[3].x .. " " .. places[3].beam.x, "1450 -1000 -1450 1000 -1050 1000")
+	same("the box is half as large again as the house", places[4].box[1] .. " " .. places[4].box[2], "2100 3000")
+	same("nothing here is moved or thinned far away", tostring(places[1].far) .. tostring(places[4].far), "nilnil")
+end
+
+-- drab works: two lamps and no more
+do
+	local D = G.SHAPE.drab
+	local def = g_Classes.Mine
+	g_Classes.Mine = { category = "Farms & Mines" }
+	same("factories and power plants are drab, docks and homes are not", tostring(D.is("Mine")) .. tostring(D.is("NuclearPowerPlant")) .. tostring(D.is("Dock")) .. tostring(D.is("Shack")), "truetruefalsefalse")
+	g_Classes.Mine = def
+	local old_box = GetEntityBoundingBox
+	GetEntityBoundingBox = function()
+		return { minx = function() return -900 end, maxx = function() return 900 end, miny = function() return -1200 end, maxy = function() return 1200 end,
+			sizez = function() return 2000 end }
+	end
+	local places = D.places({ GetEntity = function() return "plant" end })
+	GetEntityBoundingBox = old_box
+	same("two lamps, on opposite sides, just above head height", #places .. " " .. places[1].y .. " " .. places[2].y .. " " .. places[1].up, "2 1650 -1650 " .. D.up)
 end
 
 -- see-through buildings

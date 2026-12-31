@@ -160,7 +160,7 @@ Non hai ancora aggiunto brani, quindi continua la musica del gioco. Guarda qui s
 Relax
 Una partita rilassata. Niente disastri né problemi di soldi, aria più pulita, case colorate e musica calma. Disattiva gli obiettivi.
 Consigliato
-Tutte le correzioni, grafica migliore e posizionamento più preciso degli edifici. Le regole del gioco non cambiano. È da qui che parti.
+Tutte le correzioni, grafica migliore e costruzione più libera. È l'impostazione iniziale.
 Tutto come nel gioco originale, bug compresi. Resta solo l'interfaccia più grande.
 Costruzione libera
 Edifici e progetti sono gratis e vanno quasi ovunque. Non cambia nient'altro.
@@ -285,7 +285,7 @@ Queste lettere, cifre o segni mancano o sono vuoti:
 Le lettere sono troppo larghe per i menu. Anche alla dimensione più piccola, le righe lunghe perderebbero la fine.
 Alcuni tratti salgono o scendono così tanto che le lettere stesse sarebbero troppo piccole da leggere.
 Il carattere quindi non viene usato, ma il file non è stato modificato.
-Segnala un problema
+Aggiornamenti e segnalazioni
 Apre GitHub nel browser con una segnalazione da completare. Non viene inviato nulla finché non la invii da lì. Serve un account GitHub gratuito.
 La segnalazione conterrà:
 APRI GITHUB
@@ -370,3 +370,13 @@ Sostituire questa preimpostazione con le tue opzioni attuali?
 Eliminare questa preimpostazione?
 La mia preimpostazione
 Un po' buio
+Dettaglio luci
+Basso: meno luci e più ampie, più veloce nelle grandi città.
+Richiede la correzione del programma del gioco (Setup). Senza, sono illuminati solo gli edifici vicini.
+Medio-basso
+CERCA AGGIORNAMENTI
+Prima dell'aggiornamento
+Rimuovi Twitter e Facebook
+I loro pulsanti, loghi e nomi.
+Vieta i social network per aumentare la produttività generale.
+La messaggistica privata, il microblogging e i pettegolezzi sul lavoro saranno vietati non appena emanerai questo editto. Questa politica avanzata libererà un'enorme quantità di ore di lavoro, aumentando tutta la produzione del 5%%. Il divieto dei social network è così severo che nemmeno tu, Presidente, potrai spettegolare.

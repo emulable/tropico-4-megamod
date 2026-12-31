@@ -160,7 +160,7 @@ Nie dodano jeszcze żadnych utworów, więc nadal gra muzyka z gry. Poniżej opi
 Przytulnie
 Spokojna gra. Bez katastrof i kłopotów z pieniędzmi, czystsze powietrze, kolorowe domy i łagodna muzyka. Wyłącza osiągnięcia.
 Zalecane
-Wszystkie poprawki, lepsza grafika i dokładniejsze ustawianie budynków. Zasady gry się nie zmieniają. Od tego zaczynasz.
+Wszystkie poprawki, lepsza grafika i swobodniejsze budowanie. Od tego się zaczyna.
 Wszystko jak w oryginalnej grze, razem z błędami. Zostaje tylko większy interfejs.
 Swobodne budowanie
 Budynki i plany są darmowe i można je stawiać prawie wszędzie. Nic więcej się nie zmienia.
@@ -285,7 +285,7 @@ Brakuje tych liter, cyfr lub znaków albo są puste:
 Litery są za szerokie na menu. Nawet przy najmniejszym rozmiarze długie wiersze traciłyby końcówki.
 Niektóre kreski sięgają tak wysoko lub nisko, że same litery byłyby za małe, żeby je przeczytać.
 Dlatego czcionka nie jest używana, ale sam plik nie został zmieniony.
-Zgłoś problem
+Aktualizacje i zgłaszanie problemów
 Otwiera GitHub w przeglądarce ze zgłoszeniem do uzupełnienia. Nic nie zostanie wysłane, dopóki go tam nie zatwierdzisz. Potrzebne jest darmowe konto GitHub.
 Zgłoszenie będzie zawierać:
 OTWÓRZ GITHUB
@@ -370,3 +370,13 @@ Zastąpić ten zestaw bieżącymi opcjami?
 Usunąć ten zestaw?
 Mój zestaw
 Lekko ciemne
+Szczegóły świateł
+Niskie: mniej świateł o szerszym zasięgu, szybciej w dużych miastach.
+Wymaga poprawki programu gry z instalatora (Setup). Bez niej oświetlone są tylko pobliskie budynki.
+Średnio niskie
+SPRAWDŹ AKTUALIZACJE
+Przed aktualizacją
+Usuń Twittera i Facebooka
+Ich przyciski, logo i nazwy.
+Zakaż sieci społecznościowych, aby zwiększyć ogólną wydajność.
+Po wydaniu tego edyktu prywatne komunikatory, mikroblogi i plotki w miejscach pracy będą zakazane. Ta postępowa polityka uwolni ogromną liczbę roboczogodzin i zwiększy całą produkcję o 5%%. Zakaz sieci społecznościowych jest tak surowy, że nawet ty, Presidente, nie będziesz mógł plotkować.

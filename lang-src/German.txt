@@ -160,7 +160,7 @@ Sie haben noch keine Lieder hinzugefügt, darum läuft weiter die Musik des Spie
 Gemütlich
 Ein entspanntes Spiel. Keine Katastrophen, keine Geldsorgen, sauberere Luft, bunte Häuser und ruhige Musik. Deaktiviert Erfolge.
 Empfohlen
-Alle Korrekturen, bessere Grafik und genaueres Platzieren von Gebäuden. Die Spielregeln bleiben gleich. Damit fangen Sie an.
+Alle Fehlerbehebungen, bessere Grafik und freieres Bauen. Damit beginnen Sie.
 Alles wie im Originalspiel, auch die Fehler. Nur die größere Oberfläche bleibt.
 Freies Bauen
 Gebäude und Baupläne sind kostenlos, und Sie können fast überall bauen. Sonst ändert sich nichts.
@@ -285,7 +285,7 @@ Diese Buchstaben, Ziffern oder Zeichen fehlen oder sind leer:
 Die Buchstaben sind zu breit für die Menüs. Selbst in der kleinsten Größe würde bei langen Zeilen das Ende fehlen.
 Einige Striche reichen so weit nach oben oder unten, dass die Buchstaben selbst zu klein zum Lesen wären.
 Deshalb wird die Schrift nicht verwendet, die Datei selbst wurde aber nicht verändert.
-Problem melden
+Updates und Problemberichte
 Öffnet GitHub im Browser mit einem vorbereiteten Bericht. Gesendet wird erst, wenn Sie ihn dort abschicken. Sie brauchen ein kostenloses GitHub-Konto.
 Der Bericht enthält:
 GITHUB ÖFFNEN
@@ -370,3 +370,13 @@ Diese Voreinstellung durch Ihre jetzigen Optionen ersetzen?
 Diese Voreinstellung löschen?
 Meine Voreinstellung
 Leicht dunkel
+Lichtdetails
+Niedrig: weniger, breitere Lichter, schneller in großen Städten.
+Braucht die Korrektur am Spielprogramm aus dem Setup. Ohne sie sind nur nahe Gebäude beleuchtet.
+Mittel-niedrig
+NACH UPDATES SUCHEN
+Vor dem Update
+Twitter und Facebook entfernen
+Ihre Knöpfe, Logos und Namen.
+Verbieten Sie soziale Netzwerke, um die Produktivität zu steigern.
+Private Nachrichtendienste, Mikroblogging und Klatsch am Arbeitsplatz sind verboten, sobald Sie diesen Erlass verkünden. Diese fortschrittliche Politik setzt Unmengen an Arbeitsstunden frei und steigert die gesamte Produktion um 5%%. Das Verbot sozialer Netzwerke ist so streng, dass nicht einmal Sie, Presidente, noch klatschen dürfen.

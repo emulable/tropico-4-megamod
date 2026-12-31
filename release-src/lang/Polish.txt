@@ -156,3 +156,14 @@ zapas
 [{0}] przy części 11 = pliki innego moda stoją na przeszkodzie, a instalator ich nie rusza: {1}
 NIE DODANO: pliki innego moda stoją na przeszkodzie, a instalator ich nie rusza: {0}
 Tej części nie można użyć, dopóki na jej miejscu są pliki innego moda.
+Zapisywanie miasta i zamykanie gry. Jeśli nic się nie dzieje, kliknij raz w okno gry.
+Ponowne uruchamianie gry.
+Szukanie nowszej wersji na GitHubie...
+Masz najnowszą wersję ({0}). Nic nie zmieniono.
+Jest wersja {0} (masz {1}). Pobieranie...
+Gra jest uruchomiona. Zapisać miasto, zamknąć grę, zaktualizować i uruchomić ją ponownie? (Y / N)
+Gra nie zapisała i nie zamknęła się, więc nic nie zmieniono. Zapisz grę, wyjdź z niej i uruchom to ponownie.
+Aktualizacja nie przebiegła czysto. Zobacz wiersze powyżej.
+Aktualizacja się nie udała: {0}
+Ta aktualizacja pochodzi z adresu wpisanego w update-address.txt: {0}
+To, co stamtąd przyjdzie, jest programem, który uruchomi się na tym komputerze. Kontynuować? (Y / N)

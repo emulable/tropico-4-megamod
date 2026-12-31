@@ -160,7 +160,7 @@ Todavía no has añadido canciones, así que sigue sonando la música del juego.
 Acogedor
 Una partida relajada. Sin desastres ni apuros de dinero, con aire más limpio, casas de colores y música tranquila. Desactiva los logros.
 Recomendado
-Todas las correcciones, mejores gráficos y colocación de edificios más precisa. Las reglas del juego no cambian. Es el ajuste inicial.
+Todas las correcciones, mejores gráficos y construcción más libre. Con esto se empieza.
 Todo como en el juego original, errores incluidos. Solo se mantiene la interfaz más grande.
 Construcción libre
 Los edificios y los planos son gratis y caben casi en cualquier sitio. No cambia nada más.
@@ -285,7 +285,7 @@ Faltan estas letras, números o signos, o están vacíos:
 Las letras son demasiado anchas para los menús. Incluso en el tamaño más pequeño, las líneas largas perderían el final.
 Algunos trazos suben o bajan tanto que las propias letras serían demasiado pequeñas para leerlas.
 Por eso la fuente no se usa, pero el archivo no se ha modificado.
-Informar de un fallo
+Actualizaciones y problemas
 Abre GitHub en el navegador con un informe para que lo completes. No se envía nada hasta que lo publiques allí. Necesitas una cuenta gratuita de GitHub.
 El informe incluirá:
 ABRIR GITHUB
@@ -370,3 +370,13 @@ Sobrescribir
 ¿Borrar este preajuste?
 Mi preajuste
 Algo oscura
+Detalle de las luces
+Bajo: menos luces y más amplias, más rápido en ciudades grandes.
+Requiere la corrección del programa del juego (Setup). Sin ella solo se iluminan los edificios cercanos.
+Medio bajo
+BUSCAR ACTUALIZACIONES
+Antes de la actualización
+Quitar Twitter y Facebook
+Sus botones, logotipos y nombres.
+Prohíbe las redes sociales para aumentar la productividad general.
+La mensajería privada, el microblogging y los cotilleos en el trabajo quedarán prohibidos en cuanto promulgues este edicto. Esta avanzada política liberará enormes cantidades de horas de trabajo y aumentará toda la producción un 5%%. La prohibición de las redes sociales es tan estricta que ni siquiera tú, Presidente, podrás cotillear.

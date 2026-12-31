@@ -160,7 +160,7 @@ You haven't added any songs yet, so the game's songs keep playing. See below to 
 Cozy
 A relaxed game. No disasters or money worries, cleaner air, colorful homes and calm music. Turns off achievements.
 Recommended
-All the fixes, better graphics and finer building placement. The game's rules stay the same. This is what you start with.
+All the fixes, better graphics and freer building. This is what you start with.
 Everything the way the game shipped, bugs included, except that the bigger interface stays.
 Free Building
 Buildings and blueprints are free and can go almost anywhere. Changes nothing else.
@@ -285,7 +285,7 @@ These letters, numbers or signs are missing, or they are empty:
 The letters are too wide for the menus. Even at the smallest size, long lines would lose their ends.
 Some strokes reach so far up or down that the letters themselves would be too small to read.
 So the font is not used, but the file itself was not changed.
-Report a Problem
+Updates and Reporting Problems
 Opens GitHub in your web browser with a report for you to finish. Nothing is sent until you submit it there. You need a free GitHub account.
 The report will include:
 OPEN GITHUB
@@ -370,3 +370,13 @@ Replace this preset with your options as they are now?
 Delete this preset?
 My preset
 Slightly dark
+Light detail
+Low uses fewer, wider lights and is faster in large cities.
+Needs Setup's game program fix. Without it only nearby buildings are lit.
+Medium low
+CHECK FOR UPDATES
+Before the update
+Remove Twitter and Facebook
+Their buttons, logos and names.
+Ban Social Networks to increase overall productivity.
+Private messengers, micro-blogging and gossip at workplaces will be prohibited once you issue this edict. This advanced policy will free huge amounts of man-hours which will increase all production by 5%%. The ban on social networks is so strict that even you, Presidente, won't be able to gossip.

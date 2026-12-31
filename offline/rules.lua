@@ -3,9 +3,9 @@ dofile("offline/rules-setup.lua")
 dofile("mod/t4rules.lua")
 Msg("ClassesGenerate", classdefs)
 local loaded = PrintedLines(function() Msg("Autorun") end)
-same("start-up line", string.find(loaded[#loaded] or "", "loaded: 69 rules", 1, true) ~= nil, true)
+same("start-up line", string.find(loaded[#loaded] or "", "loaded: 71 rules", 1, true) ~= nil, true)
 same("errors at start", g_T4RULES.errors, 0)
-same("rules", #g_T4RULES.rules, 69)
+same("rules", #g_T4RULES.rules, 71)
 
 -- what the engine is asked with, for the building in hand (the exe looks up exactly this)
 local asked
@@ -226,17 +226,18 @@ do
 	local was = rawget(_G, "GameType")
 	for _, kind in ipairs{ "Tutorial", "ChallengeOnline" } do
 		GameType = kind
-		T4RulesSet("turning", "double") T4RulesSet("placing", "finer")
+		T4RulesSet("turning", "double") T4RulesSet("placing", "free")
 		same(kind .. ": as made", tostring(rawget(construction, "StepRotate")) .. construction.snap_grid, "nil300")
 	end
 	GameType = was
-	T4RulesSet("turning", "double") T4RulesSet("placing", "finer")
+	T4RulesSet("turning", "double") T4RulesSet("placing", "free")
 	rawset(construction, "ForEachObject", nil) rawset(construction, "UpdatePos", nil)
 	construction.class, construction.last_angle, construction.angle = nil, 0, 0
 end
 
 -- camera shake
 local quake = classdefs.DisastersClass
+T4RulesSet("shake", "game")
 same("as made: shaken", quake:ShakeCamera(15000, 1000), "shaken")
 T4RulesSet("shake", "off")
 slept = 0
@@ -333,6 +334,7 @@ same("errors from the message window", g_T4RULES.errors, before + 1)
 same("choices written each time", saves, g_T4RULES.changes)
 
 -- every rule has a group that exists, a step for the game's own way, and texts
+T4RulesSet("shake", "gentle")
 local groups = {}
 for _, g in ipairs(g_T4RULES.groups) do groups[g[1]] = 0 end
 for _, r in ipairs(g_T4RULES.rules) do
@@ -351,13 +353,13 @@ for _, r in ipairs(g_T4RULES.rules) do
 	if shipped == nil then shipped = r.steps[1][1] end
 	for _, step in ipairs(r.steps) do
 		local label = step[2]
-		local plain = label == "100%" and r.id ~= "nightfall" or string.sub(label, 1, 7) == "Default" or r.group == "fixes" and label == "Off" or r.id == "soundtrack" and label == "All songs" or (r.id == "shade" or r.id == "nights" or r.id == "sharp" or r.id == "lamps" or r.id == "touch") and label == "Off" or r.id == "nightfall" and label == "0%" or r.id == "lampstrength" and label == "Medium" or r.id == "paint" and label == "Off"	-- (Off to Very high)
+		local plain = label == "100%" and r.id ~= "nightfall" or string.sub(label, 1, 7) == "Default" or r.group == "fixes" and label == "Off" or r.id == "soundtrack" and label == "All songs" or (r.id == "shade" or r.id == "nights" or r.id == "sharp" or r.id == "lamps" or r.id == "touch") and label == "Off" or r.id == "nightfall" and label == "0%" or r.id == "lampstrength" and label == "Medium" or r.id == "lampdetail" and label == "High" or r.id == "paint" and label == "Off"	-- (Off to Very high)
 		if #r.steps > 2 or label == "Default" then same(r.id .. ": '" .. label .. "' is the shipped step or is not", plain, step[1] == shipped) end
 		same(r.id .. ": '" .. label .. "' fits its list", #label <= 16, true)
 		local text = r.note and r.note(step[1]) or r.text
 		same(r.id .. ": a short text for '" .. label .. "'", #text <= 105, true)
 	end
-	if #r.steps == 2 then same(r.id .. ": two choices are On, Off or Default", ({ OnOff = 1, OffOn = 1, DefaultOn = 1, DefaultOff = 1 })[r.steps[1][2] .. r.steps[2][2]], 1) end
+	if #r.steps == 2 then same(r.id .. ": two choices are On, Off or Default", ({ OnOff = 1, OffOn = 1, DefaultOn = 1, DefaultOff = 1, HighLow = 1 })[r.steps[1][2] .. r.steps[2][2]], 1) end
 	if r.group == "fixes" then same(r.id .. ": on or off", r.steps[1][2] .. r.steps[2][2] .. #r.steps, "OnOff2") end
 end
 local TIGHT = { rules = true, economy = true, building = true, scaling = true, comfort = true, weather = true }	-- (rows of 48, those with two lines of text 78; ten of 48 fit)
@@ -401,7 +403,7 @@ do
 	same("red letters: none at the start", red(), "")
 	T4RulesSet("shake", "off") T4RulesSet("thoughts", "made") T4RulesSet("scene", "morningrain")
 	same("red letters: what was changed", red(), "scene sky weather shake thoughts")
-	T4RulesSet("shake", "game") T4RulesSet("thoughts", "fix") T4RulesSet("scene", "game")
+	T4RulesSet("shake", "gentle") T4RulesSet("thoughts", "fix") T4RulesSet("scene", "game")
 	same("red letters: none again", red(), "")
 end
 
@@ -412,7 +414,7 @@ local function chosen()
 	table.sort(t)
 	return table.concat(t, " ")
 end
-local ORIGINAL = "bugs=made charts=made dark=100 flash=full headlights=off lamps=off lampstrength=medium names=made needpage=made nights=0 oldbuildings=game openroads=made paint=off placing=game shade=0 sharp=0 thoughts=made traffic=made turning=game"
+local ORIGINAL = "bloom=game bugs=made charts=made clear=game dark=100 flash=full headlights=off lamps=off looks=game names=made needpage=made nights=0 oldbuildings=game openroads=made paint=off placing=game score=game shade=0 shake=game sharp=0 social=game thoughts=made traffic=made turning=game"
 same("nothing chosen", chosen(), "")
 do	-- what a new player starts with that is not the way the game shipped
 	local t, options = {}, {}
@@ -420,9 +422,9 @@ do	-- what a new player starts with that is not the way the game shipped
 		if g_T4RULES.standard(r) ~= g_T4RULES.shipped(r) then t[#t + 1] = r.id .. "=" .. tostring(g_T4RULES.standard(r)) end
 	end
 	table.sort(t)
-	same("the mod's own picks", table.concat(t, " "), "bugs=fix charts=fix dark=91 flash=soft headlights=on lamps=all lampstrength=high names=fix needpage=fix nights=128 oldbuildings=keep openroads=fix paint=blocks placing=finer shade=170 sharp=1 thoughts=fix traffic=fix turning=double")
+	same("the mod's own picks", table.concat(t, " "), "bloom=30 bugs=fix charts=fix clear=nearer dark=82 flash=soft headlights=on lamps=all looks=vary names=fix needpage=fix nights=128 oldbuildings=keep openroads=fix paint=all placing=free score=keep shade=170 shake=gentle sharp=1 social=gone thoughts=fix traffic=fix turning=double")
 	for _, r in ipairs(g_T4RULES.rules) do
-		if (r.group == "rules" or r.group == "economy" or r.group == "weather") and r.id ~= "dark" then same(r.id .. ": the game's rules stay the same", g_T4RULES.standard(r), g_T4RULES.shipped(r)) end
+		if (r.group == "rules" or r.group == "economy" or r.group == "weather") and r.id ~= "dark" and r.id ~= "score" then same(r.id .. ": the game's rules stay the same", g_T4RULES.standard(r), g_T4RULES.shipped(r)) end
 	end
 	g_T4GFX.card_level = function() return "Medium" end
 	same("a phone's chip: the two effects wait", T4RulesGet("shade") .. " " .. T4RulesGet("sharp") .. " " .. T4RulesGet("nights"), "0 0 128")
@@ -927,6 +929,22 @@ T4RulesSet("touch", "off") same("touch: off again", touched[#touched], false)
 T4RulesSet("lamps", "off") same("brightness: nothing to light", rule("lampstrength").note("high"), "Building lights are off right now.")
 T4RulesSet("lamps", "some") same("brightness: lights are on", rule("lampstrength").note("high"), nil)
 DeveloperStorage.T4Rules.lamps = "high" same("lights: an old choice", T4RulesGet("lamps"), "all") T4RulesSet("lamps", "all")
+-- fewer lights far away: on until the player says otherwise, handed to t4gfx.lua with the other two, and it says when it has nothing to work on
+do
+	local got, city = nil, rawget(_G, "GetInGameInterface")
+	GetInGameInterface = function() return {} end	-- (a city is being played)
+	local function asked(fewer) return T4RulesGet("lamps") .. " " .. T4RulesGet("lampstrength") .. " " .. fewer end
+	g_T4GFX.building_lights = function(which, level, fewer) got = which .. " " .. level .. " " .. tostring(fewer) end
+	same("light detail: high to begin with", T4RulesGet("lampdetail"), "off") T4RulesSet("lampdetail", "on")
+	T4RulesSet("lampdetail", "off") same("fewer lights far away: off", got, asked("off"))
+	T4RulesSet("lampdetail", "on") same("fewer lights far away: on", got, asked("on"))
+	T4RulesSet("lampstrength", "low") same("fewer lights far away: said with the brightness too", got, asked("on")) T4RulesSet("lampstrength", "high")
+	g_T4GFX.many_lamps = 9500 same("fewer lights far away: nothing to say", rule("lampdetail").note("on"), nil)
+	g_T4GFX.many_lamps = false same("fewer lights far away: the short list of lights", rule("lampdetail").note("on"), "Needs Setup's game program fix. Without it only nearby buildings are lit.")
+	T4RulesSet("lamps", "off") same("fewer lights far away: nothing to light", rule("lampdetail").note("on"), "Building lights are off right now.")
+	T4RulesSet("lamps", "all")
+	g_T4GFX.many_lamps, g_T4GFX.building_lights, GetInGameInterface = nil, nil, city
+end
 
 -- choices of older versions
 for old, new in pairs{ Morning = "h8", Day = "h12", Sunset = "h18", Night = "h0" } do
@@ -940,7 +958,7 @@ DeveloperStorage.T4Rules = {}
 -- without the graphics part the lightning rule is not offered
 g_T4GFX = nil
 PrintedLines(function() Msg("Autorun") end)
-same("rules without t4gfx.lua", #g_T4RULES.rules, 62)
+same("rules without t4gfx.lua", #g_T4RULES.rules, 63)
 
 -- the pause menu: the order on screen, with the places the game's layout has
 do

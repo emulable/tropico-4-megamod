@@ -31,8 +31,8 @@ HOW TO INSTALL
    "Tropico 4 Megamod Setup.cmd".
    Windows may ask whether you trust a file from the internet. Setup is
    an ordinary text file (scripts\setup.ps1), so open it in Notepad first
-   if you want to see exactly what it does. It never goes online, and it
-   needs Windows 10 or 11.
+   if you want to see exactly what it does. It only goes online when you
+   ask it to check for an update. It needs Windows 10 or 11.
 
 3. Setup finds your game (GOG or Steam, and if it can't, it asks for the
    folder) and shows twelve parts:
@@ -103,7 +103,8 @@ running program.
 
 About part 11. The mod comes with none of the game's art, so Setup reads
 the apartment pictures and material tables from your own game and writes
-seven new files into the folders Materials and textures. The game's own
+seven new files into the folders Materials and textures. The painted
+apartments have lit windows at night. The game's own
 archives aren't changed. With this part on, apartment walls are white and
 gray wherever no color is on them, and switching it off brings the game's
 own walls back. After a game update, run Setup again. If another mod has
@@ -130,11 +131,6 @@ t4citizens_lang.lua, t4rules.lua, t4walk.lua, t4touch.lua,
 t4fonts.lua, t4_lang.lua, t4_rtl.lua. The "4K UI Scaling" folder that came
 with them holds the fonts and the three added languages, and it can go
 too.
-
-The releases page also has a files-only download, for when Windows or an
-antivirus program won't let the installer or the .dll through. It has no
-program of any kind, so it leaves out what copying by hand from this one
-leaves out. Its own readme has the list.
 
 
 STEAM DECK, LINUX, MAC, ANDROID
@@ -269,6 +265,18 @@ rocks still stop a road.
 Traffic. There is nothing to do. Cars stop blocking junctions, queues get
 going quicker and jams thin out. Your saved games aren't changed, so a
 save made with the mod loads without it, and the other way round.
+
+UPDATES. The last page in Mod Options, Updates and Reporting Problems, has
+a Check for updates button, and "4K UI Scaling\Update Tropico 4
+Megamod.cmd" in the game folder does the same. It looks for the latest
+release on the project's page. If the game is running it asks before it
+saves your city, closes the game, installs the update and opens the city
+again. It keeps the parts you picked, and the version you had goes into
+"4K UI Scaling\previous".
+
+Twitter and Facebook. Their buttons, logos, names and settings are gone,
+and the edict against social networks names no company. Mod Options >
+Comfort > Remove Twitter and Facebook switches it off.
 
 Four old bugs. Part 9 also puts right four mistakes of the game's own.
 They are under Mod Options > Fixes and Extras > Game bug fixes, which is
@@ -581,8 +589,7 @@ are in red. "Default" always means the way the game shipped.
   Night darkness         Slightly dark, Dark, Darker or Darkest, so the
                          city's lights stand out, and the glow on lit
                          buildings is turned up to match. The mod starts
-                         on Slightly dark, and Default is the game's own
-                         night
+                         on Dark, and Default is the game's own night
 
   TIME AND WEATHER       (for looks and sound only, since this game's rain
                          waters nothing)
@@ -623,6 +630,8 @@ are in red. "Default" always means the way the game shipped.
                          and the camera holds still
   Lightning flashes      the game's full white, soft, a slow gentle glow,
                          or none at all
+  Remove Twitter and     their buttons, logos and names (on)
+  Facebook
   Message time           messages stay two or three times as long
   Fastest speed          8x or 16x instead of 4x
   Touchscreen mode       for tablets and touch monitors: see below
@@ -740,7 +749,7 @@ t4citizens_lang.lua. Copy it without the quotation marks. Words in
 {braces} are filled in by the game, so leave them as they are. A friend's
 files can be unzipped into the same folder.
 
-Report a Problem. The last page in Mod Options opens GitHub in your web
+Reporting problems. The last page in Mod Options opens GitHub in your web
 browser, with a report that already says which version you have, your
 language, screen, font and the options you changed. You write down what
 happened, in whatever language you are most comfortable in, and submit it

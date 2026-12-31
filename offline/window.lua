@@ -112,7 +112,7 @@ for _, g in ipairs(G.groups) do
 	end
 	if g[1] ~= "all" and g[1] ~= "music" then same(g[1] .. ": one page", w.pages, 1) end
 	if side then
-		same("graphics: one page of thirteen", w.pages .. " " .. #w.rows, "1 13")
+		same("graphics: one page of fourteen", w.pages .. " " .. #w.rows, "1 14")
 		same("graphics: narrow, at the left edge", w.at:x() .. " " .. w.size:x() .. " " .. w.back.size:x(), "12 520 520")
 		same("graphics: its own frame and title", w.back.image .. " " .. w.idTitle.words, "UI/ListLarge_1page.tga Visuals")
 		same("graphics: the camera is free", locked[w], nil)
@@ -186,7 +186,7 @@ do
 	local said = PrintedLines(G.take_extras)
 	same("five refused, each one said", #said, 5)
 	PrintedLines(G.take_extras)
-	same("two taken, also after a second time", G.extras .. " " .. #G.rules .. " " .. #G.groups, "2 71 15")
+	same("two taken, also after a second time", G.extras .. " " .. #G.rules .. " " .. #G.groups, "2 73 15")
 	same("its first step until chosen", T4RulesGet("bees"), 0)
 	OpenDialog = nil
 	w = open()
@@ -233,7 +233,7 @@ do
 	w:OnDestroy()
 	T4RulesExtra, own_files = nil, {}
 	G.take_extras()
-	same("all gone: no page", #G.rules .. " " .. #G.groups, "69 14")
+	same("all gone: no page", #G.rules .. " " .. #G.groups, "71 14")
 end
 
 -- the main menu: Mod Options on its empty line, right below Options; the menu waits behind the window and comes back

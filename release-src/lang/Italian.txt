@@ -156,3 +156,14 @@ riserva
 [{0}] alla parte 11 = i file di un'altra mod sono d'intralcio, e Setup non li tocca: {1}
 NON AGGIUNTO: i file di un'altra mod sono d'intralcio, e Setup non li tocca: {0}
 Quella parte non può essere usata finché i file di un'altra mod sono al suo posto.
+Salvataggio della città e chiusura del gioco. Se non succede nulla, fai clic una volta nella finestra del gioco.
+Riavvio del gioco.
+Ricerca di una versione più recente su GitHub...
+Hai la versione più recente ({0}). Nulla è stato modificato.
+È uscita la versione {0} (hai la {1}). Download in corso...
+Il gioco è aperto. Salvare la città, chiudere il gioco, aggiornare e riavviarlo? (Y / N)
+Il gioco non ha salvato e chiuso, quindi nulla è stato modificato. Salva la partita, esci e riesegui.
+L'aggiornamento non è andato a buon fine. Vedi le righe sopra.
+L'aggiornamento non è riuscito: {0}
+Questo aggiornamento viene da un indirizzo scritto in update-address.txt: {0}
+Ciò che arriva da lì è un programma che verrà eseguito su questo computer. Continuare? (Y / N)

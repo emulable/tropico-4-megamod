@@ -28,7 +28,7 @@ all_names() {	# (side by side with the tests, it is the slowest)
 	echo "$names" | grep -v "syntax right\|OUT OF REACH? \(IsBox\|IsPoint\|UIL\|box\|point\|select\|terminal\|tonumber\|tostring\|type\)," && bad=1
 	return $bad
 }
-all_names & jobs="$!"; for t in lang rules window charts people thoughts tongues tongues-rest glow rain paint options offered borderless firststart lamps lightmap walk walksoft cursor nights nights-weeks touch; do run $t & jobs="$jobs $!"; done	# (side by side)
+all_names & jobs="$!"; for t in lang rules window charts people thoughts tongues tongues-rest glow rain paint paint-caught load options offered borderless firststart lamps lightmap walk walksoft cursor nights nights-weeks touch; do run $t & jobs="$jobs $!"; done	# (side by side)
 run words & jobs="$jobs $!"; run people-words & jobs="$jobs $!"; python -I people-src/build.py --check || bad=1	# (the texts of the People in Need page)
 for j in $jobs; do wait $j || bad=1; done
 [ $bad = 0 ] && echo "all right" || echo "SOMETHING IS WRONG"

@@ -160,7 +160,7 @@ Vous n'avez pas encore ajouté de morceaux : la musique du jeu continue. Voir ci
 Cosy
 Une partie tranquille. Ni catastrophes ni soucis d'argent, un air plus pur, des logements colorés et une musique calme. Désactive les Succès.
 Recommandé
-Toutes les corrections, de meilleurs graphismes et un placement plus précis des bâtiments. Les règles du jeu ne changent pas. C'est le réglage de départ.
+Toutes les corrections, de meilleurs graphismes et une construction plus libre. C'est le réglage de départ.
 Tout comme dans le jeu d'origine, bugs compris. Seule l'interface agrandie reste.
 Construction libre
 Les bâtiments et les plans sont gratuits et se placent presque partout. Ne change rien d'autre.
@@ -285,7 +285,7 @@ Ces lettres, chiffres ou signes manquent ou sont vides :
 Les lettres sont trop larges pour les menus. Même à la plus petite taille, la fin des longues lignes serait coupée.
 Certains traits montent ou descendent si loin que les lettres elles-mêmes seraient trop petites pour être lues.
 La police n'est donc pas utilisée, mais le fichier lui-même n'a pas été modifié.
-Signaler un problème
+Mises à jour et problèmes
 Ouvre GitHub dans votre navigateur avec un rapport à compléter. Rien n'est envoyé avant que vous ne le validiez là-bas. Il vous faut un compte GitHub gratuit.
 Le rapport contiendra :
 OUVRIR GITHUB
@@ -370,3 +370,13 @@ Remplacer ce préréglage par vos options actuelles ?
 Supprimer ce préréglage ?
 Mon préréglage
 Un peu sombres
+Détail des lumières
+Faible : des lumières moins nombreuses et plus larges, plus rapide en grande ville.
+Nécessite le correctif du programme du jeu (Setup). Sans lui, seuls les bâtiments proches sont éclairés.
+Assez faible
+MISES À JOUR
+Avant la mise à jour
+Retirer Twitter et Facebook
+Leurs boutons, logos et noms.
+Interdisez les réseaux sociaux pour augmenter la productivité générale.
+Les messageries privées, le micro-blogging et les commérages au travail seront interdits dès que vous promulguerez cet édit. Cette politique avancée libérera d'innombrables heures de travail, ce qui augmentera toute la production de 5%%. L'interdiction des réseaux sociaux est si stricte que même vous, Presidente, ne pourrez plus papoter.

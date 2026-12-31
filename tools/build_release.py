@@ -57,6 +57,7 @@ def main():
         assert os.path.basename(PKG) == NAME and os.path.dirname(PKG) == OUT
         shutil.rmtree(PKG)
     put(NAME + " Setup.cmd", text(NAME + " Setup.cmd"))
+    put("Update Tropico 4 Megamod.cmd", text("Update Tropico 4 Megamod.cmd"))
     put("Add Your Own Music.cmd", text("Add Your Own Music.cmd"))
     put("README.txt", text("README.txt", REPORT=report()))
     if REPO:    # for people whose game does not start: the same page the game's "Report a Problem" opens, with the questions in it

@@ -1,6 +1,6 @@
 # Tropico 4 Megamod
 
-Tropico 4 Megamod is a mod that changes a lot of things about Tropico 4 at once. The game is from 2011, and on a 4K screen its menus and text come out at about a quarter of the size they'd be at 1080p. The mod makes the interface, the text and the mouse cursor big enough to read at 4K, 1440p, ultrawide and 8K, so you don't have to drop the game down to 1080p. It also adds ambient occlusion and a sharpening filter that brings out the textures, lights up the city and the cars at night, gives your buildings more colors, and translates the game into Arabic, Russian and Chinese.
+Tropico 4 Megamod is a mod that changes a lot of things about Tropico 4 at once. The game is from 2011, and on a 4K screen its menus and text come out at about a quarter of the size they'd be at 1080p. The mod makes the interface, the text and the mouse cursor big enough to read at 4K, 1440p, ultrawide and 8K, so you don't have to drop the game down to 1080p. It also adds ambient occlusion and a sharpening filter that brings out the textures, lights up the city and the cars at night, gives your buildings more colors and lit windows, takes Twitter and Facebook out of the game, updates itself, and translates the game into Arabic, Russian and Chinese.
 
 You can [download it from Releases](../../releases), and then see [how to install it](#how-to-install-the-mod).
 
@@ -10,7 +10,7 @@ If you searched for *Tropico 4 UI too small*, *Tropico 4 4K text*, *Tropico 4 UI
 
 ## Screenshots of the bigger interface
 
-The game as shipped is on the left and the game with the mod is on the right, both at 3840x2160.
+The interface as shipped is on the left and the mod's is on the right, both at 3840x2160.
 
 ![The island and the interface at 4K, without and with the mod](screenshots/interface-before-after-4k.jpg)
 
@@ -33,6 +33,8 @@ The mod adds *Mod Options* and *Cheats* to the game's menus, and these are their
 | ![The Music page](screenshots/options/music.jpg) | ![The Language and Fonts page](screenshots/options/language-and-fonts.jpg) |
 | **Fixes and Extras** | **Cheats** |
 | ![The Fixes and Extras page](screenshots/options/fixes-and-extras.jpg) | ![The Cheats page](screenshots/options/cheats.jpg) |
+| **Updates and Reporting Problems** | |
+| ![The Updates and Reporting Problems page](screenshots/options/updates.jpg) | |
 
 ## What else the mod changes
 
@@ -41,7 +43,9 @@ The mod adds *Mod Options* and *Cheats* to the game's menus, and these are their
 - [Nights can be darker](#city-lights-headlights-and-darker-nights), so the lights stand out, and you can make them longer.
 - There's a [modding guide](#modding-guide-for-future-modders) that lays bare what we found inside the game, for anyone who wants to make their own mod or fix a bug in this one.
 - There are [technical improvements](#technical-improvements), like a borderless window, less stutter and no more clicking through the opening logos.
-- Some of the game's own [bugs are fixed](#bug-fixes-in-the-game), and so are some almanac charts that drew the wrong thing. There's also a list of [bugs we found that we couldn't see anyone reporting](#bugs-we-found-in-the-game-that-nobody-seemed-to-have-reported).
+- A lot of the game's own [bugs are fixed](#bug-fixes-in-the-game), including some we couldn't find anyone reporting.
+- [Twitter and Facebook are gone](#twitter-and-facebook-removal), with their buttons, logos and names.
+- The mod [updates itself](#updates) when you ask it to.
 - You can [keep building the old buildings](#old-buildings-in-modern-times) after Modern Times brings in new ones.
 
 Nearly all of it can be turned on or off.
@@ -49,6 +53,8 @@ Nearly all of it can be turned on or off.
 ## Interface, text and mouse cursor sizes
 
 The whole interface comes out at its 1080p size on any screen taller than 1200 lines, and the text is drawn at that size too, so it stays sharp. If you want it bigger than that, there's a new setting under *Options > Visuals > UI Size* that goes from 100% up to 160%.
+
+![The General tab of the game's options, with Cursor Size and Cursor Shadow](screenshots/options/options-general.jpg)
 
 ![The Visuals tab of the game's options, with UI Size at the bottom right](screenshots/options/ui-size.jpg)
 
@@ -69,6 +75,10 @@ If you'd like other lettering, the *Language and Fonts* page in *Mod Options* ch
 
 ## City lights, headlights and darker nights
 
+![A city at night seen from above](screenshots/city-from-above-at-night.jpg)
+
+![Playing at night, with the menus on screen](screenshots/playing-at-night.jpg)
+
 ![The Ferris wheel and the streets around it at night](screenshots/ferris-wheel-at-night.jpg)
 
 ![The water park, the pool and the roller coaster at night](screenshots/water-park-at-night.jpg)
@@ -85,17 +95,17 @@ Buildings added by other mods are lit by the same rules, worked out from the sha
 
 Cars near the camera get headlights that light up the road ahead of them.
 
-As for the dark itself, *Night darkness* on the *Visuals* page has five steps, and the mod starts on the second one so the lights have something to stand out against. The game also goes from sunset straight to morning, so there's a setting called *Nights* that decides how much of each day is night, anywhere from none of it to all of it.
+As for the dark itself, *Night darkness* on the *Visuals* page has five steps, and the mod starts on the third one, *Dark*, so the lights have something to stand out against. The game also goes from sunset straight to morning, so there's a setting called *Nights* that decides how much of each day is night, anywhere from none of it to all of it.
 
 ## Building colors and styles
 
 Each apartment block and tenement picks a color by chance and keeps it, and the apartments get painted in stripes. If you don't like the one it got, there's a *Repaint* button on the building's panel. You can have homes and public buildings painted as well, or turn it off.
 
-There's also a setting that gives each new apartment building a random style, with or without the gray ones.
+The painted apartments also have lit windows at night. There's also a setting that gives each new apartment building a random style, with or without the gray ones.
 
 ## Arabic, Russian and Chinese translations
 
-Here is the same in-game message in Arabic, in Chinese and in Russian.
+Here are some of the game's messages in Arabic, Chinese and Russian.
 
 ![An in-game message in Arabic](screenshots/arabic.jpg)
 
@@ -107,7 +117,7 @@ The game wasn't sold in these three languages, and now its texts can be read in 
 
 The mod's own menus come in English, German, French, Spanish, Italian, Polish, Korean, Russian, Japanese, Chinese and Arabic. The new almanac page has all of those except Chinese and Arabic, and the new citizen thoughts are in English, German, French, Spanish, Italian, Polish and Korean.
 
-Every language except English is a machine translation, so there are sure to be some awkward lines. Corrections are welcome, one line at a time, and you can write to us in your own language. The files are ordinary text in `language/` here, or `4K UI Scaling\language` in the game folder, and anyone can change them.
+Every language except English is a machine translation. Corrections are welcome, one line at a time, and you can write to us in your own language. The files are ordinary text in `language/` here, or `4K UI Scaling\language` in the game folder, and anyone can change them.
 
 If you'd rather keep your changes separate from the mod's files, put `.txt` files in `%APPDATA%\Tropico 4\4K UI Scaling\Translations\<language>\` (like `German` or `French`). Write the old line first and the new one right under it, leave an empty line before the next pair, and start a note with `#`. This works on what the mod itself writes, and not on the game's own texts.
 
@@ -133,7 +143,7 @@ Everything about difficulty starts at the game's own value. There are five prese
 
 | Preset | What it does |
 | --- | --- |
-| Recommended | This is what you start with. You get the fixes, the better graphics and finer building placement, and the game's rules stay as they were. |
+| Recommended | This is what you start with. You get the fixes, the better graphics, painted buildings and freer building. The game's rules stay as they were, except that cheating no longer wipes your score. |
 | Cozy | It's a relaxed game with no disasters or money worries, cleaner air, colorful homes and calm music. It turns off achievements. |
 | Default | It's everything the way the game shipped, bugs and all, except that the bigger interface stays. |
 | Free Building | Buildings and blueprints are free and can go almost anywhere. |
@@ -160,6 +170,10 @@ There are also settings for faster game speeds, zooming out farther, gentler cam
 The *Music* page lists the game's thirteen songs, and you can tick the ones you want and click one to hear it. *Chill* skips the two most intense ones.
 
 Your own `.ogg` and `.wav` files can play along with the game's songs or instead of them. `Add Your Own Music.cmd` opens the folder for them and makes `.wav` copies of `.mp3`, `.m4a`, `.wma` and `.flac` files.
+
+## Twitter and Facebook removal
+
+The buttons that posted to Twitter and Facebook are gone, along with their logos, their names and their settings. The edict that banned social networks is still there, with an old telephone for its picture and no company named. It's on to start with, and you can switch it off under *Mod Options > Comfort > Remove Twitter and Facebook*.
 
 ## New almanac pages and chart fixes
 
@@ -190,31 +204,32 @@ Cars keep junctions clear and pull away sooner, and they plan a new route around
 
 ## Bug fixes in the game
 
-- Skilled truckers carry more, up to double.
-- Crime starts where people feel unsafe.
-- An arrest upsets the prisoner's children instead of the officer's.
-- The Arrest edict no longer promises 5 years, since the sentence depends on the prison.
+These are bugs in the game itself that the mod puts right.
 
-These are on to start with, and you can turn them off under *Mod Options > Fixes and Extras*. The chart fixes and traffic changes have their own switches on the same page.
+We couldn't find anyone reporting or fixing these:
 
-## Bugs we found in the game that nobody seemed to have reported
+- When a police officer arrests somebody, the officer's own children are upset that a member of their family got arrested, and the prisoner's children don't think anything of it.
+- A skilled trucker carries no more than a beginner.
+- The Arrest edict promises 5 years, and the sentence really depends on the prison.
+- The free housing chart draws the number of homeless.
+- The *Top Import* charts draw exports.
+- The *Tourists* page shows the average size of a group instead of the number of tourists.
+- The threat level charts leave out every rebel who's indoors.
+- In a city more than 40 years old, every almanac chart has the wrong years under it.
+- The top of a chart jumps from 1,000 to 5,000, so a town of 1,300 lies flat in the bottom quarter.
+- With add-ons installed, the game throws its saved shaders away every time it starts, which makes it stutter.
 
-We came across these while making the mod, and then searched the internet for players complaining about them or mods fixing them. We didn't find any for the ones here, though we couldn't search everywhere, and somebody may well have noticed. The ones marked *fixed* are put right by the mod.
+And these too:
 
-- When a police officer arrests somebody, the officer's own children are upset that a member of their family got arrested, and the prisoner's children don't think anything of it. *Fixed.*
-- A skilled trucker carries no more than a beginner. *Fixed.*
-- The Arrest edict promises 5 years, and the sentence really depends on the prison. *Fixed.*
-- The free housing chart draws the number of homeless. *Fixed.*
-- The *Top Import* charts draw exports. *Fixed.*
-- The *Tourists* page shows the average size of a group instead of the number of tourists. *Fixed.*
-- The threat level charts leave out every rebel who's indoors. *Fixed.*
-- In a city more than 40 years old, every almanac chart has the wrong years under it. *Fixed.*
-- The top of a chart jumps from 1,000 to 5,000, so a town of 1,300 lies flat in the bottom quarter. *Fixed.*
-- With add-ons installed, the game throws its saved shaders away every time it starts, which makes it stutter. *Fixed.*
+- A city can crash the game while it loads at 4K, because any letter drawn taller than 64 pixels does that.
+- Some text goes missing at 4K.
+- In a big city using more than 2 GB of memory, buildings go invisible or the game crashes.
+- Crime starts where people feel safe instead of where they don't.
+- Points on the almanac charts sit a few pixels off.
+- The *Night* look has no night sky.
+- A first start on a large screen comes up at 1024x768.
 
-Players had already reported the crash when a city loads at 4K. The cause we found is any letter drawn taller than 64 pixels, and the program fix takes care of it.
-
-The [modding guide](docs/TROPICO-4-MODDING-GUIDE.md#bugs-in-the-stock-game) has the file and line for these and some smaller ones.
+The [modding guide](docs/TROPICO-4-MODDING-GUIDE.md#bugs-in-the-stock-game) has the file and line for them, and some smaller ones. The fixes to the game's rules and charts have their own switches under *Mod Options > Fixes and Extras*, and the crashes on large screens need the program fix.
 
 ## Old buildings in Modern Times
 
@@ -228,11 +243,9 @@ This is on to start with, and you can turn it off under *Mod Options > Building 
 2. Double-click `Tropico 4 Megamod Setup.cmd`. It finds a GOG or Steam install, or asks you where the game is.
 3. Type `A` and press Enter.
 
-There's also a `files-only` zip for when Windows or an antivirus program won't let the full one through. It has no installer and no program fix, and you copy what's in it straight into your Tropico 4 folder. It still makes the interface bigger for 4K screens, with the larger lettering a little softer, and it leaves out borderless full screen, roads on closed-off land, striped apartments, the large city crash fix and the road right at your feet in First Person.
-
 Windows may warn you before it runs a downloaded script, and some antivirus programs distrust a `.dll` that changes a game in memory. Both files are open to read, the script as it is and the `.dll` as source in `patch-dll`, and you can untick the program fix if you'd rather.
 
-Setup is a PowerShell script you can open and read, and it never goes online. It needs Windows 10 or 11.
+Setup is a PowerShell script you can open and read. It only goes online when you ask it to check for an update. It needs Windows 10 or 11.
 
 It copies the mod's script files into the game folder and doesn't modify any `.hpk` archive. The program fix changes the exe after backing it up and checking the backup, or adds `faultrep.dll` next to it. Where it changes the exe, it leaves the `.dll` there too as a spare, which does nothing unless a repair puts the original exe back. And the painted apartments add a few files made from your own game's files. Everything it did gets written to `what-was-changed.txt`. You can run Setup again to add or remove parts, and uninstalling puts it all back.
 
@@ -240,9 +253,13 @@ Your saved games are left alone. A game saved with the mod still loads without i
 
 If you'd rather copy files by hand, the zip has a folder called `Manual install (copy contents into game folder)`, which gives you everything except the program fix and the painted apartments. There's also `install-deck-linux-mac.sh` for a Steam Deck, Linux or a Mac.
 
+## Updates
+
+Open *Mod Options > Updates and Reporting Problems* and click *Check for updates*, or double-click `Update Tropico 4 Megamod.cmd` in the game's `4K UI Scaling` folder. It looks for the latest release here on GitHub and tells you if there's a newer one. If the game is running, it asks before it saves your city, closes the game, installs the update and opens your city again. It keeps the parts you picked, and the version you had goes into `4K UI Scaling\previous`.
+
 ## Reporting problems and translation mistakes
 
-Problems go in an [issue](../../issues), and questions and ideas go in [Discussions](../../discussions). The *Report a Problem* page in *Mod Options* opens a new issue for you with your version, screen and changed settings filled in. Nothing gets sent until you send it.
+Problems go in an [issue](../../issues), and questions and ideas go in [Discussions](../../discussions). The *Updates and Reporting Problems* page in *Mod Options* opens a new issue for you with your version, screen and changed settings filled in. Nothing gets sent until you send it.
 
 Write in whatever language you're most comfortable in, because that's better than careful English with half the story left out.
 

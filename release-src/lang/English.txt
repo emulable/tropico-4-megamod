@@ -156,3 +156,14 @@ spare
 [{0}] at part 11 = another mod's files are in the way, and Setup leaves them alone: {1}
 NOT ADDED: another mod's files are in the way, and Setup leaves them alone: {0}
 That part cannot be used while another mod's files are in its place.
+Saving your city and closing the game. If nothing happens, click the game's window once.
+Starting the game again.
+Looking for a newer version on GitHub...
+You have the newest version ({0}). Nothing was changed.
+Version {0} is out (you have {1}). Downloading it...
+The game is running. Save your city, close the game, update and start it again? (Y / N)
+The game did not save and close, so nothing was changed. Save your game, quit it, and run this again.
+The update did not go through cleanly. See the lines above.
+The update did not work: {0}
+This update comes from an address set in update-address.txt: {0}
+What comes from there is a program that will run on this computer. Go on? (Y / N)

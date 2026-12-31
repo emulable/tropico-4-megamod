@@ -1,6 +1,6 @@
 # Tropico 4 Megamod - painted apartment walls.
 #
-# The apartments' materials get a color mask, the kind the game's cars have, so that the mod can color the walls of each
+# The apartments' materials get a self-light picture (lit windows at night) and a color mask, the kind the game's cars have, so that the mod can color the walls of each
 # building by itself and leave windows and roofs alone. Nothing of the game's art comes with the mod: this script reads the
 # player's own game files and writes new loose files beside them. No .hpk archive is opened for writing.
 #
@@ -195,6 +195,62 @@ public static class T4Paint
         return o.ToArray();
     }
 
+    // ---- lit windows ----
+    // The self-light picture, made from the game's own window picture for the apartments: each window keeps its place,
+    // rooms differ in brightness, and the small copies (drawn from farther away) are dimmer, so that far windows fade.
+    public const string GlowMask = "textures/74340000000000000000000000000009.dds";
+    static readonly int[] Rooms = { 255, 200, 120, 40 };
+    const string RoomOf = "200312102320110103022101020102200023232031311230020000000022011200200203232122023320000121202020320222032012120010330200120003000010230010300221";   // 16 across, 9 down
+    static readonly int[] Far = { 60, 45, 30, 20, 12, 8 };   // percent of the brightness at each size
+    public static byte[] Glow(byte[] dds)
+    {
+        int w, h, mips; CheckDxt1(dds, out w, out h, out mips);
+        var o = (byte[])dds.Clone();
+        int off = 128;
+        for (int level = 0; level < mips; level++)
+        {
+            int lw = Math.Max(1, w >> level), lh = Math.Max(1, h >> level), bw = Math.Max(1, (lw + 3) / 4), bh = Math.Max(1, (lh + 3) / 4);
+            int share = Far[Math.Min(level, Far.Length - 1)];
+            for (int by = 0; by < bh; by++)
+                for (int bx = 0; bx < bw; bx++)
+                {
+                    int at = off + (by * bw + bx) * 8;
+                    int c0 = BitConverter.ToUInt16(o, at), c1 = BitConverter.ToUInt16(o, at + 2);
+                    if ((c0 >> 11) * 255 / 31 > 60 || (c1 >> 11) * 255 / 31 > 60)
+                    {
+                        double x = (bx * 4 + 2) / (double)lw, y = (by * 4 + 2) / (double)lh;
+                        int k = Rooms[RoomOf[Math.Min(8, (int)(y * 9)) * 16 + Math.Min(15, (int)(x * 16))] - '0'];
+                        c0 = c1 = (k * 31 / 255) << 11 | (k * 63 / 255) << 5 | (k * 31 / 255);
+                        Buffer.BlockCopy(BitConverter.GetBytes(0u), 0, o, at + 4, 4);
+                    }
+                    int d0 = Dim(c0, share), d1 = Dim(c1, share);
+                    if (c0 > c1 && d0 <= d1) Buffer.BlockCopy(BitConverter.GetBytes(0u), 0, o, at + 4, 4);
+                    Buffer.BlockCopy(BitConverter.GetBytes((ushort)d0), 0, o, at, 2);
+                    Buffer.BlockCopy(BitConverter.GetBytes((ushort)d1), 0, o, at + 2, 2);
+                }
+            off += bw * bh * 8;
+        }
+        return o;
+    }
+    static int Dim(int v, int share) { return ((v >> 11) * share / 100) << 11 | (((v >> 5) & 63) * share / 100) << 5 | ((v & 31) * share / 100); }
+
+    // the oval the mod's soft box lamps are shaped by (our own picture: 256 x 256, round, fading at the rim)
+    public static byte[] Oval()
+    {
+        const int n = 256;
+        var o = new byte[18 + n * n * 4];
+        o[2] = 2; o[13] = 1; o[15] = 1; o[16] = 32; o[17] = 0x28;
+        for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                double dx = (x + 0.5) / n * 2 - 1, dy = (y + 0.5) / n * 2 - 1;
+                double t = Math.Max(0.0, Math.Min(1.0, (1.0 - Math.Sqrt(dx * dx + dy * dy)) / 0.3));
+                byte v = (byte)(255 * t * t * (3 - 2 * t));
+                for (int c = 0; c < 4; c++) o[18 + (y * n + x) * 4 + c] = v;
+            }
+        return o;
+    }
+
     // ---- the material tables ----
     public static void AddMasks(byte[] index, ref byte[] strings, byte[] materials)
     {
@@ -238,6 +294,18 @@ public static class T4Paint
             }
         }
         if (one < 8 || two < 4) throw new InvalidDataException(bad);
+        // every material drawn with the window picture gets the self-light (they are not only the four buildings' own)
+        int glow = (int)more.Length - 8;
+        var g = Encoding.ASCII.GetBytes(GlowMask + "\0"); more.Write(g, 0, g.Length);
+        for (int rec = 0; rec < records; rec++)
+        {
+            int r = 8 + 160 * rec, at = 8 + I32(materials, r), stop = at;
+            if (at < 8 || at >= strings.Length) continue;
+            while (stop < strings.Length && strings[stop] != 0) stop++;
+            if (!Encoding.ASCII.GetString(strings, at, stop - at).Contains(Sheet1) || I32(materials, r + 24) != -1) continue;
+            Buffer.BlockCopy(BitConverter.GetBytes(glow), 0, materials, r + 24, 4);
+            Buffer.BlockCopy(BitConverter.GetBytes(I32(materials, r + 40) | 0x80), 0, materials, r + 40, 4);
+        }
         strings = more.ToArray();
     }
 }
@@ -245,7 +313,8 @@ public static class T4Paint
 
 $files = @("Materials\Structures.mtlbin", "Materials\Structures.mtlbin.strings", "Materials\Structures.mtlbin.materials",
     "textures\74340000000000000000000000000001.dds", "textures\74340000000000000000000000000002.dds",
-    "textures\f858e51b9931f0d7aeba1bcdc82af292.dds", "textures\75fca086d20d7f5a9eccc55548c9e9e5.dds")
+    "textures\f858e51b9931f0d7aeba1bcdc82af292.dds", "textures\75fca086d20d7f5a9eccc55548c9e9e5.dds",
+    "textures\74340000000000000000000000000009.dds", "textures\LightMasks\t4oval.tga")
 if ($List) { return $files }
 if (-not $Out) { $Out = $Game }
 Add-Type -TypeDefinition $code
@@ -269,8 +338,9 @@ $paint2 = [T4Paint]::Repaint($sheet2, 2, (Tiles (@(1, 1) + $gray) (@(0, 1) + $gr
 $mask1 = [T4Paint]::Mask(512, 4, (Tiles @(0, 2) @(1, 1)))
 $mask2 = [T4Paint]::Mask(512, 2, (Tiles @(1, 1) @(0, 1)))
 
-$data = @($index, $strings, $materials, $mask1, $mask2, $paint1, $paint2)
-foreach ($dir in "Materials", "textures") { [void] [IO.Directory]::CreateDirectory((Join-Path $Out $dir)) }
+$glow = [T4Paint]::Glow([T4Paint]::FromPack($texPack, "textures/bbf84f2b7638d0640ced1528f84612f0.dds"))
+$data = @($index, $strings, $materials, $mask1, $mask2, $paint1, $paint2, $glow, [T4Paint]::Oval())
+foreach ($dir in "Materials", "textures", "textures\LightMasks") { [void] [IO.Directory]::CreateDirectory((Join-Path $Out $dir)) }
 for ($i = 0; $i -lt $data.Count; $i++) {
     $rel = $files[$i]
     [IO.File]::WriteAllBytes((Join-Path $Out $rel), $data[$i])

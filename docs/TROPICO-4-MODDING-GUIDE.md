@@ -894,6 +894,17 @@ new line and must say what is funny.
 
 ---
 
+## Restarting, saving and loading from a script
+
+- `OpenAddress(path)` runs whatever Windows would run for it, so a script can start a local program such as a `.cmd` file. `ConvertToOSPath` turns a game path into the Windows one. **[measured, silent]**
+- `ExecuteSaveGame(name, shown_name)` saves, and `OnMsg.Postsave` says it's done. `_G.quit()` closes the game. **[measured, silent]**
+- `ExecuteLoadGame(save_folder_path .. "/" .. name)` is silently dropped before the main menu is there, so wait for `GetDialog("MainMenuWizard")`. The script files are loaded twice at a start and the first set of threads is deleted, so a note left for the next start must be read and removed at the moment of loading, not when the file is read in. **[measured, silent]**
+- `pcall` round a function that sleeps fails with "attempt to yield across metamethod/C-call boundary". **[measured]**
+
+## The social network parts
+
+The Twitter and Facebook buttons are the classes `TropicoTwitter...`/`TropicoFacebook...` (`TropicoFacebookTwitterButton`, `TropicoFacebookButton`), the settings are on the Online tab of `OptionsTropico4` (`idFacebook`, `idTwitter` and their neighbors, and nothing else on that tab), `AccountStorage.Online.HideFacebookTwitter` is the game's own switch, and the edict is `EdictBanSocialNetworks` with its announcement "Exp Ban Social Networks". **[source]**
+
 ## Saved games
 
 - **To save a table of your own**: `GlobalVar("g_MyData", {})` while loading. It starts fresh on each new map, is saved and loaded, and comes back identical. **[measured, silent]**
@@ -1069,7 +1080,7 @@ The whole life of a robbery is in `Game/Classes/Units/Criminal.lua` and `Policem
 - **The gray night** is one number, `diffuse_desat`: three bytes, 128 is neutral, and "Night" has 210. Less of it gives the colors back and leaves the night as dark. **[source]**
 - **Texture sharpness**: `hr.MipmapLodBias`, see [Changes that work but make little difference](#changes-that-work-but-make-little-difference).
 - **How a lamp is drawn** (`Shaders/HR/DL_Light.fx`, `DeferredShading.fx`, `DL_Mesh.fx`): the scene is first drawn into two hidden pictures, one of surface direction and depth, one of paint color (with self-illumination in its spare channel). Each lamp is a ball-shaped mesh, two colorless stencil passes and a light pass that reads only direction and depth; the light falls off as (1 - distance/reach) squared, by how squarely the surface faces the lamp, with no shadows. It adds into a light picture of its own, and one full-screen pass multiplies (lamps + sky) by the paint color. That is why lamps can light a dark night properly and a post effect cannot. **[source]** (2026-12-30)
-- **Two things the game never uses**, both untried: `BoxLight` (`HGE/Classes/Light.lua`), a box with one direction and no falloff that takes a mask picture (`SetMask`, `Textures/LightMasks/angle-attn.tga` ships), so one could light a whole wall of any height evenly; and `SetSIModulation`, which scales a material's self-illumination mask (white only). A changed light shader is ignored while `Packs/ShaderCache.hpk` holds the compiled one. **[source; not tried]** (2026-12-30)
+- **Two things the game never uses.** `BoxLight` (`HGE/Classes/Light.lua`) works: a box with one direction. Give it a mask (`SetMask("angle-attn")`, `SetScaleMask(true)`) and one, standing before a block of flats and turned 90 degrees at it, lit the whole front evenly with soft sides. Without a mask it came out as blotchy round spots. **[measured, silent]** Its cost is not measured. `SetSIModulation(1000)` on a building and its attaches was accepted and changed nothing that showed on two buildings. **[measured, silent]** A point lamp inside a building lights its neighbors and leaves its own outer walls dark. **[measured, silent]** A changed light shader is ignored while `Packs/ShaderCache.hpk` holds the compiled one. **[source; not tried]** (2026-12-30)
 - **Lamps are possible.** The engine can draw point lights (`PlaceObject("PointLight")`: `SetColor`, `SetIntensity` up to 200, `SetRadius`, `SetShadow(false)`) once `hr.EnableDeferredLight` is 1, though the game itself only does that in the avatar's office. It keeps 150 (`GetMaxLights`), the engine collects up to 200 of those in view and draws the first `hr.MaxLights`, 180 as shipped. That can go up to 200 and no further: the list has 200 places, and lights beyond that are dropped before they are sorted. In the program (exe 1.06) the list is made at `004AF60F` (`push 8980h`, 200 places of 176 bytes), filled with its empty values at `004AF624` (`mov edx, 199`) and closed to further lights at `004B4B1C` (`cmp eax, 200`). All three are four-byte numbers, so they can be raised in place; only the collecting (`004B4890`) and drawing (`004B5910`) code uses the list. Tried with 10,000 places in a test copy: 1,569 lamps, every building of a city of 355, took a frame at 6144x3240 from 12.0 to 14.3 ms zoomed out and from 11.5 to 11.9 ms close up, against 160 lamps. (A test that set `hr.MaxLights` back to 200 by hand showed nothing, because the mod raises it again within a second.) **[measured]** (2026-12-30) They fade out with distance (`Light.fade_distance_min` / `max`). They are objects on the map, so a save would keep them: take them away in `OnMsg.Presave`. A lamp half a meter below the ground lights a wall from its foot and leaves the ground dark. **[source and program]** (used by `mod/t4gfx.lua`)
 - **Reading a member an object doesn't have** costs far more than it looks: the game writes "Access of an undefined member" and a stack trace to the log each time. A script that did this for a few hundred gardens and fountains once a second spent a third of every second on it. Test with `obj:HasMember("name")` first.
 - **Round pools** come from point lamps a few meters above flat ground. What leaves none: a lamp just under the ground, which lights walls and not the ground (for buildings, the best-looking kind), or, where the ground itself must be lit, lamps that are high (6 m), wide (30 m and more) and faint. A spotlight aimed up at a door made two hard fans on the wall.
@@ -1316,8 +1327,11 @@ If you find something out, write it down with a file, a line and how sure you ar
 
 ## Painting buildings
 
+A material can give off light of its own: with the self-light values set in `Materials\Structures.mtlbin` and a glow picture, windows shine at night while the walls don't. `release-src/paint.ps1` does it for the first apartment sheet (`AddMasks`, `Glow`). **[measured, silent]**
+
 - A tint (`SetColorModifier`) colors a whole object, walls and roof alike, unless its material has a color mask. **[measured, silent]**
 - The engine has color masks (`ColorizationMap`): cars and people use them, black and white, and the tint then lands on the white parts only. No building has one. **[measured, silent]**
+- **Glow that costs no lamp.** In a `.materials` record, number 6 is the self-light picture and flag 0x80 in number 10 switches it on; the 12 materials with neon signs are the only ones that have it. Added to the apartment houses (same layout as their wall sheet, gray = how brightly each spot shows its own color), windows and painted light cones glow at night with every lamp off, at any distance. It lights nothing else. Number 4 is **not** self-light: it marks glass (336 of 716 materials have it), which shows where the windows are. **[measured, silent]** (2026-12-30)
 - A loose DDS in the game folder's `textures\` takes the place of the packed one of the same name. Loose `Materials\Structures.mtlbin`, `.strings` and `.materials` take the place of the packed tables. **[measured, silent]**
 - Loose `.mtl.xml` files are not read, and objects have no `SetMaterial`. **[measured, silent]**
 - `.mtlbin`: ` VSS`, 0, count n, 20 zero bytes, n hashes, n name offsets, n first-record numbers, the names. `.materials`: `SLTM`, 2, then 160-byte records of 40 int32. Numbers 0, 1, 2 and 3 are offsets into `.strings` (after its 8-byte head) of the diffuse, normal, gloss and color-mask pictures (-1 = none); number 10 holds the flags, 0x800 = has a color mask. Appending a string and setting these two adds a mask. **[measured, silent]**
@@ -1327,6 +1341,25 @@ If you find something out, write it down with a file, a line and how sure you ar
 - Selecting a building replaces its tint with a brighter gray (`GetSelectionColor`, a colorization named `selection`), and deselecting gives every attached part the same saved color (`Colorizable.lua`). A painted building must wrap `GetSelectionColor`, or its paint seems to vanish on a click. **[source]**
 - A window's `box` field is its rectangle on screen. A mod field of that name on a dialog class breaks it: `attempt to index field 'box' (a boolean value)`. **[measured]**
 - An extra field on a building (`T4Color`) is kept in saved games: 12 of 12 buildings had their numbers after a save and load. **[measured]**
+
+### Ways to repaint a building
+
+From the least work to the most. The first and third are what this mod does.
+
+1. **Tint the whole building.** Three numbers and no files, and it works on any model, added ones too. Windows and roof take the color with the walls, so keep it mild.
+2. **Add a color mask.** Paint a black and white picture, white where the color may land, and add it to the material. The tint then stays on the walls.
+3. **Add a pattern.** Make some wall tiles a light gray that takes the building's color and others a fixed off-white. Stripes are made this way, and blocks, bands or trim would be made the same way. **[stripes tried; the others not]**
+4. **Paint a new picture by hand.** A replaced sheet changes every building that uses it. Giving two buildings of one kind two different pictures has not been worked out, because objects have no `SetMaterial`. **[not tried]**
+
+A replaced sheet stays when the color option is off: this mod's apartments are then white and gray. Removing the files is the only way back to the original walls.
+
+### Storing a repaint
+
+- **Keep the choice in the save and the colors in the mod.** Each building carries one small number (`T4Color`), and a list in the script says what color it means. The mod takes the tint off before a save and puts it back after, so the colors themselves are not written into the save. **[source]**
+- **Fix the list before players have saves.** The number is read against the length of the list, so adding a color changes the color of buildings already built. Storing a name for each color would avoid this. **[source]**
+- **Make picture files on the player's own computer.** `paint.ps1` reads the player's archives and writes loose files beside them. Setup lists what it wrote, removes it when the part is taken out, and leaves another mod's files alone. **[source]**
+- **Share a repaint as a recipe.** A short text file naming the sheet, the tiles and their colors is a few hundred bytes, carries none of the game's art, and can be turned into pictures by the player's own script. A 2048 sheet is over 2 MB. **[not tried]**
+- **Ship a picture only if all of it is your own drawing.** Anything that starts from the game's art stays on the player's computer.
 
 The search box in Mod Options is a `SingleLineEdit` added to a mod window; its `OnChange` fires on each key. `UTF8ToUpper` makes a search ignore capitals in other alphabets too. **[source]**
 
@@ -1440,7 +1473,7 @@ A narrow page at the left edge, so that the island changes beside it while you p
 | Bloom (`bloom`) | **Default**, Off, Low, Medium, High | Default is the game's own, which changes with the time of day and is absent at sunset and in rain. The other choices hold one strength all day. |
 | Haze (`haze`) | **100%**, 50%, 25%, 0% | The distant haze, changed where the light is handed to the engine. |
 | Colorful nights (`nights`) | Off †, Low, Medium, **Max** | The game takes most of the color out of everything at night, and this gives some or all of it back without making the nights brighter. |
-| Night darkness (`dark`) | Default †, **Slightly dark**, Dark, Darker, Darkest | Turns down the light of the moon and the sky at night, so lamps, windows and headlights stand out, and makes the building lights stronger to match. |
+| Night darkness (`dark`) | Default †, Slightly dark, **Dark**, Darker, Darkest | Turns down the light of the moon and the sky at night, so lamps, windows and headlights stand out, and makes the building lights stronger to match. |
 | Building lights (`lamps`) City. | Off †, Attractions only, **All buildings** | Light on the walls and the ground around them, from sunset on. All buildings means everywhere people live, work or visit. Wind turbines, substations and the dump stay dark. Starts off on the weakest graphics chips, as do the other costly effects. |
 | Light brightness (`lampstrength`) City. | Low, Medium †, **High** | How bright those lamps are. |
 | Headlights (`headlights`) City. | Off †, **On** | Cars light the road ahead at dusk and night. The cars nearest the view get theirs first. |

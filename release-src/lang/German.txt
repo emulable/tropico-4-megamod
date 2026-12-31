@@ -156,3 +156,14 @@ Reserve
 [{0}] bei Teil 11 = Dateien einer anderen Mod sind im Weg, und das Setup lässt sie in Ruhe: {1}
 NICHT HINZUGEFÜGT: Dateien einer anderen Mod sind im Weg, und das Setup lässt sie in Ruhe: {0}
 Dieser Teil lässt sich nicht verwenden, solange Dateien einer anderen Mod an seiner Stelle liegen.
+Ihre Stadt wird gespeichert und das Spiel beendet. Wenn nichts passiert, klicken Sie einmal in das Spielfenster.
+Das Spiel wird neu gestartet.
+Suche nach einer neueren Version auf GitHub...
+Sie haben die neueste Version ({0}). Nichts wurde geändert.
+Version {0} ist da (Sie haben {1}). Wird heruntergeladen...
+Das Spiel läuft. Stadt speichern, Spiel beenden, aktualisieren und neu starten? (Y / N)
+Das Spiel wurde nicht gespeichert und beendet, deshalb wurde nichts geändert. Speichern Sie, beenden Sie das Spiel und starten Sie dies erneut.
+Das Update ist nicht sauber durchgelaufen. Siehe die Zeilen oben.
+Das Update hat nicht funktioniert: {0}
+Dieses Update kommt von einer Adresse aus update-address.txt: {0}
+Was von dort kommt, ist ein Programm, das auf diesem Computer ausgeführt wird. Fortfahren? (Y / N)

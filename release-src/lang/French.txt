@@ -156,3 +156,14 @@ réserve
 [{0}] au module 11 = les fichiers d'un autre mod gênent, et Setup n'y touche pas : {1}
 NON AJOUTÉ : les fichiers d'un autre mod gênent, et Setup n'y touche pas : {0}
 Ce module ne peut pas être utilisé tant que les fichiers d'un autre mod sont à sa place.
+Enregistrement de votre ville et fermeture du jeu. Si rien ne se passe, cliquez une fois dans la fenêtre du jeu.
+Redémarrage du jeu.
+Recherche d'une version plus récente sur GitHub...
+Vous avez la dernière version ({0}). Rien n'a été changé.
+La version {0} est sortie (vous avez la {1}). Téléchargement...
+Le jeu est en cours. Enregistrer votre ville, fermer le jeu, mettre à jour puis le relancer ? (Y / N)
+Le jeu ne s'est pas enregistré et fermé, donc rien n'a été changé. Enregistrez votre partie, quittez le jeu et relancez ceci.
+La mise à jour ne s'est pas passée proprement. Voyez les lignes ci-dessus.
+La mise à jour a échoué : {0}
+Cette mise à jour vient d'une adresse indiquée dans update-address.txt : {0}
+Ce qui en vient est un programme qui s'exécutera sur cet ordinateur. Continuer ? (Y / N)
