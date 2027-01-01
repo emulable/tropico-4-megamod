@@ -1078,8 +1078,12 @@ $gameDir = Choose-Game
 if (-not $Status) {
     Move-OldFolder $gameDir
     Move-OldFolder (Join-Path $env:APPDATA "Tropico 4")
-    # (the v5 updater, which starts this with -Update, still writes one note to the old place afterwards)
-    if ($Update) { [void] [IO.Directory]::CreateDirectory((Join-Path $env:APPDATA "Tropico 4\4K UI Scaling")) }
+    # (the first v5 download's updater, which starts this with -Update, writes one note to the old place afterwards if
+    # the game was running. It left its own copy in previous. Later updaters write to the new place and need nothing.)
+    $was = Join-Path $gameDir ($HomeName + "\previous\scripts\setup.ps1")
+    if ($Update -and (Test-Path -LiteralPath $was) -and -not (Select-String -LiteralPath $was -SimpleMatch -Quiet -Pattern '$HomeName = "megamod"')) {
+        [void] [IO.Directory]::CreateDirectory((Join-Path $env:APPDATA "Tropico 4\4K UI Scaling"))
+    }
 }
 $home4 = Join-Path $gameDir $HomeName
 $exe = Join-Path $gameDir "Tropico4.exe"
