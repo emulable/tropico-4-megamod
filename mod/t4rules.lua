@@ -264,7 +264,9 @@ local function rain_rule()
 	return T4RulesGet("weather") == "storm" and "storm" or "always"
 end
 local function rain_level() local w = weather() return w and w.rain or 100 end
-local function rain_is_ours() return (weather() or T4RulesGet("rainshow") ~= "both") and V.failed < 3 and playing() end
+local function rain_is_ours()
+	return (weather() or T4RulesGet("rainshow") ~= "both" or T4RulesGet("rainamount") == 0) and V.failed < 3 and playing()
+end
 
 -- the sky somebody else holds: a disaster, a bomb, a mission
 local function event_sky(cycle)
@@ -310,6 +312,9 @@ end
 -- bars up to 8 cm wide. The engine reads all such descriptions once, while the game starts, and has the script empty them
 -- (HGE/Classes/Particles/ParticleSystem.lua). So when it asks how many there are, each layer gets a copy for every kind of rain
 -- here, and the rain takes the copy in place of the game's own. count, wide, long, alpha: percent of the game's numbers.
+-- "rainamount" is a percent of the kind's own number of drops (0: none, see layers()). "raindrops": "darker" grays the
+-- drops and lets more of the city through them, more the farther off the layer is, as real rain turns to haze;
+-- "original" is the game's own (the option calls it Default), "mod" the brighter drops of the kinds above.
 local set_drops
 do
 	local wrap_drops
@@ -320,29 +325,59 @@ do
 		storm = { count = 500, wide = 65, long = 215, alpha = 230 },
 	}
 	local LAYERS = { RainNearLocal = true, RainNear = true, RainMiddle = true }
-	local drops_now, known = "game", false
+	local GAME_DROPS = { count = 100, wide = 100, long = 100, alpha = 100 }
+	local BRIGHT = { count = 100, wide = 100, long = 100, alpha = 200 }	-- "mod" in the game's own weather
+	local DIMMED = { count = 100, wide = 100, long = 100, alpha = 175 }	-- "darker" there: the game's drops are faint already
+	local AMOUNTS = { 25, 50, 75, 100, 125, 150, 200 }	-- the steps of "rainamount", without 0
+	local FAINT = { RainNearLocal = 45, RainNear = 40, RainMiddle = 32 }	-- "darker": percent of a drop's strength,
+	local GRAY = { 150, 160, 176 }	-- and its color (the drops are white, and a transparent white still shines at night)
+	local drops_now, look_now, amount_now, known = "game", "original", 100, false
 	local function changed(value, percent) return type(value) == "number" and Max(value * percent / 100, 1) or value end
+	-- the copy a layer takes for a kind of rain, a look and an amount; false: the game's own will do
+	local function copy_name(layer, kind, look, amount)
+		if kind == "game" and look == "original" and amount == 100 then return false end
+		return "T4" .. layer .. "_" .. kind .. "_" .. look .. "_" .. amount
+	end
+	local function add_copy(system, name, shape, count, strength, color)
+		local copy = { name = name }
+		for i = 1, #system do
+			local part, own = system[i], {}
+			for k, v in pairs(part) do own[k] = v end
+			if own.max_live_count then
+				own.max_live_count, own.parts_per_sec = changed(own.max_live_count, count), changed(own.parts_per_sec, count)
+				local function solid(a) return Max(Min(changed(a, shape.alpha), 255) * strength / 100, 1) end
+				own.alpha = { from = solid(part.alpha.from), to = solid(part.alpha.to) }
+			elseif own.start_size2_max then
+				for _, field in ipairs{ "start_size_min", "start_size_max", "end_size" } do own[field] = changed(own[field], shape.wide) end
+				for _, field in ipairs{ "start_size2_min", "start_size2_max", "end_size2" } do own[field] = changed(own[field], shape.long) end
+			end
+			copy[i] = (rawget(_G, part.class) or g_Classes[part.class]):new(own)
+		end
+		if color then
+			local ink = RGB(color[1], color[2], color[3])
+			copy[#copy + 1] = (rawget(_G, "ParticleBehaviorColorize") or g_Classes.ParticleBehaviorColorize):new{
+				active = true, behavior_type = "Colorize", bins = { "A" }, mask = {}, override_props = {}, stored_values = {},
+				start_color_min = ink, start_color_max = ink, mid_color = ink, end_color = ink, middle_pos = 1000,
+				randomize_period = 0, time_period = 0, time_start = 0, time_stop = -1000, world_space = false,
+			}
+		end
+		ParticleSystem:new(copy)
+	end
 	local function add_kinds()
 		local systems = DataInstances.ParticleSystem
 		for layer in pairs(LAYERS) do
 			local system = systems[layer]
-			for kind, want in pairs(DROPS) do
-				local name = "T4" .. layer .. "_" .. kind
-				if system and not rawget(systems, name) then
-					local copy = { name = name }
-					for i = 1, #system do
-						local part, own = system[i], {}
-						for k, v in pairs(part) do own[k] = v end
-						if own.max_live_count then
-							own.max_live_count, own.parts_per_sec = changed(own.max_live_count, want.count), changed(own.parts_per_sec, want.count)
-							own.alpha = { from = Min(changed(part.alpha.from, want.alpha), 255), to = Min(changed(part.alpha.to, want.alpha), 255) }
-						elseif own.start_size2_max then
-							for _, field in ipairs{ "start_size_min", "start_size_max", "end_size" } do own[field] = changed(own[field], want.wide) end
-							for _, field in ipairs{ "start_size2_min", "start_size2_max", "end_size2" } do own[field] = changed(own[field], want.long) end
+			for _, kind in ipairs{ "game", "light", "rain", "heavy", "storm" } do
+				local want = DROPS[kind] or GAME_DROPS
+				for _, look in ipairs{ "mod", "darker", "original" } do
+					local shape = look == "original" and GAME_DROPS or DROPS[kind] or look == "mod" and BRIGHT or look == "darker" and DIMMED or GAME_DROPS
+					for _, amount in ipairs(AMOUNTS) do
+						local name = copy_name(layer, kind, look, amount)
+						if system and name and not rawget(systems, name) then
+							add_copy(system, name, shape, want.count * amount / 100,
+								look == "darker" and FAINT[layer] or 100, look == "darker" and GRAY)
 						end
-						copy[i] = (rawget(_G, part.class) or g_Classes[part.class]):new(own)
 					end
-					ParticleSystem:new(copy)
 				end
 			end
 		end
@@ -360,8 +395,9 @@ do
 		end
 	end
 	function set_drops(kind)
-		if kind == drops_now then return end
-		drops_now = kind
+		local look, amount = T4RulesGet("raindrops"), T4RulesGet("rainamount")
+		if kind == drops_now and look == look_now and amount == amount_now then return end
+		drops_now, look_now, amount_now = kind, look, amount
 		clear_drops()
 	end
 	-- (The game's own files define both again after this one has run, so this is called whenever a set of files is done.)
@@ -373,7 +409,7 @@ do
 				return own(...)
 			end end,
 			PlaceParticles = function(own) return function(name, ...)
-				if known and LAYERS[name] and DROPS[drops_now] then name = "T4" .. name .. "_" .. drops_now end
+				if known and LAYERS[name] and amount_now ~= 0 then name = copy_name(name, drops_now, look_now, amount_now) or name end
 				return own(name, ...)
 			end end,
 		} do
@@ -385,14 +421,16 @@ do
 		end
 	end
 	OnMsg.ClassesGenerate, OnMsg.ClassesBuilt, OnMsg.Autorun = wrap_drops, wrap_drops, wrap_drops
-	function OnMsg.Presave() if drops_now ~= "game" then pcall(clear_drops) end end	-- (none of ours in a save)
-	G.set_drops, G.drops = set_drops, DROPS	-- (for the test walks)
+	function OnMsg.Presave()	-- (none of ours in a save)
+		if drops_now ~= "game" or look_now ~= "original" or amount_now ~= 100 then pcall(clear_drops) end
+	end
+	G.set_drops, G.drops = set_drops, DROPS	-- (for the test scripts)
 	wrap_drops()
 end
 
 -- Which of the game's five layers are there: mist 1, rings on the water 2, the three of drops 4, 8 and 16.
 local ALL_LAYERS, NO_DROPS = 127, 3
-local function layers() return T4RulesGet("rainshow") == "nodrops" and NO_DROPS or ALL_LAYERS end
+local function layers() return (T4RulesGet("rainshow") == "nodrops" or T4RulesGet("rainamount") == 0) and NO_DROPS or ALL_LAYERS end
 function OnMsg.Presave()	-- (a save must not keep it: without this file there would never be drops again)
 	local cycle = rawget(_G, "DayNightCycle")
 	if cycle and cycle.rain and cycle.rain.control == NO_DROPS then cycle.rain.control = ALL_LAYERS end
@@ -444,7 +482,7 @@ local function rain_look()	-- ten times a second
 	elseif w and rain.started and not event_sky(cycle) then	-- the game's own rainy hour, in weather that is always dry
 		cycle:RainFadeOut()
 	end
-	if (rain.control == NO_DROPS or show == "nodrops") and rain.control ~= layers() and rain.control ~= 0 then rain.control = layers() end
+	if (rain.control == NO_DROPS or layers() == NO_DROPS) and rain.control ~= layers() and rain.control ~= 0 then rain.control = layers() end
 	if goes_on and w.slant and type(rain.offset_end_value) == "number" and abs(rain.offset_end_value) < w.slant then
 		rain.offset_end_value = rain.offset_end_value < 0 and -w.slant or w.slant
 	end
@@ -799,7 +837,7 @@ local set_songs	-- (written further down)
 
 local GAME_FASTEST = 4000	-- const.GameSpeeds[4] as the game ships it
 local GAME_CLIMB, GAME_TILT = 1800, 1200	-- const.RoadMaxSlopeAngle and RoadMaxTiltAngle, in sixtieths of a degree
-local SLOPES = { steeper = { 2100, 1800 }, steep = { 2700, 2700 }, any = { 5340, 5340 } }	-- 35/30, 45/45 and 89/89 degrees
+local SLOPES = { bit = { GAME_CLIMB, 1500 }, steeper = { 2100, 1800 }, steep = { 2700, 2700 }, any = { 5340, 5340 } }	-- 30/25, 35/30, 45/45 and 89/89 degrees
 -- Where you can build: each of these opens the closed land, and allows this many times the game's own height
 -- difference under a building the player places. The game's is 6 m between the highest and the lowest point (12 m
 -- for the largest buildings). Of 600 places tried on DoroDoro a house could stand on 201 under the game's rule and
@@ -2174,6 +2212,9 @@ local RULES = {
 		-- twice a year one to eight people come if there is work for them (community.lua, GetMigration); this moves the eight,
 		-- which the game changes by adding, not in percent
 		apply = function(v) SetModifier((rawget(_G, "MigrationBase") or 8) * (v - 100) / 100, "Migration", "", SOURCE) end },
+	{ id = "couples", group = "rules", name = "Same-sex couples", text = "Original game: 20% are gay. They marry once Same-Sex Marriages is passed.",
+		steps = { { 20, "Default" }, { 0, "0%" }, { 10, "10%" }, { 30, "30%" }, { 40, "40%" }, { 50, "50%" }, { 60, "60%" }, { 70, "70%" }, { 80, "80%" }, { 90, "90%" }, { 100, "100%" } }, city = true,
+		apply = function() end },	-- read as each new person is made (OnMsg.ClassesGenerate, Citizen.Init)
 	{ id = "votes", group = "rules", name = "Election support", text = "Makes people more or less likely to vote for you.",
 		steps = { { 0, "Default" }, { -20, "-20" }, { -10, "-10" }, { 10, "+10" }, { 20, "+20" } }, city = true,
 		apply = function(v) SetModifier(v, "AdditionalElectSupport", "", SOURCE) end },	-- (points in the sum each voter makes: Needs.lua)
@@ -2214,13 +2255,13 @@ local RULES = {
 		std = "keep", steps = { { "game", "Off" }, { "keep", "On" } },
 		apply = function() end },	-- read where the game asks (wrap_score)
 	{ id = "roads", group = "building", name = "Road slopes", text = "How steep a road can be.",
-		steps = { { "normal", "Default" }, { "steeper", "Steeper" }, { "steep", "Very steep" }, { "any", "No limit" } },
+		steps = { { "normal", "Default" }, { "bit", "A bit steeper" }, { "steeper", "Steeper" }, { "steep", "Very steep" }, { "any", "No limit" } }, std = "bit",
 		apply = function(v)
 			-- two numbers the road tool reads each time it judges a piece: climb along the road and tilt across it.
-			-- "Normal" is the game's climb with the tilt that t4roads.lua gives (or the game's own without it)
+			-- "normal" is the game's own for both, "bit" the game's climb with 25 degrees of tilt (t4roads.lua reads G.tilt)
 			local roads, limits = rawget(_G, "g_T4ROADS"), SLOPES[v]
 			if roads and rawget(_G, "T4RoadsApply") then
-				roads.tilt = limits and limits[2] or nil
+				roads.tilt = limits and limits[2] or GAME_TILT
 				T4RoadsApply()
 			else
 				const.RoadMaxTiltAngle = limits and limits[2] or GAME_TILT
@@ -2284,6 +2325,12 @@ local RULES = {
 		note = function(v) return v == "storm" and "Thunder more often, and it rains through disasters too." or nil end },
 	{ id = "rainshow", group = "weather", name = "Rain effects", text = "See and hear the rain, or leave some of it out.",
 		steps = { { "both", "Default" }, { "nodrops", "No raindrops" }, { "sound", "Sound only" }, { "picture", "Visuals only" } }, city = true,
+		again = true, apply = function() rain_chosen() end },
+	{ id = "rainamount", group = "weather", name = "Rain intensity", text = "How many raindrops fall.",
+		steps = { { 100, "Default" }, { 0, "0%" }, { 25, "25%" }, { 50, "50%" }, { 75, "75%" }, { 125, "125%" }, { 150, "150%" }, { 200, "200%" } }, city = true,
+		again = true, apply = function() rain_chosen() end },
+	{ id = "raindrops", group = "weather", name = "Raindrops", text = "How bright the falling drops look.",
+		steps = { { "original", "Default" }, { "darker", "Darker drops" }, { "mod", "Brighter drops" } }, std = "darker", city = true,
 		again = true, apply = function() rain_chosen() end },
 	{ id = "bright", group = "graphics", name = "Brightness", text = "How bright the island is.",
 		steps = { { 100, "Default" }, { 70, "70%" }, { 80, "80%" }, { 90, "90%" }, { 110, "110%" }, { 120, "120%" }, { 130, "130%" } },
@@ -2453,18 +2500,17 @@ local RULES = {
 		apply = function(v)
 			switch("g_T4TRAFFIC", { "keep_junctions_clear", "quick_start", "empty_cars_vanish_unseen", "walk_past_queues", "avoid_jams" }, v == "fix")
 		end },
-	{ id = "bugs", group = "fixes", name = "Game bug fixes", text = "Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family.",
+	{ id = "bugs", group = "fixes", name = "Game bug fixes", text = "Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays.",
 		steps = { { "fix", "On" }, { "made", "Off" } }, orig = "made",
 		apply = function(v) G.bugs.edict(v == "fix") end },
-	{ id = "openroads", group = "building", name = "Roads in more places", text = "Build roads on land the map keeps closed, and along steeper hillsides.", two_lines = "translated",
+	{ id = "openroads", group = "building", name = "Roads in more places", text = "Build roads on land the map keeps closed.",
 		steps = { { "fix", "On" }, { "made", "Off" } }, orig = "made", needs = "g_T4ROADS",
-		note = function()	-- without the program fix only the hillsides part works
+		note = function()
 			local r = rawget(_G, "g_T4ROADS")
-			if r and not r.patched then return "Build roads along steeper hillsides." end
+			if r and not r.patched then return "Needs Setup's game program fix." end
 		end,
-		apply = function(v)
-			switch("g_T4ROADS", { "ignore_mask", "side_slope" }, v == "fix")
-			if v ~= "fix" then g_T4ROADS.side_slope = 0 end
+		apply = function(v)	-- (how steep a road may lie is "Road slopes")
+			switch("g_T4ROADS", { "ignore_mask" }, v == "fix")
 			if rawget(_G, "T4RoadsApply") then T4RoadsApply() end
 		end },
 	{ id = "charts", group = "fixes", name = "Chart fixes", text = "Corrects lines and years in the almanac charts, and makes the colors easier to tell apart.",
@@ -2489,7 +2535,7 @@ do	-- the order they are shown in
 	local order = {}
 	for i, id in ipairs{
 		"allcosts", "allincome", "recruits", "crimes", "invasion", "edictlimit", "rampyears", "rampincome", "rampmoney", "rampwhat",	-- Game Rules
-		"happiness", "newcomers", "votes", "rebels", "police", "pollution", "god", "score", "travel",	-- Island Life
+		"happiness", "newcomers", "couples", "votes", "rebels", "police", "pollution", "god", "score", "travel",	-- Island Life
 		"cost", "buildtime", "upkeep", "blueprint", "edicts", "exports", "aid", "spending", "turbine",	-- Economy
 		"ground", "openroads", "roads", "placing", "turning", "oldbuildings", "looks", "paint",	-- Building
 		"bright", "contrast", "color", "gamma", "sharp", "shade", "bloom", "haze", "nights",	-- Visuals: the picture,
@@ -2502,7 +2548,7 @@ do	-- the order they are shown in
 	} do order[id] = i end
 	table.sort(RULES, function(a, b) return (order[a.id] or 99) < (order[b.id] or 99) end)
 end
-G.rules = RULES	-- (for the test walks)
+G.rules = RULES	-- (for the test scripts)
 
 local function rule_of(id)
 	for i = 1, #RULES do
@@ -2638,7 +2684,7 @@ local PRESETS = {
 		text = "No camera shake or lightning flashes, less haze, and messages stay longer. Changes nothing else.",
 		set = { shake = "off", flash = "off", haze = 50, messages = 200 } },
 }
-G.presets = PRESETS	-- (for the test walks)
+G.presets = PRESETS	-- (for the test scripts)
 
 local function preset_value(preset, rule)
 	if rule.mix or rule.own then return end	-- (its parts are rules of their own; or it goes by the player's screen, not by taste)
@@ -2995,12 +3041,12 @@ end
 -- of the group: rules with a drop-down list each, the presets, or the songs. "All" has every rule from A to Z,
 -- "Changed" the ones that are not at the mod's standard, so nothing a player has set can hide.
 
-local W = { w = 995, h = 650, left = 62, right = 250, top = 86, list = 766, group = 42, row = 78, tight = 48, preset = 88, song = 30 }
+local W = { w = 995, h = 650, left = 62, right = 250, top = 86, list = 766, group = 42, row = 78, tight = 46, two = 66, preset = 88, song = 30 }
 -- The Graphics page is a narrow window at the left edge, so that the island can be seen beside it: names and lists, the
 -- text of one option at the foot (the one under the pointer, or the last one changed), and the camera can be moved.
 local SIDE = { w = 520, x = 12, left = 44, name = 250, list = 298, top = 70, row = 32, text = 533, rows = 14 }
 local ROWS = 6	-- rules on a page
-local TIGHT_ROWS = 10	-- and in a group whose texts take one line (TIGHT); one that needs two there has `two_lines` and gets a full row ("translated": in English one line will do)
+local TIGHT_ROWS = 10	-- and in a group whose texts take one line (TIGHT); one that needs two there has `two_lines` and gets a taller one ("translated": in English one line will do)
 local TIGHT = { rules = true, economy = true, building = true, scaling = true, comfort = true, weather = true }
 local BOX_INK = RGB(1, 52, 78)	-- the text of the game's drop-down boxes (UI/ControlSets/uiComboBox.lua)
 local SONG_ROWS = 8	-- songs in a column, two columns on a page
@@ -3012,7 +3058,7 @@ local GROUPS = {
 	{ "fixes", "Fixes and Extras" }, { "all", "All Options" }, { "changed", "Changed" },
 	{ "report", "Updates and Reporting Problems" },
 }
-G.groups = GROUPS	-- (for the test walks)
+G.groups = GROUPS	-- (for the test scripts)
 
 ---------------------------------------------------------------------------------------------------
 -- options of other mods: a page "Other Mods", there as soon as somebody has put one into the table T4RulesExtra. It does not
@@ -3215,7 +3261,7 @@ end
 ---------------------------------------------------------------------------------------------------
 -- "Report a Problem": what the report says about the game and the mod. No names, no folders, nothing about the city.
 
-G.mod_version = "5"	-- (tools/build_release.py checks it against the Setup's)
+G.mod_version = "6"	-- (tools/build_release.py checks it against the Setup's)
 local REPORT_PAGE = "https://github.com/emulable/tropico-4-megamod/issues/new"
 
 local function report_details()
@@ -3775,7 +3821,7 @@ if rawget(_G, "DefineClass") then
 			for i = 1, per_page do
 				local rule = entries[first + i]
 				local full = rule and (rule.two_lines == true or rule.two_lines and T(rule.text) ~= rule.text)
-				local tall = per_page == TIGHT_ROWS and not full and W.tight or W.row
+				local tall = per_page == TIGHT_ROWS and (full and W.two or W.tight) or W.row
 				if rule then self:RuleRow(rule, y, tall) end
 				y = y + tall
 			end
@@ -3837,7 +3883,8 @@ if rawget(_G, "DefineClass") then
 		if rule.missing then return self:MissingRow(rule, y, tall) end
 		local tight = tall == W.tight
 		local name = self:Part(label(self, W.right, y, 500, 26, "Pregame18Bold", nil, LinkStaticText))
-		local text = self:Part(label(self, W.right, y + (tight and 23 or 26), 500, tight and 24 or W.row - 30, "Pregame16"))
+		local two = tall == W.two
+		local text = self:Part(label(self, W.right, y + ((tight or two) and 23 or 26), 500, tight and 24 or two and 42 or W.row - 30, "Pregame16"))
 		local list = self:Part(drop_down(self, W.list, y + (tight and 4 or 8)))
 		self:RowParts(rule, name, text, list)
 	end
@@ -4564,6 +4611,15 @@ do
 				return orig(self, true, ...)
 			end
 		end)
+		-- With the Same-Sex Marriages edict the game looks at the sex of the one it pairs a person with and never at
+		-- whether that one is gay (Citizen:GetMarriedTry), so gay and straight people marry each other. SpouseValue
+		-- is asked of everyone considered.
+		wrap_once(classdefs.Citizen, "SpouseValue", function(orig)
+			return function(self, other, ...)
+				if BUGS.on() and not self.is_gay ~= not other.is_gay then return end
+				return orig(self, other, ...)
+			end
+		end)
 		wrap_once(classdefs.Citizen, "SpecialEdictEffect", function(orig)
 			return function(self, param, ...)
 				if param == "arrest" and BUGS.on() then
@@ -4579,6 +4635,18 @@ end
 function OnMsg.ClassesGenerate(classdefs)
 	G.bugs.hooks(classdefs)
 	G.scale.hooks(classdefs)
+	-- Same-sex couples: the game makes one person in five gay as it makes them (Needs.lua, Citizen:Init). Another choice
+	-- draws it again. Who is already there keeps theirs: a change of class copies it over after this.
+	local citizen = classdefs.Citizen
+	if citizen and rawget(citizen, "Init") and not rawget(citizen, "T4Couples_Init") then
+		citizen.T4Couples_Init = true
+		local init = citizen.Init
+		citizen.Init = function(self, ...)
+			init(self, ...)
+			local ok, percent = pcall(T4RulesGet, "couples")
+			if ok and type(percent) == "number" and percent ~= 20 then self.is_gay = self:Random(100) < percent or nil end
+		end
+	end
 	local main = classdefs.MainMenu
 	if main and main.Init and main.SetButtonsEnabledDisabled and rawget(main, "T4RulesEntry") == nil then
 		main.T4RulesEntry = false
@@ -4909,7 +4977,6 @@ WORDS["arabic"] = {
 	["Traffic fixes"] = "إﺻﻼﺣﺎت اﻟﻤﺮور",
 	["Cars keep intersections clear and drive around traffic jams."] = "اﻟﺴﻴﺎرات ﺗﺘﺮك اﻟﺘﻘﺎﻃﻌﺎت ﺧﺎﻟﻴﺔ وﺗﻠﺘﻒ ﺣﻮل اﻟﺰﺣﺎم.",
 	["Roads in more places"] = "ﻃﺮق ﻓﻲ أﻣﺎﻛﻦ أﻛﺜﺮ",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "ﺷﻖ اﻟﻄﺮق ﻋﻠﻰ أراض ﺗُﺒﻘﻴﻬﺎ اﻟﺨﺮﻳﻄﺔ ﻣﻐﻠﻘﺔ، وﻋﻠﻰ ﺳﻔﻮح أﺷﺪ اﻧﺤﺪارا.",
 	["Chart fixes"] = "إﺻﻼﺣﺎت اﻟﺮﺳﻮم اﻟﺒﻴﺎﻧﻴﺔ",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "ﻳﺼﺤﺢ اﻟﺨﻄﻮط واﻟﺴﻨﻮات ﻓﻲ اﻟﺮﺳﻮم اﻟﺒﻴﺎﻧﻴﺔ ﺑﺎﻟﺘﻘﻮﻳﻢ، وﻳﺠﻌﻞ اﻟﺘﻤﻴﻴﺰ ﺑﻴﻦ اﻷﻟﻮان أﺳﻬﻞ.",
 	["The extra land stays open in this city, because you built on it."] = "ﺗﺒﻘﻰ اﻷرض اﻹﺿﺎﻓﻴﺔ ﻣﻔﺘﻮﺣﺔ ﻓﻲ ﻫﺬه اﻟﻤﺪﻳﻨﺔ، ﻷﻧﻚ ﺑﻨﻴﺖ ﻋﻠﻴﻬﺎ.",
@@ -5070,7 +5137,7 @@ WORDS["arabic"] = {
 	["Darker"] = "أﻛﺜﺮ ﻇﻠﻤﺔ",
 	["Language and Fonts"] = "اﻟﻠﻐﺔ وﺧﻄﻮط اﻟﻜﺘﺎﺑﺔ",
 	["Game bug fixes"] = "إﺻﻼح أﺧﻄﺎء اﻟﻠﻌﺒﺔ",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "ﺳﺎﺋﻘﻮ اﻟﻨﻘﻞ اﻟﻤﻬﺮة ﻳﺤﻤﻠﻮن أﻛﺜﺮ، واﻟﺠﺮﻳﻤﺔ ﺗﻨﺸﺄ ﺣﻴﺚ ﻻ أﻣﺎن، واﻻﻋﺘﻘﺎل ﻳﺤﺰن أﺳﺮة اﻟﻤﻌﺘﻘَﻞ ﻧﻔﺴﻪ.",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "ﺳﺎﺋﻘﻮ اﻟﻨﻘﻞ اﻟﻤﻬﺮة ﻳﺤﻤﻠﻮن أﻛﺜﺮ، واﻟﺠﺮﻳﻤﺔ ﺗﻨﺸﺄ ﺣﻴﺚ ﻻ أﻣﺎن، واﻻﻋﺘﻘﺎل ﻳﺤﺰن أﺳﺮة اﻟﻤﻌﺘﻘَﻞ ﻧﻔﺴﻪ، واﻟﻤﺜﻠﻴﻮن ﻻ ﻳﺘﺰوﺟﻮن إﻻ ﻣﺜﻠﻴﻴﻦ.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "ﺳﻴﻘﻮم أﺣﺪ أﻓﺮاد اﻟﺸﺮﻃﺔ ﺑﺎﻋﺘﻘﺎل اﻟﺸﺨﺺ اﻟﻤﺴﺘﻬﺪف واﺣﺘﺠﺎزه. وﺗﺘﻮﻗﻒ اﻟﻤﺪة ﻋﻠﻰ اﻟﺴﺠﻦ. ﺳﻴﻘﻠﻞ ﻫﺬا اﺣﺘﺮام اﻟﻤﺴﺘﻬﺪف وأﺳﺮﺗﻪ.",
 	["(not installed)"] = "(ﻏﻴﺮ ﻣﺜﺒّﺖ)",
 	["GitHub releases"] = "إﺻﺪارات GitHub",
@@ -5082,7 +5149,6 @@ WORDS["arabic"] = {
 	["A window with no frame over the whole screen."] = "ﻧﺎﻓﺬة ﺑﻼ إﻃﺎر ﺗﻐﻄﻲ اﻟﺸﺎﺷﺔ ﻛﻠﻬﺎ.",
 	["Large city crash fix"] = "إﺻﻼح اﻧﻬﻴﺎر اﻟﻤﺪن اﻟﻜﺒﻴﺮة",
 	["Stops a crash in very large cities."] = "ﻳﻤﻨﻊ اﻧﻬﻴﺎر اﻟﻠﻌﺒﺔ ﻓﻲ اﻟﻤﺪن اﻟﻜﺒﻴﺮة ﺟﺪاً.",
-	["Build roads along steeper hillsides."] = "ﺷﻖ اﻟﻄﺮق ﻋﻠﻰ ﺳﻔﻮح أﺷﺪ اﻧﺤﺪاراً.",
 	["Keep old buildings"] = "اﻹﺑﻘﺎء ﻋﻠﻰ اﻟﻤﺒﺎﻧﻲ اﻟﻘﺪﻳﻤﺔ",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "ﻳﻀﻴﻒ راﺑﻄًﺎ ﻓﻲ ﻗﺎﺋﻤﺔ اﻟﺒﻨﺎء ﻟﻠﻤﺒﺎﻧﻲ اﻟﺘﻲ ﺣﻠّﺖ ﻣﺤﻠﻬﺎ ﻣﺒﺎنٍ ﺟﺪﻳﺪة.",
 	["Show old buildings"] = "ﻋﺮض اﻟﻤﺒﺎﻧﻲ اﻟﻘﺪﻳﻤﺔ",
@@ -5106,6 +5172,17 @@ WORDS["arabic"] = {
 	["Before the update"] = "ﻗﺒﻞ اﻟﺘﺤﺪﻳﺚ",
 	["Remove Twitter and Facebook"] = "إزاﻟﺔ Twitter و Facebook",
 	["Their buttons and links in the menus."] = "أزرارﻫﻤﺎ ورواﺑﻄﻬﻤﺎ ﻓﻲ اﻟﻘﻮاﺋﻢ.",
+	["Same-sex couples"] = "اﻷزواج اﻟﻤﺜﻠﻴﻮن",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "ﻓﻲ اﻟﻠﻌﺒﺔ اﻷﺻﻠﻴﺔ 20% ﻣﺜﻠﻴﻮن. ﻳﺘﺰوﺟﻮن ﺑﻌﺪ ﻣﺮﺳﻮم زواج اﻟﻤﺜﻠﻴﻴﻦ.",
+	["Rain intensity"] = "ﺷﺪة اﻟﻤﻄﺮ",
+	["How many raindrops fall."] = "ﻋﺪد ﻗﻄﺮات اﻟﻤﻄﺮ اﻟﻤﺘﺴﺎﻗﻄﺔ.",
+	["Raindrops"] = "ﻗﻄﺮات اﻟﻤﻄﺮ",
+	["How bright the falling drops look."] = "ﻣﺪى ﺳﻄﻮع اﻟﻘﻄﺮات اﻟﻤﺘﺴﺎﻗﻄﺔ.",
+	["Darker drops"] = "ﻗﻄﺮات أﻏﻤﻖ",
+	["Brighter drops"] = "ﻗﻄﺮات أﺳﻄﻊ",
+	["A bit steeper"] = "أﺷﺪ ﻗﻠﻴﻼ",
+	["Build roads on land the map keeps closed."] = "ﺷﻖ اﻟﻄﺮق ﻋﻠﻰ أراض ﺗُﺒﻘﻴﻬﺎ اﻟﺨﺮﻳﻄﺔ ﻣﻐﻠﻘﺔ.",
+	["Needs Setup's game program fix."] = "ﻳﺘﻄﻠﺐ إﺻﻼح ﺑﺮﻧﺎﻣﺞ اﻟﻠﻌﺒﺔ ﻣﻦ ﺑﺮﻧﺎﻣﺞ إﻋﺪاد اﻟﻤﻮد.",
 }
 WORDS["chinese"] = {
 	["Presets"] = "预设",
@@ -5255,7 +5332,6 @@ WORDS["chinese"] = {
 	["Traffic fixes"] = "交通修复",
 	["Cars keep intersections clear and drive around traffic jams."] = "汽车不堵住路口，并绕开堵车路段。",
 	["Roads in more places"] = "更多地方可修路",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "在地图封闭的土地上和更陡的山坡上修路。",
 	["Chart fixes"] = "图表修复",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "修正年鉴图表中的线条和年份，并让颜色更容易区分。",
 	["The extra land stays open in this city, because you built on it."] = "额外的土地在这座城市里保持开放，因为你在上面建了建筑。",
@@ -5416,7 +5492,7 @@ WORDS["chinese"] = {
 	["Darker"] = "更暗",
 	["Language and Fonts"] = "语言与字体",
 	["Game bug fixes"] = "游戏错误修复",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "熟练的运输工运得更多，犯罪出现在治安差的地方，逮捕会让被捕者自己的家人难过。",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "熟练的运输工运得更多，犯罪出现在治安差的地方，逮捕会让被捕者自己的家人难过，同性恋者只与同性恋者结婚。",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "由一名警察将目标逮捕并关押。关押多久取决于监狱。目标及其家人的尊敬度下降。",
 	["(not installed)"] = "（未安装）",
 	["GitHub releases"] = "GitHub 发布页",
@@ -5428,7 +5504,6 @@ WORDS["chinese"] = {
 	["A window with no frame over the whole screen."] = "覆盖整个屏幕的无边框窗口。",
 	["Large city crash fix"] = "大城市崩溃修复",
 	["Stops a crash in very large cities."] = "防止超大城市中的游戏崩溃。",
-	["Build roads along steeper hillsides."] = "在更陡的山坡上修路。",
 	["Keep old buildings"] = "保留旧建筑",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "在建造菜单里加一个链接，可以回到被新建筑替代的旧建筑。",
 	["Show old buildings"] = "显示旧建筑",
@@ -5452,6 +5527,17 @@ WORDS["chinese"] = {
 	["Before the update"] = "更新之前",
 	["Remove Twitter and Facebook"] = "移除 Twitter 和 Facebook",
 	["Their buttons and links in the menus."] = "菜单里它们的按钮和链接。",
+	["Same-sex couples"] = "同性伴侣",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "原版游戏里有20%的人是同性恋。颁布同性婚姻法令后他们才结婚。",
+	["Rain intensity"] = "降雨强度",
+	["How many raindrops fall."] = "落下多少雨滴。",
+	["Raindrops"] = "雨滴",
+	["How bright the falling drops look."] = "落下的雨滴看起来有多亮。",
+	["Darker drops"] = "较暗的雨滴",
+	["Brighter drops"] = "更亮的雨滴",
+	["A bit steeper"] = "稍陡",
+	["Build roads on land the map keeps closed."] = "在地图封闭的土地上修路。",
+	["Needs Setup's game program fix."] = "需要 Setup 的游戏程序修复。",
 }
 WORDS["french"] = {
 	["Presets"] = "Préréglages",
@@ -5597,7 +5683,6 @@ WORDS["french"] = {
 	["Traffic fixes"] = "Correctifs du trafic",
 	["Cars keep intersections clear and drive around traffic jams."] = "Les voitures dégagent les carrefours et contournent les bouchons.",
 	["Roads in more places"] = "Des routes partout",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "Construisez des routes sur les terrains fermés par la carte et sur des pentes plus fortes.",
 	["Chart fixes"] = "Correctifs des graphiques",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Corrige les lignes et les années des graphiques de l'almanach, et rend les couleurs plus faciles à distinguer.",
 	["The extra land stays open in this city, because you built on it."] = "Dans cette ville, les terrains ajoutés restent ouverts, car vous y avez déjà construit.",
@@ -5757,7 +5842,7 @@ WORDS["french"] = {
 	["Darker"] = "Plus sombres",
 	["Language and Fonts"] = "Langue et polices",
 	["Game bug fixes"] = "Bogues du jeu corrigés",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Les routiers qualifiés transportent davantage, le crime naît là où l'on n'est pas en sécurité, et une arrestation affecte la famille de la personne arrêtée.",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "Les routiers qualifiés transportent davantage, le crime naît là où l'on n'est pas en sécurité, une arrestation affecte la famille de la personne arrêtée, et les gays n'épousent que des gays.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Un agent de police arrête la cible et l'emprisonne. La durée dépend de la prison. Cela diminue le respect de la cible et de sa famille.",
 	["(not installed)"] = "(non installé)",
 	["GitHub releases"] = "Versions sur GitHub",
@@ -5769,7 +5854,6 @@ WORDS["french"] = {
 	["A window with no frame over the whole screen."] = "Une fenêtre sans cadre sur tout l'écran.",
 	["Large city crash fix"] = "Plantage des grandes villes",
 	["Stops a crash in very large cities."] = "Évite un plantage dans les très grandes villes.",
-	["Build roads along steeper hillsides."] = "Des routes le long de coteaux plus raides.",
 	["Keep old buildings"] = "Garder les anciens bâtiments",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Ajoute au menu de construction un lien vers les bâtiments remplacés.",
 	["Show old buildings"] = "Voir les anciens bâtiments",
@@ -5793,6 +5877,17 @@ WORDS["french"] = {
 	["Before the update"] = "Avant la mise à jour",
 	["Remove Twitter and Facebook"] = "Retirer Twitter et Facebook",
 	["Their buttons and links in the menus."] = "Leurs boutons et liens dans les menus.",
+	["Same-sex couples"] = "Couples de même sexe",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "Jeu d'origine : 20 % de gays. Mariage : décret « Mariages homosexuels ».",
+	["Rain intensity"] = "Intensité de la pluie",
+	["How many raindrops fall."] = "Le nombre de gouttes qui tombent.",
+	["Raindrops"] = "Gouttes de pluie",
+	["How bright the falling drops look."] = "La luminosité des gouttes qui tombent.",
+	["Darker drops"] = "Gouttes plus sombres",
+	["Brighter drops"] = "Gouttes plus claires",
+	["A bit steeper"] = "Un peu plus raide",
+	["Build roads on land the map keeps closed."] = "Construisez des routes sur les terrains fermés par la carte.",
+	["Needs Setup's game program fix."] = "Nécessite le correctif du programme du jeu (Setup).",
 }
 WORDS["german"] = {
 	["Presets"] = "Voreinstellungen",
@@ -5938,7 +6033,6 @@ WORDS["german"] = {
 	["Traffic fixes"] = "Verkehrskorrekturen",
 	["Cars keep intersections clear and drive around traffic jams."] = "Autos halten Kreuzungen frei und umfahren Staus.",
 	["Roads in more places"] = "Straßen an mehr Orten",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "Bauen Sie Straßen auf Land, das die Karte sperrt, und an steileren Hängen.",
 	["Chart fixes"] = "Diagrammkorrekturen",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Berichtigt Linien und Jahre in den Diagrammen des Journals und macht die Farben leichter unterscheidbar.",
 	["The extra land stays open in this city, because you built on it."] = "Das zusätzliche Land bleibt in dieser Stadt offen, weil Sie darauf gebaut haben.",
@@ -6099,7 +6193,7 @@ WORDS["german"] = {
 	["Darker"] = "Dunkler",
 	["Language and Fonts"] = "Sprache und Schriften",
 	["Game bug fixes"] = "Spielfehler behoben",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Geübte Lkw-Fahrer laden mehr, Kriminalität entsteht dort, wo es unsicher ist, und eine Verhaftung trifft die Familie des Verhafteten.",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "Geübte Lkw-Fahrer laden mehr, Kriminalität entsteht dort, wo es unsicher ist, eine Verhaftung trifft die Familie des Verhafteten, und Homosexuelle heiraten nur Homosexuelle.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Ein Polizist wird die Zielperson verhaften. Die Dauer der Haft hängt vom Gefängnis ab. Dies verringert das Ansehen bei der Zielperson und ihrer Familie.",
 	["(not installed)"] = "(nicht installiert)",
 	["GitHub releases"] = "Downloads auf GitHub",
@@ -6111,7 +6205,6 @@ WORDS["german"] = {
 	["A window with no frame over the whole screen."] = "Ein Fenster ohne Rahmen über den ganzen Schirm.",
 	["Large city crash fix"] = "Absturz in großen Städten",
 	["Stops a crash in very large cities."] = "Verhindert einen Absturz in sehr großen Städten.",
-	["Build roads along steeper hillsides."] = "Straßen an steileren Hängen.",
 	["Keep old buildings"] = "Alte Gebäude behalten",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Ein Link im Baumenü führt zurück zu den Gebäuden, die ersetzt wurden.",
 	["Show old buildings"] = "Alte Gebäude zeigen",
@@ -6135,6 +6228,17 @@ WORDS["german"] = {
 	["Before the update"] = "Vor dem Update",
 	["Remove Twitter and Facebook"] = "Twitter und Facebook entfernen",
 	["Their buttons and links in the menus."] = "Ihre Knöpfe und Links in den Menüs.",
+	["Same-sex couples"] = "Gleichgeschlechtliche Paare",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "Im Original sind 20 % homosexuell. Heirat erst nach dem Erlass.",
+	["Rain intensity"] = "Regenstärke",
+	["How many raindrops fall."] = "Wie viele Tropfen fallen.",
+	["Raindrops"] = "Regentropfen",
+	["How bright the falling drops look."] = "Wie hell die fallenden Tropfen wirken.",
+	["Darker drops"] = "Dunklere Tropfen",
+	["Brighter drops"] = "Hellere Tropfen",
+	["A bit steeper"] = "Etwas steiler",
+	["Build roads on land the map keeps closed."] = "Bauen Sie Straßen auf Land, das die Karte sperrt.",
+	["Needs Setup's game program fix."] = "Braucht die Korrektur am Spielprogramm aus dem Setup.",
 }
 WORDS["italian"] = {
 	["Presets"] = "Preimpostazioni",
@@ -6280,7 +6384,6 @@ WORDS["italian"] = {
 	["Traffic fixes"] = "Correzioni del traffico",
 	["Cars keep intersections clear and drive around traffic jams."] = "Le auto lasciano liberi gli incroci ed evitano gli ingorghi.",
 	["Roads in more places"] = "Strade in più posti",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "Costruisci strade anche dove la mappa non lo permette e su pendii più ripidi.",
 	["Chart fixes"] = "Correzioni dei grafici",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Corregge linee e anni nei grafici dell'almanacco e rende i colori più facili da distinguere.",
 	["The extra land stays open in this city, because you built on it."] = "Il terreno in più resta disponibile in questa città, perché ci hai costruito sopra.",
@@ -6441,7 +6544,7 @@ WORDS["italian"] = {
 	["Darker"] = "Più buio",
 	["Language and Fonts"] = "Lingua e caratteri",
 	["Game bug fixes"] = "Correzioni dei bug del gioco",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "I camionisti esperti trasportano di più, il crimine nasce dove manca la sicurezza e un arresto turba la famiglia dell'arrestato.",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "I camionisti esperti trasportano di più, il crimine nasce dove manca la sicurezza, un arresto turba la famiglia dell'arrestato e gli omosessuali sposano solo omosessuali.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Un poliziotto arresterà l'obiettivo e lo terrà in carcere. La durata dipende dal carcere. Tale atto ridurrà il rispetto di questa persona e della sua famiglia.",
 	["(not installed)"] = "(non installato)",
 	["GitHub releases"] = "Versioni su GitHub",
@@ -6453,7 +6556,6 @@ WORDS["italian"] = {
 	["A window with no frame over the whole screen."] = "Una finestra senza cornice a tutto schermo.",
 	["Large city crash fix"] = "Crash nelle grandi città",
 	["Stops a crash in very large cities."] = "Evita un crash nelle città molto grandi.",
-	["Build roads along steeper hillsides."] = "Strade lungo pendii più ripidi.",
 	["Keep old buildings"] = "Mantieni i vecchi edifici",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Aggiunge al menu di costruzione un link agli edifici sostituiti.",
 	["Show old buildings"] = "Mostra i vecchi edifici",
@@ -6477,6 +6579,17 @@ WORDS["italian"] = {
 	["Before the update"] = "Prima dell'aggiornamento",
 	["Remove Twitter and Facebook"] = "Rimuovi Twitter e Facebook",
 	["Their buttons and links in the menus."] = "I loro pulsanti e collegamenti nei menu.",
+	["Same-sex couples"] = "Coppie dello stesso sesso",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "Gioco originale: 20% omosessuali. Si sposano solo dopo l'editto.",
+	["Rain intensity"] = "Intensità della pioggia",
+	["How many raindrops fall."] = "Quante gocce cadono.",
+	["Raindrops"] = "Gocce di pioggia",
+	["How bright the falling drops look."] = "Quanto appaiono luminose le gocce che cadono.",
+	["Darker drops"] = "Gocce più scure",
+	["Brighter drops"] = "Gocce più chiare",
+	["A bit steeper"] = "Poco più ripida",
+	["Build roads on land the map keeps closed."] = "Costruisci strade anche dove la mappa non lo permette.",
+	["Needs Setup's game program fix."] = "Richiede la correzione del programma del gioco (Setup).",
 }
 WORDS["japanese"] = {
 	["Presets"] = "プリセット",
@@ -6626,7 +6739,6 @@ WORDS["japanese"] = {
 	["Traffic fixes"] = "交通の修正",
 	["Cars keep intersections clear and drive around traffic jams."] = "車が交差点をふさがず、渋滞を避けて走ります。",
 	["Roads in more places"] = "道路を敷ける場所を増やす",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "通常は建設できない土地や、より急な斜面にも道路を敷けます。",
 	["Chart fixes"] = "グラフの修正",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "年鑑のグラフの線と年を直し、色を見分けやすくします。",
 	["The extra land stays open in this city, because you built on it."] = "広げた土地に建物を建てたため、この都市ではその土地を引き続き使えます。",
@@ -6787,7 +6899,7 @@ WORDS["japanese"] = {
 	["Darker"] = "もっと暗い",
 	["Language and Fonts"] = "言語とフォント",
 	["Game bug fixes"] = "ゲームの不具合修正",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "熟練したトラック運転手はより多く運び、犯罪は治安の悪い所で生まれ、逮捕されると逮捕された人の家族が心を痛めます。",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "熟練したトラック運転手はより多く運び、犯罪は治安の悪い所で生まれ、逮捕されると逮捕された人の家族が心を痛め、同性愛者は同性愛者とだけ結婚します。",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "警察官が対象を逮捕して拘留します。拘留の期間は刑務所によって異なります。対象とその家族の敬意が下がります。",
 	["(not installed)"] = "（未導入）",
 	["GitHub releases"] = "GitHubの配布ページ",
@@ -6799,7 +6911,6 @@ WORDS["japanese"] = {
 	["A window with no frame over the whole screen."] = "画面全体を覆う枠なしウィンドウ。",
 	["Large city crash fix"] = "大都市のクラッシュ修正",
 	["Stops a crash in very large cities."] = "非常に大きな都市でのクラッシュを防ぎます。",
-	["Build roads along steeper hillsides."] = "より急な斜面に道路を敷きます。",
 	["Keep old buildings"] = "旧式の建物を残す",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "建設メニューに、新しい建物に置き換わった建物へ戻るリンクを追加します。",
 	["Show old buildings"] = "旧式の建物を表示",
@@ -6823,6 +6934,17 @@ WORDS["japanese"] = {
 	["Before the update"] = "更新の前",
 	["Remove Twitter and Facebook"] = "TwitterとFacebookを削除",
 	["Their buttons and links in the menus."] = "メニュー内のそれらのボタンとリンク。",
+	["Same-sex couples"] = "同性カップル",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "元のゲームでは20%が同性愛者です。結婚には同性婚の布告が必要です。",
+	["Rain intensity"] = "雨の強さ",
+	["How many raindrops fall."] = "降る雨粒の数です。",
+	["Raindrops"] = "雨粒",
+	["How bright the falling drops look."] = "降る雨粒の明るさです。",
+	["Darker drops"] = "暗めの雨粒",
+	["Brighter drops"] = "明るい雨粒",
+	["A bit steeper"] = "少し急",
+	["Build roads on land the map keeps closed."] = "通常は建設できない土地にも道路を敷けます。",
+	["Needs Setup's game program fix."] = "Setupの「ゲームプログラムの修正」が必要です。",
 }
 WORDS["koreana"] = {
 	["Presets"] = "프리셋",
@@ -6972,7 +7094,6 @@ WORDS["koreana"] = {
 	["Traffic fixes"] = "교통 개선",
 	["Cars keep intersections clear and drive around traffic jams."] = "자동차가 교차로를 비워 두고, 막힌 길은 돌아서 갑니다.",
 	["Roads in more places"] = "도로 건설 범위 확대",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "지도에서 막아 둔 땅과 더 가파른 비탈에도 도로를 놓을 수 있습니다.",
 	["Chart fixes"] = "그래프 개선",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "연감 그래프의 선과 연도를 바로잡고, 색을 구별하기 쉽게 합니다.",
 	["The extra land stays open in this city, because you built on it."] = "추가된 땅에 이미 건물을 지었기 때문에, 이 도시에서는 그 땅이 계속 열려 있습니다.",
@@ -7133,7 +7254,7 @@ WORDS["koreana"] = {
 	["Darker"] = "더 어둡게",
 	["Language and Fonts"] = "언어 및 글꼴",
 	["Game bug fixes"] = "게임 오류 수정",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "숙련된 운송직원은 더 많이 나르고, 범죄는 안전하지 않은 곳에서 생기며, 체포는 체포된 사람의 가족을 속상하게 합니다.",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "숙련된 운송직원은 더 많이 나르고, 범죄는 안전하지 않은 곳에서 생기며, 체포는 체포된 사람의 가족을 속상하게 하고, 동성애자는 동성애자하고만 결혼합니다.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "경찰관이 대상을 체포해 구금합니다. 구금 기간은 감옥에 따라 다릅니다. 대상과 그 가족의 존경심이 감소합니다.",
 	["(not installed)"] = "(설치 안 됨)",
 	["GitHub releases"] = "GitHub 배포 페이지",
@@ -7145,7 +7266,6 @@ WORDS["koreana"] = {
 	["A window with no frame over the whole screen."] = "화면 전체를 덮는 테두리 없는 창입니다.",
 	["Large city crash fix"] = "대도시 튕김 수정",
 	["Stops a crash in very large cities."] = "아주 큰 도시에서 튕기는 것을 막습니다.",
-	["Build roads along steeper hillsides."] = "더 가파른 비탈에도 도로를 놓습니다.",
 	["Keep old buildings"] = "이전 건물 유지",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "새 건물로 바뀐 이전 건물을 볼 수 있는 링크를 건설 메뉴에 추가합니다.",
 	["Show old buildings"] = "이전 건물 보기",
@@ -7169,6 +7289,17 @@ WORDS["koreana"] = {
 	["Before the update"] = "업데이트 전",
 	["Remove Twitter and Facebook"] = "Twitter와 Facebook 제거",
 	["Their buttons and links in the menus."] = "메뉴에 있는 해당 버튼과 링크.",
+	["Same-sex couples"] = "동성 커플",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "원래 게임은 20%가 동성애자입니다. 동성 결혼 칙령 후에 결혼합니다.",
+	["Rain intensity"] = "비의 세기",
+	["How many raindrops fall."] = "내리는 빗방울의 수입니다.",
+	["Raindrops"] = "빗방울",
+	["How bright the falling drops look."] = "내리는 빗방울의 밝기입니다.",
+	["Darker drops"] = "어두운 빗방울",
+	["Brighter drops"] = "더 밝은 빗방울",
+	["A bit steeper"] = "조금 더 가파르게",
+	["Build roads on land the map keeps closed."] = "지도에서 막아 둔 땅에도 도로를 놓을 수 있습니다.",
+	["Needs Setup's game program fix."] = "설치 프로그램의 게임 프로그램 수정이 필요합니다.",
 }
 WORDS["polish"] = {
 	["Presets"] = "Gotowe ustawienia",
@@ -7315,7 +7446,6 @@ WORDS["polish"] = {
 	["Traffic fixes"] = "Poprawki ruchu",
 	["Cars keep intersections clear and drive around traffic jams."] = "Auta nie blokują skrzyżowań i omijają korki.",
 	["Roads in more places"] = "Drogi w nowych miejscach",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "Buduj drogi na terenie zamkniętym przez mapę i na bardziej stromych zboczach.",
 	["Chart fixes"] = "Poprawki wykresów",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Poprawia linie i lata na wykresach w almanachu, a kolory łatwiej odróżnić.",
 	["The extra land stays open in this city, because you built on it."] = "Dodatkowy teren pozostaje otwarty w tym mieście, bo coś na nim stoi.",
@@ -7476,7 +7606,7 @@ WORDS["polish"] = {
 	["Darker"] = "Ciemniejsze",
 	["Language and Fonts"] = "Język i czcionki",
 	["Game bug fixes"] = "Poprawki błędów gry",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Wprawni kierowcy ciężarówek przewożą więcej, przestępczość rodzi się tam, gdzie jest niebezpiecznie, a aresztowanie martwi rodzinę aresztowanego.",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "Wprawni kierowcy ciężarówek przewożą więcej, przestępczość rodzi się tam, gdzie jest niebezpiecznie, aresztowanie martwi rodzinę aresztowanego, a geje i lesbijki biorą ślub tylko między sobą.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Policjant aresztuje i przetrzyma wybraną osobę. Jak długo, zależy od więzienia. Obniży to szacunek u celu i jego rodziny.",
 	["(not installed)"] = "(nie zainstalowano)",
 	["GitHub releases"] = "Wydania na GitHubie",
@@ -7488,7 +7618,6 @@ WORDS["polish"] = {
 	["A window with no frame over the whole screen."] = "Okno bez ramki na cały ekran.",
 	["Large city crash fix"] = "Awaria w dużych miastach",
 	["Stops a crash in very large cities."] = "Zapobiega awarii w bardzo dużych miastach.",
-	["Build roads along steeper hillsides."] = "Drogi wzdłuż bardziej stromych zboczy.",
 	["Keep old buildings"] = "Zachowaj stare budynki",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Dodaje w menu budowy link do budynków zastąpionych przez nowe.",
 	["Show old buildings"] = "Pokaż stare budynki",
@@ -7512,6 +7641,17 @@ WORDS["polish"] = {
 	["Before the update"] = "Przed aktualizacją",
 	["Remove Twitter and Facebook"] = "Usuń Twittera i Facebooka",
 	["Their buttons and links in the menus."] = "Ich przyciski i odnośniki w menu.",
+	["Same-sex couples"] = "Pary jednopłciowe",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "W oryginale 20% to geje i lesbijki. Ślub dopiero po dekrecie.",
+	["Rain intensity"] = "Natężenie deszczu",
+	["How many raindrops fall."] = "Ile kropel spada.",
+	["Raindrops"] = "Krople deszczu",
+	["How bright the falling drops look."] = "Jak jasne są spadające krople.",
+	["Darker drops"] = "Ciemniejsze krople",
+	["Brighter drops"] = "Jaśniejsze krople",
+	["A bit steeper"] = "Nieco bardziej strome",
+	["Build roads on land the map keeps closed."] = "Buduj drogi na terenie zamkniętym przez mapę.",
+	["Needs Setup's game program fix."] = "Wymaga poprawki programu gry z instalatora (Setup).",
 }
 WORDS["russian"] = {
 	["Presets"] = "Предустановки",
@@ -7661,7 +7801,6 @@ WORDS["russian"] = {
 	["Traffic fixes"] = "Исправления трафика",
 	["Cars keep intersections clear and drive around traffic jams."] = "Машины не перекрывают перекрёстки и объезжают пробки.",
 	["Roads in more places"] = "Больше мест для дорог",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "Стройте дороги там, где карта это запрещает, и на более крутых склонах.",
 	["Chart fixes"] = "Исправления графиков",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Исправляет линии и годы на графиках альманаха и делает цвета различимее.",
 	["The extra land stays open in this city, because you built on it."] = "Дополнительные участки в этом городе остаются открытыми, потому что вы на них строили.",
@@ -7822,7 +7961,7 @@ WORDS["russian"] = {
 	["Darker"] = "Темнее",
 	["Language and Fonts"] = "Язык и шрифты",
 	["Game bug fixes"] = "Исправления ошибок игры",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Опытные перевозчики возят больше, преступность зарождается там, где небезопасно, а арест огорчает семью самого арестованного.",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "Опытные перевозчики возят больше, преступность зарождается там, где небезопасно, арест огорчает семью самого арестованного, а гомосексуалы женятся только между собой.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Полицейский арестует цель и возьмёт её под стражу. Срок зависит от тюрьмы. Это снизит уважение цели и её семьи.",
 	["(not installed)"] = "(не установлено)",
 	["GitHub releases"] = "Релизы на GitHub",
@@ -7834,7 +7973,6 @@ WORDS["russian"] = {
 	["A window with no frame over the whole screen."] = "Окно без рамки на весь экран.",
 	["Large city crash fix"] = "Вылет в больших городах",
 	["Stops a crash in very large cities."] = "Убирает вылет в очень больших городах.",
-	["Build roads along steeper hillsides."] = "Дороги вдоль более крутых склонов.",
 	["Keep old buildings"] = "Сохранить старые здания",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Добавляет в меню строительства ссылку на здания, которые заменены новыми.",
 	["Show old buildings"] = "Показать старые здания",
@@ -7858,6 +7996,17 @@ WORDS["russian"] = {
 	["Before the update"] = "Перед обновлением",
 	["Remove Twitter and Facebook"] = "Убрать Twitter и Facebook",
 	["Their buttons and links in the menus."] = "Их кнопки и ссылки в меню.",
+	["Same-sex couples"] = "Однополые пары",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "В оригинале гомосексуалов 20%. Браки только после указа.",
+	["Rain intensity"] = "Сила дождя",
+	["How many raindrops fall."] = "Сколько падает капель.",
+	["Raindrops"] = "Капли дождя",
+	["How bright the falling drops look."] = "Насколько яркими выглядят падающие капли.",
+	["Darker drops"] = "Капли темнее",
+	["Brighter drops"] = "Яркие капли",
+	["A bit steeper"] = "Чуть круче",
+	["Build roads on land the map keeps closed."] = "Стройте дороги там, где карта это запрещает.",
+	["Needs Setup's game program fix."] = "Нужно исправление программы игры из Setup.",
 }
 WORDS["spanish"] = {
 	["Presets"] = "Preajustes",
@@ -8004,7 +8153,6 @@ WORDS["spanish"] = {
 	["Traffic fixes"] = "Correcciones del tráfico",
 	["Cars keep intersections clear and drive around traffic jams."] = "Los coches dejan libres los cruces y evitan los atascos.",
 	["Roads in more places"] = "Carreteras en más sitios",
-	["Build roads on land the map keeps closed, and along steeper hillsides."] = "Construye carreteras en zonas que el mapa bloquea y en laderas más empinadas.",
 	["Chart fixes"] = "Correcciones de gráficas",
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Corrige líneas y años en las gráficas del almanaque, y hace que los colores se distingan mejor.",
 	["The extra land stays open in this city, because you built on it."] = "El terreno extra sigue abierto en esta ciudad, porque has construido en él.",
@@ -8165,7 +8313,7 @@ WORDS["spanish"] = {
 	["Darker"] = "Más oscura",
 	["Language and Fonts"] = "Idioma y fuentes",
 	["Game bug fixes"] = "Errores del juego corregidos",
-	["Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family."] = "Los transportistas hábiles cargan más, el crimen surge donde no hay seguridad y una detención afecta a la familia del detenido.",
+	["Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays."] = "Los transportistas hábiles cargan más, el crimen surge donde no hay seguridad, una detención afecta a la familia del detenido y los homosexuales solo se casan con homosexuales.",
 	["A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family."] = "Un policía detendrá y encarcelará al objetivo. La duración depende de la prisión. Esta acción disminuirá el respeto del objetivo y de su familia.",
 	["(not installed)"] = "(no instalado)",
 	["GitHub releases"] = "Versiones en GitHub",
@@ -8177,7 +8325,6 @@ WORDS["spanish"] = {
 	["A window with no frame over the whole screen."] = "Una ventana sin marco en toda la pantalla.",
 	["Large city crash fix"] = "Fallo en ciudades grandes",
 	["Stops a crash in very large cities."] = "Evita un fallo en ciudades muy grandes.",
-	["Build roads along steeper hillsides."] = "Carreteras en laderas más empinadas.",
 	["Keep old buildings"] = "Conservar edificios antiguos",
 	["Adds a link in the build menu back to the buildings that new ones replaced."] = "Añade al menú de construcción un enlace a los edificios reemplazados.",
 	["Show old buildings"] = "Ver edificios antiguos",
@@ -8201,5 +8348,16 @@ WORDS["spanish"] = {
 	["Before the update"] = "Antes de la actualización",
 	["Remove Twitter and Facebook"] = "Quitar Twitter y Facebook",
 	["Their buttons and links in the menus."] = "Sus botones y enlaces en los menús.",
+	["Same-sex couples"] = "Parejas del mismo sexo",
+	["Original game: 20% are gay. They marry once Same-Sex Marriages is passed."] = "Juego original: 20% homosexuales. Se casan solo tras el decreto.",
+	["Rain intensity"] = "Intensidad de la lluvia",
+	["How many raindrops fall."] = "Cuántas gotas caen.",
+	["Raindrops"] = "Gotas de lluvia",
+	["How bright the falling drops look."] = "Lo claras que se ven las gotas al caer.",
+	["Darker drops"] = "Gotas más oscuras",
+	["Brighter drops"] = "Gotas más brillantes",
+	["A bit steeper"] = "Algo más empinada",
+	["Build roads on land the map keeps closed."] = "Construye carreteras en zonas que el mapa bloquea.",
+	["Needs Setup's game program fix."] = "Requiere la corrección del programa del juego (Setup).",
 }
 -- [words end]

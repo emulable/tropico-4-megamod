@@ -1,7 +1,7 @@
 #!/bin/bash
-# Runs walks that LOAD A SAVE, guarding the player's profile: the profile files are copied aside first and put back
-# afterwards if the run changed them, and the save folder is listed before and after (a walk must not save).
-#   bash tools/savetest.sh <walk> [<walk> ...]
+# Runs test scripts that LOAD A SAVE, guarding the player's profile: the profile files are copied aside first and put back
+# afterwards if the run changed them, and the save folder is listed before and after (a script must not save).
+#   bash tools/savetest.sh <script> [<script> ...]
 # The test window stays off-screen and does not keep the keyboard (run-test.ps1, quiet mode); T4_QUIET=0 shows it.
 export T4_QUIET="${T4_QUIET:-1}"
 cd "$(dirname "$0")/.."

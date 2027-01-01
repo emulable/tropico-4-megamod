@@ -20,7 +20,7 @@
 -- Written and measured, but switched off: taking turns at junctions (no gain), a time limit for empty cars that
 -- are on the screen, faster building exits (they let out more cars than the roads take), walking every short trip.
 --
--- Measured with walks/lib/trafficwatch.lua in three busy saved cities; the numbers are in the project notes.
+-- Measured with test-scripts/lib/trafficwatch.lua in three busy saved cities; the numbers are in the project notes.
 -- Nothing is stored in save games: a save made with this file loads without it and the other way round.
 
 g_T4TRAFFIC = rawget(_G, "g_T4TRAFFIC") or {}
@@ -288,7 +288,7 @@ local function wrap_speed_rule(orig)
 					vanish_at[self], watched[self] = nil, nil
 					forget(self)
 					if late then G.vanished = G.vanished + 1 else G.unseen = G.unseen + 1 end
-					if not late and G.on_unseen then pcall(G.on_unseen, self) end	-- (for the test walks)
+					if not late and G.on_unseen then pcall(G.on_unseen, self) end	-- (for the test scripts)
 					self:SetCommand("Disapear")	-- the game's own "remove this car" command (its spelling)
 					return 0, 0
 				end
@@ -327,7 +327,7 @@ local function wrap_setdriver(orig)
 					-- the game removes a car on the spot when it has no garage to go back to (Cars.lua, end of Goto)
 					if hidden then
 						G.unseen = G.unseen + 1
-						if G.on_unseen then pcall(G.on_unseen, self) end	-- (for the test walks)
+						if G.on_unseen then pcall(G.on_unseen, self) end	-- (for the test scripts)
 					end
 					self:SetGarage(false)
 				else

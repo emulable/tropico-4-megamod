@@ -119,7 +119,7 @@ function Say-P([string] $text, [string] $indent = " ") {
 }
 
 if ($UserData -ne "" -and (Test-Path -LiteralPath $UserData -PathType Container)) { $env:APPDATA = $UserData }
-$Version = "5"
+$Version = "6"
 $HomeName = "megamod"                      # the mod's own folder inside the game folder
 $Root = Split-Path $PSScriptRoot -Parent            # the megamod folder this script belongs to
 $Patcher = Join-Path $PSScriptRoot "patch-exe.ps1"
@@ -130,7 +130,7 @@ $PartList = @(
     [pscustomobject]@{ Key = "ui";       File = "ui4k.lua";      Text = (L "Bigger interface on high-resolution screens (adds Options > Visuals > UI Size)"); Plain = "Bigger interface on high-resolution screens (adds Options > Visuals > UI Size)" },
     [pscustomobject]@{ Key = "cursor";   File = "t4cursor.lua";  Text = (L "Bigger mouse cursor, with a shadow (adds Options > General > Cursor Size, Cursor Shadow)"); Plain = "Bigger mouse cursor, with a shadow (adds Options > General > Cursor Size, Cursor Shadow)" },
     [pscustomobject]@{ Key = "graphics"; File = "t4gfx.lua";     Text = (L "Graphics: high detail from the first start, longer view distance, sharper shadows, softer and rarer lightning"); Plain = "Graphics: high detail from the first start, longer view distance, sharper shadows, softer and rarer lightning" },
-    [pscustomobject]@{ Key = "startup";  File = "t4start.lua";   Text = (L "Start-up: no clicking through the logos, less stutter, starts at your screen's resolution"); Plain = "Start-up: no clicking through the logos, less stutter, starts at your screen's resolution" },
+    [pscustomobject]@{ Key = "startup";  File = "t4start.lua";  Also = "_t4keep.lua"; Text = (L "Start-up: no clicking through the logos, less stutter, starts at your screen's resolution"); Plain = "Start-up: no clicking through the logos, less stutter, starts at your screen's resolution" },
     [pscustomobject]@{ Key = "roads";    File = "t4roads.lua";   Text = (L "Roads: fewer 'terrain is unsuitable' refusals"); Plain = "Roads: fewer 'terrain is unsuitable' refusals" },
     [pscustomobject]@{ Key = "traffic";  File = "t4traffic.lua"; Text = (L "Traffic: cars keep junctions clear, fewer jams"); Plain = "Traffic: cars keep junctions clear, fewer jams" },
     [pscustomobject]@{ Key = "people";   File = "t4people.lua";  Text = (L "Almanac: a People in Need page that counts who is without a home, work, food, care, safety"); Plain = "Almanac: a People in Need page that counts who is without a home, work, food, care, safety" },
@@ -867,6 +867,7 @@ function Write-Record([string] $gameDir, [string] $home4, $layout, $allPlaces, $
     $t += (L "NOT TOUCHED")
     $t += "  " + (L "Your saved games and settings (%APPDATA%\Tropico 4), every .hpk archive, every other game file.")
     $t += "  " + (L "While the start-up part is on, the mod itself keeps one spare copy of the game's saved shaders: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. Uninstall deletes it.")
+    $t += "  " + (L "While the start-up part is on, the mod keeps copies of your settings and profile: %APPDATA%\Tropico 4\megamod\backups. Uninstall leaves them.")
     $t += "  " + (L "While the cursor part is on, the mod makes its enlarged cursor pictures in %APPDATA%\Tropico 4\megamod\*.tga, from the game's own. Uninstall deletes them.")
     $t += "  " + (L "While the graphics part is on and sharpening or ambient occlusion is used, the mod keeps its picture effects in %APPDATA%\Tropico 4\megamod\picture_*.fx. Uninstall deletes them.")
     $t += "  " + (L "Music of your own is in %APPDATA%\Tropico 4\megamod\Music. Setup never deletes it, Uninstall neither.")
@@ -911,7 +912,7 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
     }
     if (-not $sameFolder) {
         New-Item -ItemType Directory -Force -Path (Join-Path $home4 "mod"), (Join-Path $home4 "scripts\lang") | Out-Null
-        foreach ($f in "Tropico 4 Megamod Setup.cmd", "Update Tropico 4 Megamod.cmd", "Add Your Own Music.cmd", "README.txt", "Report a Problem.url") {
+        foreach ($f in "Tropico 4 Megamod Setup.cmd", "Update Tropico 4 Megamod.cmd", "Add Your Own Music.cmd", "Reset Graphics Settings.cmd", "README.txt", "Report a Problem.url") {
             if (Test-Path -LiteralPath (Join-Path $Root $f)) { Copy-Item -LiteralPath (Join-Path $Root $f) -Destination (Join-Path $home4 $f) -Force }
         }
         if (Test-Path -LiteralPath (Join-Path $Root "fonts") -PathType Container) {    # the free fonts that come with the mod, with their licences

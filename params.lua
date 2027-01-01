@@ -2,7 +2,7 @@
 -- and mod/ui4k.lua (scale override).
 return {
 	width = 2560, height = 1440, windowed = true, -- windowed = false with 3840x2160 for the real thing
-	scenario = "menu",   -- menu | mouse | game | frames | resize | tiles | bigtext | settings | walk | outline | ink | measure
+	scenario = "menu",   -- menu | mouse | game | frames | resize | tiles | bigtext | settings | screens | outline | ink | measure
 	-- width = false,        -- no video override: start from the game's own saved settings
 	-- loading_text = "...", -- game scenario: every loading-screen tip becomes this text
 	-- keep_settings = false, -- switch off the mod's safe-mode override (run-test.ps1 -CrashMarker tests it)

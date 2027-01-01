@@ -64,6 +64,7 @@ Plik, który instalator miał nadpisać lub usunąć i który nie był identyczn
 NIERUSZONE
 Twoje zapisy i ustawienia (%APPDATA%\Tropico 4), wszystkie archiwa .hpk, wszystkie pozostałe pliki gry.
 Gdy część dotycząca uruchamiania jest włączona, sam mod trzyma jedną zapasową kopię zapisanych shaderów gry: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. Odinstalowanie ją usuwa.
+Gdy część dotycząca uruchamiania jest włączona, mod trzyma kopie twoich ustawień i profilu: %APPDATA%\Tropico 4\megamod\backups. Odinstalowanie je zostawia.
 Gdy część dotycząca kursora jest włączona, mod tworzy z kursorów gry powiększone obrazki w %APPDATA%\Tropico 4\megamod\*.tga. Odinstalowanie je usuwa.
 Gdy część graficzna jest włączona i używane jest wyostrzanie lub okluzja otoczenia, mod trzyma swoje efekty obrazu w %APPDATA%\Tropico 4\megamod\picture_*.fx. Odinstalowanie je usuwa.
 Twoja własna muzyka jest w %APPDATA%\Tropico 4\megamod\Music. Instalator nigdy jej nie usuwa, odinstalowanie też nie.

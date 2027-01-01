@@ -317,4 +317,39 @@ same("broken: stopped", G.rain_voice.stopped, true)
 DayNightCycle:RainFadeOut()
 run(10000)
 same("broken: the game ends the rain", DayNightCycle.rain.started, false)
+-- the drops: which copy each choice takes, in the game's own weather and in one of ours
+do
+	local system = { { class = "Emitter", max_live_count = 600, parts_per_sec = 600, alpha = { from = 60, to = 60 } },
+		{ class = "Resize", start_size_min = 10, start_size_max = 10, end_size = 10, start_size2_min = 100, start_size2_max = 100, end_size2 = 100 } }
+	local made, placed = {}, nil
+	DataInstances.ParticleSystem = { RainNearLocal = system, RainNear = system, RainMiddle = system }
+	g_Classes.Emitter = { new = function(_, t) return t end }
+	g_Classes.Resize, g_Classes.ParticleBehaviorColorize = g_Classes.Emitter, g_Classes.Emitter
+	RGB = RGB or function(r, g, b) return r * 65536 + g * 256 + b end
+	ParticleSystem = { new = function(_, t) made[t.name] = t end }
+	ParticleSystemGetCount = function() return 3 end
+	PlaceParticles = function(name) placed = name end
+	G.rain_voice.failed, G.rain_voice.stopped = 0, false
+	new_city()
+	PrintedLines(function() Msg("Autorun") end)
+	ParticleSystemGetCount()
+	local function drops(weather, look, amount)
+		T4RulesSet("weather", weather) T4RulesSet("raindrops", look) T4RulesSet("rainamount", amount)
+		PlaceParticles("RainNear")
+		return placed
+	end
+	local function shape(name) local s = made[name] return s and (s[1].max_live_count .. " drops, strength " .. s[1].alpha.from .. ", length " .. s[2].end_size2) or "not made" end
+	same("the game's rain, Default drops: its own", drops("game", "original", 100), "RainNear")
+	same("the game's rain, Darker: a copy", drops("game", "darker", 100), "T4RainNear_game_darker_100")
+	same("the game's rain, Darker: the shape", shape(placed), "600 drops, strength 42, length 100")
+	same("the game's rain, Brighter: a copy", drops("game", "mod", 100), "T4RainNear_game_mod_100")
+	same("the game's rain, Brighter: the shape", shape(placed), "600 drops, strength 120, length 100")
+	same("the game's rain, Default, half the drops", drops("game", "original", 50), "T4RainNear_game_original_50")
+	same("the game's rain, Default, half: the shape", shape(placed), "300 drops, strength 60, length 100")
+	same("our rain, Default drops", drops("rain", "original", 100), "T4RainNear_rain_original_100")
+	same("our rain, Default drops: the game's shape", shape(placed), "1320 drops, strength 60, length 100")
+	same("our rain, Brighter drops", shape(drops("rain", "mod", 100)), "1320 drops, strength 120, length 140")
+	same("our rain, Darker drops", shape(drops("rain", "darker", 100)), "1320 drops, strength 48, length 140")
+	T4RulesSet("weather", "game") T4RulesSet("raindrops", "darker") T4RulesSet("rainamount", 100)
+end
 report("offline/rain")

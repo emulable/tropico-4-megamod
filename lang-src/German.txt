@@ -145,7 +145,6 @@ Nur meine Musik
 Verkehrskorrekturen
 Autos halten Kreuzungen frei und umfahren Staus.
 Straßen an mehr Orten
-Bauen Sie Straßen auf Land, das die Karte sperrt, und an steileren Hängen.
 Diagrammkorrekturen
 Berichtigt Linien und Jahre in den Diagrammen des Journals und macht die Farben leichter unterscheidbar.
 Das zusätzliche Land bleibt in dieser Stadt offen, weil Sie darauf gebaut haben.
@@ -342,7 +341,7 @@ Arabisch
 Dunkler
 Sprache und Schriften
 Spielfehler behoben
-Geübte Lkw-Fahrer laden mehr, Kriminalität entsteht dort, wo es unsicher ist, und eine Verhaftung trifft die Familie des Verhafteten.
+Geübte Lkw-Fahrer laden mehr, Kriminalität entsteht dort, wo es unsicher ist, eine Verhaftung trifft die Familie des Verhafteten, und Homosexuelle heiraten nur Homosexuelle.
 Ein Polizist wird die Zielperson verhaften. Die Dauer der Haft hängt vom Gefängnis ab. Dies verringert das Ansehen bei der Zielperson und ihrer Familie.
 (nicht installiert)
 Downloads auf GitHub
@@ -354,7 +353,6 @@ Randloser Vollbildmodus
 Ein Fenster ohne Rahmen über den ganzen Schirm.
 Absturz in großen Städten
 Verhindert einen Absturz in sehr großen Städten.
-Straßen an steileren Hängen.
 Alte Gebäude behalten
 Ein Link im Baumenü führt zurück zu den Gebäuden, die ersetzt wurden.
 Alte Gebäude zeigen
@@ -378,3 +376,14 @@ NACH UPDATES SUCHEN
 Vor dem Update
 Twitter und Facebook entfernen
 Ihre Knöpfe und Links in den Menüs.
+Gleichgeschlechtliche Paare
+Im Original sind 20 % homosexuell. Heirat erst nach dem Erlass.
+Regenstärke
+Wie viele Tropfen fallen.
+Regentropfen
+Wie hell die fallenden Tropfen wirken.
+Dunklere Tropfen
+Hellere Tropfen
+Etwas steiler
+Bauen Sie Straßen auf Land, das die Karte sperrt.
+Braucht die Korrektur am Spielprogramm aus dem Setup.

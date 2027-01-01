@@ -359,7 +359,7 @@
 		"The grown-ups say they aren't hungry, but I know they are.",
 	},
 	c_moved = {
-		"We moved again! I had just made friends.",
+		"We moved again! New friends, new dogs, new trees!",
 		"This is our {nth} house. I hope we can stay here.",
 		"We've moved {times}. I always have to carry the lamp!",
 		"I miss our old house because it had a lizard!",
@@ -387,7 +387,7 @@
 		"Are we rich now? Everything is so much nicer!",
 	},
 	c_years_down = {
-		"Nobody at home wants to play with me anymore.",
-		"Papa never carries me on his shoulders now.",
-		"We used to laugh at supper. Now nobody talks.",
+		"Mama has been quiet, so I drew her a very big sun.",
+		"I'm big enough to carry the water now. Look!",
+		"I made a funny face at supper until somebody laughed.",
 	},

@@ -1,3 +1,0 @@
--- Traffic in the "Max" city with the game's own junction rule (5 game minutes at double speed).
-local ok, lib = pdofile("ui4k-dev/walks/lib/trafficwatch.lua")
-return lib{ save = "Max", game_seconds = 300, speed = 3, max_real = 280 }

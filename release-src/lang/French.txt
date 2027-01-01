@@ -64,6 +64,7 @@ Un fichier que Setup allait écraser ou supprimer, et qui n'était pas identique
 NON TOUCHÉS
 Vos parties sauvegardées et vos réglages (%APPDATA%\Tropico 4), toutes les archives .hpk, tous les autres fichiers du jeu.
 Tant que le module de démarrage est actif, le mod garde lui-même une copie de réserve des shaders enregistrés par le jeu : %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. La désinstallation la supprime.
+Tant que le module de démarrage est actif, le mod garde des copies de vos réglages et de votre profil : %APPDATA%\Tropico 4\megamod\backups. La désinstallation les laisse en place.
 Tant que le module du curseur est actif, le mod crée ses images de curseur agrandies dans %APPDATA%\Tropico 4\megamod\*.tga, à partir de celles du jeu. La désinstallation les supprime.
 Tant que le module des graphismes est actif et que la netteté ou l'occlusion ambiante est utilisée, le mod garde ses effets d'image dans %APPDATA%\Tropico 4\megamod\picture_*.fx. La désinstallation les supprime.
 Votre musique est dans %APPDATA%\Tropico 4\megamod\Music. Setup ne la supprime jamais, la désinstallation non plus.

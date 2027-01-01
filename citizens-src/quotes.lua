@@ -4,7 +4,8 @@
 -- The game keeps its quotes in one list (tips.data, Game/tips.lua) and draws a few by chance each time a loading
 -- screen opens. These are added to that list, in the game's own form: the quote, an empty line, the name between
 -- two stars. The game has each of its quotes in the list twice (developer 0 and 1) and draws from all of them, so
--- these go in twice too, or they would come up half as often. They are in English in every language of the game. Where each one comes from stands behind it; add
+-- these go in twice too, or they would come up half as often. They are in English unless the
+-- mod's language file has them in its own (G.QUOTES, lang/<Language>/quotes.txt, the same order). Where each one comes from stands behind it; add
 -- one only with a solid source, word for word, as one unbroken passage (nothing joined, nothing left out). To add a quote, add a line.
 local function add_quotes()
 	local list = rawget(_G, "tips") and tips.data
@@ -29,6 +30,9 @@ local function add_quotes()
 		{ "No... I will land in New York like this. I have a moral one... A moral vest. It's strong.", "Fidel Castro, asked about his bulletproof vest" },	-- on the plane to New York, October 1979 (PBS, American Experience: Fidel Castro, transcript)
 		{ "I love the government like I love myself.", "Donald Trump" },	-- cabinet meeting, 26 March 2026 (transcript, American Presidency Project)
 	}
+	local tongue = rawget(_G, "g_T4Tongue")	-- (t4_lang.lua has set it: its name is read before this file's)
+	local own = tongue and type(G.QUOTES) == "table" and G.QUOTES[tongue]
+	if own and #own == #QUOTES then QUOTES = own end
 	for i = 1, #QUOTES do
 		local text = QUOTES[i][1] .. "\n\n<image ui/starsmall.tga>" .. QUOTES[i][2] .. "<image ui/starsmall.tga>"
 		for developer = 0, 1 do list[#list + 1] = { link = "", developer = developer, text = text } end

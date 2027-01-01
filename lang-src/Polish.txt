@@ -145,7 +145,6 @@ Tylko moja muzyka
 Poprawki ruchu
 Auta nie blokują skrzyżowań i omijają korki.
 Drogi w nowych miejscach
-Buduj drogi na terenie zamkniętym przez mapę i na bardziej stromych zboczach.
 Poprawki wykresów
 Poprawia linie i lata na wykresach w almanachu, a kolory łatwiej odróżnić.
 Dodatkowy teren pozostaje otwarty w tym mieście, bo coś na nim stoi.
@@ -342,7 +341,7 @@ Arabski
 Ciemniejsze
 Język i czcionki
 Poprawki błędów gry
-Wprawni kierowcy ciężarówek przewożą więcej, przestępczość rodzi się tam, gdzie jest niebezpiecznie, a aresztowanie martwi rodzinę aresztowanego.
+Wprawni kierowcy ciężarówek przewożą więcej, przestępczość rodzi się tam, gdzie jest niebezpiecznie, aresztowanie martwi rodzinę aresztowanego, a geje i lesbijki biorą ślub tylko między sobą.
 Policjant aresztuje i przetrzyma wybraną osobę. Jak długo, zależy od więzienia. Obniży to szacunek u celu i jego rodziny.
 (nie zainstalowano)
 Wydania na GitHubie
@@ -354,7 +353,6 @@ Pełny ekran bez ramki
 Okno bez ramki na cały ekran.
 Awaria w dużych miastach
 Zapobiega awarii w bardzo dużych miastach.
-Drogi wzdłuż bardziej stromych zboczy.
 Zachowaj stare budynki
 Dodaje w menu budowy link do budynków zastąpionych przez nowe.
 Pokaż stare budynki
@@ -378,3 +376,14 @@ SPRAWDŹ AKTUALIZACJE
 Przed aktualizacją
 Usuń Twittera i Facebooka
 Ich przyciski i odnośniki w menu.
+Pary jednopłciowe
+W oryginale 20% to geje i lesbijki. Ślub dopiero po dekrecie.
+Natężenie deszczu
+Ile kropel spada.
+Krople deszczu
+Jak jasne są spadające krople.
+Ciemniejsze krople
+Jaśniejsze krople
+Nieco bardziej strome
+Buduj drogi na terenie zamkniętym przez mapę.
+Wymaga poprawki programu gry z instalatora (Setup).

@@ -64,6 +64,7 @@ A file Setup was about to overwrite or delete that was not identical to its own 
 NOT TOUCHED
 Your saved games and settings (%APPDATA%\Tropico 4), every .hpk archive, every other game file.
 While the start-up part is on, the mod itself keeps one spare copy of the game's saved shaders: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. Uninstall deletes it.
+While the start-up part is on, the mod keeps copies of your settings and profile: %APPDATA%\Tropico 4\megamod\backups. Uninstall leaves them.
 While the cursor part is on, the mod makes its enlarged cursor pictures in %APPDATA%\Tropico 4\megamod\*.tga, from the game's own. Uninstall deletes them.
 While the graphics part is on and sharpening or ambient occlusion is used, the mod keeps its picture effects in %APPDATA%\Tropico 4\megamod\picture_*.fx. Uninstall deletes them.
 Music of your own is in %APPDATA%\Tropico 4\megamod\Music. Setup never deletes it, Uninstall neither.

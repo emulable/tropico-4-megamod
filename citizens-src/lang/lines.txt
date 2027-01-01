@@ -3266,3 +3266,122 @@
 3266|TOPICS|road_metro|I could be home by now if I'd taken the metro.
 3267|TOPICS|clerk|I write down what everybody is thinking. Nobody asks what I think.
 3268|TOPICS|clerk|Today I wrote down fifty thoughts. Forty of them were about lunch.
+3269|MORE_CHILD|low happiness|I scraped my knee, and now I have a very good scab.
+3270|MORE_CHILD|low happiness|It's too hot to do anything but lie on the floor.
+3271|MORE_CHILD|low happiness|It was a bad day until I found a blue rock.
+3272|MORE_CHILD|low happiness|My shoes pinch, so I'm going barefoot like a goat.
+3273|MORE_CHILD|low happiness|I got a splinter, and I was very brave. Mostly.
+3274|MORE_CHILD|low happiness|I had a grumpy day, so I drew a grumpy fish.
+3275|TOPICS|c_unhappy|I'm a little sad, so I'm petting the dog until it goes away.
+3276|TOPICS|c_unhappy|It's not fair! She got the bigger stick!
+3277|TOPICS|c_unhappy|Nobody wants to play my game. It has too many rules.
+3278|TOPICS|c_unhappy|Nobody asked me, but I'd like a parrot.
+3279|TOPICS|c_unhappy|I'm not talking to anybody today. Except the cat.
+3280|TOPICS|c_years_down|Mama has been quiet, so I drew her a very big sun.
+3281|TOPICS|c_years_down|I'm big enough to carry the water now. Look!
+3282|TOPICS|c_years_down|I made a funny face at supper until somebody laughed.
+3283|TOPICS|c_parent_no_work|Nobody at our house goes to work, so we all go fishing!
+3284|TOPICS|c_parent_no_work|We're all home today, so we made a tent out of a sheet!
+3285|TOPICS|c_parent_no_work|No work today at our house, so we went to look at the boats.
+3286|TOPICS|c_parent_no_work|We play dominoes every afternoon now. I'm getting good!
+3287|TOPICS|c_moved|We moved again! New friends, new dogs, new trees!
+3288|TOPICS|t_family|My parents were dancing in the kitchen. I had to leave.
+3289|MORE_CHILD|no service: Fun|I have a ball, so I'm playing with the wall. The wall is winning.
+3290|MORE_CHILD|going to emigrate|We're going on a boat! I hope there are dolphins.
+3291|MORE_CHILD|going to emigrate|I told all my friends I'll send them a picture of snow.
+3292|MORE_CHILD|low respect|My family has a funny name for El Presidente. I can't say it.
+3293|MORE|no service: Health|There's no doctor, so I'll ask the old woman next door.
+3294|MORE|no service: Health|My neighbor says rum cures everything. We'll see.
+3295|MORE|going to satisfy need: Health|My neighbor's medicine made it worse. I need a doctor!
+3296|MORE|low respect|Everybody says El Presidente is a thief. They're right!
+3297|TOPICS|stray|I saw a bug today.
+3298|TOPICS|stray|I counted the steps to the corner, and then I lost count.
+3299|TOPICS|stray|I had a dream about a spoon.
+3300|TOPICS|stray|Seven is a good number.
+3301|TOPICS|stray|My left sandal squeaks. The right one doesn't.
+3302|TOPICS|stray|That cloud looks like a shoe.
+3303|TOPICS|stray|I like saying the word coconut.
+3304|TOPICS|stray|I almost remembered a song.
+3305|TOPICS|stray|I found a feather, so I kept it.
+3306|TOPICS|stray|I think it's Tuesday.
+3307|TOPICS|stray|I sneezed three times in a row!
+3308|TOPICS|stray|The sea was very blue today.
+3309|TOPICS|stray|A crab walked past me. Sideways, of course.
+3310|TOPICS|stray|I found a button, and it doesn't match anything.
+3311|TOPICS|stray|I've had the same tune in my head all day.
+3312|TOPICS|stray|A goat looked at me, and I looked at the goat.
+3313|TOPICS|stray|I wonder if fish get thirsty.
+3314|TOPICS|stray|I wonder who named the mango.
+3315|TOPICS|stray|I yawned so big that my ears popped.
+3316|TOPICS|stray|Somebody waved, and I waved back. Who was that?
+3317|TOPICS|stray|I dropped a coin, and it rolled a long way.
+3318|TOPICS|stray|There's sand in my shoe, and I haven't been to the beach.
+3319|TOPICS|stray|I had a really good peach once.
+3320|TOPICS|stray|A lizard was doing push-ups on the wall.
+3321|TOPICS|stray|I learned a new way to fold a napkin.
+3322|TOPICS|stray|Today smells like rain.
+3323|TOPICS|stray|I forgot what I was going to say.
+3324|TOPICS|stray|I sat down, and now I don't want to get up.
+3325|TOPICS|stray|Two birds were arguing, and I took the side of the small one.
+3326|TOPICS|stray|I found a very smooth stone.
+3327|TOPICS|stray|I've been practicing my whistle. It's still not right.
+3328|TOPICS|stray|The moon came out in the daytime. Just showing off.
+3329|TOPICS|stray|I'd like to see snow once.
+3330|TOPICS|stray|I peeled an orange all in one piece!
+3331|TOPICS|stray|I wonder what ants talk about.
+3332|TOPICS|stray|A butterfly landed on my hat.
+3333|TOPICS|stray|I have an itch right where I can't reach.
+3334|TOPICS|stray|I can't stop looking at that funny rock.
+3335|TOPICS|stray|I heard a really long trumpet note.
+3336|TOPICS|stray|Everybody has a favorite chair. I'm sure of it.
+3337|MORE|wander|I'm walking this way because it's shadier.
+3338|MORE|wander|I kicked a pebble all the way down the street.
+3339|MORE|wander|Nice wall. Very straight.
+3340|MORE|wander|I stepped over the crack, because you never know.
+3341|MORE|wander|That dog is going somewhere important.
+3342|MORE|wander|I'll just look at the sea for a minute.
+3343|MORE|wander|Which way did I come from?
+3344|MORE|wander|I like the sound my shoes make on the boards.
+3345|MORE|wander|There's a hat on the fence. Whose hat?
+3346|MORE|wander|I'm counting red doors. Two so far.
+3347|MORE|wander|I smell bread somewhere!
+3348|MORE|wander|Was it left at the palm tree, or right?
+3349|MORE|wander|The church bell rang just once. What does once mean?
+3350|MORE|wander|I saw my reflection and said good morning.
+3351|MORE|wander|A kite got stuck in that tree again.
+3352|MORE|wander|I'm taking the long way, for no reason.
+3353|MORE|wander|A very small snail is having a very long day.
+3354|MORE|wander|Somebody is frying something. Lucky somebody.
+3355|MORE|wander|I found a shell a long way from the water.
+3356|MORE|wander|I hummed all the way here.
+3357|MORE_CHILD|wander|We're playing shop, and I'm the shop.
+3358|MORE_CHILD|wander|Worms don't have ears, so I told one a secret.
+3359|MORE_CHILD|wander|I was a crab all morning. It was hard on my knees.
+3360|MORE_CHILD|wander|Whoever says banana has to hop. That's the rule now.
+3361|MORE_CHILD|wander|I'm the captain today because I said it first.
+3362|MORE_CHILD|wander|The floor is the sea! Don't touch it!
+3363|MORE_CHILD|wander|I taught a chicken to sit. She already knew how.
+3364|MORE_CHILD|wander|We built a palace out of mud, and the dog moved in.
+3365|MORE_CHILD|wander|I traded a bottle cap for a very good stick.
+3366|MORE_CHILD|wander|We had a race, and the goat won.
+3367|MORE_CHILD|wander|I'm invisible right now. Shh.
+3368|MORE_CHILD|wander|We play school, and my friend is the meanest teacher.
+3369|MORE_CHILD|wander|I found a rock that looks like a potato. Its name is Potato.
+3370|MORE_CHILD|wander|If I spin and spin, the whole street keeps going!
+3371|MORE_CHILD|wander|We made a boat out of a sandal, and it sank.
+3372|MORE_CHILD|wander|My friend and I have a secret handshake. It takes forever.
+3373|MORE_CHILD|wander|I said sorry first, so now we're friends again.
+3374|MORE_CHILD|wander|I'm drawing a horse. So far it's mostly legs.
+3375|MORE_CHILD|wander|We're playing doctor, and the cat is sick of it.
+3376|MORE_CHILD|wander|I saw a bug today. I named it Tuesday.
+3377|MORE_CHILD|wander|The waves ate our sand wall, so we'll make a bigger one.
+3378|MORE_CHILD|wander|I'm practicing my scary face. Nobody is scared yet.
+3379|MORE_CHILD|wander|Somebody has to be the monster. It's always me, and I love it!
+3380|MORE_CHILD|wander|We buried a treasure and forgot where.
+3381|MORE_CHILD|wander|I gave the new kid half my mango, and now we're friends.
+3382|MORE_CHILD|wander|I can hop on one foot all the way to the corner!
+3383|MORE|need satisfied: Health|The doctor told me to rest, and for once I'll do as I'm told.
+3384|MORE|communists supporter|The workers do all the work, and the boss gets all the money!
+3385|AGAIN|no service: Lux|Still nothing to buy. My money is getting bored.
+3386|AGAIN|no service: Lux|I came home with nothing again. At least it was easy to carry.
+3387|AGAIN|no service: Lux|Nothing again. At the shop they just shake their heads at me.

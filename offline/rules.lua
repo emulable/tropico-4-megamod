@@ -3,9 +3,9 @@ dofile("offline/rules-setup.lua")
 dofile("mod/t4rules.lua")
 Msg("ClassesGenerate", classdefs)
 local loaded = PrintedLines(function() Msg("Autorun") end)
-same("start-up line", string.find(loaded[#loaded] or "", "loaded: 71 rules", 1, true) ~= nil, true)
+same("start-up line", string.find(loaded[#loaded] or "", "loaded: 74 rules", 1, true) ~= nil, true)
 same("errors at start", g_T4RULES.errors, 0)
-same("rules", #g_T4RULES.rules, 71)
+same("rules", #g_T4RULES.rules, 74)
 
 -- what the engine is asked with, for the building in hand (the exe looks up exactly this)
 local asked
@@ -353,7 +353,7 @@ for _, r in ipairs(g_T4RULES.rules) do
 	if shipped == nil then shipped = r.steps[1][1] end
 	for _, step in ipairs(r.steps) do
 		local label = step[2]
-		local plain = label == "100%" and r.id ~= "nightfall" or string.sub(label, 1, 7) == "Default" or r.group == "fixes" and label == "Off" or r.id == "soundtrack" and label == "All songs" or (r.id == "shade" or r.id == "nights" or r.id == "sharp" or r.id == "lamps" or r.id == "touch") and label == "Off" or r.id == "nightfall" and label == "0%" or r.id == "lampstrength" and label == "Medium" or r.id == "lampdetail" and label == "High" or r.id == "paint" and label == "Off"	-- (Off to Very high)
+		local plain = label == "100%" and r.id ~= "nightfall" and r.id ~= "couples" or string.sub(label, 1, 7) == "Default" or r.group == "fixes" and label == "Off" or r.id == "soundtrack" and label == "All songs" or (r.id == "shade" or r.id == "nights" or r.id == "sharp" or r.id == "lamps" or r.id == "touch") and label == "Off" or r.id == "nightfall" and label == "0%" or r.id == "lampstrength" and label == "Medium" or r.id == "lampdetail" and label == "High" or r.id == "paint" and label == "Off"	-- (Off to Very high)
 		if #r.steps > 2 or label == "Default" then same(r.id .. ": '" .. label .. "' is the shipped step or is not", plain, step[1] == shipped) end
 		same(r.id .. ": '" .. label .. "' fits its list", #label <= 16, true)
 		local text = r.note and r.note(step[1]) or r.text
@@ -362,10 +362,10 @@ for _, r in ipairs(g_T4RULES.rules) do
 	if #r.steps == 2 then same(r.id .. ": two choices are On, Off or Default", ({ OnOff = 1, OffOn = 1, DefaultOn = 1, DefaultOff = 1, HighLow = 1 })[r.steps[1][2] .. r.steps[2][2]], 1) end
 	if r.group == "fixes" then same(r.id .. ": on or off", r.steps[1][2] .. r.steps[2][2] .. #r.steps, "OnOff2") end
 end
-local TIGHT = { rules = true, economy = true, building = true, scaling = true, comfort = true, weather = true }	-- (rows of 48, those with two lines of text 78; ten of 48 fit)
+local TIGHT = { rules = true, economy = true, building = true, scaling = true, comfort = true, weather = true }	-- (rows of 46, those with two lines of text 66; others 78)
 for id, n in pairs(groups) do
 	local high = 0
-	for _, r in ipairs(g_T4RULES.rules) do if r.group == id then high = high + (TIGHT[id] and not r.two_lines and 48 or 78) end end
+	for _, r in ipairs(g_T4RULES.rules) do if r.group == id then high = high + (not TIGHT[id] and 78 or r.two_lines and 66 or 46) end end
 	same("every group fits on one page: " .. id, id == "graphics" and n <= 14 or TIGHT[id] and high <= 480 or n <= 6, true)
 	same("no group is nearly empty: " .. id, n >= 5 or n == 0 or id == "music", true)
 end
@@ -414,7 +414,7 @@ local function chosen()
 	table.sort(t)
 	return table.concat(t, " ")
 end
-local ORIGINAL = "bloom=game bugs=made charts=made clear=game dark=100 flash=full headlights=off lamps=off looks=game names=made needpage=made nights=0 oldbuildings=game openroads=made paint=off placing=game score=game shade=0 shake=game sharp=0 social=game thoughts=made traffic=made turning=game"
+local ORIGINAL = "bloom=game bugs=made charts=made clear=game dark=100 flash=full headlights=off lamps=off looks=game names=made needpage=made nights=0 oldbuildings=game openroads=made paint=off placing=game raindrops=original roads=normal score=game shade=0 shake=game sharp=0 social=game thoughts=made traffic=made turning=game"
 same("nothing chosen", chosen(), "")
 do	-- what a new player starts with that is not the way the game shipped
 	local t, options = {}, {}
@@ -422,9 +422,9 @@ do	-- what a new player starts with that is not the way the game shipped
 		if g_T4RULES.standard(r) ~= g_T4RULES.shipped(r) then t[#t + 1] = r.id .. "=" .. tostring(g_T4RULES.standard(r)) end
 	end
 	table.sort(t)
-	same("the mod's own picks", table.concat(t, " "), "bloom=30 bugs=fix charts=fix clear=nearer dark=82 flash=soft headlights=on lamps=all looks=vary names=fix needpage=fix nights=128 oldbuildings=keep openroads=fix paint=all placing=free score=keep shade=170 shake=gentle sharp=1 social=gone thoughts=fix traffic=fix turning=double")
+	same("the mod's own picks", table.concat(t, " "), "bloom=30 bugs=fix charts=fix clear=nearer dark=82 flash=soft headlights=on lamps=all looks=vary names=fix needpage=fix nights=128 oldbuildings=keep openroads=fix paint=all placing=free raindrops=darker roads=bit score=keep shade=170 shake=gentle sharp=1 social=gone thoughts=fix traffic=fix turning=double")
 	for _, r in ipairs(g_T4RULES.rules) do
-		if (r.group == "rules" or r.group == "economy" or r.group == "weather") and r.id ~= "dark" and r.id ~= "score" then same(r.id .. ": the game's rules stay the same", g_T4RULES.standard(r), g_T4RULES.shipped(r)) end
+		if (r.group == "rules" or r.group == "economy" or r.group == "weather") and r.id ~= "dark" and r.id ~= "score" and r.id ~= "raindrops" then same(r.id .. ": the game's rules stay the same", g_T4RULES.standard(r), g_T4RULES.shipped(r)) end
 	end
 	g_T4GFX.card_level = function() return "Medium" end
 	same("a phone's chip: the two effects wait", T4RulesGet("shade") .. " " .. T4RulesGet("sharp") .. " " .. T4RulesGet("nights"), "0 0 128")
@@ -958,7 +958,7 @@ DeveloperStorage.T4Rules = {}
 -- without the graphics part the lightning rule is not offered
 g_T4GFX = nil
 PrintedLines(function() Msg("Autorun") end)
-same("rules without t4gfx.lua", #g_T4RULES.rules, 63)
+same("rules without t4gfx.lua", #g_T4RULES.rules, 66)
 
 -- the pause menu: the order on screen, with the places the game's layout has
 do
@@ -1042,4 +1042,22 @@ do	-- old buildings: the lock is looked past only while the option is on, and th
 	IsDisabledBuilding, GetCategoryUnlockedBuildings, GetCategoryBuildings, LockedBuildings, UnlockedBuildings, HiddenBuildings = had[1], had[2], had[3], had[4], had[5], had[6]
 	T4RulesSet("oldbuildings", "keep")
 end
+-- (mod/_t4keep.lua's graphics reset holds the ids of the Graphics page)
+dofile("mod/_t4keep.lua")
+local page = {}
+for _, rule in ipairs(g_T4RULES.rules) do if rule.group == "graphics" then page[#page + 1] = rule.id end end
+local held = {}
+for _, id in ipairs(g_T4KEEP.graphics) do held[id] = true end
+local missed = {}
+for _, id in ipairs(page) do if not held[id] then missed[#missed + 1] = id end end
+same("the graphics reset covers the Graphics page", table.concat(missed, " "), "")
+-- (Game bug fixes: who is looked at as a husband or wife)
+local citizen = { SpouseValue = function() return 5 end }
+g_T4RULES.bugs.hooks({ Citizen = citizen })
+local function offered(a, b) return citizen.SpouseValue({ is_gay = a }, { is_gay = b }) or 0 end
+local function pairs_seen() return offered(true, true) .. offered(false, nil) .. offered(true, false) .. offered(nil, true) end
+T4RulesSet("bugs", "fix")
+same("fixed: gay with gay, straight with straight, never across", pairs_seen(), "5500")
+T4RulesSet("bugs", "made")
+same("fixes off: the game's own pairing", pairs_seen(), "5555")
 report("offline/rules")

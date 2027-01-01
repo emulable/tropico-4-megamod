@@ -348,7 +348,7 @@
 		"The Capitalists say anyone can get rich. I'm anyone!",
 	},
 	["communists supporter"] = {
-		"I do all the work, and the boss gets all the money!",
+		"The workers do all the work, and the boss gets all the money!",
 		"The Communists call me comrade. It feels nice.",
 	},
 	["intellectuals supporter"] = {

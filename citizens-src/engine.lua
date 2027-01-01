@@ -626,6 +626,7 @@ local function look_at(c)
 			end
 		end
 		if teen then
+			add("stray", 14, "self")
 			add("t_future", 14)
 			add("t_bored", low("Entertainment") and 20 or 8)
 		end
@@ -669,6 +670,8 @@ local function look_at(c)
 	local retired = c:IsKindOf("Retiree")
 	local spouse = living(c.spouse) and c.spouse or nil
 	if spouse then w.spouse = first_name(spouse) end
+
+	add("stray", 26)	-- nothing in particular: not every thought is about something
 
 	-- the five needs
 	local heavy = #needs >= 3
@@ -791,7 +794,7 @@ local function look_at(c)
 	elseif rides then add("metro", 14, "good") end
 	if rides then good("p_metro") end
 	if road >= 1250 and not c.working_car then bad("n_road") end
-	if real_home and work and road < 400 then	-- (the lines about a long way to work are about walking it)
+	if real_home and work and road < 400 and not c.car then	-- (the lines about a long way to work are about walking it)
 		local a, b = place_of(home), place_of(work)
 		if a and b then
 			local ok, far = pcall(a.Dist2D, a, b)
@@ -840,7 +843,7 @@ local function look_at(c)
 	if age and age >= 18 and age <= 24 then add("young_adult", 8, "self") end
 	if c:IsKindOf("Student") then add("student", 14, "self") end
 	local schooling = c.education
-	if (schooling == "None" or not schooling) and age and age >= 18 then add("no_schooling", 8, "self") end
+	if (schooling == "None" or not schooling) and age and age >= 18 and not c:IsKindOf("Student") then add("no_schooling", 8, "self") end	-- (a student is getting some)
 	if schooling == "College" then add("educated", 8, "self") end
 	if work and schooling and schooling ~= "None" and mix(st.seed, 131) % 300 == 0 then add("clerk", 14, "self") end
 	local origin = c.origin
@@ -1160,6 +1163,12 @@ local function slot_of(c, index)
 	return slot, log[slot]
 end
 
+-- where the log would only say that somebody went to eat or to bed, now and then (one time in five) it is a line about
+-- nothing at all instead: "I saw a bug today." A child's only when going to bed or to play.
+local IDLE = { ["going to rest"] = true, ["going to satisfy need: Food"] = true, ["going to satisfy need: Fun"] = true,
+	["going to satisfy need: Faith"] = true }
+local IDLE_CHILD = { ["going to rest"] = true, ["going to satisfy need: Fun"] = true }
+
 local function thought(c, index, game)
 	if G.test_fail then return G.test_fail.made_to_fail.on_purpose end	-- only a test sets this (true: a real error)
 	local st = state_of(c)
@@ -1175,6 +1184,15 @@ local function thought(c, index, game)
 		local list = TOPICS.baby
 		if not list then return game(c, index) end
 		return pick(list, 1, st.seed + slot, st.words, st.fits) or pick(list, 1, st.seed + slot, st.words)
+	end
+	local idle, list = st.band == "child" and IDLE_CHILD or IDLE, nil
+	if st.band == "child" then list = MORE_CHILD.wander else list = TOPICS.stray end
+	if list and idle[id] then
+		local n = mix(st.seed, slot * 37 + 5)
+		if n % 5 == 0 then
+			local text = pick(list, 1, n / 5, st.words, st.fits)
+			if text and text ~= st.line then return text end
+		end
 	end
 	if st.band ~= "adult" then
 		-- a child says what was written for a child (the game's own lines were written for grown people); a child

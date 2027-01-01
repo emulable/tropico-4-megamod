@@ -2087,7 +2087,7 @@ local function door_places(bld)
 end
 -- The palace has one storey set back above a ledge 13 m up, and the walls' own lamps do not reach past the ledge. So it
 -- has lamps of its own just under the ledge's floor, where they light the storey above and leave nothing on the floor. The
--- places were measured on the model (walks: level views from its four sides), in its own directions: x is to the front.
+-- places were measured on the model (test scripts: level views from its four sides), in its own directions: x is to the front.
 local PALACE_PORCHES = {}	-- (the balcony and roof lamps below are by hand; its wash is the rule's, `wash`)
 for _, q in ipairs{ { -600, 1550, 1400, 40 }, { 200, 1550, 1400, 40 }, { -600, -1550, 1400, 40 }, { 200, -1550, 1400, 40 },	-- the sides
 	{ -1650, 1350, 1700, 30 }, { -1650, -1350, 1700, 30 } } do	-- the back, held further off: close in, they made two bright spots
@@ -3212,6 +3212,16 @@ local function fade_lamps(at_once)
 end
 
 -- (The buildings are chosen anew once a second, and four times a second while the camera travels.)
+-- A ship or a balloon can be off the map, and so can its lamps. The game takes no object there: a lamp put there is
+-- reported to the log with a whole stack trace, every frame, and the picture crawls. It stays where it was, dark.
+local function lamp_at(l, to, strength)
+	if terrain.IsPointInBounds(to) then
+		l:SetPos(to)
+		l:SetIntensity(strength)
+	else
+		l:SetIntensity(0)
+	end
+end
 -- The lamps go where their ship goes, and are written only when something has changed.
 function SHAPE.float.move()
 	local F, level = SHAPE.float, night_level(GameTime()) * (lamps.strength or 0) / 200	-- (Light brightness holds for ships too)
@@ -3228,8 +3238,8 @@ function SHAPE.float.move()
 				local c, s = cos(angle), sin(angle)
 				for i, l in ipairs(ship) do
 					local p = ship.at[i]
-					l:SetPos(point(at:x() + (p[1] * c - p[2] * s) / 4096, at:y() + (p[1] * s + p[2] * c) / 4096, sea + p[3]))
-					l:SetIntensity(Min(FLY.strength * p[5] / 100 * level / 1000, 200))
+					local to = point(at:x() + (p[1] * c - p[2] * s) / 4096, at:y() + (p[1] * s + p[2] * c) / 4096, sea + p[3])
+					lamp_at(l, to, Min(FLY.strength * p[5] / 100 * level / 1000, 200))
 				end
 			end
 		end
@@ -3247,11 +3257,10 @@ local function flyers_move()
 			-- (balloons come in from outside the map, where there is no ground to ask about)
 			local ground = terrain.IsPointInBounds(at) and Max(terrain.GetHeight(at), terrain.GetWaterHeight(at) or 0) or GetSeaLevel()
 			local z = at:z() or ground
-			one.l:SetPos(at:SetZ(z + one.drop))
 			-- never far enough to reach the ground: else a low flyer drags a round pool of light across the roofs
 			local reach = Clamp((z + one.drop - ground - 200) / 100 * 100, 1, one.reach)
 			if reach ~= one.to then one.to = reach one.l:SetRadius{ from = 0, to = reach } end
-			one.l:SetIntensity((one.balloon and FLY.balloon or FLY.strength) * level / 1000 * Clamp((z - ground - 500) / 10, 0, 100) / 100)
+			lamp_at(one.l, at:SetZ(z + one.drop), (one.balloon and FLY.balloon or FLY.strength) * level / 1000 * Clamp((z - ground - 500) / 10, 0, 100) / 100)
 		end
 	end
 end
@@ -3657,7 +3666,7 @@ local function flash_off(cycle)
 	LightmodelManager:SetBaseLightmodel(rainy)
 	LightmodelManager:FadeIn_Editor(rainy, 0)
 end
-G.flash_on, G.flash_off = flash_on, flash_off	-- (for the test walks)
+G.flash_on, G.flash_off = flash_on, flash_off	-- (for the test scripts)
 
 -- The glow (lightning_glow), for people whom flashes disturb. One soft swell of light and nothing else:
 --   * only the brightness rises (GLOWS). The blend above also moves the sun, and shadows would sweep over the ground;

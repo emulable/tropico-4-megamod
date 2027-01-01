@@ -170,8 +170,8 @@ function scenarios.menu()
 	shot("menu")
 end
 
--- Walk through screens: waits for the main menu, then runs params.steps (functions taking the helpers).
-function scenarios.walk()
+-- Go through screens: waits for the main menu, then runs params.steps (functions taking the helpers).
+function scenarios.screens()
 	Sleep(4500)
 	local steps = params.steps or {}
 	for i = 1, #steps do
@@ -659,7 +659,7 @@ function OnMsg.DlcLoaded()
 				terminal.SetMousePos = function(pt) fake = pt terminal.MouseEvent("MousePos", real(pt)) end
 				terminal.GetMousePos = function(...) if fake then return fake end return get(...) end
 				hr.CameraRTSDisableMouseScroll = 1 -- the real pointer is outside the window, which would scroll the view away
-				-- An off-screen run must never take the screen. On 2026-12-25 a walk pressed OK in the options screen while
+				-- An off-screen run must never take the screen. On 2026-12-25 a test script pressed OK in the options screen while
 				-- the saved options said full screen, and the game switched the real display for some 15 seconds.
 				local change = ChangeVideoModeLatent
 				ChangeVideoModeLatent = function(w, h, refresh, fullscreen, ...)

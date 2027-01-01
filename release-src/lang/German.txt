@@ -64,6 +64,7 @@ Eine Datei, die das Setup überschreiben oder löschen wollte und die nicht mit 
 NICHT ANGERÜHRT
 Ihre Spielstände und Einstellungen (%APPDATA%\Tropico 4), alle .hpk-Archive, alle anderen Spieldateien.
 Solange der Start-Teil an ist, behält die Mod selbst eine Reservekopie der gespeicherten Shader des Spiels: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. Die Deinstallation löscht sie.
+Solange der Start-Teil an ist, behält die Mod Kopien deiner Einstellungen und deines Profils: %APPDATA%\Tropico 4\megamod\backups. Die Deinstallation lässt sie da.
 Solange der Mauszeiger-Teil an ist, erzeugt die Mod ihre vergrößerten Mauszeigerbilder aus denen des Spiels in %APPDATA%\Tropico 4\megamod\*.tga. Die Deinstallation löscht sie.
 Solange der Grafik-Teil an ist und Schärfe oder Umgebungsverdeckung benutzt wird, legt die Mod ihre Bildeffekte in %APPDATA%\Tropico 4\megamod\picture_*.fx ab. Die Deinstallation löscht sie.
 Eigene Musik liegt in %APPDATA%\Tropico 4\megamod\Music. Das Setup löscht sie nie, die Deinstallation auch nicht.

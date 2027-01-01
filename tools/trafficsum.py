@@ -23,10 +23,10 @@ def num(pat, s, d="-"):
 rows = []
 for l in logs:
     s = open(l, encoding="utf-8", errors="replace").read()
-    if "WALK: RESULT" not in s: 
-        if "WALK: loading" in s: rows.append((os.path.basename(l)[9:17], "NO RESULT (run did not finish)", [], ""))
+    if "TEST: RESULT" not in s: 
+        if "TEST: loading" in s: rows.append((os.path.basename(l)[9:17], "NO RESULT (run did not finish)", [], ""))
         continue
-    label = num(r"WALK: RESULT ([^:\n]+): watched", s)
+    label = num(r"TEST: RESULT ([^:\n]+): watched", s)
     game_s = num(r"watched \d+ s real, (\d+) s game", s)
     early = "EARLY " if "STOPPED EARLY" in s else ""
     done = num(r"RESULT PEOPLE: trips to a building started \d+, completed (\d+)", s)

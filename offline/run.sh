@@ -24,11 +24,11 @@ python -I offline/fonts.py | grep "WRONG\|FAILED\|checks right"; [ "${PIPESTATUS
 run() { local out; out=$(python -I tools/minilua.py run offline/$1.lua); local r=$?; echo "$out" | grep "WRONG\|FAILED\|checks right"; return $r; }
 all_names() {	# (side by side with the tests, it is the slowest)
 	local bad=0
-	names=$(python -I tools/minilua.py check mod/*.lua walks/*.lua walks/lib/*.lua harness/*.lua); [ -n "$names" ] || { echo "the check of the names did not run"; bad=1; }	# (it needs the game two folders up)
+	names=$(python -I tools/minilua.py check mod/*.lua test-scripts/*.lua test-scripts/lib/*.lua harness/*.lua); [ -n "$names" ] || { echo "the check of the names did not run"; bad=1; }	# (it needs the game two folders up)
 	echo "$names" | grep -v "syntax right\|OUT OF REACH? \(IsBox\|IsPoint\|UIL\|box\|point\|select\|terminal\|tonumber\|tostring\|type\)," && bad=1
 	return $bad
 }
-all_names & jobs="$!"; for t in lang rules window charts people thoughts tongues tongues-rest glow rain paint paint-caught load options offered borderless firststart lamps lightmap walk walksoft cursor nights nights-weeks touch; do run $t & jobs="$jobs $!"; done	# (side by side)
+all_names & jobs="$!"; for t in lang rules window charts people thoughts tongues tongues-rest glow rain paint paint-caught load options offered borderless firststart lamps lightmap walk walksoft cursor nights nights-weeks touch profile; do run $t & jobs="$jobs $!"; done	# (side by side)
 run words & jobs="$jobs $!"; run people-words & jobs="$jobs $!"; python -I people-src/build.py --check || bad=1	# (the texts of the People in Need page)
 for j in $jobs; do wait $j || bad=1; done
 [ $bad = 0 ] && echo "all right" || echo "SOMETHING IS WRONG"

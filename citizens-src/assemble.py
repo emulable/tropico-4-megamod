@@ -47,6 +47,10 @@ for f in ("topics_a.lua", "topics_b.lua", "topics_c.lua", "topics_d.lua", "topic
     if have(f):
         for k, l in parse(os.path.join(here, f)): merge(TOPICS, topic_order, k, l)
     else: problems.append("missing " + f)
+STRAY = dict(parse(os.path.join(here, "stray.lua")))    # pointless little thoughts (stray.lua says where each goes)
+merge(MORE, more_order, "wander", STRAY["wander"])
+merge(CHILD, child_order, "wander", STRAY["child_wander"])
+merge(TOPICS, topic_order, "stray", STRAY["stray"])
 FIX = {
     "If El Presidente asks, tell him I said thank you. If he does not ask, tell him anyway.":
         "If El Presidente asks, say I said thank you. If nobody asks, say it anyway.",
@@ -284,7 +288,7 @@ local MORE_TOURIST = """ + emit("X", TOURIST, tourist_order)[len("local X = "):]
 -- the newest line about a thing that keeps happening. {times} twice, three times; {count} two, three; {nth} second,
 -- third. The topics that begin h_ (and c_ for children) in the list above come from the diary too; more words there:
 -- {ago} how long, {late} who died, {mate} somebody who works, lives or studies beside them, {place}, {oldwork}.
-""" + emit("YEAR", YEAR, year_order) + "\n" + emit("AGAIN", AGAIN, again_order) + "\n" + read("engine.lua").replace("--@diary.lua\n", read("diary.lua")) + "\n" + read("quotes.lua") + names_part + read("names_code.lua")
+""" + emit("YEAR", YEAR, year_order) + "\n" + emit("AGAIN", AGAIN, again_order) + "\n" + read("engine.lua").replace("--@diary.lua\n", read("diary.lua")) + "\n" + read("quotes.lua") + read("history.lua") + names_part + read("names_code.lua")
 io.open(OUT, "w", encoding="utf-8", newline="\n").write(text)
 print("written %s: %d lines of text, %d bytes" % (OUT, text.count("\n"), len(text)))
 print("ids %d (%d lines), child ids %d (%d), tourist ids %d (%d), topics %d (%d), clauses %d (%d); every line checked: %d" % (

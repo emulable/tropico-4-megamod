@@ -64,6 +64,7 @@ Setupが上書きまたは削除しようとしたファイルが、Setup側の�
 手を付けていないもの
 セーブデータと設定（%APPDATA%\Tropico 4）、すべての.hpkアーカイブ、その他のすべてのゲームファイル。
 起動の項目がオンの間、MOD自体が、ゲームの保存したシェーダーの予備を1つ保管します：%APPDATA%\Tropico 4\ShaderCache\*.hpk.keep。アンインストールすると削除されます。
+起動の項目がオンの間、MODは設定とプロフィールの控えを保管します：%APPDATA%\Tropico 4\megamod\backups。アンインストールしても残ります。
 カーソルの項目がオンの間、MODはゲーム本体の画像から拡大したカーソル画像を%APPDATA%\Tropico 4\megamod\*.tgaに作ります。アンインストールすると削除されます。
 グラフィックの項目がオンで、シャープネスまたはアンビエントオクルージョンを使っている間、MODは画面効果を%APPDATA%\Tropico 4\megamod\picture_*.fxに保管します。アンインストールすると削除されます。
 自分の音楽は%APPDATA%\Tropico 4\megamod\Musicにあります。Setupもアンインストールも、これを削除しません。

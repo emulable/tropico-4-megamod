@@ -117,7 +117,7 @@ The game wasn't sold in these three languages, and now its texts can be read in 
 
 The same list has the game's own languages too, as many as you have installed, so you can switch between, say, English, French and German without leaving the game's menus to run another program. On Steam, which downloads one language at a time, choose that one in Steam's settings for the game.
 
-The mod's own menus come in English, German, French, Spanish, Italian, Polish, Korean, Russian, Japanese, Chinese and Arabic. The new almanac page has all of those except Chinese and Arabic, and the new citizen thoughts are in English, German, French, Spanish, Italian, Polish and Korean.
+The mod's own menus come in English, German, French, Spanish, Italian, Polish, Korean, Russian, Japanese, Chinese and Arabic. The new almanac page has all of those except Chinese and Arabic, and the new citizen thoughts are in English, German, French, Spanish, Italian, Polish, Korean and Arabic.
 
 Every language except English is a machine translation. Corrections are welcome, one line at a time, and you can write to us in your own language. The files are ordinary text in `language/` here, or `megamod\language` in the game folder, and anyone can change them.
 
@@ -137,6 +137,7 @@ And these are some of the rules you can tweak:
 - How many edicts can be active at once.
 - What the police do when they catch a robber.
 - How much people drive their own cars, down to not at all.
+- How many of the new people are gay. The game's own number is 20%.
 - How steep a road can be, and how much closed-off land you can build on.
 - How finely buildings move and turn when you place them.
 - How long buildings take to build and how much power a wind turbine makes.
@@ -157,7 +158,7 @@ The pause menu also gets *Cheats*, which puts the game's own 33 cheats on one pa
 
 ## Weather, time of day and disasters
 
-You can hold the sky at any of twelve times of day, and pick clear, cloudy, light rain, rain, heavy rain or a storm to go with it. There are nine ready-made mixes too, like *Morning rain* or *Endless sunset*. If you like the sound of rain and don't want to look at it, you can have just the sound, and random disasters can be switched off.
+You can hold the sky at any of twelve times of day, and pick clear, cloudy, light rain, rain, heavy rain or a storm to go with it. There are nine ready-made mixes too, like *Morning rain* or *Endless sunset*. If you like the sound of rain and don't want to look at it, you can have just the sound, and random disasters can be switched off. Raindrops start out darker than the game's so they're easier on the eyes, and you can pick how many of them fall.
 
 ## First person view, touchscreen and comfort settings
 
@@ -185,7 +186,7 @@ The charts are fixed too. The free housing chart was really drawing the number o
 
 ## Citizen thoughts and names
 
-There are about 3,300 new thought lines, and what someone thinks comes from what's true for them, like their pay, their rent, their family and their age. They remember things too, so if something keeps happening, or it stops, or it's gone on for years, they'll say so.
+There are about 3,300 new thought lines, and what someone thinks comes from what's true for them, like their pay, their rent, their family and their age. They remember things too, so if something keeps happening, or it stops, or it's gone on for years, they'll say so. Some of what's on their mind is about nothing in particular, because nobody thinks important things all day. A person's panel now keeps their last thirty thoughts, and you can scroll through them.
 
 There are also 1,826 more names, mostly from around the Caribbean.
 
@@ -203,6 +204,8 @@ Cars keep junctions clear and pull away sooner, and they plan a new route around
 - There's less stutter from the second time you play, because the game was throwing its saved shaders away every time it started.
 - A first start uses your desktop's resolution instead of 1024x768.
 - Other people can add their own options to *Mod Options* by putting `.lua` files in `%APPDATA%\Tropico 4\megamod\Add-ons`.
+- The mod keeps the last five versions of your profile, your settings and your list of profiles in `%APPDATA%\Tropico 4\megamod\backups`, and puts a good copy back if a crash leaves one half written. The copies are plain text, and if you ever had the game remember an online password it's in them, so don't attach them to a problem report.
+- `Reset Graphics Settings.cmd`, in the game's `megamod` folder, puts the video options back the way they were on a first start, for when the picture is wrong and you can't fix it from inside the game.
 
 ## Bug fixes in the game
 
@@ -230,6 +233,8 @@ And these too:
 - Points on the almanac charts sit a few pixels off.
 - The *Night* look has no night sky.
 - A first start on a large screen comes up at 1024x768.
+- With Same-Sex Marriages passed, gay and straight people marry each other.
+- A crash can leave your settings or your profile half written, and the game then starts over without your progress.
 
 The [modding guide](docs/TROPICO-4-MODDING-GUIDE.md#bugs-in-the-stock-game) has the file and line for them, and some smaller ones. The fixes to the game's rules and charts have their own switches under *Mod Options > Fixes and Extras*, and the crashes on large screens need the program fix.
 

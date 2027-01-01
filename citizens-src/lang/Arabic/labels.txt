@@ -1,0 +1,122 @@
+# What stands in brackets before a line: English | Arabic (plain, short, no gender).
+Without a home|بلا سكن
+Without work|بلا عمل
+Hungry|جوع
+No good health care|لا رعاية صحية جيدة
+Unsafe|انعدام الأمان
+Barely getting by|ضيق الحال
+Not free|لا حرية
+Cannot afford fun|لا مال للترفيه
+Nothing to do|لا شيء للتسلية
+Bored|ملل
+No church|لا توجد كنيسة
+Missing church|افتقاد الكنيسة
+Unhappy at work|عمل لا يُرضي
+Polluted home|بيت ملوث
+Polluted workplace|مكان عمل ملوث
+Dull surroundings|محيط كئيب
+No respect for El Presidente|لا احترام لإل بريزيدنتي
+Poor housing|سكن سيئ
+No small luxuries|لا رفاهية صغيرة
+Unhappy|تعاسة
+Walking through pollution|مرور وسط التلوث
+In a rough part of town|في حي خطر
+Somewhere pretty|في مكان جميل
+Caught a glimpse of El Presidente|لمحة من إل بريزيدنتي
+Hurricane|إعصار
+Tornado|إعصار قمعي
+Tsunami|تسونامي
+Volcano|بركان
+Earthquake|زلزال
+Drought|جفاف
+Fire|حريق
+Oil spill|تسرب نفطي
+Fighting in the streets|قتال في الشوارع
+Fired|طرد من العمل
+Evicted|طرد من السكن
+Was arrested|اعتقال سابق
+In prison|في السجن
+In a labor camp|في معسكر العمل
+Under arrest|قيد الاعتقال
+Living by crime|يعيش من الجريمة
+Family member arrested|اعتقال أحد الأقارب
+Lost a family member|فقدان أحد الأقارب
+Saw nothing|لا رأى ولا سمع
+Took a bribe|رشوة مقبوضة
+A bribe in the family|رشوة في العائلة
+Decorated|وسام
+Denounced by the church|تنديد الكنيسة
+Protested|مظاهرة
+At the movies|في السينما
+Heard the speech|الخطاب
+Voted for El Presidente|صوت لإل بريزيدنتي
+Low pay|أجر ضعيف
+Good pay|أجر جيد
+High rent|إيجار مرتفع
+Far from work|العمل بعيد
+Expecting|في انتظار مولود
+Student|دراسة
+Immigrant|هجرة
+Retired|تقاعد
+Retired, no pension|تقاعد بلا معاش
+Content|رضا
+Stuck in traffic|زحمة مرور
+On the road|على الطريق
+On the metro|في المترو
+Rides the metro|ركوب المترو
+Nothing to eat|لا شيء للأكل
+Nowhere to go|لا مكان للذهاب
+No doctor|لا طبيب
+Asked for work|طلب عمل
+, {times} in a row|، {times} على التوالي
+Food again|الأكل من جديد
+Fun again|التسلية من جديد
+Church again|الكنيسة من جديد
+A doctor at last|طبيب أخيرا
+A small luxury at last|رفاهية صغيرة أخيرا
+Work at last|عمل أخيرا
+Robbed {times}|السرقة: {times}
+Robbed once|سرقة سابقة
+Fired {times}|الطرد: {times}
+Arrested {times}|الاعتقال: {times}
+In prison: {ago}|في السجن: {ago}
+Before prison|قبل السجن
+Out of prison|بعد السجن
+Out of prison, no work|بعد السجن، بلا عمل
+Protested {times}|المظاهرات: {times}
+Heard {count} speeches|خطابات مسموعة: {count}
+Pay cut {times}|تخفيض الأجر: {times}
+Raised {times}|العلاوة: {times}
+Changed jobs|تغيير العمل
+Same job|العمل نفسه
+Same job: {ago}|العمل نفسه: {ago}
+No raise in {ago}|بلا علاوة: {ago}
+Used to work|كان يعمل
+Drives for the job, {hours} hours a day|القيادة في العمل، {hours} في اليوم
+On the road {hours} hours a day|على الطريق {hours} في اليوم
+More time in traffic than last year|زحمة أكثر من السنة الماضية
+Less time in traffic than last year|زحمة أقل من السنة الماضية
+Moved|انتقال
+Moved {times}|الانتقال: {times}
+Same home|البيت نفسه
+Same home: {ago}|البيت نفسه: {ago}
+A regular|زبون دائم
+Married {ago}|الزواج: {ago}
+Widowed: {ago}|الترمل: {ago}
+Lost a child|فقدان طفل
+Lost a parent|فقدان أحد الوالدين
+A baby in the house|طفل في البيت
+Arrived {ago} ago|الوصول: {ago}
+Better every year|تحسن كل سنة
+Better than last year|أحسن من السنة الماضية
+Worse every year|أسوأ كل سنة
+Worse than last year|أسوأ من السنة الماضية
+Best year so far|أحسن سنة حتى الآن
+Worst year so far|أسوأ سنة حتى الآن
+Unhappy: {ago}|تعاسة: {ago}
+Happy: {ago}|سعادة: {ago}
+Same school|المدرسة نفسها
+A parent always on the road|أحد الوالدين دائما على الطريق
+A bad year|سنة سيئة
+A good year|سنة طيبة
+Quite a year|سنة حافلة

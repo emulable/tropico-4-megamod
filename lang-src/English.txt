@@ -145,7 +145,6 @@ My music only
 Traffic fixes
 Cars keep intersections clear and drive around traffic jams.
 Roads in more places
-Build roads on land the map keeps closed, and along steeper hillsides.
 Chart fixes
 Corrects lines and years in the almanac charts, and makes the colors easier to tell apart.
 The extra land stays open in this city, because you built on it.
@@ -342,7 +341,7 @@ Arabic
 Darker
 Language and Fonts
 Game bug fixes
-Skilled truckers carry more, crime starts in unsafe places, and arrests upset the prisoner's family.
+Skilled truckers carry more, unsafe places breed crime, arrests upset family, gays marry only gays.
 A policeman will arrest and detain the target. How long depends on the prison. This will decrease the respect of the target and its family.
 (not installed)
 GitHub releases
@@ -354,7 +353,6 @@ Borderless full screen
 A window with no frame over the whole screen.
 Large city crash fix
 Stops a crash in very large cities.
-Build roads along steeper hillsides.
 Keep old buildings
 Adds a link in the build menu back to the buildings that new ones replaced.
 Show old buildings
@@ -378,3 +376,14 @@ CHECK FOR UPDATES
 Before the update
 Remove Twitter and Facebook
 Their buttons and links in the menus.
+Same-sex couples
+Original game: 20% are gay. They marry once Same-Sex Marriages is passed.
+Rain intensity
+How many raindrops fall.
+Raindrops
+How bright the falling drops look.
+Darker drops
+Brighter drops
+A bit steeper
+Build roads on land the map keeps closed.
+Needs Setup's game program fix.

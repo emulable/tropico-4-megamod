@@ -52,10 +52,14 @@ default("look_rest", 2500)	-- a citizen's view turns straight ahead again when t
 -- How softly the view follows, in thousandths of a second: about how far behind it is. Larger is softer.
 default("soft_foot", 450)		-- somebody on foot
 default("soft_foot_up", 900)	-- and their ups and downs: no dip for every curb
-default("soft_foot_turn", 900)
+default("soft_foot_turn", 1000)
 default("soft_car", 150)		-- a car (the camera is on the car, so it keeps close)
 default("soft_car_up", 500)
 default("soft_car_turn", 650)
+-- What the view goes after is eased too, before the spring: a turn then begins gently, and a little wiggle hardly shows.
+default("ease_foot", 300)		-- where somebody on foot is
+default("ease_foot_turn", 450)	-- which way they face
+default("ease_car_turn", 200)	-- and a car
 default("soft_walk_up", 350)	-- the player's own walk: ups and downs
 default("indoors", 3000)		-- somebody who goes into a building is waited for this long
 default("garage", 9000)		-- and this long in a garage, where people get into a car or out of one
@@ -935,8 +939,9 @@ end
 local function on_bumper(S, x, y, z)
 	if S.mount <= 0 then return x, y, z end
 	if S.place == "car" then	-- (getting out, the last of it is taken back: how fast they walk over does not come into it)
-		local ox, oy = turned(point(S.reach, 0), S.yaw)
-		S.lead_x, S.lead_y = ox * FINE + MulDivRound(S.vx or 0, G.soft_car, 1000), oy * FINE + MulDivRound(S.vy or 0, G.soft_car, 1000)
+		-- (turned in thousandths: a turned point is in whole units, and whole centimeters tick as the car goes round)
+		local ox, oy = turned(point(S.reach * 1000, 0), S.yaw)
+		S.lead_x, S.lead_y = MulDivRound(ox, FINE, 1000) + MulDivRound(S.vx or 0, G.soft_car, 1000), MulDivRound(oy, FINE, 1000) + MulDivRound(S.vy or 0, G.soft_car, 1000)
 	end
 	x, y = x + MulDivRound(S.lead_x, S.mount, 1000), y + MulDivRound(S.lead_y, S.mount, 1000)
 	local at = point(x / FINE, y / FINE)	-- (the road may climb in front of the car)
@@ -980,11 +985,14 @@ local function ride_frame(S, dt)
 	local tx, ty, tz = x * FINE, y * FINE, (floor + S.tall) * FINE
 	if S.first then
 		S.x, S.y, S.z = tx, ty, tz
+		S.aim_x, S.aim_y = tx, ty
 	else
 		S.settle = Max(S.settle - S.took, 0)
 		local time = (car and G.soft_car or G.soft_foot) + S.settle / 2
-		S.x, S.vx = glide(S.x, S.vx, tx, dt, time, FAR)
-		S.y, S.vy = glide(S.y, S.vy, ty, dt, time, FAR)
+		local part = car and 1000 or catch_up(dt, G.ease_foot)	-- (the camera is on the car: nothing eased there)
+		S.aim_x, S.aim_y = toward(S.aim_x, tx, part), toward(S.aim_y, ty, part)
+		S.x, S.vx = glide(S.x, S.vx, S.aim_x, dt, time, FAR)
+		S.y, S.vy = glide(S.y, S.vy, S.aim_y, dt, time, FAR)
 		-- up and down softer still, but not on a steep road: the further behind, the faster
 		local behind = abs(tz - S.z) / FINE
 		time = car and G.soft_car_up or G.soft_foot_up
@@ -1007,8 +1015,11 @@ local function ride_frame(S, dt)
 	-- People snap around on the spot. The view turns after them gently, and at most about 70 degrees in a second (a car: 90).
 	if S.first then
 		S.yaw, S.spin = norm(facing) * FINE, 0
+		S.aim = S.yaw
 	else
-		local off = norm_fine(norm(facing) * FINE - S.yaw)	-- (the short way round)
+		local part = catch_up(dt, car and G.ease_car_turn or G.ease_foot_turn)
+		S.aim = norm_fine(S.aim + toward(0, norm_fine(norm(facing) * FINE - S.aim), part))
+		local off = norm_fine(S.aim - S.yaw)	-- (the short way round)
 		local yaw, spin = glide(S.yaw, S.spin, S.yaw + off, dt, car and G.soft_car_turn or G.soft_foot_turn, 240000)
 		S.yaw, S.spin = norm_fine(yaw), spin
 	end
@@ -1160,7 +1171,7 @@ local function begin(who, back)
 		eye0 = eye, look0 = look, right = right_side(eye, look),
 		from = { x = eye:x() * FINE, y = eye:y() * FINE, z = eye:z() * FINE, yaw = yaw * FINE, pitch = pitch * FINE },
 		yaw = yaw * FINE, pitch = -3 * 60 * FINE, yaw_off = 0, pitch_off = 0, cam_yaw = yaw, cam_pitch = pitch, cam_fine = yaw * FINE, cam_pitch_fine = pitch * FINE,
-		x = 0, y = 0, z = 0, vx = 0, vy = 0, vz = 0, floor = false, stood_x = 0, stood_y = 0, stood_z = false, settle = 0, spin = 0, looked = now, first = true,
+		x = 0, y = 0, z = 0, vx = 0, vy = 0, vz = 0, floor = false, stood_x = 0, stood_y = 0, stood_z = false, settle = 0, spin = 0, aim = 0, aim_x = 0, aim_y = 0, looked = now, first = true,
 		place = false, tall = G.eye, inside = 0, heading = false, trail_x = 0, trail_y = 0, mount = 0, mount_fine = 0, mount_v = 0, reach = 0, lead_x = 0, lead_y = 0,
 		hidden = false, hidden_at = 0, near = false, mouse = false, busy = false, away = false,
 		ui = true, note = false, keys = false, mind = false, mind_at = 0, thoughts = {}, thought_at = now, title = false, work = false,

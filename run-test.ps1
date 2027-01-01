@@ -186,7 +186,7 @@ public class T4Win {
         "GAME CRASHED after $([int]$crashSeen)s; its report: $($crashFile.FullName)"
         if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $null = $p.WaitForExit(10000) }
         Remove-Item $marker -ErrorAction SilentlyContinue
-        Get-Content $crashFile.FullName | Select-String 'WALK:|Too many|^Address|^Error:|^Remarks|location' | Select-Object -Last 12 | ForEach-Object { "CRASH: " + $_.Line.Trim() }
+        Get-Content $crashFile.FullName | Select-String 'TEST:|Too many|^Address|^Error:|^Remarks|location' | Select-Object -Last 12 | ForEach-Object { "CRASH: " + $_.Line.Trim() }
     }
     elseif ($p.HasExited) {
         Start-Sleep -Milliseconds 500

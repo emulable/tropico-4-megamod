@@ -145,7 +145,6 @@ Ma musique
 Correctifs du trafic
 Les voitures dégagent les carrefours et contournent les bouchons.
 Des routes partout
-Construisez des routes sur les terrains fermés par la carte et sur des pentes plus fortes.
 Correctifs des graphiques
 Corrige les lignes et les années des graphiques de l'almanach, et rend les couleurs plus faciles à distinguer.
 Dans cette ville, les terrains ajoutés restent ouverts, car vous y avez déjà construit.
@@ -342,7 +341,7 @@ Arabe
 Plus sombres
 Langue et polices
 Bogues du jeu corrigés
-Les routiers qualifiés transportent davantage, le crime naît là où l'on n'est pas en sécurité, et une arrestation affecte la famille de la personne arrêtée.
+Les routiers qualifiés transportent davantage, le crime naît là où l'on n'est pas en sécurité, une arrestation affecte la famille de la personne arrêtée, et les gays n'épousent que des gays.
 Un agent de police arrête la cible et l'emprisonne. La durée dépend de la prison. Cela diminue le respect de la cible et de sa famille.
 (non installé)
 Versions sur GitHub
@@ -354,7 +353,6 @@ Plein écran sans bordure
 Une fenêtre sans cadre sur tout l'écran.
 Plantage des grandes villes
 Évite un plantage dans les très grandes villes.
-Des routes le long de coteaux plus raides.
 Garder les anciens bâtiments
 Ajoute au menu de construction un lien vers les bâtiments remplacés.
 Voir les anciens bâtiments
@@ -378,3 +376,14 @@ MISES À JOUR
 Avant la mise à jour
 Retirer Twitter et Facebook
 Leurs boutons et liens dans les menus.
+Couples de même sexe
+Jeu d'origine : 20 % de gays. Mariage : décret « Mariages homosexuels ».
+Intensité de la pluie
+Le nombre de gouttes qui tombent.
+Gouttes de pluie
+La luminosité des gouttes qui tombent.
+Gouttes plus sombres
+Gouttes plus claires
+Un peu plus raide
+Construisez des routes sur les terrains fermés par la carte.
+Nécessite le correctif du programme du jeu (Setup).

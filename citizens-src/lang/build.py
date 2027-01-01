@@ -1,5 +1,5 @@
 # Puts mod/t4citizens_lang.lua together: the citizens' lines in the game's other languages.
-#   python -I citizens-src/lang/build.py [languages ...]     (after citizens-src/assemble.py; all six when none is named)
+#   python -I citizens-src/lang/build.py [languages ...]     (after citizens-src/assemble.py; all seven when none is named)
 #   lines.txt      the English lines that were translated, numbered: number|table|situation|English
 #   <Language>/    the translations, number|line; "-" or no row: left out in that language
 #   <Language>/say.lua      numbers, time spans, foods and the like (SAY.md says what is what)
@@ -8,7 +8,8 @@
 import io, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(os.path.dirname(here))
-ALL = ("German", "French", "Spanish", "Italian", "Polish", "Koreana")
+ALL = ("German", "French", "Spanish", "Italian", "Polish", "Koreana", "Arabic")
+sys.path.insert(0, os.path.join(root, "arabic")); from shape import shape    # (joins Arabic letters: the game draws them one by one)
 langs = [a for a in sys.argv[1:] if a in ALL] or ALL
 def read(p): return io.open(p, encoding="utf-8-sig").read().replace("\r\n", "\n")
 bank = read(os.path.join(root, "mod", "t4citizens.lua"))
@@ -67,7 +68,8 @@ for t in order:
 
 def quote(t): return '"%s"' % t.replace("\\", "\\\\").replace('"', '\\"')
 def name_of(k): return k if re.match(r"^[A-Za-z_]\w*$", k) and k not in ("and", "or", "not", "end", "if", "for", "in", "do") else '["%s"]' % k
-def typeset(lang, t):    # the game puts a space that cannot break before these marks in French
+def typeset(lang, t):    # the game puts a space that cannot break before these marks in French; Arabic letters are joined
+    if lang == "Arabic": return shape(t)
     return re.sub(r" ([!?:$])", "\u00a0\\1", t) if lang == "French" else t
 out = [read(os.path.join(here, "head.lua"))]
 for lang in langs:
@@ -79,7 +81,7 @@ for lang in langs:
     tables, n = {t: {} for t in TABLES}, 0
     for no, name, key, english in LINES:
         if no in rows: tables[name].setdefault(key, []).append(marks(name, key, english) + typeset(lang, rows[no])); n += 1
-    say = typeset(lang, SAY[lang]) if lang != "French" else re.sub(r'"[^"\n]*"', lambda m: typeset(lang, m.group(0)), SAY[lang])
+    say = typeset(lang, SAY[lang]) if lang not in ("French", "Arabic") else re.sub(r'"[^"\n]*"', lambda m: typeset(lang, m.group(0)), SAY[lang])
     out.append("G.PACKS.%s = function()\n%s\nSAY.labels = {" % (lang, say))
     out += ["\t[%s] = %s," % (quote(t), quote(typeset(lang, LABEL[lang][t]))) for t in order if t in LABEL[lang] and t in DIARY]
     out.append("}\nlocal T = { SAY = SAY, YEAR = YEAR }\nT.LABELS = {")
@@ -93,6 +95,18 @@ for lang in langs:
         out.append("}")
     out.append('T.TOPICS.c_day = T.TOPICS.c_day or T.MORE_CHILD["wander"]\nreturn T\nend\n')
     print("%s: %d of %d lines" % (lang, n, len(LINES)))
+# the loading-screen quotes (../quotes.lua) in a language that has them: <Language>/quotes.txt, "quote|who", same order
+english_quotes = len(re.findall(r'(?m)^\t\t\{ ".*", ".*" \},', read(os.path.join(root, "citizens-src", "quotes.lua"))))
+for lang in langs:
+    if os.path.exists(os.path.join(here, lang, "quotes.txt")):
+        rows = [r for r in read(os.path.join(here, lang, "quotes.txt")).split("\n") if r and not r.startswith("#")]
+        if len(rows) != english_quotes or any(r.count("|") != 1 for r in rows):
+            problems.append("%s/quotes.txt: %d rows for %d quotes, each 'quote|who'" % (lang, len(rows), english_quotes))
+            continue
+        out.append("G.QUOTES = G.QUOTES or {}\nG.QUOTES.%s = {" % lang)
+        out += ["\t{ %s, %s }," % tuple(quote(typeset(lang, x.strip())) for x in r.split("|")) for r in rows]
+        out.append("}\n")
+        print("%s: %d quotes" % (lang, len(rows)))
 text = "\n".join(out)
 io.open(os.path.join(root, "mod", "t4citizens_lang.lua"), "w", encoding="utf-8", newline="\n").write(text)
 print("written mod/t4citizens_lang.lua: %d bytes" % len(text.encode("utf-8")))

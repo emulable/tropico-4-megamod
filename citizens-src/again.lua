@@ -23,6 +23,9 @@
 	["no service: Lux"] = {
 		"There's still nothing I can buy. I looked {times}.",
 		"I went to look at nice things again. Looking is free.",
+		"Still nothing to buy. My money is getting bored.",
+		"I came home with nothing again. At least it was easy to carry.",
+		"Nothing again. At the shop they just shake their heads at me.",
 	},
 	["no work"] = {
 		"No work again. That makes {times} in a row.",

@@ -145,7 +145,6 @@ Solo i miei brani
 Correzioni del traffico
 Le auto lasciano liberi gli incroci ed evitano gli ingorghi.
 Strade in più posti
-Costruisci strade anche dove la mappa non lo permette e su pendii più ripidi.
 Correzioni dei grafici
 Corregge linee e anni nei grafici dell'almanacco e rende i colori più facili da distinguere.
 Il terreno in più resta disponibile in questa città, perché ci hai costruito sopra.
@@ -342,7 +341,7 @@ Arabo
 Più buio
 Lingua e caratteri
 Correzioni dei bug del gioco
-I camionisti esperti trasportano di più, il crimine nasce dove manca la sicurezza e un arresto turba la famiglia dell'arrestato.
+I camionisti esperti trasportano di più, il crimine nasce dove manca la sicurezza, un arresto turba la famiglia dell'arrestato e gli omosessuali sposano solo omosessuali.
 Un poliziotto arresterà l'obiettivo e lo terrà in carcere. La durata dipende dal carcere. Tale atto ridurrà il rispetto di questa persona e della sua famiglia.
 (non installato)
 Versioni su GitHub
@@ -354,7 +353,6 @@ Schermo intero senza bordi
 Una finestra senza cornice a tutto schermo.
 Crash nelle grandi città
 Evita un crash nelle città molto grandi.
-Strade lungo pendii più ripidi.
 Mantieni i vecchi edifici
 Aggiunge al menu di costruzione un link agli edifici sostituiti.
 Mostra i vecchi edifici
@@ -378,3 +376,14 @@ CERCA AGGIORNAMENTI
 Prima dell'aggiornamento
 Rimuovi Twitter e Facebook
 I loro pulsanti e collegamenti nei menu.
+Coppie dello stesso sesso
+Gioco originale: 20% omosessuali. Si sposano solo dopo l'editto.
+Intensità della pioggia
+Quante gocce cadono.
+Gocce di pioggia
+Quanto appaiono luminose le gocce che cadono.
+Gocce più scure
+Gocce più chiare
+Poco più ripida
+Costruisci strade anche dove la mappa non lo permette.
+Richiede la correzione del programma del gioco (Setup).

@@ -164,7 +164,7 @@ local MORE = {
 		"I got fired, and my last pay won't last a week.",
 	},
 	["no service: Health"] = {
-		"There's no doctor, so I'll ask my grandmother.",
+		"There's no doctor, so I'll ask the old woman next door.",
 		"I waited for a doctor. Then I got better out of boredom.",
 		"The clinic is always too full or too far away.",
 		"There's no doctor, so a strong drink will have to do.",
@@ -175,7 +175,7 @@ local MORE = {
 		"I had to bandage myself. Where are the doctors?",
 		"I'm too sick to stand in line at the clinic!",
 		"I coughed at the clinic door and they still sent me home!",
-		"My grandmother says rum cures everything. We'll see.",
+		"My neighbor says rum cures everything. We'll see.",
 		"The clinic told me to come back next week. I'm sick now!",
 		"My tooth is killing me and nobody can pull it!",
 		"My chest hurts and there's nobody to look at it.",
@@ -288,6 +288,26 @@ local MORE = {
 		"I'm in no hurry today, so I'll just walk around a bit.",
 		"I've walked past the barber twice. I think I'm lost.",
 		"What was that noise? I'm going to go look.",
+		"I'm walking this way because it's shadier.",
+		"I kicked a pebble all the way down the street.",
+		"Nice wall. Very straight.",
+		"I stepped over the crack, because you never know.",
+		"That dog is going somewhere important.",
+		"I'll just look at the sea for a minute.",
+		"Which way did I come from?",
+		"I like the sound my shoes make on the boards.",
+		"There's a hat on the fence. Whose hat?",
+		"I'm counting red doors. Two so far.",
+		"I smell bread somewhere!",
+		"Was it left at the palm tree, or right?",
+		"The church bell rang just once. What does once mean?",
+		"I saw my reflection and said good morning.",
+		"A kite got stuck in that tree again.",
+		"I'm taking the long way, for no reason.",
+		"A very small snail is having a very long day.",
+		"Somebody is frying something. Lucky somebody.",
+		"I found a shell a long way from the water.",
+		"I hummed all the way here.",
 	},
 	["going to rest"] = {
 		"Time for a siesta. I've earned it!",
@@ -353,7 +373,7 @@ local MORE = {
 		"My tooth hurts, but I'm scared to have it pulled!",
 		"I should have gone to the doctor weeks ago.",
 		"I hope I get the good doctor this time.",
-		"Grandmother's medicine made it worse. I need a doctor!",
+		"My neighbor's medicine made it worse. I need a doctor!",
 		"My stomach hurts. It must have been the fish.",
 		"I hate it when the doctor's hands are cold!",
 		"The waiting room is always full of people coughing.",
@@ -470,7 +490,7 @@ local MORE = {
 		"There's a party at the Palace every night. Who pays for it?",
 		"El Presidente doesn't even know my name.",
 		"El Presidente never fought in a war. Why all the medals?",
-		"My grandmother says El Presidente is a thief. She's right!",
+		"Everybody says El Presidente is a thief. They're right!",
 		"I'd like to see El Presidente live on rice and beans.",
 		"What has El Presidente ever done for us?",
 	},
@@ -589,7 +609,7 @@ local MORE = {
 		"That medicine tasted awful, but I think it worked.",
 		"The doctor looked at me and said 'hmm'. Is that good or bad?",
 		"I saw the doctor, and it's nothing serious.",
-		"The doctor told me to rest, so I hope my boss agrees.",
+		"The doctor told me to rest, and for once I'll do as I'm told.",
 		"I feel better already! I should see the doctor more often.",
 	},
 	["need satisfied: Faith"] = {
@@ -906,7 +926,7 @@ local MORE = {
 	},
 	["communists supporter"] = {
 		"We should share everything, starting with the Palace!",
-		"I do all the work, and the boss gets all the money!",
+		"The workers do all the work, and the boss gets all the money!",
 		"The Communists call me comrade. It feels nice.",
 	},
 	["intellectuals supporter"] = {
@@ -1308,6 +1328,32 @@ local MORE_CHILD = {
 		"I don't have to be home until supper!",
 		"I can see our house from the top of the mango tree.",
 		"I've counted eleven lizards today.",
+		"We're playing shop, and I'm the shop.",
+		"Worms don't have ears, so I told one a secret.",
+		"I was a crab all morning. It was hard on my knees.",
+		"Whoever says banana has to hop. That's the rule now.",
+		"I'm the captain today because I said it first.",
+		"The floor is the sea! Don't touch it!",
+		"I taught a chicken to sit. She already knew how.",
+		"We built a palace out of mud, and the dog moved in.",
+		"I traded a bottle cap for a very good stick.",
+		"We had a race, and the goat won.",
+		"I'm invisible right now. Shh.",
+		"We play school, and my friend is the meanest teacher.",
+		"I found a rock that looks like a potato. Its name is Potato.",
+		"If I spin and spin, the whole street keeps going!",
+		"We made a boat out of a sandal, and it sank.",
+		"My friend and I have a secret handshake. It takes forever.",
+		"I said sorry first, so now we're friends again.",
+		"I'm drawing a horse. So far it's mostly legs.",
+		"We're playing doctor, and the cat is sick of it.",
+		"I saw a bug today. I named it Tuesday.",
+		"The waves ate our sand wall, so we'll make a bigger one.",
+		"I'm practicing my scary face. Nobody is scared yet.",
+		"Somebody has to be the monster. It's always me, and I love it!",
+		"We buried a treasure and forgot where.",
+		"I gave the new kid half my mango, and now we're friends.",
+		"I can hop on one foot all the way to the corner!",
 	},
 	["going to rest"] = {
 		"Mama says it's bedtime. Just five more minutes!",
@@ -1384,7 +1430,7 @@ local MORE_CHILD = {
 	["no service: Fun"] = {
 		"I told Mama I was bored, so she gave me chores.",
 		"I've played all my games a hundred times.",
-		"I have a ball, but nobody to play with.",
+		"I have a ball, so I'm playing with the wall. The wall is winning.",
 		"I watched ants all day. That's how boring it is here!",
 		"When is the circus coming to our island?",
 		"Papa says it was even more boring when he was little.",
@@ -1453,12 +1499,12 @@ local MORE_CHILD = {
 		"I drew the house I want, and it has stairs!",
 	},
 	["low happiness"] = {
-		"Nobody in our house laughs anymore.",
-		"I don't like it here. Mama doesn't like it either.",
-		"Grown-ups say these are my best years. I hope not!",
-		"When I grow up, I'm moving far away!",
-		"Papa doesn't whistle anymore.",
-		"Today was bad, and yesterday was bad too.",
+		"I scraped my knee, and now I have a very good scab.",
+		"It's too hot to do anything but lie on the floor.",
+		"It was a bad day until I found a blue rock.",
+		"My shoes pinch, so I'm going barefoot like a goat.",
+		"I got a splinter, and I was very brave. Mostly.",
+		"I had a grumpy day, so I drew a grumpy fish.",
 	},
 	["high happiness"] = {
 		"Mama sings when she cooks. That makes me happy.",
@@ -1474,7 +1520,7 @@ local MORE_CHILD = {
 		"At school we have to sing for El Presidente. I just hum.",
 		"What does El Presidente do all day? Papa won't tell me.",
 		"My uncle says bad things about El Presidente. Shh!",
-		"Everybody at home is mad at El Presidente.",
+		"My family has a funny name for El Presidente. I can't say it.",
 	},
 	["high respect"] = {
 		"Mama says we have a roof thanks to El Presidente.",
@@ -1520,10 +1566,10 @@ local MORE_CHILD = {
 		"Everyone at the funeral told me to be brave.",
 	},
 	["going to emigrate"] = {
-		"We're going away on a boat, and we're not coming back.",
+		"We're going on a boat! I hope there are dolphins.",
 		"Why can't we take the dog with us?",
 		"Papa says there's snow where we're going!",
-		"I had to say goodbye to all my friends today.",
+		"I told all my friends I'll send them a picture of snow.",
 		"We have to leave before it gets light.",
 		"Mama, will we ever come back here?",
 	},
@@ -3249,12 +3295,12 @@ local TOPICS = {
 		"Why do grown-ups have to work every day?",
 	},
 	c_parent_no_work = {
-		"Nobody goes to work at our house anymore.",
+		"Nobody at our house goes to work, so we all go fishing!",
 		"What does 'out of work' mean?",
-		"Nobody at our house found any work today either.",
-		"We don't have paydays at our house anymore.",
+		"We're all home today, so we made a tent out of a sheet!",
+		"No work today at our house, so we went to look at the boats.",
 		"I can sell my shells if we need money.",
-		"They count our money at night because they think I'm asleep.",
+		"We play dominoes every afternoon now. I'm getting good!",
 	},
 	c_siblings = {
 		"I have to share everything, even my bed!",
@@ -3318,13 +3364,13 @@ local TOPICS = {
 		"That bird let me get really close!",
 	},
 	c_unhappy = {
-		"I'm sad and I don't know why.",
-		"It's not fair! Nothing is ever fair!",
+		"I'm a little sad, so I'm petting the dog until it goes away.",
+		"It's not fair! She got the bigger stick!",
 		"Why do I always have to wait until I'm older?",
-		"Nobody wants to play with me.",
+		"Nobody wants to play my game. It has too many rules.",
 		"I'm going to run away from home! After supper.",
-		"Nobody ever asks me what I want!",
-		"I'm not talking to anybody today.",
+		"Nobody asked me, but I'd like a parrot.",
+		"I'm not talking to anybody today. Except the cat.",
 	},
 	t_future = {
 		"I don't want to be a farmer all my life.",
@@ -3363,7 +3409,7 @@ local TOPICS = {
 		"My father says he was already working at my age. Again!",
 		"I'm old enough to do chores, but not to stay out late!",
 		"My grandmother says everything was better in her day.",
-		"My parents are fighting again. I can hear everything.",
+		"My parents were dancing in the kitchen. I had to leave.",
 		"I love my family, but I want my own room!",
 		"My parents ask too many questions.",
 		"It was nice fixing the roof with my father today.",
@@ -3970,7 +4016,7 @@ local TOPICS = {
 		"The grown-ups say they aren't hungry, but I know they are.",
 	},
 	c_moved = {
-		"We moved again! I had just made friends.",
+		"We moved again! New friends, new dogs, new trees!",
 		"This is our {nth} house. I hope we can stay here.",
 		"We've moved {times}. I always have to carry the lamp!",
 		"I miss our old house because it had a lizard!",
@@ -3998,9 +4044,9 @@ local TOPICS = {
 		"Are we rich now? Everything is so much nicer!",
 	},
 	c_years_down = {
-		"Nobody at home wants to play with me anymore.",
-		"Papa never carries me on his shoulders now.",
-		"We used to laugh at supper. Now nobody talks.",
+		"Mama has been quiet, so I drew her a very big sun.",
+		"I'm big enough to carry the water now. Look!",
+		"I made a funny face at supper until somebody laughed.",
 	},
 	road_now = {
 		"Move! I'm in a hurry!",
@@ -4083,6 +4129,48 @@ local TOPICS = {
 		"We're playing traffic jam. Nobody is allowed to move!",
 		"We can't eat until the car comes home, and I'm hungry!",
 		"When I'm big, I'm never going to drive a car!",
+	},
+	stray = {
+		"I saw a bug today.",
+		"I counted the steps to the corner, and then I lost count.",
+		"I had a dream about a spoon.",
+		"Seven is a good number.",
+		"My left sandal squeaks. The right one doesn't.",
+		"That cloud looks like a shoe.",
+		"I like saying the word coconut.",
+		"I almost remembered a song.",
+		"I found a feather, so I kept it.",
+		"I think it's Tuesday.",
+		"I sneezed three times in a row!",
+		"The sea was very blue today.",
+		"A crab walked past me. Sideways, of course.",
+		"I found a button, and it doesn't match anything.",
+		"I've had the same tune in my head all day.",
+		"A goat looked at me, and I looked at the goat.",
+		"I wonder if fish get thirsty.",
+		"I wonder who named the mango.",
+		"I yawned so big that my ears popped.",
+		"Somebody waved, and I waved back. Who was that?",
+		"I dropped a coin, and it rolled a long way.",
+		"There's sand in my shoe, and I haven't been to the beach.",
+		"I had a really good peach once.",
+		"A lizard was doing push-ups on the wall.",
+		"I learned a new way to fold a napkin.",
+		"Today smells like rain.",
+		"I forgot what I was going to say.",
+		"I sat down, and now I don't want to get up.",
+		"Two birds were arguing, and I took the side of the small one.",
+		"I found a very smooth stone.",
+		"I've been practicing my whistle. It's still not right.",
+		"The moon came out in the daytime. Just showing off.",
+		"I'd like to see snow once.",
+		"I peeled an orange all in one piece!",
+		"I wonder what ants talk about.",
+		"A butterfly landed on my hat.",
+		"I have an itch right where I can't reach.",
+		"I can't stop looking at that funny rock.",
+		"I heard a really long trumpet note.",
+		"Everybody has a favorite chair. I'm sure of it.",
 	},
 }
 
@@ -4620,6 +4708,9 @@ local AGAIN = {
 	["no service: Lux"] = {
 		"There's still nothing I can buy. I looked {times}.",
 		"I went to look at nice things again. Looking is free.",
+		"Still nothing to buy. My money is getting bored.",
+		"I came home with nothing again. At least it was easy to carry.",
+		"Nothing again. At the shop they just shake their heads at me.",
 	},
 	["no work"] = {
 		"No work again. That makes {times} in a row.",
@@ -6035,6 +6126,7 @@ local function look_at(c)
 			end
 		end
 		if teen then
+			add("stray", 14, "self")
 			add("t_future", 14)
 			add("t_bored", low("Entertainment") and 20 or 8)
 		end
@@ -6078,6 +6170,8 @@ local function look_at(c)
 	local retired = c:IsKindOf("Retiree")
 	local spouse = living(c.spouse) and c.spouse or nil
 	if spouse then w.spouse = first_name(spouse) end
+
+	add("stray", 26)	-- nothing in particular: not every thought is about something
 
 	-- the five needs
 	local heavy = #needs >= 3
@@ -6200,7 +6294,7 @@ local function look_at(c)
 	elseif rides then add("metro", 14, "good") end
 	if rides then good("p_metro") end
 	if road >= 1250 and not c.working_car then bad("n_road") end
-	if real_home and work and road < 400 then	-- (the lines about a long way to work are about walking it)
+	if real_home and work and road < 400 and not c.car then	-- (the lines about a long way to work are about walking it)
 		local a, b = place_of(home), place_of(work)
 		if a and b then
 			local ok, far = pcall(a.Dist2D, a, b)
@@ -6249,7 +6343,7 @@ local function look_at(c)
 	if age and age >= 18 and age <= 24 then add("young_adult", 8, "self") end
 	if c:IsKindOf("Student") then add("student", 14, "self") end
 	local schooling = c.education
-	if (schooling == "None" or not schooling) and age and age >= 18 then add("no_schooling", 8, "self") end
+	if (schooling == "None" or not schooling) and age and age >= 18 and not c:IsKindOf("Student") then add("no_schooling", 8, "self") end	-- (a student is getting some)
 	if schooling == "College" then add("educated", 8, "self") end
 	if work and schooling and schooling ~= "None" and mix(st.seed, 131) % 300 == 0 then add("clerk", 14, "self") end
 	local origin = c.origin
@@ -6569,6 +6663,12 @@ local function slot_of(c, index)
 	return slot, log[slot]
 end
 
+-- where the log would only say that somebody went to eat or to bed, now and then (one time in five) it is a line about
+-- nothing at all instead: "I saw a bug today." A child's only when going to bed or to play.
+local IDLE = { ["going to rest"] = true, ["going to satisfy need: Food"] = true, ["going to satisfy need: Fun"] = true,
+	["going to satisfy need: Faith"] = true }
+local IDLE_CHILD = { ["going to rest"] = true, ["going to satisfy need: Fun"] = true }
+
 local function thought(c, index, game)
 	if G.test_fail then return G.test_fail.made_to_fail.on_purpose end	-- only a test sets this (true: a real error)
 	local st = state_of(c)
@@ -6584,6 +6684,15 @@ local function thought(c, index, game)
 		local list = TOPICS.baby
 		if not list then return game(c, index) end
 		return pick(list, 1, st.seed + slot, st.words, st.fits) or pick(list, 1, st.seed + slot, st.words)
+	end
+	local idle, list = st.band == "child" and IDLE_CHILD or IDLE, nil
+	if st.band == "child" then list = MORE_CHILD.wander else list = TOPICS.stray end
+	if list and idle[id] then
+		local n = mix(st.seed, slot * 37 + 5)
+		if n % 5 == 0 then
+			local text = pick(list, 1, n / 5, st.words, st.fits)
+			if text and text ~= st.line then return text end
+		end
 	end
 	if st.band ~= "adult" then
 		-- a child says what was written for a child (the game's own lines were written for grown people); a child
@@ -6800,7 +6909,8 @@ end
 -- The game keeps its quotes in one list (tips.data, Game/tips.lua) and draws a few by chance each time a loading
 -- screen opens. These are added to that list, in the game's own form: the quote, an empty line, the name between
 -- two stars. The game has each of its quotes in the list twice (developer 0 and 1) and draws from all of them, so
--- these go in twice too, or they would come up half as often. They are in English in every language of the game. Where each one comes from stands behind it; add
+-- these go in twice too, or they would come up half as often. They are in English unless the
+-- mod's language file has them in its own (G.QUOTES, lang/<Language>/quotes.txt, the same order). Where each one comes from stands behind it; add
 -- one only with a solid source, word for word, as one unbroken passage (nothing joined, nothing left out). To add a quote, add a line.
 local function add_quotes()
 	local list = rawget(_G, "tips") and tips.data
@@ -6825,11 +6935,89 @@ local function add_quotes()
 		{ "No... I will land in New York like this. I have a moral one... A moral vest. It's strong.", "Fidel Castro, asked about his bulletproof vest" },	-- on the plane to New York, October 1979 (PBS, American Experience: Fidel Castro, transcript)
 		{ "I love the government like I love myself.", "Donald Trump" },	-- cabinet meeting, 26 March 2026 (transcript, American Presidency Project)
 	}
+	local tongue = rawget(_G, "g_T4Tongue")	-- (t4_lang.lua has set it: its name is read before this file's)
+	local own = tongue and type(G.QUOTES) == "table" and G.QUOTES[tongue]
+	if own and #own == #QUOTES then QUOTES = own end
 	for i = 1, #QUOTES do
 		local text = QUOTES[i][1] .. "\n\n<image ui/starsmall.tga>" .. QUOTES[i][2] .. "<image ui/starsmall.tga>"
 		for developer = 0, 1 do list[#list + 1] = { link = "", developer = developer, text = text } end
 	end
 	list.T4Quotes = #QUOTES
+end
+
+---------------------------------------------------------------------------------------------------
+-- HISTORY: a person's panel lists their last thirty thoughts, not eight, and scrolls through them with the mouse
+-- wheel or its bar. They keep forty, and a line said twice is listed once, so the thirty are thirty different ones. It opens at the bottom, on what is on their mind now. (The game keeps them on each person in a
+-- ring of MaxThoughtsLog entries and saves them with the city. A city saved with this and opened without the mod
+-- still loads; the game shows eight of the entries it finds.)
+do
+	local KEEP, SHOW = 40, 30
+
+	-- a ring of eight from before, part way round: in a ring of thirty the oldest would drop out of sight until the
+	-- person had thought enough new things, so it is laid out oldest first
+	local function straighten(c)
+		local log, at = c.thoughts, c.thoughts_index
+		if type(log) ~= "table" or #log ~= 8 or type(at) ~= "number" or at >= 8 then return end
+		local new = {}
+		for i = 1, 8 do new[i] = log[1 + (at + i - 1) % 8] end
+		c.thoughts, c.thoughts_index = new, 8
+	end
+
+	local function show_all(self)
+		local person, text = self.object, self.idtxtThoughts
+		if person.MaxThoughtsLog == KEEP then straighten(person) end
+		local list, said = {}, {}
+		for i = 1, KEEP + 1 do	-- (one more: what is on their mind stands before the log)
+			local line = person:GetThought(i)
+			if not line or #list > SHOW then break end
+			if not said[line] then
+				said[line] = true
+				table.insert(list, 1, i == 1 and "<color 0 0 0>" .. line .. "</color>" or line)
+			end
+		end
+		if not text.scroll then
+			text:SetScrollBar(true)
+			-- the pictures of the info panel's own bar (its buttons give the bar its width: none, and it is not seen)
+			text:SetScrollButtonImage("UI/scrollbuttonsvertical.tga")
+			text:SetScrollThumbImage("UI/scrollthumbvertical.tga")
+			text:SetScrollBackImage("ui/scroll back vertical.tga")
+			text.scroll:SetButtonImageType("ababb")
+		end
+		-- the panel redraws itself every second: stay where the reader has scrolled to, unless that is the bottom
+		-- or this is somebody else
+		local page = text:GetSize():y()
+		local follow = self.t4_person ~= person or -text.ptScroll:y() >= text:GetTextHeight() - page - 4
+		self.t4_person = person
+		text:SetText(table.concat(list, "\n"))
+		local over = Max(text:GetTextHeight() - page, 0)
+		if follow then text:SetScroll(point(0, -over)) end
+		-- (not the bar's own autohide: a bar the game has hidden that way never comes back)
+		if text.scroll then text.scroll:SetVisible(over > 0) end
+	end
+
+	local function longer_memory()
+		local unit = rawget(_G, "Unit")
+		if type(unit) == "table" then unit.MaxThoughtsLog = KEEP end
+		local panel = rawget(_G, "InfoPanelThoughts")
+		local update = type(panel) == "table" and rawget(panel, "Update")
+		if type(update) ~= "function" then return end
+		while G.inner[update] do update = G.inner[update] end
+		local function ours(self, ...)
+			local ok, err = pcall(show_all, self)
+			if ok then return end
+			print("[T4CITIZENS] thought list: " .. tostring(err))
+			return update(self, ...)
+		end
+		G.inner[ours] = update
+		panel.Update = ours
+	end
+
+	function OnMsg.ClassesGenerate()
+		longer_memory()
+	end
+	function OnMsg.Autorun()
+		longer_memory()
+	end
 end
 
 ---------------------------------------------------------------------------------------------------

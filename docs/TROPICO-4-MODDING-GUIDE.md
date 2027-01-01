@@ -184,6 +184,8 @@ Once you know their habits you'll do a lot less searching. The team wrote clear,
 
 **Some checks only speak to developers.** There are 785 `assert` calls and `IsDeveloper()` guards around many tests, and in the released game the check for a wrong command name is an empty function (`SetCommandErrorChecks`, `HGE/Classes/CommandObject.lua:24`). So no complaint doesn't mean it worked.
 
+**Other checks write to the log every time, and cost you the frame rate.** `SetPos` to a point outside the map does not raise a Lua error, so `pcall` sees nothing, but the engine writes `HGE::l_SetPos: ... IsInBounds(*pt) ...` with a whole stack trace on every call. Ships and balloons come in from beyond the edge, so anything that follows them per frame does it: our ship lamps wrote 45,000 reports in ten minutes, and each cost about 1.5 ms of a frame. Ask `terrain.IsPointInBounds(point)` first, and watch the size of the newest file in `%APPDATA%\Tropico 4\logs\` while you test: a log in megabytes means something is complaining. **[measured]**
+
 **A default can be set twice, and the last one wins.** `const.MaxScale` and `const.SmallObjFadeMax` are set in the engine's `const.lua` and again in the game's `GameConst.lua`. 21 global functions exist both in `HGE/` and in `Game/` (`ViewObject`, `TogglePause`, `ShowMessage` and others), and the one in `Game/` loads later, so it's the real one.
 
 **The interface is code, and you can reach it.** Nearly every window, rule and number goes through a global table or function, so the usual way to mod this game is to wrap one function, which means keeping the old one, calling it and changing its answer.
@@ -487,7 +489,7 @@ Think of this as a phrase book for the game, with how to hang on to it, how to a
 
 ### Playing from a script
 
-For a bot or a test (`walks/lib/sv-bot.lua` is one):
+For a bot or a test (`test-scripts/lib/sv-bot.lua` is one):
 
 - **Place a building as a player would**: `local co = setmetatable({}, building_construction)`, then `co:Activate{ class = c, pos = p, angle = a, player = UIPlayer }`, `co:UpdatePos(true, p)`, `co:CanPlace()` (yes, or the reason), `co:SetWorkMode(mode)`, `co:Place()`, `co:Inactivate()`. It pays, makes a building site and needs builders, like a click.
 - **Roads**: `LockRoadSystem(true)`, `PlaceObject("RoadSpline")` with four points, `UpdateRoad()`, unlock, `UpdateRoadSystem()` in a game thread. Free.
@@ -512,6 +514,8 @@ For a bot or a test (`walks/lib/sv-bot.lua` is one):
 - The whole interface is laid out and drawn from Lua, in real screen pixels, through the engine table `UIL`. Its tallest panels need about 755 lines, so 1024x768 is the practical minimum. **[measured]**
 - **Open and find windows**: `OpenDialog(name, data, parent)`, `CloseDialog(name)`, `GetDialog(name)` (`HGE/UI/Controls/uiDialog.lua:101`). The in-game screen isn't one of them, so use the global `dlgInGameInterface`. **[measured]**
 - **Find a control** by its id as a field: `dialog.idClose`. Numbered ones are built from text: `self["idName"..i]`. **[source]**
+- **The info panel redraws itself every second** (`InfoPanel:Update`, `Game/UI/uiInfoPanel.lua:320`) and calls the open tab's `Update`. Whatever that sets, such as a scroll position, is set again each time unless the code keeps it. **[measured]**
+- **A text box can scroll**: `SetScrollBar(true)`, then the wheel works by itself. The bar is as wide as its button picture, so `SetScrollButtonImage("")` makes an invisible bar; the info panel's own pictures are `UI/scrollbuttonsvertical.tga` (type `ababb`), `UI/scrollthumbvertical.tga` and `ui/scroll back vertical.tga`. A bar hidden by its own autohide never comes back. The scroll position is `ptScroll`, negative downward. **[measured]**
 - **Real mouse input** comes through `terminal.MouseEvent(event, point)`. Wrap it there and you see all of it. **[measured]**
 - **Lists follow the real pointer**: `List:UpdateRollover` asks `terminal.GetMousePos()` itself (`HGE/UI/Controls/uiList.lua:421`), so a scripted click needs the pointer there too. **[measured]**
 - **Fonts** are ids or descriptions such as `"GnuolaneRg, 22, aa, bold"`. Above size 127 the engine falls back to a tiny font. **[measured]**
@@ -550,6 +554,9 @@ For a bot or a test (`walks/lib/sv-bot.lua` is one):
 - **"Auto" and the first start rate the graphics card by name** (`EngineOptions.GetGpuClass`, `HGE/core/EngineOptions.lua`), from a list that ends in 2010. Every later card is Low: no shadows, no grass, small textures. Asked with the game's own code: GTX 460 High; GTX 1070, RTX 4080, RX 580 and Intel all Low. **[source, run outside the game]**
 - **Where settings live**: `DeveloperStorage` is a table written to `%APPDATA%\Tropico 4\DeveloperStorage.lua`, and it's scrambled, so you can't edit it by hand, but if you put your own table inside it and call `SaveDeveloperStorage()`, it'll be there next time. **[measured, silent]** It's global to the program, while `AccountStorage` belongs to the player's profile.
 - **Player profiles on a PC** are the game's own, chosen on the main menu (`Game/UI/uiChooseProfile.lua`). The list is `AppData/users.lua`; each profile has `AppData/users/userN/` with its saved games and its `save.lua` (`AccountStorage`: sound, keys, achievements, progress). `SetCurrentUserPC(name)` switches and `g_CurrentUserPC` names the one in use (`Game/PlayerProfile.lua:124`). Whatever a mod puts in `DeveloperStorage` does not change with the profile. **[source]**
+- **A crash can wipe a profile (the game's own bug).** `_private_Save` (`Game/PlayerProfile.lua`) and `SaveUsersFilePC` open the file with `"w+"` and then write, with no spare. On a PC the content functions call no error handler, so a half-written `save.lua` gives a blank profile without a word, written over at the next save. `_private_Save` is local, but `WaitSaveContent` and `WaitLoadContent` are global and only hand the file name to a callback: wrap them (`mod/_t4keep.lua`, which also keeps five copies of the settings, the profile list and the profile in `%APPDATA%\Tropico 4\megamod\backups`). Loose files under `hge/xbox` load before `game/core`, and the profile is read later, at `OnMsg.Start`. **[source; measured]**
+- **The settings are written over before most scripts load.** `Game/core` loads in the order of the lowercased file names, and the game's `init.lua` calls `SaveDeveloperStorage` when the video driver note is missing, which is the case after `DeveloperStorage.lua` was found damaged. A file that wants to repair it has to sort before `init.lua` (`_t4keep.lua`; only `__` names are skipped). `DeveloperStorage.lua` is packed another way (`LZSS`); `loadfile` fails on a cut one. A video settings reset is `DeveloperStorage.EngineOptions = {}` before `EngineOptions.Startup`: the game then takes it for a first start. **[source; measured]**
+- **Packed files are unpacked as they are read.** The game writes the profile packed (it begins `LZIS`, then the unpacked size). `io.open` reading and `CopyFile` hand you the unpacked text, and `CopyFile` writes zeros of that size for a packed file that is cut off. `os.rename` keeps a file byte for byte and works with `AppData/` paths. The loader takes plain text as well as packed. **[measured]**
 - **If your mod is removed** while one of its extra video levels is saved, the game starts and falls back to plain defaults until the player picks a level. **[measured]**
 
 ---
@@ -598,7 +605,7 @@ For a bot or a test (`walks/lib/sv-bot.lua` is one):
 - **A font is found only if it carries its names the old Macintosh way** (`name` table: platform 1, encoding 0, language 0, for names 1, 2 and 4). Without them the log says `CStbFontFace::Init: missing font "Cairo"` and Droid Sans is drawn. Tahoma, Segoe UI and the Google Fonts tried (Cairo, Lalezar) have only the Windows names. Add the entries and the font loads. **[measured, silent]**
 - **Only the first word of a font's name counts, and the beginning is enough.** Asked for "Noto Sans Arabic", the engine took "Noto Naskh Arabic", because that file came first; "Courier" finds "Courier Prime", and "PT Sans Anything" finds "PT Sans Narrow". There is no message. So give every font you ship a name in one word that is not the beginning of any other: `t4fonts.lua` writes `T4NotoSansArabic_` into its copy of the file and asks for that. **[measured, silent]**
 - **Letters above U+7FFF can come out blank** although the font has them. The letter index (`cmap`, format 4) may store a letter as "code plus a number", which is meant to wrap round at 65,536; this engine does not wrap. Rewrite the index without numbers that wrap, and they draw. The joined Arabic letters at U+FE70 to U+FEFF are all in this range. **[measured, silent; that the missing wrap is the cause is a guess that fits]**
-- **Take the long letter index out.** Newer fonts often carry two: format 4 for the first 65,535 codes and format 12 for all of them. When format 12 is there, the engine uses it and gets lost in it: of the 20,902 common Chinese signs it found the first 6,486, and every sign after U+6755 was an empty box. The same font with format 4 alone gave all of them. `walks/font-far.lua` goes through a font sign by sign. **[measured, silent]**
+- **Take the long letter index out.** Newer fonts often carry two: format 4 for the first 65,535 codes and format 12 for all of them. When format 12 is there, the engine uses it and gets lost in it: of the 20,902 common Chinese signs it found the first 6,486, and every sign after U+6755 was an empty box. The same font with format 4 alone gave all of them. `test-scripts/font-far.lua` goes through a font sign by sign. **[measured, silent]**
 - **The height a font declares decides how large its letters come out** (ascent and descent in `hhea` and `OS/2`). Cairo declares room for tall marks, so its letters were small in a high line. With a lower declared height they came out about half as large again at the same size number. Do not go below the real letters: at 0.84 and 0.32 of the em the dots under the last letters and the sign on top of the alef were cut off, at 0.97 and 0.44 all of them were there. **[measured, silent]**
 - **Font styles are translated lines** (`GnuolaneRg, 20, aa` and the like, numbers 18624 to 18646 and 24006 to 24025), so a language file can name its own font for every style. **[source, measured]**
 - **The engine draws one letter after the other, from left to right.** It does not join Arabic letters and does not turn a line round. Both can be done outside it:
@@ -827,7 +834,7 @@ This game is soaked in irony, and it lets you joke about people who are being hu
 **How to write one: start with the bodies.** Biting irony comes out of the contrast, so begin underneath it.
 
 1. Who is getting hurt, and what is happening to them? Say it to yourself in plain words: hungry, locked up, worked until they drop.
-2. What would lift that off them? This tells you whose side the line is on. Nobody in the line says it.
+2. What would lift that off them? Nobody in the line says it.
 3. What does the power call it? Take the official nice word: re-education, relocation, volunteering, a course.
 4. Put the two side by side. The speaker holds on to the nice word, and the plain fact slips in.
 
@@ -870,18 +877,13 @@ Much of this kind of text is now drafted with a language model, and it pulls in 
 
 None of these is wrong once. A dictator may well speak in threes. It is the heap that gives the machine away, so count them over a page and not in a line.
 
-### Whose side it is on, and what a translation must not touch
+### What the jokes stand on
 
-The writing laughs at every kind of authoritarianism. It does not laugh at helping people: the left is a troubled
-brother who means well, even when a strongman takes the reins; the rich, the right and the other capitalists are
-pompous people who take obedience for granted. **Language models drift toward Western liberalism** when they translate
-or add lines: the butt slides from the boss to socialism or the poor, or a lesson about markets and freedom appears.
-Read for that.
+A lot of the jokes here come down to people's bodies and what is happening to them. That is generally a hard thing to criticize and an easy one to defend when it is done in earnest, so you don't even have to think about sides. Walk past them and look at who is hungry, sick, crowded or locked up, and at what is being said about it.
 
-In any language, leave out jokes about religion, anything more specific than a group (no real government, leader or event), anything that recalls, even by accident, an atrocity or political sore spot of that language's readers, and any person or detail you invented. A plain groaner is better than a joke nobody can follow, so check that with a reader who sees only the new line and has to say what's funny.
-nothing that recalls, even by accident, an atrocity or political sore spot of that language's readers; no invented
-person or detail. A plain groaner is better than a joke nobody can follow. Check that with a reader who sees only the
-new line and must say what is funny.
+When you translate, write to what the player is meant to feel, and say it the way the other language would. When in doubt, convey the feeling. A line that confuses or enrages its reader hasn't done that, however accurate its words are.
+
+Don't add what the game doesn't have: no joke about religion, no real government or leader by name, no person or detail you invented, and nothing that happens to recall an atrocity your readers live with. A plain groaner is better than a joke nobody can follow, so check with a reader who sees only the new line and has to say what's funny.
 
 ### Checks before a line goes into the game
 
@@ -940,6 +942,8 @@ The Twitter and Facebook buttons are the classes `TropicoTwitter...`/`TropicoFac
 - **Death**: `GoDie(reason, thought)`. Causes with "(health care)" in the name and "Malnutrition" are the ones a player could have prevented. **[source]** (`Game/Classes/Needs.lua:80`)
 - **Events to listen to**: `CitizenDone` (gone, for whatever reason), `CitizenCloned`, `WorkerFired`. Every household move passes through `SetHouseholdHome`, every job change through `SetWorkplace`. **[source]**
 - **Thoughts**: the last 8 are kept as short ids, and turned into words only for display. There are 196 ids and 456 texts, and a person always gets the same text for the same id, picked by birth date. **[source]**
+- **Keeping more than 8**: `Unit.MaxThoughtsLog = 40` works (the ring is per person and saved). A save's ring of 8 that has wrapped part way must be laid out oldest first before it is read as a ring of 40. **[measured]**
+- **Same-sex couples**: one person in five is marked `is_gay` at birth (`Game/Classes/Needs.lua:580`). Without the Same-Sex Marriages edict they never look for a spouse. With it, the search checks the spouse's sex but not whether the other is gay, so gay and straight people get married to each other (`Needs.lua:2738-2746`). The mod's Game bug fixes refuses such a pair in `Citizen:SpouseValue`, which is asked of the seeker with each one considered (measured: 300 new marriages, none across; 121 with the fix off). Same-sex couples have no births and share any children either already had. The figure is set in `Citizen:Init` (the live compiled file has the same 20). Children, immigrants and a new island's first people all pass through it, so wrapping `Init` at `OnMsg.ClassesGenerate` changes it; a change of class copies the old value afterwards. Tourists are separate: with the edict, one tourist pair in twenty (`Game/Classes/Units/Tourist.lua:1208`). **[source]**
 - **One place hears everything**: every event in a person's life passes through `Unit:LogThought(id)` (`Game/Classes/Units/Unit.lua:721`): meals, visits, a closed door, robbery, arrest, a pay change, a birth, a death in the family. It never sleeps, so a wrapper is safe in a saved game. The log itself drops an id that equals the last one, but a wrapper still hears the repeat. A wrapper with a small table per person cost 1.6 microseconds an event, and a monthly look at 1,173 people was too short to measure. **[measured, silent]**
 - **Follow a person for life**: wrap `LogThought`, and move your record in `OnMsg.CitizenCloned(old, new)`, which is sent before the new object logs its first event. Eight years, a save and a load kept every record. **[measured, silent]**
 - **Which place they went to**: `Citizen:FindService(need)` (`Game/Classes/Needs.lua:2220`) returns the building just before the visit is logged. **[source]**
@@ -1103,6 +1107,7 @@ The whole life of a robbery is in `Game/Classes/Units/Criminal.lua` and `Policem
 - **Falling rain is separate** from the rainy look: `DayNightCycle:RainFadeIn(100)` and `RainFadeOut()` (`Game/Classes/DayNightCycle.lua:472`). The rain sound is muted while a sky is held. **[source]**
 - **What the rain is made of:** five particle systems that hang on the camera: `RainMist`, `WaterSplashes`, `RainNearLocal`, `RainNear`, `RainMiddle`. `DayNightCycle.rain.control` has one bit for each (1, 2, 4, 8, 16), so 3 is rain without drops. `hr.RainIntensity` makes only the first two and the sound weaker, and the drops are always the same. Lightning comes at 100 only. **[source; measured, silent]**
 - **Rain of your own:** the engine takes the particle definitions (`Game/Particles`) out of the script once, at the start: it calls `ParticleSystemGetCount`, reads them one by one, and has them emptied (`HGE/Classes/Particles/ParticleSystem.lua`). In a running city `DataInstances.ParticleSystem.RainNear` is nil, so a change there does nothing. Wrap `ParticleSystemGetCount` and add copies under new names, then wrap `PlaceParticles` to give out the copy. In the emitter `max_live_count`, `parts_per_sec` and `alpha` count; in the part "Resize" `start_size_*` is the width of a drop and `start_size2_*` its length. For heavy rain three to five times the drops, 60% of the width, twice the length and twice the alpha look right. Clear `rain.particles[3..5]` in `OnMsg.Presave`, or the save asks for systems that a game without your mod does not have. **[measured, silent]**
+- **Softer drops:** the drops are white and already see-through (alpha 60, 80 and 70 of 255 in the three layers), and white still shines at night. Add a `ParticleBehaviorColorize` with the emitter's `bins` to your copy to tint them; a gray-blue (150, 160, 176) reads well at noon and at night, so one copy serves both. Cut the alpha to about 40% on drops you made more opaque, but only to about 70% on the game's own, or they vanish. A few hundred added systems loaded without trouble. **[measured, silent]**
 - **Any hour of the day** can be mixed from the six looks: hold the nearest one, blend the numbers of its `ToBuf()` table toward its neighbor and set `sun_height`. The picture of the sky is not mixed: `LightmodelManager` loads it when `base_lm:ToBuf().skybox` changes. **[measured, silent]**
 - **Rain without end:** call `RainFadeIn(100)` once and ignore `RainFadeOut`, which the day cycle calls whenever its next hours have no rain, and disasters call when they begin or end. It falls under any look, so for gray clouds you hold "Rainy" with `StartForcedLightmodel`. Lightning stops once the look is another than `rain.thunder_prev_lm`, which is set only when a rain begins: set it to `DayNightCycle.current` when the light has settled. **[source]** The rules of the game never read the rain: no crop grows better in it. **[source]**
 - **A rain sound of your own:** the thread sets the volume of `rain.music_channel` ten times a second, to 0 while a sky is held. Play `Sounds/Particles/Rain_1.wav` to `Rain_5.wav` with `PlaySampleAsync(file, "Rain")` and move their volume with `FadeChannelVolume`. The type "Rain" has three channels, thunder included, and is silent in a pause. **[source]**
@@ -1205,7 +1210,7 @@ If you write a patch of your own:
 
 You can test nearly everything without touching the mouse. The tools named here are in this repository. **[measured]**
 
-- **Script the game from inside.** A loose file in `game/core` that waits for `OnMsg.Start`, starts a sandbox map, does things, writes screenshots with `WriteScreenshot("AppData/x.tga")`, prints results and calls `quit()`. `run-test.ps1` and `harness/` do this; each `walks/*.lua` is one test.
+- **Script the game from inside.** A loose file in `game/core` that waits for `OnMsg.Start`, starts a sandbox map, does things, writes screenshots with `WriteScreenshot("AppData/x.tga")`, prints results and calls `quit()`. `run-test.ps1` and `harness/` do this; each `test-scripts/*.lua` is one test.
 - **Off screen**: the window can sit outside the desktop, even at 6144x3240. Set `config.RunUnfocused = 1` and call `ForceRunUnfocused(true)`, or the game stands still when it is not in front; and take back the pause on minimising (`Game/GameLib.lua:1048`). A "hang" with no processor use is usually this.
 - **Leave the pointer alone**: replace `terminal.GetMousePos` and `SetMousePos` for the test.
 - **Saved cities** are the best test. `ExecuteLoadGame(path)` loads one from script, but put an empty function in place of `ExecuteSaveGame` first, so no autosave can write. `tools/savetest.sh` also guards the profile.
@@ -1220,7 +1225,7 @@ You can test nearly everything without touching the mouse. The tools named here 
 
 ### Making a troubled test city
 
-A healthy city doesn't test much, since half its charts are flat lines at zero, so `walks/lib/trouble.lua` puts a saved city through thirteen bad years. Everything in this table bites, and it only uses what a player or the game itself could do. **[measured, silent]**
+A healthy city doesn't test much, since half its charts are flat lines at zero, so `test-scripts/lib/trouble.lua` puts a saved city through thirteen bad years. Everything in this table bites, and it only uses what a player or the game itself could do. **[measured, silent]**
 
 | You want | Do this |
 |---|---|
@@ -1242,14 +1247,14 @@ A healthy city doesn't test much, since half its charts are flat lines at zero, 
 | `tools/hpk.py` | lists and unpacks `.hpk` archives |
 | `tools/luadis.py` | shows compiled Lua as a readable listing |
 | `tools/luacheck.py` | a rough check of brackets and blocks; there is no Lua on most PCs |
-| `run-test.ps1`, `tools/walk.ps1`, `tools/batch.sh` | one test, one walk, many walks |
-| `tools/savetest.sh` | walks that load a save, with the profile guarded |
-| `walks/lib/charts.lua` | every line of every almanac chart as numbers, year by year |
+| `run-test.ps1`, `tools/test-script.ps1`, `tools/batch.sh` | one test, one test script, many of them |
+| `tools/savetest.sh` | test scripts that load a save, with the profile guarded |
+| `test-scripts/lib/charts.lua` | every line of every almanac chart as numbers, year by year |
 | `tools/tga2png.py`, `pngcrop.py`, `pngmean.py`, `sheet.sh` | screenshots: convert, crop, measure brightness, contact sheet |
 | `tools/minidump.py` | reads a crash dump without a debugger |
 | `tools/filewatch.ps1`, `memsample.ps1`, `memwatch.ps1` | files and memory while the game runs |
 | `tools/cursorshot.ps1`, `screencur.ps1` | what cursor Windows is showing |
-| `tools/trafficsum.py` with `walks/lib/trafficwatch.lua` | traffic measurements, one line per run |
+| `tools/trafficsum.py` with `test-scripts/lib/trafficwatch.lua` | traffic measurements, one line per run |
 
 ---
 
@@ -1398,7 +1403,7 @@ Each sets many options at once. **Undo** at the foot puts back what was there be
 
 A player's own presets. **SAVE NEW** keeps every option as it stands, under the typed name or as "My preset 1", "My preset 2" and so on. Each saved preset has **USE THIS**, **Save over** and **Delete**, and the last two ask first. A preset holds all options but Language and Touchscreen mode, and with the soundtrack on Custom it holds the song ticks too. Options added to the mod later are left as they are when an older preset is loaded.
 
-Each of the game's player profiles has its own options and presets, in the settings file as `DeveloperStorage.T4Players`, a list of `{ name, rules, presets }`. The first time, every existing profile gets a copy of the choices there were; a profile made later starts as the mod starts. Deleting a profile deletes its entry (the mod wraps `DeleteUserPC`), and `OnMsg.AccountStorageChanged` is where another player's choices are put to work. Code: `G.player_entry`, `T4RulesSavePreset` and `T4RulesList:MinePage` in `t4rules.lua`; test walk `walks/sv-profiles.lua`.
+Each of the game's player profiles has its own options and presets, in the settings file as `DeveloperStorage.T4Players`, a list of `{ name, rules, presets }`. The first time, every existing profile gets a copy of the choices there were; a profile made later starts as the mod starts. Deleting a profile deletes its entry (the mod wraps `DeleteUserPC`), and `OnMsg.AccountStorageChanged` is where another player's choices are put to work. Code: `G.player_entry`, `T4RulesSavePreset` and `T4RulesList:MinePage` in `t4rules.lua`; test script `test-scripts/sv-profiles.lua`.
 
 ### Game Rules
 
@@ -1423,6 +1428,7 @@ This page sets how hard the whole game is, and everything on it starts at the ga
 |---|---|---|
 | Happiness (`happiness`) City. | **Default**, -20, -10, +10, +20 | Adds or takes points from everybody's happiness, through the same number a cheat uses. It does not count as a cheat. |
 | Immigration (`newcomers`) City. | **100%**, 50%, 150%, 200%, 300% | The game brings one to eight people twice a year if there is work for them, and this changes the eight. It shows at the next arrival. |
+| Same-sex couples (`couples`) City. | **Default**, 0%, 10%, 30%, 40%, 50%, 60%, 70%, 80%, 90%, 100% | The share of people who are gay; the game's own is 20%. It counts for people born or arriving after the choice, and for a new island's first people. They marry only once the Same-Sex Marriages edict is passed, and same-sex couples have no babies, so a high share means fewer births. |
 | Election support (`votes`) City. | **Default**, -20, -10, +10, +20 | Points in the sum each voter makes on election day. |
 | Rebel attacks (`rebels`) City. | **Default**, Half as often, Twice as often | The time between two attacks. It only matters once there are rebels. |
 | Police and robbers (`police`) | **Default**, Arrest, Shoot | What policemen do when they come on a robber. Default lets the game roll its dice. Arrest needs a free cell, or the game decides after all. |
@@ -1450,8 +1456,8 @@ This page sets how hard the whole game is, and everything on it starts at the ga
 | Option | Choices | What it does, and what to know |
 |---|---|---|
 | Where you can build (`ground`) City. | **Default**, More land, Even more, Almost anywhere | Land the map keeps closed for no visible reason, then steeper ground. Going back to Default closes the land again, unless something of yours stands on it, in which case it stays open in that city and the option says so. |
-| Roads in more places (`openroads`) | **On**, Off † | Roads across the closed land and along steeper hillsides. On from the start. |
-| Road slopes (`roads`) | **Default**, Steeper, Very steep, No limit | How steeply a road may climb and tilt. No limit means none; cars will take whatever you build. |
+| Roads in more places (`openroads`) | **On**, Off † | Roads across the land the map keeps closed. On from the start. |
+| Road slopes (`roads`) | Default †, **A bit steeper**, Steeper, Very steep, No limit | How steeply a road may climb and tilt. No limit means none; cars will take whatever you build. |
 | Placing buildings (`placing`) | Default †, **Smaller steps**, Tiny steps | The grid a new building moves on: 3 m in the game, 1 m, or 10 cm. The mod starts at 1 m. |
 | Rotating buildings (`turning`) | Default †, **Half as far**, 5 degrees | How far one press turns a building: 45 degrees in the game, half that, or 5 degrees. The mod starts at half. |
 | Keep old buildings (`oldbuildings`) | Default †, **On** | On from the start. A link at the bottom of the build menu, in any category where Modern Times has replaced something, shows the old buildings in their old slots. They need their own blueprints, as they did before. Nothing is written into the save. |
@@ -1489,6 +1495,8 @@ For looks and sound, except Random disasters.
 | Nights (`nightfall`) City. | **0%**, 10% to 100% in steps of ten | The stock game goes from sunset to morning with no night. This says what share of each day is night. It has no effect while Time of day is set, and the option says so. |
 | Weather (`weather`) City. | **Default**, Clear, Cloudy, Light rain, Rain, Heavy rain, Storm | One kind of weather all year. The game's rain is picture and sound only; no rule reads it. Storm has more thunder and keeps raining through disasters. |
 | Rain effects (`rainshow`) City. | **Default**, No raindrops, Sound only, Visuals only | Which parts of the rain you get. |
+| Rain intensity (`rainamount`) City. | **Default**, 0% to 200% in seven steps | How many drops fall, as a share of the weather's own number. The sound stays the same. |
+| Raindrops (`raindrops`) City. | Default †, **Darker drops**, Brighter drops | Default is the game's own drop. Darker is grayer and more see-through, most in the far layer. |
 | Random disasters (`disasters`) | **Default**, Off | Off stops random disasters. In a mission, the mission's own scripted ones still happen. |
 
 ### Comfort

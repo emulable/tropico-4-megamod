@@ -1,5 +1,5 @@
 """The game's Lua has a fault that later ones do not: (a or b) and true or false gives a, not true, if a is neither nil nor
-false (measured in the game with walks/lua-or.lua). This finds the places; write not not (a or b). tools/minilua.py does it right,
+false (measured in the game with test-scripts/lua-or.lua). This finds the places; write not not (a or b). tools/minilua.py does it right,
 so no other check here would notice."""
 import glob, re, sys
 bad = 0

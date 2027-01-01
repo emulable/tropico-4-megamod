@@ -145,7 +145,6 @@ Solo mi música
 Correcciones del tráfico
 Los coches dejan libres los cruces y evitan los atascos.
 Carreteras en más sitios
-Construye carreteras en zonas que el mapa bloquea y en laderas más empinadas.
 Correcciones de gráficas
 Corrige líneas y años en las gráficas del almanaque, y hace que los colores se distingan mejor.
 El terreno extra sigue abierto en esta ciudad, porque has construido en él.
@@ -342,7 +341,7 @@ Ruso
 Más oscura
 Idioma y fuentes
 Errores del juego corregidos
-Los transportistas hábiles cargan más, el crimen surge donde no hay seguridad y una detención afecta a la familia del detenido.
+Los transportistas hábiles cargan más, el crimen surge donde no hay seguridad, una detención afecta a la familia del detenido y los homosexuales solo se casan con homosexuales.
 Un policía detendrá y encarcelará al objetivo. La duración depende de la prisión. Esta acción disminuirá el respeto del objetivo y de su familia.
 (no instalado)
 Versiones en GitHub
@@ -354,7 +353,6 @@ Pantalla completa sin bordes
 Una ventana sin marco en toda la pantalla.
 Fallo en ciudades grandes
 Evita un fallo en ciudades muy grandes.
-Carreteras en laderas más empinadas.
 Conservar edificios antiguos
 Añade al menú de construcción un enlace a los edificios reemplazados.
 Ver edificios antiguos
@@ -378,3 +376,14 @@ BUSCAR ACTUALIZACIONES
 Antes de la actualización
 Quitar Twitter y Facebook
 Sus botones y enlaces en los menús.
+Parejas del mismo sexo
+Juego original: 20% homosexuales. Se casan solo tras el decreto.
+Intensidad de la lluvia
+Cuántas gotas caen.
+Gotas de lluvia
+Lo claras que se ven las gotas al caer.
+Gotas más oscuras
+Gotas más brillantes
+Algo más empinada
+Construye carreteras en zonas que el mapa bloquea.
+Requiere la corrección del programa del juego (Setup).

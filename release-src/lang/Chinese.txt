@@ -64,6 +64,7 @@ Setup 要覆盖或删除某个文件时，如果它与 Setup 自己的副本不�
 未改动
 你的存档和设置（%APPDATA%\Tropico 4）、所有 .hpk 压缩包、游戏的所有其他文件。
 启动部分开启期间，模组自己为游戏保存的着色器保留一份备用副本：%APPDATA%\Tropico 4\ShaderCache\*.hpk.keep。卸载时会删除它。
+启动部分开启期间，模组保留您的设置和个人档案的备份：%APPDATA%\Tropico 4\megamod\backups。卸载时会保留它们。
 光标部分开启期间，模组用游戏自己的光标图片制作放大的光标图片，放在 %APPDATA%\Tropico 4\megamod\*.tga。卸载时会删除它们。
 画面部分开启并使用锐化或环境光遮蔽时，模组把它的画面效果放在 %APPDATA%\Tropico 4\megamod\picture_*.fx。卸载时会删除它们。
 你自己的音乐在 %APPDATA%\Tropico 4\megamod\Music。Setup 从不删除它，卸载时也不删除。

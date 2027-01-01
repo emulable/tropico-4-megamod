@@ -83,7 +83,7 @@ local MORE = {
 		"I worked so hard for them, and they fired me anyway!",
 	},
 	["no service: Health"] = {
-		"There's no doctor, so I'll ask my grandmother.",
+		"There's no doctor, so I'll ask the old woman next door.",
 		"I waited for a doctor. Then I got better out of boredom.",
 		"The clinic is always too full or too far away.",
 		"There's no doctor, so a strong drink will have to do.",

@@ -16,7 +16,7 @@ HOME = "megamod"                  # the mod's folder inside the game folder (set
 PKG = os.path.join(OUT, NAME)
 LUA = ["ui4k.lua", "t4cursor.lua", "t4gfx.lua", "t4start.lua", "t4roads.lua", "t4traffic.lua", "t4people.lua", "t4citizens.lua",
        "t4citizens_lang.lua", "t4rules.lua", "t4walk.lua", "t4touch.lua", "t4fonts.lua",
-       "t4_lang.lua", "t4_rtl.lua"]
+       "t4_lang.lua", "t4_rtl.lua", "_t4keep.lua"]
 TREES = ["ex", "Update1", "Megalopolis", "PirateHaven", "Vigilante", "Voodoo", "Propaganda", "EastPoint", "NuclearTakedown"]
 PLACES = ["game/core", "Packs/boot/persist/Game/Game/core"] + [t + "/game/core" for t in TREES]
 MANUAL = "Manual install (copy contents into game folder)"
@@ -59,6 +59,7 @@ def main():
     put(NAME + " Setup.cmd", text(NAME + " Setup.cmd"))
     put("Update Tropico 4 Megamod.cmd", text("Update Tropico 4 Megamod.cmd"))
     put("Add Your Own Music.cmd", text("Add Your Own Music.cmd"))
+    put("Reset Graphics Settings.cmd", text("Reset Graphics Settings.cmd"))
     put("README.txt", text("README.txt", REPORT=report()))
     if REPO:    # for people whose game does not start: the same page the game's "Report a Problem" opens, with the questions in it
         ask = "**What happened?**\n\n\n**What did you expect?**\n\n\n**Does it happen every time?**\n\n\n**Steam or GOG? Windows, Steam Deck, Linux or Mac?**\n\n\n---\nMod: " + version + " (reported from outside the game)"

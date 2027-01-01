@@ -186,7 +186,7 @@ do
 	local said = PrintedLines(G.take_extras)
 	same("five refused, each one said", #said, 5)
 	PrintedLines(G.take_extras)
-	same("two taken, also after a second time", G.extras .. " " .. #G.rules .. " " .. #G.groups, "2 73 15")
+	same("two taken, also after a second time", G.extras .. " " .. #G.rules .. " " .. #G.groups, "2 76 15")
 	same("its first step until chosen", T4RulesGet("bees"), 0)
 	OpenDialog = nil
 	w = open()
@@ -233,7 +233,7 @@ do
 	w:OnDestroy()
 	T4RulesExtra, own_files = nil, {}
 	G.take_extras()
-	same("all gone: no page", #G.rules .. " " .. #G.groups, "71 14")
+	same("all gone: no page", #G.rules .. " " .. #G.groups, "74 14")
 end
 
 -- the main menu: Mod Options on its empty line, right below Options; the menu waits behind the window and comes back

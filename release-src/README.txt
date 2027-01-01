@@ -124,11 +124,11 @@ folder "Manual install (copy contents into game folder)" into your
 Tropico 4 folder, the one that holds Tropico4.exe. That gives you parts
 1 to 9, since painted apartments and the program fix need Setup. (Setup is
 still useful for one thing, "Add Your Own Music.cmd".)
-To remove them later, delete these fifteen files wherever they appear
+To remove them later, delete these sixteen files wherever they appear
 inside the game folder: ui4k.lua, t4cursor.lua, t4gfx.lua, t4start.lua,
 t4roads.lua, t4traffic.lua, t4people.lua, t4citizens.lua,
 t4citizens_lang.lua, t4rules.lua, t4walk.lua, t4touch.lua,
-t4fonts.lua, t4_lang.lua, t4_rtl.lua. The "megamod" folder that came
+t4fonts.lua, t4_lang.lua, t4_rtl.lua, _t4keep.lua. The "megamod" folder that came
 with them holds the fonts and the three added languages, and it can go
 too.
 
@@ -920,11 +920,30 @@ After installing, your game folder has a folder for the mod, called
                          (then A), or U to uninstall everything
   Add Your Own Music.cmd opens the folder for your own songs and makes
                          them ready for the game
+  Reset Graphics Settings.cmd
+                         for when the picture is wrong and you can't fix it
+                         from inside the game (see below)
   what-was-changed.txt   a plain list of every file Setup added, every
                          folder it made, what state the game program is
                          in, and how to undo all of it by hand
   backup\                the original Tropico4.exe, and any file Setup
                          replaced that was not its own
+
+Crashes and your settings. A game that crashes can leave a settings file
+half written, and the untouched game then starts over without a word, so
+your progress or your video options are simply gone. It also puts the
+video options to their lowest after any crash. With part 4 installed, the
+last good copy of your profile is kept and put back, and copies of the
+last five versions of your profile, your list of profiles and your
+settings are kept in %APPDATA%\Tropico 4\megamod\backups, 1 being the
+newest. Those copies are plain text, and if you ever had the game remember
+an online password, it is in them, so don't send them to anyone or attach
+them to a problem report. Part 1 keeps the video options as you had them after a crash.
+
+Reset Graphics Settings.cmd does the opposite on purpose. Run it with the
+game closed, and at the next start the video options and the Graphics page
+of Mod Options are as they were on the first start. Your profiles, saved
+games and the other options stay as they are.
 
 Uninstalling removes every file it added and puts the original program
 bytes back. It doesn't touch your saves or settings. (It also deletes the

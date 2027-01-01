@@ -64,6 +64,7 @@ Un file che Setup stava per sovrascrivere o eliminare, e che non era identico al
 NON TOCCATI
 Le tue partite salvate e le impostazioni (%APPDATA%\Tropico 4), tutti gli archivi .hpk, tutti gli altri file del gioco.
 Finché la parte dell'avvio è attiva, la mod stessa conserva una copia di riserva degli shader salvati dal gioco: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. La disinstallazione la elimina.
+Finché la parte dell'avvio è attiva, la mod conserva copie delle tue impostazioni e del tuo profilo: %APPDATA%\Tropico 4\megamod\backups. La disinstallazione le lascia dove sono.
 Finché la parte del cursore è attiva, la mod crea le sue immagini del cursore ingrandite in %APPDATA%\Tropico 4\megamod\*.tga, da quelle del gioco. La disinstallazione le elimina.
 Finché la parte della grafica è attiva e si usano la nitidezza o l'occlusione ambientale, la mod tiene i suoi effetti d'immagine in %APPDATA%\Tropico 4\megamod\picture_*.fx. La disinstallazione li elimina.
 La tua musica è in %APPDATA%\Tropico 4\megamod\Music. Setup non la elimina mai, e nemmeno la disinstallazione.

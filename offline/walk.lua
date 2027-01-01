@@ -158,15 +158,15 @@ same("eyes: a new thought comes to the front", G.state.mind.idThoughts.words, "B
 go(20000) same("eyes: other thoughts now and then", g_T4CITIZENS.roll, 6)
 -- walking and snapping round
 for i = 1, 50 do ana.at = point(ana.at.X + 3, ana.at.Y, 1000) go(20) end
-near("eyes: goes along, a little behind", seen.eye.X, ana.at.X - 67, 15)
+near("eyes: goes along, a little behind", seen.eye.X, ana.at.X - 100, 15)
 go(2500) near("eyes: and arrives with them", seen.eye.X, ana.at.X, 1)
 ana.angle = 5400
 local before, most = G.state.cam_yaw, 0
 for i = 1, 200 do go(20) local d = abs(G.state.cam_yaw - before) if d > most then most = d end before = G.state.cam_yaw end
 same("eyes: turns gently, " .. most .. " in a frame", most <= 100 and most > 40, true)
-near("eyes: and arrives", G.state.cam_yaw, 5400, 60)
+go(1500) near("eyes: and arrives", G.state.cam_yaw, 5400, 60)
 -- the other way round, over the seam at 180 degrees
-ana.angle = 10800 + 600 go(4000) near("eyes: over the seam", G.state.cam_yaw, -10200, 60)
+ana.angle = 10800 + 600 go(5500) near("eyes: over the seam", G.state.cam_yaw, -10200, 60)
 ana.angle = 5400 go(4000)
 -- the mouse, and back
 pointer = point(pointer.X + 300, pointer.Y) go(20)

@@ -64,6 +64,7 @@ Setup이 덮어쓰거나 삭제하려던 파일이 Setup의 사본과 똑같지 
 건드리지 않은 것
 저장한 게임과 설정(%APPDATA%\Tropico 4), 모든 .hpk 아카이브, 그 밖의 모든 게임 파일.
 시작 항목이 켜져 있는 동안, 모드는 게임이 저장한 셰이더의 예비 사본 하나를 보관합니다: %APPDATA%\Tropico 4\ShaderCache\*.hpk.keep. 제거하면 삭제됩니다.
+시작 항목이 켜져 있는 동안, 모드는 설정과 프로필의 사본을 보관합니다: %APPDATA%\Tropico 4\megamod\backups. 제거해도 남습니다.
 커서 항목이 켜져 있는 동안, 모드는 게임의 커서 그림으로 확대한 커서 그림을 %APPDATA%\Tropico 4\megamod\*.tga에 만듭니다. 제거하면 삭제됩니다.
 그래픽 항목이 켜져 있고 선명도나 주변광 차폐를 사용하는 동안, 모드는 화면 효과를 %APPDATA%\Tropico 4\megamod\picture_*.fx에 보관합니다. 제거하면 삭제됩니다.
 내 음악은 %APPDATA%\Tropico 4\megamod\Music에 있습니다. Setup도 제거 작업도 삭제하지 않습니다.
