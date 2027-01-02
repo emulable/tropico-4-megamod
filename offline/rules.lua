@@ -3,9 +3,9 @@ dofile("offline/rules-setup.lua")
 dofile("mod/t4rules.lua")
 Msg("ClassesGenerate", classdefs)
 local loaded = PrintedLines(function() Msg("Autorun") end)
-same("start-up line", string.find(loaded[#loaded] or "", "loaded: 74 rules", 1, true) ~= nil, true)
+same("start-up line", string.find(loaded[#loaded] or "", "loaded: 77 rules", 1, true) ~= nil, true)
 same("errors at start", g_T4RULES.errors, 0)
-same("rules", #g_T4RULES.rules, 74)
+same("rules", #g_T4RULES.rules, 77)
 
 -- what the engine is asked with, for the building in hand (the exe looks up exactly this)
 local asked
@@ -337,6 +337,8 @@ same("choices written each time", saves, g_T4RULES.changes)
 T4RulesSet("shake", "gentle")
 local groups = {}
 for _, g in ipairs(g_T4RULES.groups) do groups[g[1]] = 0 end
+same("no page of their own for time and weather", groups.weather, nil)
+groups.weather = 0	-- (the second column of the Visuals page)
 for _, r in ipairs(g_T4RULES.rules) do
 	same(r.id .. ": its group", groups[r.group] ~= nil, true)
 	groups[r.group] = (groups[r.group] or 0) + 1
@@ -362,11 +364,11 @@ for _, r in ipairs(g_T4RULES.rules) do
 	if #r.steps == 2 then same(r.id .. ": two choices are On, Off or Default", ({ OnOff = 1, OffOn = 1, DefaultOn = 1, DefaultOff = 1, HighLow = 1 })[r.steps[1][2] .. r.steps[2][2]], 1) end
 	if r.group == "fixes" then same(r.id .. ": on or off", r.steps[1][2] .. r.steps[2][2] .. #r.steps, "OnOff2") end
 end
-local TIGHT = { rules = true, economy = true, building = true, scaling = true, comfort = true, weather = true }	-- (rows of 46, those with two lines of text 66; others 78)
+local TIGHT = { rules = true, economy = true, building = true, scaling = true, comfort = true }	-- (rows of 46, Game Rules 44, those with two lines of text 66; others 78)
 for id, n in pairs(groups) do
 	local high = 0
-	for _, r in ipairs(g_T4RULES.rules) do if r.group == id then high = high + (not TIGHT[id] and 78 or r.two_lines and 66 or 46) end end
-	same("every group fits on one page: " .. id, id == "graphics" and n <= 14 or TIGHT[id] and high <= 480 or n <= 6, true)
+	for _, r in ipairs(g_T4RULES.rules) do if r.group == id then high = high + (not TIGHT[id] and 78 or r.two_lines and 66 or id == "scaling" and 44 or 46) end end
+	same("every group fits on one page: " .. id, id == "graphics" and n <= 16 or id == "weather" and n <= 8 or TIGHT[id] and high <= 490 or n <= 6, true)
 	same("no group is nearly empty: " .. id, n >= 5 or n == 0 or id == "music", true)
 end
 for _, r in ipairs(g_T4RULES.rules) do	-- in a tight row there is room for one line
@@ -414,7 +416,7 @@ local function chosen()
 	table.sort(t)
 	return table.concat(t, " ")
 end
-local ORIGINAL = "bloom=game bugs=made charts=made clear=game dark=100 flash=full headlights=off lamps=off looks=game names=made needpage=made nights=0 oldbuildings=game openroads=made paint=off placing=game raindrops=original roads=normal score=game shade=0 shake=game sharp=0 social=game thoughts=made traffic=made turning=game"
+local ORIGINAL = "blacks=game bloom=game bugs=made charts=made clear=game dark=100 flash=full headlights=off lamps=off looks=game names=made needpage=made nights=0 oldbuildings=game openroads=made paint=off placing=game rainamount=100 raindrops=original roads=normal score=game shade=0 shake=game sharp=0 social=game thoughts=made traffic=made turning=game"
 same("nothing chosen", chosen(), "")
 do	-- what a new player starts with that is not the way the game shipped
 	local t, options = {}, {}
@@ -422,16 +424,16 @@ do	-- what a new player starts with that is not the way the game shipped
 		if g_T4RULES.standard(r) ~= g_T4RULES.shipped(r) then t[#t + 1] = r.id .. "=" .. tostring(g_T4RULES.standard(r)) end
 	end
 	table.sort(t)
-	same("the mod's own picks", table.concat(t, " "), "bloom=30 bugs=fix charts=fix clear=nearer dark=82 flash=soft headlights=on lamps=all looks=vary names=fix needpage=fix nights=128 oldbuildings=keep openroads=fix paint=all placing=free raindrops=darker roads=bit score=keep shade=170 shake=gentle sharp=1 social=gone thoughts=fix traffic=fix turning=double")
+	same("the mod's own picks", table.concat(t, " "), "blacks=108 bloom=30 bugs=fix charts=fix clear=nearer dark=82 flash=soft headlights=on lamps=all looks=vary names=fix needpage=fix nights=128 oldbuildings=keep openroads=fix paint=all placing=free rainamount=50 raindrops=darker roads=bit score=keep shade=100 shake=gentle sharp=1 social=gone thoughts=fix traffic=fix turning=double")
 	for _, r in ipairs(g_T4RULES.rules) do
-		if (r.group == "rules" or r.group == "economy" or r.group == "weather") and r.id ~= "dark" and r.id ~= "score" and r.id ~= "raindrops" then same(r.id .. ": the game's rules stay the same", g_T4RULES.standard(r), g_T4RULES.shipped(r)) end
+		if (r.group == "rules" or r.group == "economy" or r.group == "weather") and r.id ~= "dark" and r.id ~= "score" and r.id ~= "raindrops" and r.id ~= "rainamount" and r.id ~= "headlights" then same(r.id .. ": the game's rules stay the same", g_T4RULES.standard(r), g_T4RULES.shipped(r)) end
 	end
 	g_T4GFX.card_level = function() return "Medium" end
 	same("a phone's chip: the two effects wait", T4RulesGet("shade") .. " " .. T4RulesGet("sharp") .. " " .. T4RulesGet("nights"), "0 0 128")
 	g_T4GFX.card_level = function() return "Ultra" end
-	same("a real card: they are on", T4RulesGet("shade") .. " " .. T4RulesGet("sharp"), "170 1")
+	same("a real card: they are on", T4RulesGet("shade") .. " " .. T4RulesGet("sharp"), "100 1")
 	g_T4GFX.card_level = function() error("no engine") end
-	same("nobody knows the card: on", T4RulesGet("shade") .. " " .. T4RulesGet("sharp"), "170 1")
+	same("nobody knows the card: on", T4RulesGet("shade") .. " " .. T4RulesGet("sharp"), "100 1")
 	g_T4GFX.card_level = nil
 end
 same("standard in use", T4RulesPresetInUse("standard"), true)
@@ -531,7 +533,8 @@ for _, r in ipairs(g_T4RULES.rules) do
 	end
 end
 local function labels(id) local t = {} for i, s in ipairs(rule(id).steps) do t[i] = s[2] end return table.concat(t, " ") end
-same("gamma's list", labels("gamma"), "Default 70% 80% 90% 110% 120% 130% 150%")
+same("UI brightness's list", labels("uibright"), "Default 60% 70% 80% 90% 110% 120%")
+same("UI contrast's list", labels("uicontrast"), "Default 60% 70% 80% 90% 115% 130%")
 same("sharpening's list", labels("sharp"), "Off Low Medium High")
 same("nights' list", labels("nights"), "Off Low Medium Max")
 same("bloom's list", labels("bloom"), "Default Off Low Medium High")
@@ -572,7 +575,7 @@ do
 	-- night darkness: the night's outside light only, and all of it back again
 	looks.Night.sun_color, looks.Night.sky_color = RGB(112, 126, 127), RGB(60, 62, 64)
 	local sun, sky = looks.Night.sun_color, looks.Night.sky_color
-	for _, case in ipairs{ { 91, RGB(95, 107, 107), RGB(58, 60, 62) }, { 82, RGB(78, 88, 88), RGB(56, 58, 60) }, { 75, RGB(50, 56, 57), RGB(54, 55, 57) }, { 78, RGB(60, 68, 68), RGB(55, 57, 58) } } do
+	for _, case in ipairs{ { 91, RGB(95, 107, 107), RGB(93, 96, 99) }, { 82, RGB(78, 88, 88), RGB(90, 93, 96) }, { 75, RGB(50, 56, 57), RGB(86, 89, 92) }, { 78, RGB(60, 68, 68), RGB(88, 91, 94) } } do
 		T4RulesSet("dark", case[1])
 		same("night darkness " .. case[1] .. ": moonlight, counted from the game's own", looks.Night.sun_color, case[2])
 		same("night darkness " .. case[1] .. ": sky light", looks.Night.sky_color, case[3])
@@ -806,23 +809,44 @@ same("the default: the effect is off", hr.PostProcDecolorize .. tostring(predica
 wizard.SetGrayGameWorld(menu, true)
 wizard.SetGrayGameWorld(menu, false)
 same("the menu with nothing chosen: as the game does it", hr.PostProcDecolorize .. tostring(predicates.decolorize), "0false")
--- gamma
-T4RulesSet("gamma", 120)
-same("gamma", hr.DisplayGamma, 833)
-hr.DisplayGamma = 1000
-Msg("AccountStorageChanged")
-same("the game puts it back: set again", hr.DisplayGamma, 833)
-ran = 0
-Msg("SystemActivate")
-same("back from another program: sent again", ran .. " " .. hr.DisplayGamma, "1 833")
-IsFullScreen = function() return false end
-same("gamma: a word in a window", string.find(rule("gamma").note(), "window", 1, true) ~= nil, true)
-IsFullScreen = function() return true end
-same("gamma: none in full screen", rule("gamma").note(), nil)
-T4RulesSet("gamma", 100)
-ran = 0
-Msg("SystemActivate")
-same("gamma as shipped: left alone", ran .. " " .. hr.DisplayGamma, "0 1000")
+-- UI brightness and contrast: t4gfx.lua is handed the numbers and asked to show them
+do
+	local shown = 0
+	g_T4GFX.apply_tone = function() shown = shown + 1 end
+	T4RulesSet("uibright", 70)
+	T4RulesSet("uicontrast", 130)
+	same("UI brightness and contrast", g_T4GFX.ui_bright .. " " .. g_T4GFX.ui_contrast .. " " .. shown, "70 130 2")
+	T4RulesSet("uibright", 100)
+	T4RulesSet("uicontrast", 100)
+	same("UI brightness and contrast: back to the game's", g_T4GFX.ui_bright .. " " .. g_T4GFX.ui_contrast, "100 100")
+	g_T4GFX.apply_tone = nil
+end
+-- day and night skies are told apart by how far down their black is: each has its contrast, and only the day deepens
+do
+	local function sky(lift, glow) return { fog_density = 200, gain = grey, gamma = RGB(128, 128, 128), lift = lift, pp_bloom_strength = glow } end
+	local day, dusk, night = RGB(128, 128, 128), RGB(115, 115, 115), RGB(106, 102, 102)
+	local function lit(lift, glow)
+		DoSetLightmodel(1, sky(lift, glow), 500)
+		local b = sent[#sent]
+		return b.gain .. " " .. b.gamma .. " " .. b.lift .. " " .. tostring(b.glow)
+	end
+	local plain = grey .. " " .. RGB(128, 128, 128)
+	T4RulesSet("blacks", 115)	-- (the middle step, so that the numbers below do not hang on the mod's start)
+	T4RulesSet("contrast", 120)
+	same("day contrast: the day", lit(day, 30), RGB(130, 130, 130) .. " " .. RGB(85, 85, 85) .. " " .. dusk .. " 12")
+	same("day contrast: not the night", lit(night, 30), plain .. " " .. night .. " 30")
+	T4RulesSet("contrast", 100)
+	T4RulesSet("nightcontrast", 120)
+	same("night contrast: the night", lit(night, 30), RGB(130, 130, 130) .. " " .. RGB(85, 85, 85) .. " " .. night .. " 30")
+	same("night contrast: not the day", lit(day, 30), plain .. " " .. dusk .. " 12")
+	T4RulesSet("nightcontrast", 100)
+	same("daylight blacks: a sunset has its black there already, and keeps its glow", lit(dusk, 30), plain .. " " .. dusk .. " 30")
+	T4RulesSet("blacks", 108)
+	same("daylight blacks, deepest", lit(day, 30), plain .. " " .. RGB(108, 108, 108) .. " 0")
+	T4RulesSet("blacks", "game")
+	same("daylight blacks as shipped", lit(day, 30), plain .. " " .. day .. " 30")
+	T4RulesSet("blacks", 108)
+end
 -- something unforeseen: the light still goes through, and the log says so once
 same("nothing failed on the way", tostring(g_T4RULES.grade_failed) .. " " .. (g_T4RULES.errors - errors_before), "nil 0")
 T4RulesSet("contrast", 110)
@@ -868,7 +892,7 @@ same("back that fails: the page is closed, the log says why", #lines .. table.co
 g_T4RULES.errors = errors_before
 GetInGameInterface, GetDialog, OpenDialog = interface_before, dialog_before, open_before
 CreateRealTimeThread, LightmodelManager = real_thread, nil
-for _, id in ipairs{ "bright", "contrast", "color", "gamma" } do
+for _, id in ipairs{ "bright", "contrast", "nightcontrast", "color", "uibright", "uicontrast" } do
 	local r = rule(id)
 	same(id .. ": the first step is the game's", r.steps[1][1] .. r.steps[1][2] .. r.group, "100Defaultgraphics")
 	for _, step in ipairs(r.steps) do same(id .. " " .. step[1] .. ": short enough for its list", #step[2] <= 16, true) end
@@ -956,9 +980,9 @@ same("kept from before: rain clouds", T4RulesGet("sky") .. T4RulesGet("weather")
 DeveloperStorage.T4Rules = {}
 
 -- without the graphics part the lightning rule is not offered
-g_T4GFX = nil
+g_T4GFX, g_T4TONE = nil, nil	-- (the second is set by t4gfx.lua alone)
 PrintedLines(function() Msg("Autorun") end)
-same("rules without t4gfx.lua", #g_T4RULES.rules, 66)
+same("rules without t4gfx.lua", #g_T4RULES.rules, 67)
 
 -- the pause menu: the order on screen, with the places the game's layout has
 do

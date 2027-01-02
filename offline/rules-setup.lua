@@ -13,7 +13,7 @@ function GetRGB(c) return part(c, 65536), part(c, 256), part(c, 1) end
 predicates = {}
 function SetPostProcPredicate(name, on) predicates[name] = on end
 sent = {}	-- the lighting the engine was given
-function DoSetLightmodel(view, buf, time) sent[#sent + 1] = { view = view, fog = buf.fog_density, gain = buf.gain, gamma = buf.gamma, time = time } end
+function DoSetLightmodel(view, buf, time) sent[#sent + 1] = { view = view, fog = buf.fog_density, gain = buf.gain, gamma = buf.gamma, lift = buf.lift, glow = buf.pp_bloom_strength, time = time } end
 classdefs.InGameMainMenuWizard = { SetGrayGameWorld = function() error("the game's own fade") end }
 DeveloperStorage = {}
 saves = 0
@@ -23,6 +23,7 @@ g_T4GFX = { lightning_flash = 30, lightning_every = 40, start_glow = function() 
 g_T4TRAFFIC = { keep_junctions_clear = true, quick_start = true, empty_cars_vanish_unseen = true, walk_past_queues = 20, avoid_jams = true }
 g_T4ROADS, g_UI4K = { ignore_mask = true, side_slope = 1 }, { fix_graph_lines = true, fit_graphs = true }
 touched = {}
+g_T4TONE = g_T4GFX	-- (what t4gfx.lua sets when Setup's copy of the menus' shader is there)
 g_T4TOUCH = { switch = function(on) touched[#touched + 1] = on end }
 g_T4PEOPLE, g_T4CITIZENS = { people_page = true }, { thoughts = true, names = true }
 -- the music

@@ -168,3 +168,7 @@ Das Update ist nicht sauber durchgelaufen. Siehe die Zeilen oben.
 Das Update hat nicht funktioniert: {0}
 Dieses Update kommt von einer Adresse aus update-address.txt: {0}
 Was von dort kommt, ist ein Programm, das auf diesem Computer ausgeführt wird. Fortfahren? (Y / N)
+an (aus den Shadern dieses Spiels erzeugte Shader: {0})
+NACHT-SHADER (aus den Shadern Ihres Spiels erzeugt; sie verschwinden mit dem Grafikteil)
+Packs\ShaderCache.hpk, die fertigen Shader des Spiels, wird in ShaderCache.hpk.aside umbenannt, damit das Spiel seine Shader aus diesen Dateien baut. Beim Entfernen bekommt sie ihren Namen zurück.
+Falls es Nacht-Shader gibt (siehe oben): Löschen Sie diese Dateien und benennen Sie Packs\ShaderCache.hpk.aside wieder in ShaderCache.hpk um.

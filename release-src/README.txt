@@ -1,4 +1,4 @@
-TROPICO 4 MEGAMOD                                                      v4
+TROPICO 4 MEGAMOD                                                      v7
 =========================================================================
 
 Tropico 4 was built for the screens of 2011, so on a 4K monitor its
@@ -40,7 +40,7 @@ HOW TO INSTALL
      1  Bigger interface on high-resolution screens
      2  Bigger mouse cursor, with a shadow
      3  Graphics: high detail from the first start, two more levels for
-        Visibility Distance and Shadows, softer lightning
+        Visibility Distance and Shadows, softer lightning, night shading
      4  Start-up: your screen's own resolution, no clicking through
         logos, less stutter
      5  Roads: fewer "terrain is unsuitable" refusals
@@ -122,8 +122,9 @@ part 9.
 Installing by hand, without running any script: copy the CONTENTS of the
 folder "Manual install (copy contents into game folder)" into your
 Tropico 4 folder, the one that holds Tropico4.exe. That gives you parts
-1 to 9, since painted apartments and the program fix need Setup. (Setup is
-still useful for one thing, "Add Your Own Music.cmd".)
+1 to 9 without the night shading, since that, the painted apartments and
+the program fix need Setup. (Setup is still useful for one thing, "Add
+Your Own Music.cmd".)
 To remove them later, delete these sixteen files wherever they appear
 inside the game folder: ui4k.lua, t4cursor.lua, t4gfx.lua, t4start.lua,
 t4roads.lua, t4traffic.lua, t4people.lua, t4citizens.lua,
@@ -137,8 +138,9 @@ STEAM DECK, LINUX, MAC, ANDROID
 -------------------------------
 
 Setup needs Windows, so the mod goes in by hand, which gives you parts 1
-to 9. Part 10 changes the game program and part 11 is made by Setup, so
-both stay out, and "Without part 10" below says what is missing then.
+to 9 without the night shading. Part 10 changes the game program, and part
+11 and the night shading are made by Setup, so they stay out, and "Without
+part 10" below says what is missing then.
 
 Steam Deck and Linux
 
@@ -210,8 +212,7 @@ desktop, and if that start never gets as far as a picture, the next one
 tries 1920x1080 and then smaller. Options > Visuals > Resolution has a new
 entry, Borderless, which is a window without a frame that fills the whole
 screen, so you can switch to another program without the screen going
-black. It is always as large as your desktop. (It needs part 10 or 12, and
-the gamma setting only works in real full screen.)
+black. It is always as large as your desktop. (It needs part 10 or 12.)
 
 If your screen is sharper than your graphics card is strong, set Scene
 Resolution on the same page to less than 100%. The 3D picture is then
@@ -406,9 +407,9 @@ have to look at a single one, because the first page has five presets:
   Easy on the Eyes   No camera shake or lightning flashes, less haze,
                      and messages stay longer. Changes nothing else.
 
-"Undo" takes back the last preset. Cozy leaves the Visuals page and the
-Time and Weather page alone, apart from turning random disasters off, and
-it leaves Zoom out and Building transparency alone too.
+"Undo" takes back the last preset. Cozy leaves the Visuals page alone, time
+and weather included, and it leaves Zoom out and Building transparency alone
+too.
 
 You can save presets of your own on the page "My Presets". Type a name, or
 leave the box empty, and press SAVE NEW. Later you can use a preset, save
@@ -436,6 +437,7 @@ are in red. "Default" always means the way the game shipped.
                          as many again
   Invasion threat        off, or a superpower that loses patience twice
                          as fast
+  Random disasters       off. A mission can still have its own
   Edicts at once         a limit of 2 to 10 on active edicts, not
                          counting one-time edicts. None is switched off
                          for you
@@ -516,8 +518,13 @@ are in red. "Default" always means the way the game shipped.
                          nothing
 
   VISUALS                this page is a narrow one at the left edge, so
-                         you can watch the island change as you pick.
-                         Back returns to the other groups
+                         you can watch the island change as you pick. The
+                         rest of the interface is out of the way while it
+                         is open, and rain falls although the game is
+                         paused. Time and weather are in its second column,
+                         or on a page 2 where two columns would cover more
+                         than half the screen. Back returns to the other
+                         groups
   Ambient occlusion      soft shading in corners, under ledges and where
                          a wall meets the ground, stronger under clouds
                          and in rain. The game has its own, switched off,
@@ -530,8 +537,12 @@ are in red. "Default" always means the way the game shipped.
                          strength in every weather. The game has its own
                          strength for each time of day and none at sunset
                          or in rain
-  Brightness, Contrast   for the island only, so the menus stay as they
-                         are
+  Brightness,            for the island only, so the menus stay as they
+  Day Contrast,          are. Contrast is set apart for the day and for
+  Night Contrast         the night
+  Daylight Blacks        deeper shadows by day, with less glare. The mod
+                         starts on Deepest, Deeper is milder, and
+                         Default is the game's own daylight
   Building lights        lights up buildings from below, at sunset and at
                          night. "All buildings" is every place where
                          people live, work or visit. "Attractions only"
@@ -550,7 +561,12 @@ are in red. "Default" always means the way the game shipped.
                          blimps, planes and helicopters are lit from
                          underneath while they fly. With part 10 or 12
                          every building gets its lamps, evenly all the way
-                         round, and with "All buildings" a lamp at a door
+                         round. The Ferris wheel and the roller coaster
+                         are lit from the ground, the cruise liner has
+                         light on its decks, and a building 24 m or taller
+                         gets a wide lamp out in front that catches its
+                         upper floors. With "All buildings" there's a lamp
+                         at a door
                          that has no wall lamp close by, lamps spread over
                          places like the water park and the zoo, and a
                          faint one over each planted field so the crops
@@ -569,8 +585,8 @@ are in red. "Default" always means the way the game shipped.
                          Without those parts the game can only draw so many
                          lamps at once, so the buildings nearest to where
                          you are looking get theirs first
-  Light brightness       low, medium or high, for those lights. The mod
-                         starts on High
+  Light brightness       low to high, for those lights. The mod starts on
+                         Medium
   Headlights             cars light up the road ahead of them at sunset
                          and at night. The cars nearest to where you are
                          looking get theirs first
@@ -579,9 +595,9 @@ are in red. "Default" always means the way the game shipped.
   Colorful nights        the game takes about two thirds of the color out
                          of everything at night. This gives some or all
                          of it back, and nights stay just as dark
-  Gamma                  the whole screen brighter or darker, menus and
-                         pointer included. It is Windows that does this
-                         for the game, and only in full screen
+  UI brightness, UI      the menus and panels dimmer or brighter, softer
+  contrast               or sharper, if they tire your eyes or you like
+                         another look. The island is left as it is
   Haze                   less haze in the distance, or none
   Sharpening             crisper textures and edges, in three levels. The
                          menus and the text are left alone, because they
@@ -591,8 +607,8 @@ are in red. "Default" always means the way the game shipped.
                          buildings is turned up to match. The mod starts
                          on Dark, and Default is the game's own night
 
-  TIME AND WEATHER       (for looks and sound only, since this game's rain
-                         waters nothing)
+  TIME AND WEATHER       (on the Visuals page, and for looks and sound
+                         only, since this game's rain waters nothing)
   Weather and time of day
                          one click each: morning rain, a rainy season,
                          rain all day, rain at night, only the sound of
@@ -619,7 +635,6 @@ are in red. "Default" always means the way the game shipped.
   Rain effects           all of them, no raindrops (the gray light, the
                          mist and the sound stay), only the sound, or
                          only the picture
-  Random disasters       off. A mission can still have its own
 
   COMFORT
   Zoom out               pull the camera back up to twice as far
@@ -950,6 +965,13 @@ bytes back. It doesn't touch your saves or settings. (It also deletes the
 two things the mod made for itself in %APPDATA%\Tropico 4, which are the
 enlarged cursor pictures and a spare copy of the game's saved shaders.
 Your own music stays where you put it.)
+
+The night shading and the UI brightness and contrast are five of the game's
+shaders with a few lines changed, made by Setup from your own copy. The game
+only reads them when it has no ready-made ones, so Setup renames
+Packs\ShaderCache.hpk and uninstalling renames it back. The first time you
+play after installing, the game builds its shaders again, so it may hitch
+for a while.
 
 A game saved while part 7 or 8 was on still carries the page's count or
 the citizens' diary, and the game without the mod doesn't read them.

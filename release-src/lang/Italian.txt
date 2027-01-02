@@ -168,3 +168,7 @@ L'aggiornamento non è andato a buon fine. Vedi le righe sopra.
 L'aggiornamento non è riuscito: {0}
 Questo aggiornamento viene da un indirizzo scritto in update-address.txt: {0}
 Ciò che arriva da lì è un programma che verrà eseguito su questo computer. Continuare? (Y / N)
+attivo (shader creati da quelli di questo gioco: {0})
+SHADER NOTTURNI (creati da quelli del tuo gioco; vengono rimossi con la parte grafica)
+Packs\ShaderCache.hpk, gli shader già pronti del gioco, viene rinominato in ShaderCache.hpk.aside, così il gioco costruisce i suoi shader da questi. Quando vengono rimossi riprende il suo nome.
+Se ci sono shader notturni (vedi sopra): elimina quei file e rinomina Packs\ShaderCache.hpk.aside di nuovo in ShaderCache.hpk.

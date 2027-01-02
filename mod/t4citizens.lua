@@ -6982,6 +6982,16 @@ do
 			text:SetScrollThumbImage("UI/scrollthumbvertical.tga")
 			text:SetScrollBackImage("ui/scroll back vertical.tga")
 			text.scroll:SetButtonImageType("ababb")
+			-- The engine lines the bar's line and knob up with the left edge of its arrows, which are wider: they go
+			-- under the middle of the arrows, again every time the bar is laid out anew.
+			local bar, lay_out = text.scroll, text.scroll.RecalcSize
+			function bar:RecalcSize()
+				lay_out(self)
+				local line = self.ctrlSlider
+				local room = self.btnPrev:GetSize():x() - line:GetSize():x()
+				if room > 1 then line:SetPos(point(self:GetPos():x() + room / 2, line:GetPos():y())) end
+			end
+			bar:RecalcSize()
 		end
 		-- the panel redraws itself every second: stay where the reader has scrolled to, unless that is the bottom
 		-- or this is somebody else

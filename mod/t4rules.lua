@@ -40,7 +40,7 @@
 --   color                                             the pause menu's gray, run the other way
 --   bloom                                             the strength of the glow in every look (pp_bloom_strength)
 --   colorful nights                                   how gray the look "Night" makes things (diffuse_desat)
---   gamma                                             the engine's own setting for the whole screen (hr.DisplayGamma)
+--   UI brightness, UI contrast                        two numbers the mod's copy of the menus' shader reads (t4gfx.lua)
 --   haze                                              the fog density of whatever lighting the game is showing
 --   zoom out                                          the camera's own limit (hr.RTSCamera.MaxZoom)
 --   sharpening                                        an effect of our own over the finished picture (t4gfx.lua)
@@ -285,11 +285,14 @@ local function soon() return IsPaused() and 0 or 2000 end
 
 -- The times of day, every two hours. on: the game's look that is held (its name is what the lamps, the rain and the saves
 -- know); to, share: how far it is on the way to another; sun: how high it stands (at night the moon), in degrees; dim: percent.
+-- (The owner, 2027-01-01: "a sharper dropoff to dark after 8PM" and "fairly night feeling until around whenever sun shadows
+-- start appearing". So 8 PM is still dusk, 10 PM is already full night, and 6 AM is night with the first light in it, the
+-- lamps still on. Sun shadows come at 8 AM. 2 AM is the darkest.)
 local HOURS = {
-	h0 = { on = "Night", sun = 53 }, h2 = { on = "Night", sun = 44, dim = 84 }, h4 = { on = "Night", to = "Morning", share = 22, sun = 34 },
-	h6 = { on = "Morning", to = "Night", share = 45, sun = 25 }, h8 = { on = "Morning", sun = 36 }, h10 = { on = "Morning", to = "Day", share = 60, sun = 52 },
+	h0 = { on = "Night", sun = 53, dim = 76 }, h2 = { on = "Night", sun = 44, dim = 71 }, h4 = { on = "Night", sun = 34, dim = 76 },
+	h6 = { on = "Night", to = "Morning", share = 28, sun = 22, dim = 84 }, h8 = { on = "Morning", sun = 36 }, h10 = { on = "Morning", to = "Day", share = 60, sun = 52 },
 	h12 = { on = "Day", sun = 72 }, h14 = { on = "Day", to = "Sunset", share = 10, sun = 58 }, h16 = { on = "Day", to = "Sunset", share = 42, sun = 40 },
-	h18 = { on = "Sunset", sun = 25 }, h20 = { on = "Night", to = "Sunset", share = 48, sun = 30 }, h22 = { on = "Night", to = "Sunset", share = 14, sun = 42 },
+	h18 = { on = "Sunset", sun = 25 }, h20 = { on = "Night", to = "Sunset", share = 48, sun = 30, dim = 85 }, h22 = { on = "Night", sun = 48, dim = 76 },
 }
 G.hours, G.weathers = HOURS, WEATHER	-- (for the tests)
 
@@ -1530,7 +1533,7 @@ local function tick_song(path, on)
 end
 
 ---------------------------------------------------------------------------------------------------
--- The picture: brightness, contrast, color and gamma. All four turn something the engine has already.
+-- The picture: brightness, contrast and color. All three turn something the engine has already.
 --   "bright", "contrast"  Every look of the sky carries two numbers, "gain" and "gamma", and the shaders draw each
 --            color c of the island as (gain * c) ^ power, with gain = number / 32 and power = 1 / 2.2 / (number / 255 +
 --            0.5) (HR/Common.fh, GradeColor and FinalizeColor; exe 1.06 at 004BE1C2). Brightness changes the power
@@ -1541,10 +1544,6 @@ end
 --            (HR/PostProcStd.fx, Decolorize_ps: that many thousandths of the way from a color to its gray). A number below
 --            0 goes the other way, to stronger colors. The effect costs one more pass over the picture, so it is only
 --            switched on when it has something to do.
---   "gamma"  hr.DisplayGamma, thousandths of a power for the whole screen, menus and pointer too. The engine makes a table
---            of it for the graphics card (exe 1.06 at 004C6910), and Windows uses such a table in full screen only. The
---            engine sends it when the number changes and at no other time, so it is sent again whenever the card may
---            have lost it.
 local function color_level() return (100 - T4RulesGet("color")) * 10 end
 
 local function show_color()
@@ -1583,7 +1582,6 @@ local function gray_world(self, gray)
 			if rawget(_G, "LightmodelManager") then LightmodelManager:Reset() end
 			G.gray_menu, G.color_preview = false, false
 			show_color()
-			G.gamma_again()
 		end
 		self.thread, G.gray_thread = false, false
 	end)
@@ -1606,9 +1604,27 @@ local function graded(gain, gamma, bright, contrast)	-- the two numbers of a loo
 end
 G.graded = graded	-- (for the tests)
 
+-- Daylight has no true black: its darkest things stay gray, which reads as haze (the owner, 2027-01-01: "washed-ish.
+-- Kinda hazy even when haze is disabled"). "blacks" lowers the point where black begins (a look's lift, as the game's own
+-- sunset has it at 115), so the darks go down and what the sun is on stays as it was, and it takes glare off the day.
+-- The nights have a lower point already and are left alone. The looks of the day have 128; their glow is the bloom.
+function G.dark_sky(lm_buf)	-- (the nights have their point of black far down: lift 106; sunset 115, day 128)
+	return type(lm_buf.lift) == "number" and GetRGB(lm_buf.lift) < 112
+end
+function G.deepen(lm_buf)
+	local GLOW_BY_DAY = { [115] = 40, [108] = 0 }	-- percent of the daytime glow that is left
+	local most = T4RulesGet("blacks")
+	if most == "game" or type(lm_buf.lift) ~= "number" or G.dark_sky(lm_buf) then return end
+	local r, g, b = GetRGB(lm_buf.lift)
+	lm_buf.lift = RGB(Min(r, most), Min(g, most), Min(b, most))
+	if r >= 118 and type(lm_buf.pp_bloom_strength) == "number" then
+		lm_buf.pp_bloom_strength = lm_buf.pp_bloom_strength * GLOW_BY_DAY[most] / 100
+	end
+end
+
 -- Called with the lighting on its way to the engine (wrap_haze).
 local function grade_light(lm_buf)
-	local bright, contrast = T4RulesGet("bright"), T4RulesGet("contrast")
+	local bright, contrast = T4RulesGet("bright"), T4RulesGet(G.dark_sky(lm_buf) and "nightcontrast" or "contrast")
 	if bright == 100 and contrast == 100 then return end
 	local r, g, b = GetRGB(lm_buf.gain)
 	local r2, g2, b2 = GetRGB(lm_buf.gamma)
@@ -1737,7 +1753,10 @@ local function light_again()
 	if type(manager.threads) == "table" and #manager.threads == 0 and last and rawget(_G, "DoSetLightmodel") == G.haze_set then
 		local base = manager.base_lm
 		if type(base) == "table" and base.ToBuf then last.buf = base:ToBuf()	-- (the time of day may be another one by now)
-		else last.buf.fog_density, last.buf.gain, last.buf.gamma = last.fog, last.gain, last.gamma end
+		else
+			last.buf.fog_density, last.buf.gain, last.buf.gamma = last.fog, last.gain, last.gamma
+			last.buf.lift, last.buf.pp_bloom_strength = last.lift, last.glow
+		end
 		G.haze_set(1, last.buf, 0)
 	elseif manager.ForceUpdate then
 		manager:ForceUpdate()
@@ -1807,8 +1826,11 @@ do
 	-- light map) is made from what the night leaves of a wall, so it is made stronger to match: quarters on top of once.
 	-- (91 is "Slightly dark", half as dark as 82, "Dark"; 78 is "Darker", 75 "Darkest": the numbers stay so that a saved
 	-- choice follows them. `all`: what the other parts of the light keep. Anything darker than 75 was far too dark in play.)
-	local NIGHTS = { [91] = { moon = 85, sky = 97, lamps = 2, all = 95 }, [82] = { moon = 70, sky = 94, lamps = 3, all = 91 }, [78] = { moon = 54, sky = 92, lamps = 5, all = 85 },
-		[75] = { moon = 45, sky = 90, lamps = 6, all = 82 } }
+		-- `sky` is the light from the whole sky, the least that reaches anything at night. It is more than the game's own, so
+		-- that roofs show without a lamp on each (the owner, 2027-01-01: "there has to be some kind of overhead lighting",
+		-- and of the pictures, "i kinda like more light from whole sky"): 1.6 times what it was at each level.
+	local NIGHTS = { [91] = { moon = 85, sky = 155, lamps = 2, all = 95 }, [82] = { moon = 70, sky = 150, lamps = 3, all = 91 }, [78] = { moon = 54, sky = 147, lamps = 5, all = 85 },
+		[75] = { moon = 45, sky = 144, lamps = 6, all = 82 } }
 	function G.light_boost() local night = NIGHTS[T4RulesGet("dark")] return night and night.lamps or 0 end
 	function G.night_look()
 		local percent = T4RulesGet("dark")
@@ -1822,7 +1844,7 @@ do
 					local night = NIGHTS[percent]
 					local left = night and night.all or percent
 					if night and k == "sun_color" then left = night.moon elseif night and k == "sky_color" then left = night.sky end
-					r, g, b = r * left / 100, g * left / 100, b * left / 100
+					r, g, b = Min(r * left / 100, 255), Min(g * left / 100, 255), Min(b * left / 100, 255)
 					put(look, k, RGB(r, g, b))
 				end
 			end
@@ -1852,27 +1874,6 @@ local function set_bloom(level)
 	end)
 	G.bloom_on = level ~= "game"
 end
-
-local function gamma_wanted() return 100000 / T4RulesGet("gamma") end	-- (1000: as the game shipped)
-local function show_gamma()
-	if hr.DisplayGamma ~= gamma_wanted() then hr.DisplayGamma = gamma_wanted() end
-end
-function G.gamma_again()
-	if gamma_wanted() == 1000 or G.gamma_waiting then return end
-	G.gamma_waiting = true
-	CreateRealTimeThread(function()
-		for i = 1, 2 do	-- (the second time for a screen that takes longer to come back)
-			Sleep(i == 1 and 300 or 2500)
-			hr.DisplayGamma = gamma_wanted() + 1
-			WaitNextFrame(2)
-			show_gamma()
-		end
-		G.gamma_waiting = false
-	end)
-end
-G.gamma_waiting = false
-function OnMsg.AccountStorageChanged() pcall(show_gamma) end	-- (the game puts 1000 back there, HGE/core/EngineOptions.lua)
-function OnMsg.SystemActivate() pcall(G.gamma_again) end	-- (back from another program)
 
 -- What several rules end with (the prices, the building lights) is done once, after the last of them, while all rules
 -- are set in one go (apply_all), and at once at any other time.
@@ -2327,7 +2328,7 @@ local RULES = {
 		steps = { { "both", "Default" }, { "nodrops", "No raindrops" }, { "sound", "Sound only" }, { "picture", "Visuals only" } }, city = true,
 		again = true, apply = function() rain_chosen() end },
 	{ id = "rainamount", group = "weather", name = "Rain intensity", text = "How many raindrops fall.",
-		steps = { { 100, "Default" }, { 0, "0%" }, { 25, "25%" }, { 50, "50%" }, { 75, "75%" }, { 125, "125%" }, { 150, "150%" }, { 200, "200%" } }, city = true,
+		steps = { { 100, "Default" }, { 0, "0%" }, { 25, "25%" }, { 50, "50%" }, { 75, "75%" }, { 125, "125%" }, { 150, "150%" }, { 200, "200%" } }, std = 50, orig = 100, city = true,	-- (half: the owner's own pick, 2027-01-01)
 		again = true, apply = function() rain_chosen() end },
 	{ id = "raindrops", group = "weather", name = "Raindrops", text = "How bright the falling drops look.",
 		steps = { { "original", "Default" }, { "darker", "Darker drops" }, { "mod", "Brighter drops" } }, std = "darker", city = true,
@@ -2335,7 +2336,10 @@ local RULES = {
 	{ id = "bright", group = "graphics", name = "Brightness", text = "How bright the island is.",
 		steps = { { 100, "Default" }, { 70, "70%" }, { 80, "80%" }, { 90, "90%" }, { 110, "110%" }, { 120, "120%" }, { 130, "130%" } },
 		again = true, apply = light_again },
-	{ id = "contrast", group = "graphics", name = "Contrast", text = "The difference between light and dark.",
+	{ id = "contrast", group = "graphics", name = "Day Contrast", text = "The difference between light and dark by day.",
+		steps = { { 100, "Default" }, { 80, "80%" }, { 90, "90%" }, { 110, "110%" }, { 120, "120%" }, { 130, "130%" } },
+		again = true, apply = light_again },
+	{ id = "nightcontrast", group = "graphics", name = "Night Contrast", text = "The difference between light and dark at night.",
 		steps = { { 100, "Default" }, { 80, "80%" }, { 90, "90%" }, { 110, "110%" }, { 120, "120%" }, { 130, "130%" } },
 		again = true, apply = light_again },
 	{ id = "color", group = "graphics", name = "Color", text = "How strong the colors are.",
@@ -2346,20 +2350,25 @@ local RULES = {
 		again = true, apply = function(v)
 			if v > 0 or G.nights_on then color_nights(v) end
 		end },
+	{ id = "blacks", group = "graphics", name = "Daylight Blacks", text = "Deeper shadows by day, with less glare.",
+		steps = { { "game", "Default" }, { 115, "Deeper" }, { 108, "Deepest" } }, std = 108, orig = "game",
+		again = true, apply = light_again },	-- read where the lighting goes to the engine (deepen)
 	{ id = "bloom", group = "graphics", name = "Bloom", text = "The glow around bright things.",
 		steps = { { "game", "Default" }, { 0, "Off" }, { 30, "Low" }, { 60, "Medium" }, { 100, "High" } }, std = 30, orig = "game",
 		again = true, apply = function(v)
 			if v ~= "game" or G.bloom_on then set_bloom(v) end
 		end },
-	{ id = "gamma", group = "graphics", name = "Gamma", text = "Brightness for the whole screen, menus too. Full screen only.",
-		steps = { { 100, "Default" }, { 70, "70%" }, { 80, "80%" }, { 90, "90%" }, { 110, "110%" }, { 120, "120%" }, { 130, "130%" }, { 150, "150%" } },
-		again = true, apply = function()
-			show_gamma()
-			if G.loading then G.gamma_again() end
-		end,
-		note = function()
-			local full = rawget(_G, "IsFullScreen")
-			return full and not full() and "Full screen only, and the game is in a window right now." or nil
+	{ id = "uibright", group = "graphics", name = "UI brightness", text = "How bright the menus and panels are.",
+		steps = { { 100, "Default" }, { 60, "60%" }, { 70, "70%" }, { 80, "80%" }, { 90, "90%" }, { 110, "110%" }, { 120, "120%" } }, needs = "g_T4TONE",
+		apply = function(v)
+			g_T4GFX.ui_bright = v
+			if g_T4GFX.apply_tone then g_T4GFX.apply_tone() end
+		end },
+	{ id = "uicontrast", group = "graphics", name = "UI contrast", text = "Softer or sharper menus and panels.",
+		steps = { { 100, "Default" }, { 60, "60%" }, { 70, "70%" }, { 80, "80%" }, { 90, "90%" }, { 115, "115%" }, { 130, "130%" } }, needs = "g_T4TONE",
+		apply = function(v)
+			g_T4GFX.ui_contrast = v
+			if g_T4GFX.apply_tone then g_T4GFX.apply_tone() end
 		end },
 	{ id = "haze", group = "graphics", name = "Haze", text = "The haze in the distance.",
 		steps = { { 100, "100%" }, { 50, "50%" }, { 25, "25%" }, { 0, "0%" } },
@@ -2385,7 +2394,7 @@ local RULES = {
 			if g_T4GFX.apply_sharp then g_T4GFX.apply_sharp() end
 		end },
 	{ id = "shade", group = "graphics", name = "Ambient occlusion", text = "Soft shading in corners and under ledges.",
-		steps = { { 0, "Off" }, { 100, "Low" }, { 170, "Medium" }, { 280, "High" }, { 450, "Very high" } }, std = 170, small = 0, needs = "g_T4GFX",
+		steps = { { 0, "Off" }, { 100, "Low" }, { 170, "Medium" }, { 280, "High" }, { 450, "Very high" } }, std = 100, small = 0, needs = "g_T4GFX",
 		apply = function(v)	-- t4gfx.lua does it: the engine's own effect, which the game ships switched off
 			g_T4GFX.shade = v
 			if g_T4GFX.apply_shade then g_T4GFX.apply_shade() end
@@ -2432,7 +2441,7 @@ local RULES = {
 			local n = rawget(_G, "g_T4GFX") and g_T4GFX.many_lamps
 			if n ~= nil and not (type(n) == "number" and n > 200) then return "Needs Setup's game program fix. Without it only nearby buildings are lit." end
 		end },
-	{ id = "headlights", group = "graphics", name = "Headlights", text = "Cars light up the road at sunset and at night.",
+	{ id = "headlights", group = "weather", name = "Headlights", text = "Cars light up the road at sunset and at night.",
 		steps = { { "off", "Off" }, { "on", "On" } }, std = "on", small = "off", needs = "g_T4GFX", city = true,
 		apply = function(v)
 			local gfx = rawget(_G, "g_T4GFX")
@@ -2471,7 +2480,7 @@ local RULES = {
 	{ id = "happiness", group = "rules", name = "Happiness", text = "Makes everyone happier or less happy.",
 		steps = { { 0, "Default" }, { -20, "-20" }, { -10, "-10" }, { 10, "+10" }, { 20, "+20" } }, city = true,
 		apply = function(v) SetModifier(v, "Happiness", "Cheats", SOURCE) end },	-- (what the game adds to everyone's happiness)
-	{ id = "disasters", group = "weather", name = "Random disasters", text = "Storms, earthquakes, fires, epidemics and recessions.",
+	{ id = "disasters", group = "scaling", name = "Random disasters", text = "Storms, earthquakes, fires, epidemics and recessions.",
 		steps = { { "game", "Default" }, { "off", "Off" } },
 		apply = function() end },	-- read when one is about to start (OnMsg.ClassesGenerate)
 	{ id = "soundtrack", group = "music", name = "Soundtrack", text = "Chill skips the two most intense songs.",
@@ -2534,13 +2543,13 @@ local RULES = {
 do	-- the order they are shown in
 	local order = {}
 	for i, id in ipairs{
-		"allcosts", "allincome", "recruits", "crimes", "invasion", "edictlimit", "rampyears", "rampincome", "rampmoney", "rampwhat",	-- Game Rules
+		"allcosts", "allincome", "recruits", "crimes", "invasion", "disasters", "edictlimit", "rampyears", "rampincome", "rampmoney", "rampwhat",	-- Game Rules
 		"happiness", "newcomers", "couples", "votes", "rebels", "police", "pollution", "god", "score", "travel",	-- Island Life
 		"cost", "buildtime", "upkeep", "blueprint", "edicts", "exports", "aid", "spending", "turbine",	-- Economy
 		"ground", "openroads", "roads", "placing", "turning", "oldbuildings", "looks", "paint",	-- Building
-		"bright", "contrast", "color", "gamma", "sharp", "shade", "bloom", "haze", "nights",	-- Visuals: the picture,
-		"dark", "lamps", "lampstrength", "lampdetail", "headlights",	-- and the night
-		"scene", "sky", "nightfall", "weather", "rainshow", "disasters",	-- Time and Weather
+		"bright", "contrast", "nightcontrast", "blacks", "color", "uibright", "uicontrast", "sharp", "shade", "bloom", "haze", "nights",	-- Visuals: the picture,
+		"dark", "lamps", "lampstrength", "lampdetail",	-- and the night
+		"scene", "sky", "weather", "rainshow", "rainamount", "raindrops", "nightfall", "headlights",	-- Time and Weather, beside the picture
 		"zoom", "clear", "speed", "messages", "shake", "flash", "touch", "social",	-- Comfort
 		"soundtrack",
 		"language", "font", "fontsize",	-- Language and Fonts
@@ -2920,7 +2929,10 @@ local function wrap_haze()
 		-- while the options are open: a choice would only show after closing them. So it is sent to be there at once.
 		if G.rules_window then time = 0 end
 		if type(lm_buf) == "table" then
-			if view == 1 then G.light = { buf = lm_buf, fog = lm_buf.fog_density, gain = lm_buf.gain, gamma = lm_buf.gamma } end
+			if view == 1 then
+				G.light = { buf = lm_buf, fog = lm_buf.fog_density, gain = lm_buf.gain, gamma = lm_buf.gamma,
+					lift = lm_buf.lift, glow = lm_buf.pp_bloom_strength }
+			end
 			local ok, err = pcall(add_light, lm_buf)
 			if not ok and not G.light_failed then
 				G.light_failed = true
@@ -2932,6 +2944,11 @@ local function wrap_haze()
 			if not ok and not G.grade_failed then
 				G.grade_failed = true	-- (said once, not ten times a second)
 				failed("brightness and contrast", err)
+			end
+			ok, err = pcall(G.deepen, lm_buf)
+			if not ok and not G.blacks_failed then
+				G.blacks_failed = true
+				failed("daylight blacks", err)
 			end
 		end
 		return set(view, lm_buf, time, ...)
@@ -3041,20 +3058,24 @@ end
 -- of the group: rules with a drop-down list each, the presets, or the songs. "All" has every rule from A to Z,
 -- "Changed" the ones that are not at the mod's standard, so nothing a player has set can hide.
 
-local W = { w = 995, h = 650, left = 62, right = 250, top = 86, list = 766, group = 42, row = 78, tight = 46, two = 66, preset = 88, song = 30 }
--- The Graphics page is a narrow window at the left edge, so that the island can be seen beside it: names and lists, the
--- text of one option at the foot (the one under the pointer, or the last one changed), and the camera can be moved.
-local SIDE = { w = 520, x = 12, left = 44, name = 250, list = 298, top = 70, row = 32, text = 533, rows = 14 }
+local W = { w = 995, h = 650, left = 62, right = 250, top = 86, list = 766, group = 42, row = 78, tight = 46, snug = 44, two = 66, preset = 88, song = 30 }
+-- The Visuals page is a narrow window at the left edge, so that the island can be seen beside it: the picture's options
+-- with their lists, time and weather in a second column, the text of one option at the foot (the one under the pointer,
+-- or the last one changed), and the camera can be moved. The columns are as wide as the words in the player's language
+-- (T4RulesList:Measure); where two would cover more than half the screen there is one, and time and weather on a page 2.
+-- (The owner, 2027-01-01: "bleed into a second column if necessary. As long as the user has at least half the screen".)
+local SIDE = { w = 634, x = 0, left = 50, name = 170, list = 220, top = 66, row = 31, text = 533, rows = 15,	-- (the frame's
+	combo = 180, gap = 10, right = 410, wide = 180, margin = 40, head = 28, stack = 54 }	-- picture has about 1/23 of empty edge)
 local ROWS = 6	-- rules on a page
 local TIGHT_ROWS = 10	-- and in a group whose texts take one line (TIGHT); one that needs two there has `two_lines` and gets a taller one ("translated": in English one line will do)
-local TIGHT = { rules = true, economy = true, building = true, scaling = true, comfort = true, weather = true }
+local TIGHT = { rules = true, economy = true, building = true, scaling = true, comfort = true }
 local BOX_INK = RGB(1, 52, 78)	-- the text of the game's drop-down boxes (UI/ControlSets/uiComboBox.lua)
 local SONG_ROWS = 8	-- songs in a column, two columns on a page
 local FONT_ROWS = 6	-- fonts, the same way
 G.MINE = { rows = 8, row = 38, top = 210 }	-- a player's own presets (in G: the file is near Lua's limit of 200 locals)
 local GROUPS = {
 	{ "presets", "Presets" }, { "mine", "My Presets" }, { "scaling", "Game Rules" }, { "rules", "People and Politics" }, { "economy", "Economy" }, { "building", "Building" },
-	{ "graphics", "Visuals" }, { "weather", "Time and Weather" }, { "comfort", "Comfort" }, { "music", "Music" }, { "fonts", "Fonts" },
+	{ "graphics", "Visuals" }, { "comfort", "Comfort" }, { "music", "Music" }, { "fonts", "Fonts" },
 	{ "fixes", "Fixes and Extras" }, { "all", "All Options" }, { "changed", "Changed" },
 	{ "report", "Updates and Reporting Problems" },
 }
@@ -3261,7 +3282,7 @@ end
 ---------------------------------------------------------------------------------------------------
 -- "Report a Problem": what the report says about the game and the mod. No names, no folders, nothing about the city.
 
-G.mod_version = "6"	-- (tools/build_release.py checks it against the Setup's)
+G.mod_version = "7"	-- (tools/build_release.py checks it against the Setup's)
 local REPORT_PAGE = "https://github.com/emulable/tropico-4-megamod/issues/new"
 
 local function report_details()
@@ -3571,11 +3592,111 @@ function G.search(typed)
 	return first
 end
 
+-- The Visuals page is for looking at the island. While it is open the rest of the interface is out of the way, and the rain
+-- falls: the page holds the game in a pause, and the game moves its rain along by its own clock, so in a pause the drops of
+-- a weather just picked are not there at all and the others hang in the air. Here they are run on the real clock
+-- (SetRealtimeAnim). G.view(window) when the page opens, G.view(false) when it goes. (The owner, 2027-01-01.)
+do
+	-- the game's five layers, in its order, and how far below the eye each hangs (Classes/DayNightCycle.lua, RainThread)
+	local PARTS = { { "RainMist", 1500 }, { "WaterSplashes", 1000 }, { "RainNearLocal", 0 }, { "RainNear", 750 }, { "RainMiddle", 3000 } }
+	local V = false	-- { shut = what was hidden, own = drops put up here, was = the game's own strength of rain, sky = the weather they are for }
+
+	local function shut(w)
+		local kept = { window = w, own = rawget(w, "SetVisible"), on = true }
+		V.shut[#V.shut + 1] = kept
+		w:SetVisible(false, true)
+		w.SetVisible = function(_, on) kept.on = on and true or false end	-- (what the game asks for meanwhile is done after)
+	end
+
+	local function gone(i)
+		if V.own[i] then
+			if IsValid(V.own[i]) then DoneObject(V.own[i]) end
+			V.own[i] = false
+		end
+	end
+
+	local function fall()
+		local cycle = rawget(_G, "DayNightCycle")
+		local rain = cycle and cycle.rain
+		if not rain or not rain.particles or not IsPaused() then return end
+		local kind, show = T4RulesGet("weather"), T4RulesGet("rainshow")
+		local w = WEATHER[kind]
+		local level = w and (w.rain or 0) or V.was	-- (Default: the game's own, as it was when the page opened)
+		if show == "sound" then level = 0 end
+		local mask = layers()
+		local sky = kind .. " " .. mask .. " " .. T4RulesGet("raindrops") .. " " .. T4RulesGet("rainamount")
+		if sky ~= V.sky then
+			for i = 1, #PARTS do gone(i) end
+			V.sky = sky
+		end
+		local bit = 1
+		for i = 1, #PARTS do
+			local theirs = rain.particles[i]
+			theirs = theirs and IsValid(theirs) and theirs or false
+			local wanted = level > 0 and IsFlagSet(mask, bit)
+			if theirs or not wanted then gone(i) end
+			local drops = theirs or V.own[i]
+			if wanted and not drops then
+				drops = PlaceParticles(PARTS[i][1]) or false
+				if drops then drops:AttachToCamera(point(0, 2000, PARTS[i][2])) end
+				V.own[i] = drops
+			end
+			if drops then
+				drops:SetRealtimeAnim(true)
+				drops:SetOpacity(wanted and (i <= 2 and level or 100) or 0)
+			end
+			bit = bit * 2
+		end
+		hr.RainIntensity = level
+	end
+
+	local function leave()
+		for i = 1, #PARTS do gone(i) end
+		local cycle = rawget(_G, "DayNightCycle")
+		local rain = cycle and cycle.rain
+		for i = 1, rain and rain.particles and #PARTS or 0 do
+			local theirs = rain.particles[i]
+			if theirs and IsValid(theirs) then theirs:SetRealtimeAnim(false) theirs:SetOpacity(100) end
+		end
+		if V.fell then hr.RainIntensity = V.was end	-- (the game brings it to the weather in force, as ever)
+		for _, kept in ipairs(V.shut) do
+			local w = kept.window
+			w.SetVisible = kept.own
+			if kept.on and not w.destroying then w:SetVisible(true, true) end
+		end
+		V = false
+	end
+
+	function G.view(window)
+		if not window then
+			if V then leave() end
+			return
+		end
+		if V or not playing() then return end	-- (the main menu has no island)
+		local ui = rawget(_G, "GetInGameInterface") and GetInGameInterface()
+		if not ui or window.parent ~= ui then return end
+		V = { shut = {}, own = {}, was = hr.RainIntensity, sky = false, fell = false }
+		for i = 1, #ui.children do
+			local w = ui.children[i]
+			if w ~= window and w.visible and not w.destroying then shut(w) end
+		end
+		local mine = V
+		CreateRealTimeThread(function()
+			while V == mine do
+				if IsPaused() then V.fell = true end
+				local ok, err = pcall(fall)
+				if not ok then failed("rain on the Visuals page", err) break end
+				Sleep(100)
+			end
+		end)
+	end
+end
+
 if rawget(_G, "DefineClass") then
 	DefineClass.T4RulesList =
 	{
 		__parents = { "Dialog", "CameraLockDialog" },
-		side = false, wide_group = false, foot = false, warned = false, reread = false, told = false, main_menu = false, paused = false,	-- (named here, or the game's log complains when they are read)
+		side = false, two = false, shown = false, wide_group = false, foot = false, warned = false, reread = false, told = false, main_menu = false, paused = false,	-- (named here, or the game's log complains when they are read)
 		finder = false, finder_hint = false, typed = false, before_search = false, name_box = false,
 	}
 
@@ -3670,7 +3791,37 @@ if rawget(_G, "DefineClass") then
 	end
 
 	function T4RulesList:OnDesktopSize()
-		self:Place()
+		local shown = self.shown
+		if self.side then self:Shape(true) end
+		if self.shown ~= shown then self:Build() else self:Place() end
+	end
+
+	-- The narrow page's columns, by how wide the names are in the player's language.
+	function T4RulesList:Measure()
+		local probe = label(self, 0, 0, 900, 26, "Pregame18Bold")
+		local function widest(group)
+			local most = 0
+			for i = 1, #RULES do
+				if RULES[i].group == group then
+					local ok, wide = pcall(probe.MeasureText, probe, T(RULES[i].name), 100, 100, 100, 900)
+					if ok and type(wide) == "number" then most = Max(most, wide) end
+				end
+			end
+			return most
+		end
+		local picture, sky = widest("graphics"), widest("weather")
+		probe:destroy()
+		local ok, screen = pcall(function() return UIL.GetScreenSize():maxx() end)
+		SIDE.name = Clamp(picture + 10, 165, 240)
+		SIDE.right = SIDE.left + SIDE.name + SIDE.combo + SIDE.gap
+		SIDE.wide = Clamp(sky + 6, SIDE.combo, 230)
+		SIDE.w = SIDE.right + SIDE.wide + SIDE.margin
+		self.two = (SIDE.x + SIDE.w * 95 / 100) * 100 <= (ok and screen or 1365) * 51	-- (what can be seen of it)
+		if not self.two then
+			SIDE.name = Clamp(Max(picture, sky) + 10, 165, 240)
+			SIDE.w = Max(532, SIDE.left + SIDE.name + SIDE.combo + 50)
+		end
+		SIDE.list = SIDE.left + SIDE.name
 	end
 
 	-- In the middle, or at the left edge of the screen.
@@ -3681,8 +3832,9 @@ if rawget(_G, "DefineClass") then
 
 	-- The window's two shapes. What stands on the page itself is made anew after this (Build).
 	function T4RulesList:Shape(side)
-		if side == (self.side or false) then return end
-		self.side = side
+		if side then self:Measure() end
+		if side == (self.side or false) and (not side or SIDE.w == self.shown) then return end
+		self.side, self.shown = side, side and SIDE.w or false
 		local at, wide = self:GetPos(), not side
 		self:SetSize(point(side and SIDE.w or W.w, W.h))
 		self.back:SetPos(at)
@@ -3692,6 +3844,9 @@ if rawget(_G, "DefineClass") then
 		self.idTitle:SetSize(point((side and SIDE.w or W.w) - 96, 28))
 		self.idTitle:SetText(T(side and "Visuals" or "Mod Options"))
 		self.idClose:SetPos(at + point(side and SIDE.w - 48 - 133 or (W.w - 133) / 2, 580))
+		-- (with one column there are two pages: one of the two buttons is there at a time, between Back and Close)
+		self.idPrev:SetPos(at + point(side and (SIDE.w - 133) / 2 or W.right, 580))
+		self.idNext:SetPos(at + point(side and (SIDE.w - 133) / 2 or W.w - 48 - 133, 580))
 		self.line:SetVisible(wide)
 		self.star:SetVisible(wide)
 		for i = 1, #self.links do self.links[i]:SetVisible(wide) end
@@ -3721,6 +3876,16 @@ if rawget(_G, "DefineClass") then
 		end
 		if group == "fonts" then return T4FontList(), (rule_of("language") and FONT_ROWS - 1 or FONT_ROWS) * 2 end	-- (the language takes a row)
 		if group == "report" then return list, ROWS end
+		if group == "graphics" then	-- the picture, then time and weather: one page where there is room for two columns
+			for _, id in ipairs{ "graphics", "weather" } do
+				for i = 1, #RULES do
+					if RULES[i].group == id then list[#list + 1] = RULES[i] end
+				end
+			end
+			local picture = 0	-- (with one column the picture is page 1, however many rows it has, and time and weather page 2)
+			for i = 1, #list do if list[i].group == "graphics" then picture = picture + 1 end end
+			return list, self.two and Max(1, #list) or Max(picture, SIDE.rows)
+		end
 		if group == "mods" then	-- the files first, then the options they and others brought along
 			for i, one in ipairs(addon_list()) do list[i] = { addon = one, place = i } end
 		end
@@ -3731,7 +3896,7 @@ if rawget(_G, "DefineClass") then
 			if group == "all" or row.group == group then list[#list + 1] = row end
 		end
 		if group == "all" then table.sort(list, function(a, b) return T(a.name) < T(b.name) end) end
-		return list, group == "graphics" and SIDE.rows or TIGHT[group] and TIGHT_ROWS or ROWS
+		return list, group == "scaling" and TIGHT_ROWS + 1 or TIGHT[group] and TIGHT_ROWS or ROWS	-- (Game Rules: eleven, a little closer)
 	end
 
 	-- Only the lines and lists on the right are taken down and made again, and only by a click on something that
@@ -3744,6 +3909,8 @@ if rawget(_G, "DefineClass") then
 		end
 		self:Shape(group == "graphics")
 		pcall(preview, group == "graphics")
+		local ok, err = pcall(G.view, group == "graphics" and self or false)
+		if not ok then failed("the view of the island", err) end
 		if group == "music" then
 			pcall(io.createpath, MUSIC_DIR)
 			set_songs()	-- (looks into the folder again)
@@ -3812,8 +3979,25 @@ if rawget(_G, "DefineClass") then
 		elseif self.group == "report" then
 			self:ReportPage()
 		elseif self.side then
+			local rows, under, left = 0, false, 0
 			for i = 1, per_page do
-				if entries[first + i] then self:SideRow(entries[first + i], SIDE.top + (i - 1) * SIDE.row) end
+				local rule = entries[first + i]
+				if rule and not (self.two and rule.group == "weather") then left = left + 1 end
+			end
+			local pitch = Min(SIDE.row, (SIDE.text - SIDE.top) / Max(1, left))	-- (closer together where there are many)
+			for i = 1, per_page do
+				local rule = entries[first + i]
+				if rule and self.two and rule.group == "weather" then
+					if not under then
+						self:Part(label(self, SIDE.right, SIDE.top + 2, SIDE.wide, 26, "Pregame20")):SetText(T("Time and Weather"))
+						under = SIDE.top + SIDE.head
+					end
+					self:StackRow(rule, SIDE.right, under)
+					under = under + SIDE.stack
+				elseif rule then
+					self:SideRow(rule, SIDE.top + rows * pitch)
+					rows = rows + 1
+				end
 			end
 			self.foot = self:Part(label(self, SIDE.left, SIDE.text, SIDE.w - 2 * SIDE.left, 47, "Pregame16"))
 		else
@@ -3821,7 +4005,7 @@ if rawget(_G, "DefineClass") then
 			for i = 1, per_page do
 				local rule = entries[first + i]
 				local full = rule and (rule.two_lines == true or rule.two_lines and T(rule.text) ~= rule.text)
-				local tall = per_page == TIGHT_ROWS and (full and W.two or W.tight) or W.row
+				local tall = self.group == "scaling" and (full and W.two or W.snug) or per_page == TIGHT_ROWS and (full and W.two or W.tight) or W.row
 				if rule then self:RuleRow(rule, y, tall) end
 				y = y + tall
 			end
@@ -3832,7 +4016,7 @@ if rawget(_G, "DefineClass") then
 				self:Part(label(self, W.right, W.top + 6, 700, 50, "Pregame18")):SetText(T(self.group == "search" and "Nothing matches." or "You haven't changed anything."))
 			end
 		end
-		self.idPageNum:SetText(self.pages > 1 and self.page .. " / " .. self.pages or "")
+		self.idPageNum:SetText(self.pages > 1 and not self.side and self.page .. " / " .. self.pages or "")
 		self.idPrev:SetVisible(self.page > 1)
 		self.idNext:SetVisible(self.page < self.pages)
 		self:Refresh()
@@ -3881,7 +4065,7 @@ if rawget(_G, "DefineClass") then
 		if not rule then return end
 		if rule.addon then return self:AddonRow(rule, y) end
 		if rule.missing then return self:MissingRow(rule, y, tall) end
-		local tight = tall == W.tight
+		local tight = tall == W.tight or tall == W.snug
 		local name = self:Part(label(self, W.right, y, 500, 26, "Pregame18Bold", nil, LinkStaticText))
 		local two = tall == W.two
 		local text = self:Part(label(self, W.right, y + ((tight or two) and 23 or 26), 500, tight and 24 or two and 42 or W.row - 30, "Pregame16"))
@@ -3907,13 +4091,23 @@ if rawget(_G, "DefineClass") then
 	function T4RulesList:SideRow(rule, y)
 		local name = self:Part(label(self, SIDE.left, y + 6, SIDE.name, 26, "Pregame18Bold", nil, LinkStaticText))
 		local list = self:Part(drop_down(self, SIDE.list, y))
+		self:Explain(name, rule)
+		self:RowParts(rule, name, false, list)
+	end
+	-- One of the second column: the name over its list.
+	function T4RulesList:StackRow(rule, x, y)
+		local name = self:Part(label(self, x, y, SIDE.wide, 24, "Pregame18Bold", nil, LinkStaticText))
+		local list = self:Part(drop_down(self, x, y + 21))
+		self:Explain(name, rule)
+		self:RowParts(rule, name, false, list)
+	end
+	function T4RulesList:Explain(name, rule)
 		local enter = name.OnMouseEnter
 		name.OnMouseEnter = function(this, ...)
 			self.told = rule
 			self:Tell()
 			return enter(this, ...)
 		end
-		self:RowParts(rule, name, false, list)
 	end
 	function T4RulesList:Tell()
 		local rule = self.told
@@ -4164,6 +4358,7 @@ if rawget(_G, "DefineClass") then
 
 	function T4RulesList:OnDestroy()	-- (however the window goes, the game must not stay stopped)
 		G.rules_window = nil
+		pcall(G.view, false)	-- (before the game goes on)
 		if self.paused then pcall(ResumeGame) end
 		self.paused = false
 		pcall(preview, false)
@@ -4921,8 +5116,8 @@ WORDS["arabic"] = {
 	["Visuals only"] = "اﻟﺼﻮرة ﻓﻘﻂ",
 	["Brightness"] = "اﻟﺴﻄﻮع",
 	["How bright the island is."] = "ﻣﺪى ﺳﻄﻮع اﻟﺠﺰﻳﺮة.",
-	["Contrast"] = "اﻟﺘﺒﺎﻳﻦ",
-	["The difference between light and dark."] = "اﻟﻔﺮق ﺑﻴﻦ اﻟﻔﺎﺗﺢ واﻟﺪاﻛﻦ.",
+	["Day Contrast"] = "ﺗﺒﺎﻳﻦ اﻟﻨﻬﺎر",
+	["The difference between light and dark by day."] = "اﻟﻔﺮق ﺑﻴﻦ اﻟﻔﺎﺗﺢ واﻟﺪاﻛﻦ ﻧﻬﺎرا.",
 	["Color"] = "اﻷﻟﻮان",
 	["How strong the colors are."] = "ﻣﺪى ﻗﻮة اﻷﻟﻮان.",
 	["Black and white"] = "أﺑﻴﺾ وأﺳﻮد",
@@ -4933,8 +5128,10 @@ WORDS["arabic"] = {
 	["Low"] = "ﻣﻨﺨﻔﺾ",
 	["Medium"] = "ﻣﺘﻮﺳﻂ",
 	["Max"] = "اﻷﻗﺼﻰ",
-	["Gamma"] = "ﻏﺎﻣﺎ",
-	["Brightness for the whole screen, menus too. Full screen only."] = "ﺳﻄﻮع اﻟﺸﺎﺷﺔ ﻛﻠﻬﺎ، واﻟﻘﻮاﺋﻢ أﻳﻀﺎ. ﻓﻲ ﻣﻞء اﻟﺸﺎﺷﺔ ﻓﻘﻂ.",
+	["UI brightness"] = "ﺳﻄﻮع اﻟﻮاﺟﻬﺔ",
+	["How bright the menus and panels are."] = "ﻣﺪى ﺳﻄﻮع اﻟﻘﻮاﺋﻢ واﻟﻠﻮﺣﺎت.",
+	["UI contrast"] = "ﺗﺒﺎﻳﻦ اﻟﻮاﺟﻬﺔ",
+	["Softer or sharper menus and panels."] = "ﻗﻮاﺋﻢ وﻟﻮﺣﺎت أﻧﻌﻢ أو أﻛﺜﺮ ﺣﺪة.",
 	["Haze"] = "اﻟﻐﺸﺎوة",
 	["The haze in the distance."] = "اﻟﻐﺸﺎوة ﻓﻲ اﻷﻓﻖ اﻟﺒﻌﻴﺪ.",
 	["Zoom out"] = "إﺑﻌﺎد اﻟﻌﺮض",
@@ -4981,7 +5178,6 @@ WORDS["arabic"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "ﻳﺼﺤﺢ اﻟﺨﻄﻮط واﻟﺴﻨﻮات ﻓﻲ اﻟﺮﺳﻮم اﻟﺒﻴﺎﻧﻴﺔ ﺑﺎﻟﺘﻘﻮﻳﻢ، وﻳﺠﻌﻞ اﻟﺘﻤﻴﻴﺰ ﺑﻴﻦ اﻷﻟﻮان أﺳﻬﻞ.",
 	["The extra land stays open in this city, because you built on it."] = "ﺗﺒﻘﻰ اﻷرض اﻹﺿﺎﻓﻴﺔ ﻣﻔﺘﻮﺣﺔ ﻓﻲ ﻫﺬه اﻟﻤﺪﻳﻨﺔ، ﻷﻧﻚ ﺑﻨﻴﺖ ﻋﻠﻴﻬﺎ.",
 	["Your own mix of the options below."] = "ﻣﺰﻳﺠﻚ اﻟﺨﺎص ﻣﻦ اﻟﺨﻴﺎرات أدﻧﺎه.",
-	["Full screen only, and the game is in a window right now."] = "ﻓﻲ ﻣﻞء اﻟﺸﺎﺷﺔ ﻓﻘﻂ، واﻟﻠﻌﺒﺔ اﻵن ﻓﻲ ﻧﺎﻓﺬة.",
 	["Low right now, because Detail is set to Max in Options."] = "ﻣﻨﺨﻔﺾ ﺣﺎﻟﻴﺎ، ﻷن ﺧﻴﺎر اﻟﺘﻔﺎﺻﻴﻞ ﻣﻀﺒﻮط ﻋﻠﻰ اﻷﻗﺼﻰ ﻓﻲ اﻟﺨﻴﺎرات.",
 	["The sky slowly brightens and fades. No flashes."] = "ﺗﻀﻲء اﻟﺴﻤﺎء ﺑﺒﻂء ﺛﻢ ﺗﺨﺒﻮ. ﺑﻼ وﻣﻀﺎت.",
 	["No flashes."] = "ﺑﻼ وﻣﻀﺎت.",
@@ -5183,6 +5379,12 @@ WORDS["arabic"] = {
 	["A bit steeper"] = "أﺷﺪ ﻗﻠﻴﻼ",
 	["Build roads on land the map keeps closed."] = "ﺷﻖ اﻟﻄﺮق ﻋﻠﻰ أراض ﺗُﺒﻘﻴﻬﺎ اﻟﺨﺮﻳﻄﺔ ﻣﻐﻠﻘﺔ.",
 	["Needs Setup's game program fix."] = "ﻳﺘﻄﻠﺐ إﺻﻼح ﺑﺮﻧﺎﻣﺞ اﻟﻠﻌﺒﺔ ﻣﻦ ﺑﺮﻧﺎﻣﺞ إﻋﺪاد اﻟﻤﻮد.",
+	["Daylight Blacks"] = "ﺳﻮاد اﻟﻈﻼل ﻧﻬﺎرا",
+	["Deeper shadows by day, with less glare."] = "ﻇﻼل أﻋﻤﻖ ﻓﻲ اﻟﻨﻬﺎر، ووﻫﺞ أﻗﻞ.",
+	["Deeper"] = "أﻋﻤﻖ",
+	["Deepest"] = "اﻷﻋﻤﻖ",
+	["Night Contrast"] = "ﺗﺒﺎﻳﻦ اﻟﻠﻴﻞ",
+	["The difference between light and dark at night."] = "اﻟﻔﺮق ﺑﻴﻦ اﻟﻔﺎﺗﺢ واﻟﺪاﻛﻦ ﻟﻴﻼ.",
 }
 WORDS["chinese"] = {
 	["Presets"] = "预设",
@@ -5276,8 +5478,8 @@ WORDS["chinese"] = {
 	["Visuals only"] = "只有画面",
 	["Brightness"] = "亮度",
 	["How bright the island is."] = "岛上有多亮。",
-	["Contrast"] = "对比度",
-	["The difference between light and dark."] = "明暗之间的差别。",
+	["Day Contrast"] = "白天对比度",
+	["The difference between light and dark by day."] = "白天明暗之间的差别。",
 	["Color"] = "颜色",
 	["How strong the colors are."] = "颜色有多浓。",
 	["Black and white"] = "黑白",
@@ -5288,8 +5490,10 @@ WORDS["chinese"] = {
 	["Low"] = "低",
 	["Medium"] = "中",
 	["Max"] = "最高",
-	["Gamma"] = "伽马值",
-	["Brightness for the whole screen, menus too. Full screen only."] = "整个屏幕的亮度，菜单也包括在内。仅限全屏。",
+	["UI brightness"] = "界面亮度",
+	["How bright the menus and panels are."] = "菜单和面板有多亮。",
+	["UI contrast"] = "界面对比度",
+	["Softer or sharper menus and panels."] = "让菜单和面板更柔和或更分明。",
 	["Haze"] = "雾霭",
 	["The haze in the distance."] = "远处的雾霭。",
 	["Zoom out"] = "拉远镜头",
@@ -5336,7 +5540,6 @@ WORDS["chinese"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "修正年鉴图表中的线条和年份，并让颜色更容易区分。",
 	["The extra land stays open in this city, because you built on it."] = "额外的土地在这座城市里保持开放，因为你在上面建了建筑。",
 	["Your own mix of the options below."] = "由下面的选项自行组合而成。",
-	["Full screen only, and the game is in a window right now."] = "仅限全屏，而游戏现在是窗口模式。",
 	["Low right now, because Detail is set to Max in Options."] = "目前为低，因为选项里的细节设成了最高。",
 	["The sky slowly brightens and fades. No flashes."] = "天空缓缓变亮又暗下。没有闪光。",
 	["No flashes."] = "没有闪光。",
@@ -5538,6 +5741,12 @@ WORDS["chinese"] = {
 	["A bit steeper"] = "稍陡",
 	["Build roads on land the map keeps closed."] = "在地图封闭的土地上修路。",
 	["Needs Setup's game program fix."] = "需要 Setup 的游戏程序修复。",
+	["Daylight Blacks"] = "白天暗部",
+	["Deeper shadows by day, with less glare."] = "白天阴影更深，眩光更少。",
+	["Deeper"] = "更深",
+	["Deepest"] = "最深",
+	["Night Contrast"] = "夜晚对比度",
+	["The difference between light and dark at night."] = "夜晚明暗之间的差别。",
 }
 WORDS["french"] = {
 	["Presets"] = "Préréglages",
@@ -5631,8 +5840,8 @@ WORDS["french"] = {
 	["Visuals only"] = "Image seule",
 	["Brightness"] = "Luminosité",
 	["How bright the island is."] = "La luminosité de l'île.",
-	["Contrast"] = "Contraste",
-	["The difference between light and dark."] = "L'écart entre le clair et le sombre.",
+	["Day Contrast"] = "Contraste de jour",
+	["The difference between light and dark by day."] = "L'écart entre le clair et le sombre, le jour.",
 	["Color"] = "Couleurs",
 	["How strong the colors are."] = "L'intensité des couleurs.",
 	["Black and white"] = "Noir et blanc",
@@ -5641,7 +5850,10 @@ WORDS["french"] = {
 	["The glow around bright things."] = "Le halo autour de ce qui brille.",
 	["Low"] = "Faible",
 	["Medium"] = "Moyen",
-	["Brightness for the whole screen, menus too. Full screen only."] = "Luminosité de tout l'écran, menus compris. Plein écran seulement.",
+	["UI brightness"] = "Luminosité interface",
+	["How bright the menus and panels are."] = "La luminosité des menus et des panneaux.",
+	["UI contrast"] = "Contraste interface",
+	["Softer or sharper menus and panels."] = "Des menus et panneaux plus doux ou plus nets.",
 	["Haze"] = "Brume",
 	["The haze in the distance."] = "La brume au loin.",
 	["Zoom out"] = "Zoom arrière",
@@ -5687,7 +5899,6 @@ WORDS["french"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Corrige les lignes et les années des graphiques de l'almanach, et rend les couleurs plus faciles à distinguer.",
 	["The extra land stays open in this city, because you built on it."] = "Dans cette ville, les terrains ajoutés restent ouverts, car vous y avez déjà construit.",
 	["Your own mix of the options below."] = "Votre propre mélange des options ci-dessous.",
-	["Full screen only, and the game is in a window right now."] = "Plein écran seulement. Le jeu est actuellement en mode fenêtré.",
 	["Low right now, because Detail is set to Max in Options."] = "Faible en ce moment, car \"Détails\" est sur \"Max\" dans les Options.",
 	["The sky slowly brightens and fades. No flashes."] = "Le ciel s'éclaire puis s'assombrit lentement. Aucun éclair.",
 	["No flashes."] = "Aucun éclair.",
@@ -5888,6 +6099,12 @@ WORDS["french"] = {
 	["A bit steeper"] = "Un peu plus raide",
 	["Build roads on land the map keeps closed."] = "Construisez des routes sur les terrains fermés par la carte.",
 	["Needs Setup's game program fix."] = "Nécessite le correctif du programme du jeu (Setup).",
+	["Daylight Blacks"] = "Noirs en journée",
+	["Deeper shadows by day, with less glare."] = "Des ombres plus profondes le jour, avec moins d'éblouissement.",
+	["Deeper"] = "Plus profonds",
+	["Deepest"] = "Très profonds",
+	["Night Contrast"] = "Contraste de nuit",
+	["The difference between light and dark at night."] = "L'écart entre le clair et le sombre, la nuit.",
 }
 WORDS["german"] = {
 	["Presets"] = "Voreinstellungen",
@@ -5981,8 +6198,8 @@ WORDS["german"] = {
 	["Visuals only"] = "Nur Bild",
 	["Brightness"] = "Helligkeit",
 	["How bright the island is."] = "Wie hell die Insel ist.",
-	["Contrast"] = "Kontrast",
-	["The difference between light and dark."] = "Der Unterschied zwischen Hell und Dunkel.",
+	["Day Contrast"] = "Kontrast bei Tag",
+	["The difference between light and dark by day."] = "Der Unterschied zwischen Hell und Dunkel am Tag.",
 	["Color"] = "Farben",
 	["How strong the colors are."] = "Wie kräftig die Farben sind.",
 	["Black and white"] = "Schwarzweiß",
@@ -5991,7 +6208,10 @@ WORDS["german"] = {
 	["The glow around bright things."] = "Das Leuchten um helle Dinge.",
 	["Low"] = "Niedrig",
 	["Medium"] = "Mittel",
-	["Brightness for the whole screen, menus too. Full screen only."] = "Helligkeit für alles, auch die Menüs. Nur im Vollbild.",
+	["UI brightness"] = "UI-Helligkeit",
+	["How bright the menus and panels are."] = "Wie hell Menüs und Anzeigen sind.",
+	["UI contrast"] = "UI-Kontrast",
+	["Softer or sharper menus and panels."] = "Weichere oder kräftigere Menüs und Anzeigen.",
 	["Haze"] = "Dunst",
 	["The haze in the distance."] = "Der Dunst in der Ferne.",
 	["Zoom out"] = "Herauszoomen",
@@ -6037,7 +6257,6 @@ WORDS["german"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Berichtigt Linien und Jahre in den Diagrammen des Journals und macht die Farben leichter unterscheidbar.",
 	["The extra land stays open in this city, because you built on it."] = "Das zusätzliche Land bleibt in dieser Stadt offen, weil Sie darauf gebaut haben.",
 	["Your own mix of the options below."] = "Ihre eigene Mischung aus den Optionen unten.",
-	["Full screen only, and the game is in a window right now."] = "Nur im Vollbild. Das Spiel läuft gerade in einem Fenster.",
 	["Low right now, because Detail is set to Max in Options."] = "Zurzeit niedrig, weil \"Details\" in den Optionen auf \"Max\" steht.",
 	["The sky slowly brightens and fades. No flashes."] = "Der Himmel wird langsam heller und wieder dunkler. Keine Blitze.",
 	["No flashes."] = "Keine Blitze.",
@@ -6239,6 +6458,12 @@ WORDS["german"] = {
 	["A bit steeper"] = "Etwas steiler",
 	["Build roads on land the map keeps closed."] = "Bauen Sie Straßen auf Land, das die Karte sperrt.",
 	["Needs Setup's game program fix."] = "Braucht die Korrektur am Spielprogramm aus dem Setup.",
+	["Daylight Blacks"] = "Schwarz bei Tag",
+	["Deeper shadows by day, with less glare."] = "Tiefere Schatten am Tag und weniger Blendung.",
+	["Deeper"] = "Tiefer",
+	["Deepest"] = "Am tiefsten",
+	["Night Contrast"] = "Kontrast bei Nacht",
+	["The difference between light and dark at night."] = "Der Unterschied zwischen Hell und Dunkel in der Nacht.",
 }
 WORDS["italian"] = {
 	["Presets"] = "Preimpostazioni",
@@ -6331,8 +6556,8 @@ WORDS["italian"] = {
 	["Visuals only"] = "Solo video",
 	["Brightness"] = "Luminosità",
 	["How bright the island is."] = "Quanto è luminosa l'isola.",
-	["Contrast"] = "Contrasto",
-	["The difference between light and dark."] = "La differenza tra chiaro e scuro.",
+	["Day Contrast"] = "Contrasto di giorno",
+	["The difference between light and dark by day."] = "La differenza tra chiaro e scuro di giorno.",
 	["Color"] = "Colore",
 	["How strong the colors are."] = "Quanto sono intensi i colori.",
 	["Black and white"] = "Bianco e nero",
@@ -6341,7 +6566,10 @@ WORDS["italian"] = {
 	["The glow around bright things."] = "L'alone intorno agli oggetti luminosi.",
 	["Low"] = "Basso",
 	["Medium"] = "Medio",
-	["Brightness for the whole screen, menus too. Full screen only."] = "Luminosità generale, menu compresi. Solo a schermo intero.",
+	["UI brightness"] = "Luminosità interfaccia",
+	["How bright the menus and panels are."] = "Quanto sono luminosi menu e pannelli.",
+	["UI contrast"] = "Contrasto interfaccia",
+	["Softer or sharper menus and panels."] = "Menu e pannelli più tenui o più netti.",
 	["Haze"] = "Foschia",
 	["The haze in the distance."] = "La foschia in lontananza.",
 	["Zoom out"] = "Zoom indietro",
@@ -6388,7 +6616,6 @@ WORDS["italian"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Corregge linee e anni nei grafici dell'almanacco e rende i colori più facili da distinguere.",
 	["The extra land stays open in this city, because you built on it."] = "Il terreno in più resta disponibile in questa città, perché ci hai costruito sopra.",
 	["Your own mix of the options below."] = "La tua combinazione delle opzioni qui sotto.",
-	["Full screen only, and the game is in a window right now."] = "Solo a schermo intero. Ora il gioco è in una finestra.",
 	["Low right now, because Detail is set to Max in Options."] = "Ora è su Basso, perché \"Qualità\" è su \"Max\" nelle Opzioni.",
 	["The sky slowly brightens and fades. No flashes."] = "Il cielo si schiarisce e si spegne lentamente. Nessun lampo.",
 	["No flashes."] = "Nessun lampo.",
@@ -6590,6 +6817,12 @@ WORDS["italian"] = {
 	["A bit steeper"] = "Poco più ripida",
 	["Build roads on land the map keeps closed."] = "Costruisci strade anche dove la mappa non lo permette.",
 	["Needs Setup's game program fix."] = "Richiede la correzione del programma del gioco (Setup).",
+	["Daylight Blacks"] = "Neri di giorno",
+	["Deeper shadows by day, with less glare."] = "Ombre più profonde di giorno, con meno bagliore.",
+	["Deeper"] = "Più profondi",
+	["Deepest"] = "Profondissimi",
+	["Night Contrast"] = "Contrasto di notte",
+	["The difference between light and dark at night."] = "La differenza tra chiaro e scuro di notte.",
 }
 WORDS["japanese"] = {
 	["Presets"] = "プリセット",
@@ -6683,8 +6916,8 @@ WORDS["japanese"] = {
 	["Visuals only"] = "映像だけ",
 	["Brightness"] = "明るさ",
 	["How bright the island is."] = "島の明るさです。",
-	["Contrast"] = "コントラスト",
-	["The difference between light and dark."] = "明るい所と暗い所の差です。",
+	["Day Contrast"] = "昼のコントラスト",
+	["The difference between light and dark by day."] = "昼の明るい所と暗い所の差です。",
 	["Color"] = "彩度",
 	["How strong the colors are."] = "色の濃さです。",
 	["Black and white"] = "白黒",
@@ -6695,8 +6928,10 @@ WORDS["japanese"] = {
 	["Low"] = "低",
 	["Medium"] = "中",
 	["Max"] = "最大",
-	["Gamma"] = "ガンマ",
-	["Brightness for the whole screen, menus too. Full screen only."] = "メニューも含む画面全体の明るさ。フルスクリーンのみ。",
+	["UI brightness"] = "UIの明るさ",
+	["How bright the menus and panels are."] = "メニューやパネルの明るさです。",
+	["UI contrast"] = "UIのコントラスト",
+	["Softer or sharper menus and panels."] = "メニューやパネルをやわらかく、またはくっきりさせます。",
 	["Haze"] = "かすみ",
 	["The haze in the distance."] = "遠くの景色のかすみ具合です。",
 	["Zoom out"] = "ズームアウト",
@@ -6743,7 +6978,6 @@ WORDS["japanese"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "年鑑のグラフの線と年を直し、色を見分けやすくします。",
 	["The extra land stays open in this city, because you built on it."] = "広げた土地に建物を建てたため、この都市ではその土地を引き続き使えます。",
 	["Your own mix of the options below."] = "下の設定を自由に組み合わせたものです。",
-	["Full screen only, and the game is in a window right now."] = "フルスクリーンのみ。今はウィンドウ表示です。",
 	["Low right now, because Detail is set to Max in Options."] = "オプションの品質が最大なので、今は「低」です。",
 	["The sky slowly brightens and fades. No flashes."] = "空がゆっくり明るくなり、また暗くなります。稲光は出ません。",
 	["No flashes."] = "稲光は出ません。",
@@ -6945,6 +7179,12 @@ WORDS["japanese"] = {
 	["A bit steeper"] = "少し急",
 	["Build roads on land the map keeps closed."] = "通常は建設できない土地にも道路を敷けます。",
 	["Needs Setup's game program fix."] = "Setupの「ゲームプログラムの修正」が必要です。",
+	["Daylight Blacks"] = "昼の黒の深さ",
+	["Deeper shadows by day, with less glare."] = "昼の影が濃くなり、まぶしさが抑えられます。",
+	["Deeper"] = "深い",
+	["Deepest"] = "最も深い",
+	["Night Contrast"] = "夜のコントラスト",
+	["The difference between light and dark at night."] = "夜の明るい所と暗い所の差です。",
 }
 WORDS["koreana"] = {
 	["Presets"] = "프리셋",
@@ -7038,8 +7278,8 @@ WORDS["koreana"] = {
 	["Visuals only"] = "화면만",
 	["Brightness"] = "밝기",
 	["How bright the island is."] = "섬의 밝기입니다.",
-	["Contrast"] = "대비",
-	["The difference between light and dark."] = "밝은 곳과 어두운 곳의 차이입니다.",
+	["Day Contrast"] = "낮 대비",
+	["The difference between light and dark by day."] = "낮의 밝은 곳과 어두운 곳의 차이입니다.",
 	["Color"] = "채도",
 	["How strong the colors are."] = "색의 진하기입니다.",
 	["Black and white"] = "흑백",
@@ -7050,8 +7290,10 @@ WORDS["koreana"] = {
 	["Low"] = "낮음",
 	["Medium"] = "중간",
 	["Max"] = "최대",
-	["Gamma"] = "감마",
-	["Brightness for the whole screen, menus too. Full screen only."] = "메뉴까지 포함한 화면 전체의 밝기입니다. 전체 화면에서만 됩니다.",
+	["UI brightness"] = "UI 밝기",
+	["How bright the menus and panels are."] = "메뉴와 패널의 밝기입니다.",
+	["UI contrast"] = "UI 대비",
+	["Softer or sharper menus and panels."] = "메뉴와 패널을 더 부드럽게 또는 더 또렷하게 합니다.",
 	["Haze"] = "안개",
 	["The haze in the distance."] = "멀리 보이는 뿌연 안개입니다.",
 	["Zoom out"] = "줌 아웃",
@@ -7098,7 +7340,6 @@ WORDS["koreana"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "연감 그래프의 선과 연도를 바로잡고, 색을 구별하기 쉽게 합니다.",
 	["The extra land stays open in this city, because you built on it."] = "추가된 땅에 이미 건물을 지었기 때문에, 이 도시에서는 그 땅이 계속 열려 있습니다.",
 	["Your own mix of the options below."] = "아래 옵션을 직접 조합한 설정입니다.",
-	["Full screen only, and the game is in a window right now."] = "전체 화면에서만 됩니다. 지금은 창모드입니다.",
 	["Low right now, because Detail is set to Max in Options."] = "설정의 \"세부 묘사\"가 \"최대\"라서 지금은 \"낮음\"입니다.",
 	["The sky slowly brightens and fades. No flashes."] = "하늘이 천천히 밝아졌다가 어두워집니다. 번쩍임이 없습니다.",
 	["No flashes."] = "번쩍임이 없습니다.",
@@ -7300,6 +7541,12 @@ WORDS["koreana"] = {
 	["A bit steeper"] = "조금 더 가파르게",
 	["Build roads on land the map keeps closed."] = "지도에서 막아 둔 땅에도 도로를 놓을 수 있습니다.",
 	["Needs Setup's game program fix."] = "설치 프로그램의 게임 프로그램 수정이 필요합니다.",
+	["Daylight Blacks"] = "낮의 검은색",
+	["Deeper shadows by day, with less glare."] = "낮 그림자가 더 짙어지고 눈부심이 줄어듭니다.",
+	["Deeper"] = "짙게",
+	["Deepest"] = "가장 짙게",
+	["Night Contrast"] = "밤 대비",
+	["The difference between light and dark at night."] = "밤의 밝은 곳과 어두운 곳의 차이입니다.",
 }
 WORDS["polish"] = {
 	["Presets"] = "Gotowe ustawienia",
@@ -7393,8 +7640,8 @@ WORDS["polish"] = {
 	["Visuals only"] = "Tylko obraz",
 	["Brightness"] = "Jasność",
 	["How bright the island is."] = "Jak jasna jest wyspa.",
-	["Contrast"] = "Kontrast",
-	["The difference between light and dark."] = "Różnica między jasnym a ciemnym.",
+	["Day Contrast"] = "Kontrast w dzień",
+	["The difference between light and dark by day."] = "Różnica między jasnym a ciemnym w dzień.",
 	["Color"] = "Nasycenie",
 	["How strong the colors are."] = "Jak mocne są kolory.",
 	["Black and white"] = "Czarno-białe",
@@ -7403,7 +7650,10 @@ WORDS["polish"] = {
 	["The glow around bright things."] = "Poświata wokół jasnych obiektów.",
 	["Low"] = "Niskie",
 	["Medium"] = "Średnie",
-	["Brightness for the whole screen, menus too. Full screen only."] = "Jasność całego ekranu, także menu. Tylko na pełnym ekranie.",
+	["UI brightness"] = "Jasność interfejsu",
+	["How bright the menus and panels are."] = "Jak jasne są menu i panele.",
+	["UI contrast"] = "Kontrast interfejsu",
+	["Softer or sharper menus and panels."] = "Łagodniejsze lub wyraźniejsze menu i panele.",
 	["Haze"] = "Zamglenie",
 	["The haze in the distance."] = "Mgiełka w oddali.",
 	["Zoom out"] = "Oddalenie kamery",
@@ -7450,7 +7700,6 @@ WORDS["polish"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Poprawia linie i lata na wykresach w almanachu, a kolory łatwiej odróżnić.",
 	["The extra land stays open in this city, because you built on it."] = "Dodatkowy teren pozostaje otwarty w tym mieście, bo coś na nim stoi.",
 	["Your own mix of the options below."] = "Twoje własne ustawienie opcji poniżej.",
-	["Full screen only, and the game is in a window right now."] = "Tylko na pełnym ekranie. Gra jest teraz w oknie.",
 	["Low right now, because Detail is set to Max in Options."] = "Teraz niskie, bo \"Ogólna jakość\" w Opcjach to \"Max\".",
 	["The sky slowly brightens and fades. No flashes."] = "Niebo powoli jaśnieje i gaśnie. Bez błysków.",
 	["No flashes."] = "Bez błysków.",
@@ -7652,6 +7901,12 @@ WORDS["polish"] = {
 	["A bit steeper"] = "Nieco bardziej strome",
 	["Build roads on land the map keeps closed."] = "Buduj drogi na terenie zamkniętym przez mapę.",
 	["Needs Setup's game program fix."] = "Wymaga poprawki programu gry z instalatora (Setup).",
+	["Daylight Blacks"] = "Czerń w dzień",
+	["Deeper shadows by day, with less glare."] = "Głębsze cienie w dzień i mniej blasku.",
+	["Deeper"] = "Głębsza",
+	["Deepest"] = "Najgłębsza",
+	["Night Contrast"] = "Kontrast w nocy",
+	["The difference between light and dark at night."] = "Różnica między jasnym a ciemnym w nocy.",
 }
 WORDS["russian"] = {
 	["Presets"] = "Предустановки",
@@ -7745,8 +8000,8 @@ WORDS["russian"] = {
 	["Visuals only"] = "Без звука",
 	["Brightness"] = "Яркость",
 	["How bright the island is."] = "Насколько светлым выглядит остров.",
-	["Contrast"] = "Контраст",
-	["The difference between light and dark."] = "Разница между светлым и тёмным.",
+	["Day Contrast"] = "Контраст днём",
+	["The difference between light and dark by day."] = "Разница между светлым и тёмным днём.",
 	["Color"] = "Насыщенность",
 	["How strong the colors are."] = "Насколько сочными выглядят цвета.",
 	["Black and white"] = "Чёрно-белое",
@@ -7757,8 +8012,10 @@ WORDS["russian"] = {
 	["Low"] = "Низкое",
 	["Medium"] = "Среднее",
 	["Max"] = "Макс.",
-	["Gamma"] = "Гамма",
-	["Brightness for the whole screen, menus too. Full screen only."] = "Яркость всего экрана, включая меню. Только в полноэкранном режиме.",
+	["UI brightness"] = "Яркость интерфейса",
+	["How bright the menus and panels are."] = "Насколько яркие меню и панели.",
+	["UI contrast"] = "Контраст интерфейса",
+	["Softer or sharper menus and panels."] = "Меню и панели мягче или чётче.",
 	["Haze"] = "Дымка",
 	["The haze in the distance."] = "Дымка вдали.",
 	["Zoom out"] = "Отдаление камеры",
@@ -7805,7 +8062,6 @@ WORDS["russian"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Исправляет линии и годы на графиках альманаха и делает цвета различимее.",
 	["The extra land stays open in this city, because you built on it."] = "Дополнительные участки в этом городе остаются открытыми, потому что вы на них строили.",
 	["Your own mix of the options below."] = "Своё сочетание настроек из тех, что ниже.",
-	["Full screen only, and the game is in a window right now."] = "Только в полноэкранном режиме. Сейчас игра в окне.",
 	["Low right now, because Detail is set to Max in Options."] = "Сейчас «Низкое», потому что в настройках выбрано качество «Макс.».",
 	["The sky slowly brightens and fades. No flashes."] = "Небо плавно светлеет и снова темнеет. Без вспышек.",
 	["No flashes."] = "Без вспышек.",
@@ -8007,6 +8263,12 @@ WORDS["russian"] = {
 	["A bit steeper"] = "Чуть круче",
 	["Build roads on land the map keeps closed."] = "Стройте дороги там, где карта это запрещает.",
 	["Needs Setup's game program fix."] = "Нужно исправление программы игры из Setup.",
+	["Daylight Blacks"] = "Чёрный днём",
+	["Deeper shadows by day, with less glare."] = "Днём тени глубже, а бликов меньше.",
+	["Deeper"] = "Глубже",
+	["Deepest"] = "Самый глубокий",
+	["Night Contrast"] = "Контраст ночью",
+	["The difference between light and dark at night."] = "Разница между светлым и тёмным ночью.",
 }
 WORDS["spanish"] = {
 	["Presets"] = "Preajustes",
@@ -8100,8 +8362,8 @@ WORDS["spanish"] = {
 	["Visuals only"] = "Solo imagen",
 	["Brightness"] = "Brillo",
 	["How bright the island is."] = "Lo clara que se ve la isla.",
-	["Contrast"] = "Contraste",
-	["The difference between light and dark."] = "La diferencia entre lo claro y lo oscuro.",
+	["Day Contrast"] = "Contraste de día",
+	["The difference between light and dark by day."] = "La diferencia entre lo claro y lo oscuro de día.",
 	["How strong the colors are."] = "La intensidad de los colores.",
 	["Black and white"] = "Blanco y negro",
 	["Colorful nights"] = "Noches coloridas",
@@ -8110,7 +8372,10 @@ WORDS["spanish"] = {
 	["Low"] = "Bajo",
 	["Medium"] = "Medio",
 	["Max"] = "Máximo",
-	["Brightness for the whole screen, menus too. Full screen only."] = "Brillo de toda la pantalla, menús incluidos. Solo pantalla completa.",
+	["UI brightness"] = "Brillo de la interfaz",
+	["How bright the menus and panels are."] = "Cuánto brillan los menús y paneles.",
+	["UI contrast"] = "Contraste de la interfaz",
+	["Softer or sharper menus and panels."] = "Menús y paneles más suaves o más marcados.",
 	["Haze"] = "Neblina",
 	["The haze in the distance."] = "La neblina a lo lejos.",
 	["Zoom out"] = "Alejar la cámara",
@@ -8157,7 +8422,6 @@ WORDS["spanish"] = {
 	["Corrects lines and years in the almanac charts, and makes the colors easier to tell apart."] = "Corrige líneas y años en las gráficas del almanaque, y hace que los colores se distingan mejor.",
 	["The extra land stays open in this city, because you built on it."] = "El terreno extra sigue abierto en esta ciudad, porque has construido en él.",
 	["Your own mix of the options below."] = "Tu propia mezcla de las opciones de abajo.",
-	["Full screen only, and the game is in a window right now."] = "Solo en pantalla completa. Ahora el juego está en una ventana.",
 	["Low right now, because Detail is set to Max in Options."] = "Ahora está en Bajo: \"Calidad\" está en \"Máximo\" en Opciones.",
 	["The sky slowly brightens and fades. No flashes."] = "El cielo se aclara y se apaga despacio. Sin destellos.",
 	["No flashes."] = "Sin destellos.",
@@ -8359,5 +8623,11 @@ WORDS["spanish"] = {
 	["A bit steeper"] = "Algo más empinada",
 	["Build roads on land the map keeps closed."] = "Construye carreteras en zonas que el mapa bloquea.",
 	["Needs Setup's game program fix."] = "Requiere la corrección del programa del juego (Setup).",
+	["Daylight Blacks"] = "Negros de día",
+	["Deeper shadows by day, with less glare."] = "Sombras más profundas de día, con menos deslumbramiento.",
+	["Deeper"] = "Más profundos",
+	["Deepest"] = "Muy profundos",
+	["Night Contrast"] = "Contraste de noche",
+	["The difference between light and dark at night."] = "La diferencia entre lo claro y lo oscuro de noche.",
 }
 -- [words end]

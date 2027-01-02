@@ -89,8 +89,8 @@ Solo audio
 Solo video
 Luminosità
 Quanto è luminosa l'isola.
-Contrasto
-La differenza tra chiaro e scuro.
+Contrasto di giorno
+La differenza tra chiaro e scuro di giorno.
 Colore
 Quanto sono intensi i colori.
 Bianco e nero
@@ -101,8 +101,10 @@ L'alone intorno agli oggetti luminosi.
 Basso
 Medio
 Max
-Gamma
-Luminosità generale, menu compresi. Solo a schermo intero.
+Luminosità interfaccia
+Quanto sono luminosi menu e pannelli.
+Contrasto interfaccia
+Menu e pannelli più tenui o più netti.
 Foschia
 La foschia in lontananza.
 Zoom indietro
@@ -149,7 +151,6 @@ Correzioni dei grafici
 Corregge linee e anni nei grafici dell'almanacco e rende i colori più facili da distinguere.
 Il terreno in più resta disponibile in questa città, perché ci hai costruito sopra.
 La tua combinazione delle opzioni qui sotto.
-Solo a schermo intero. Ora il gioco è in una finestra.
 Ora è su Basso, perché "Qualità" è su "Max" nelle Opzioni.
 Il cielo si schiarisce e si spegne lentamente. Nessun lampo.
 Nessun lampo.
@@ -387,3 +388,9 @@ Gocce più chiare
 Poco più ripida
 Costruisci strade anche dove la mappa non lo permette.
 Richiede la correzione del programma del gioco (Setup).
+Neri di giorno
+Ombre più profonde di giorno, con meno bagliore.
+Più profondi
+Profondissimi
+Contrasto di notte
+La differenza tra chiaro e scuro di notte.

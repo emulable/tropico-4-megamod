@@ -113,7 +113,7 @@ same("load: the buildings painted once", first.listed, 1)
 local again = 0
 for _, rule in ipairs(G.rules) do if rule.again then again = again + 1 same("entering: " .. rule.id .. " again", times(rule.id), 1) end end
 same("entering: only those", #asked, again)
-same("entering: sky, weather, picture and camera are among them", again, 15)
+same("entering: sky, weather, picture and camera are among them", again, 16)
 same("entering: no price is set again", next(set), nil)
 same("entering: nor the lights, nor the paint", #lit .. " " .. listed, "0 0")
 same("counted as one load", (G.applied - applied) .. " " .. (G.relit - relit), "1 1")

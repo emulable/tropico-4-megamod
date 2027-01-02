@@ -141,6 +141,40 @@ float4 Spread(float2 tc, float2 way, uniform bool last)
 float4 SpreadX_ps(flat i) : COLOR { return Spread(i.tc, float2(TexParams0.x, 0), false); }
 float4 SpreadY_ps(flat i) : COLOR { return Spread(i.tc, float2(0, TexParams0.y), true); }
 
+// THE MOON FADES TOWARD THE GROUND. The last step of the shade, done once more with the depth and a picture of the
+// island's heights: the third number says how much of the moon and sky a dot loses, the most at the ground and none
+// from 2 m above it. The game's own shading program, changed by one line, takes it off the moon and the sky only, so
+// lamps keep their light. The fourth number is a floor: how bright the ground stays at least, as a part of what it would
+// be without the fade. (Where the third number is 0, as every other effect leaves it, the fourth is not looked at.)
+// hr.SSAODepthScale is how much of the night is on, 0 to 1000, plus 10000 times the floor in percent (t4gfx.lua, G.fade).
+texture tex1;					// depth
+texture tex2;					// red and green: the ground's height in centimeters; the first dot: the island's width in meters
+sampler deeper = sampler_state { Texture = <tex1>; MinFilter = Point; MagFilter = Point; MipFilter = None;
+	AddressU = Clamp; AddressV = Clamp; SRGBTexture = 0; };
+sampler land = sampler_state { Texture = <tex2>; MinFilter = Point; MagFilter = Point; MipFilter = None;
+	AddressU = Clamp; AddressV = Clamp; SRGBTexture = 0; };
+#define LAND 1024.0
+#define FADE 2.0		// meters
+float Two(float2 cell) { return dot(floor(tex2Dlod(land, float4((cell + 0.5) / LAND, 0, 0)).rg * 255 + 0.5), float2(256, 1)); }
+float4 Ground_ps(deep i) : COLOR
+{
+	float4 made = Spread(i.tc, float2(0, TexParams0.y), true);
+	float4 s = tex2Dlod(deeper, float4(i.tc, 0, 0));
+	#ifdef DEPTH_RAWZ
+		float raw = dot(s.wxy, float3(0.99609381, 0.0038909914, 0.000015199185));
+	#else
+		float raw = s.x;
+	#endif
+	float3 world = EyePosWorld + i.ray / (raw * DepthLinearization.x + DepthLinearization.y);
+	float2 p = world.xy / Two(float2(0, 0)) * LAND - 0.5;
+	float2 a = floor(p), f = p - a;
+	float ground = lerp(lerp(Two(a), Two(a + float2(1, 0)), f.x), lerp(Two(a + float2(0, 1)), Two(a + float2(1, 1)), f.x), f.y) / 100;
+	float least = floor(PostProcSSAOParams.x / 10);
+	made.z = (PostProcSSAOParams.x - 10 * least) * (1 - saturate((world.z - ground) / FADE));	// (no saturate on a constant: the game's compiler fails on it)
+	made.w = least / 100;
+	return made;
+}
+
 float4 Sharpen_ps(flat i, uniform float most, uniform float wide) : COLOR
 {
 	// how far away the neighbors are. From 4K on a dot of a texture covers several dots of the screen, so the stronger
@@ -167,6 +201,7 @@ technique t0 {
 	pass shade { PLAIN VertexShader = compile vs_3_0 Deep_vs(); PixelShader = compile ps_3_0 Shade_ps(); }
 	pass spread_x { PLAIN VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 SpreadX_ps(); }
 	pass spread_y { PLAIN VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 SpreadY_ps(); }
+	pass spread_ground { PLAIN ColorWriteEnable = 15; VertexShader = compile vs_3_0 Deep_vs(); PixelShader = compile ps_3_0 Ground_ps(); }
 	pass sharpen1 { PLAIN ColorWriteEnable = 7; VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 Sharpen_ps(0.15, 1.0); }
 	pass sharpen2 { PLAIN ColorWriteEnable = 7; VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 Sharpen_ps(0.175, 1.4); }
 	pass sharpen3 { PLAIN ColorWriteEnable = 7; VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 Sharpen_ps(0.2, 1.9); }

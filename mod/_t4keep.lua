@@ -29,9 +29,9 @@ local DIR = "AppData/megamod/"
 local BACKUPS, KEEP = DIR .. "backups/", 5
 local RESET = DIR .. "reset-graphics.txt"
 local USERS = "AppData/users.lua"
--- the ids of Mod Options' Graphics page (offline/rules.lua checks them against t4rules.lua)
-local GRAPHICS = { "dark", "bright", "contrast", "color", "nights", "bloom", "gamma", "haze", "sharp", "shade", "lamps",
-	"lampstrength", "lampdetail", "headlights" }
+-- the ids of Mod Options' Visuals page, time and weather with them (offline/rules.lua checks them against t4rules.lua)
+local GRAPHICS = { "dark", "bright", "contrast", "nightcontrast", "blacks", "color", "nights", "bloom", "uibright", "uicontrast", "haze", "sharp", "shade", "lamps",
+	"lampstrength", "lampdetail", "headlights", "sky", "weather", "rainshow", "rainamount", "raindrops", "nightfall" }
 G.graphics = GRAPHICS
 
 local function copy(from, to)

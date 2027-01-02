@@ -168,3 +168,7 @@ The update did not go through cleanly. See the lines above.
 The update did not work: {0}
 This update comes from an address set in update-address.txt: {0}
 What comes from there is a program that will run on this computer. Go on? (Y / N)
+on (shaders made from this game's own: {0})
+NIGHT SHADERS (made from your game's own; they go out with the graphics part)
+Packs\ShaderCache.hpk, the game's ready-made shaders, is renamed to ShaderCache.hpk.aside, so that the game builds its shaders from these. It is renamed back when they are taken out.
+If there are night shaders (see above): delete those files, and rename Packs\ShaderCache.hpk.aside back to ShaderCache.hpk.

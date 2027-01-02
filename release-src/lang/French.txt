@@ -168,3 +168,7 @@ La mise à jour ne s'est pas passée proprement. Voyez les lignes ci-dessus.
 La mise à jour a échoué : {0}
 Cette mise à jour vient d'une adresse indiquée dans update-address.txt : {0}
 Ce qui en vient est un programme qui s'exécutera sur cet ordinateur. Continuer ? (Y / N)
+actif (shaders créés à partir de ceux de ce jeu : {0})
+SHADERS DE NUIT (créés à partir de ceux de votre jeu ; ils partent avec la partie graphismes)
+Packs\ShaderCache.hpk, les shaders tout prêts du jeu, est renommé en ShaderCache.hpk.aside, pour que le jeu construise ses shaders à partir de ceux-ci. Il reprend son nom quand ils sont retirés.
+S'il y a des shaders de nuit (voir ci-dessus) : supprimez ces fichiers et redonnez à Packs\ShaderCache.hpk.aside le nom ShaderCache.hpk.

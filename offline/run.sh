@@ -17,6 +17,7 @@ built=$(mktemp) && python -I citizens-src/assemble.py "$(cygpath -w "$built")" >
 	{ echo "mod/t4citizens.lua is not what citizens-src builds"; bad=1; }
 rm -f "$built"
 python -I shader-src/build.py --check || bad=1
+python -I tools/make_night_shaders.py --check || bad=1
 "$SYSTEMROOT/SysWOW64/WindowsPowerShell/v1.0/powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w offline/shaders.ps1)" | grep -v "warning X" || true
 [ "${PIPESTATUS[0]}" = 0 ] || bad=1
 python -I offline/true-or.py || bad=1

@@ -4,7 +4,7 @@
 D="$(cd "$(dirname "$0")/.." && pwd)"; F="$1/setupfind"; [ -d "$1" ] || { echo "no scratch folder"; exit 1; }
 [ -d "$F" ] && { icacls "$(cygpath -w "$F")" //reset //T //C //Q >/dev/null 2>&1; attrib -R "$(cygpath -w "$F")\\*" //S >/dev/null 2>&1; rm -rf "${F:?}"; }
 mkdir -p "$F/Downloads/pkg/mod" "$F/Downloads/pkg/scripts" "$F/appdata"
-cp "$D"/release-src/*.cmd "$D/release-src/README.txt" "$F/Downloads/pkg/"; cp "$D/release-src/setup.ps1" "$D/patch-exe.ps1" "$D/release-src/paint.ps1" "$D/patch-dll/faultrep.dll" "$F/Downloads/pkg/scripts/"; cp "$D"/mod/*.lua "$F/Downloads/pkg/mod/"
+cp "$D"/release-src/*.cmd "$D/release-src/README.txt" "$F/Downloads/pkg/"; cp "$D/release-src/setup.ps1" "$D/patch-exe.ps1" "$D/release-src/paint.ps1" "$D/release-src/night-shaders.ps1" "$D/patch-dll/faultrep.dll" "$F/Downloads/pkg/scripts/"; cp "$D"/mod/*.lua "$F/Downloads/pkg/mod/"
 export APPDATA="$(cygpath -w "$F/appdata")"; O="$D/backup/Tropico4.exe.original"
 game() { mkdir -p "$1/Packs/boot/persist" "$1/dlc"; cp "$O" "$1/Tropico4.exe"; head -c 1000 /dev/zero > "$1/Packs/boot/persist/Game.hpk"; head -c 200000 /dev/zero > "$1/dlc/Update1.hpk"; }
 run() { local s="$1"; shift; powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$s")" "$@" 2>&1 | tr -d '\r'; echo "code ${PIPESTATUS[0]}"; }

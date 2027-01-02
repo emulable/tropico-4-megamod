@@ -97,6 +97,7 @@ def main():
         "patch-dll/faultrep.dll is missing or older than its source: run patch-dll/build.cmd"
     put("scripts/faultrep.dll", open(dll, "rb").read())
     put("scripts/paint.ps1", text("paint.ps1"))
+    put("scripts/night-shaders.ps1", text("night-shaders.ps1"))
     for f in LUA:
         data = open(os.path.join(DEV, "mod", f), "rb").read()
         put("mod/" + f, data)

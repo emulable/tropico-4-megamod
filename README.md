@@ -16,6 +16,14 @@ The interface as shipped is on the left and the mod's is on the right, both at 3
 
 ![The build menu at 4K, without and with the mod](screenshots/build-menu-before-after-4k.jpg)
 
+## Screenshots of days and nights
+
+The game as shipped is on the left and the mod is on the right, from the same spot at the same hour. Normal play in the shipped game goes from sunset straight to morning, so the night on the left is the night sky it keeps for missions and the volcano.
+
+![A city by day, as shipped and with the mod](screenshots/days-before-after.jpg)
+
+![A city by night, as shipped and with the mod](screenshots/nights-before-after.jpg)
+
 ## Screenshots of the options pages
 
 The mod adds *Mod Options* and *Cheats* to the game's menus, and these are their pages. Click a picture to see it full size.
@@ -27,12 +35,12 @@ The mod adds *Mod Options* and *Cheats* to the game's menus, and these are their
 | ![The People and Politics page](screenshots/options/people-and-politics.jpg) | ![The Economy page](screenshots/options/economy.jpg) |
 | **Building** | **Visuals** |
 | ![The Building page](screenshots/options/building.jpg) | ![The Visuals page](screenshots/options/visuals.jpg) |
-| **Time and Weather** | **Comfort** |
-| ![The Time and Weather page](screenshots/options/time-and-weather.jpg) | ![The Comfort page](screenshots/options/comfort.jpg) |
-| **Music** | **Language and Fonts** |
-| ![The Music page](screenshots/options/music.jpg) | ![The Language and Fonts page](screenshots/options/language-and-fonts.jpg) |
-| **Fixes and Extras** | **Cheats** |
-| ![The Fixes and Extras page](screenshots/options/fixes-and-extras.jpg) | ![The Cheats page](screenshots/options/cheats.jpg) |
+| **Comfort** | **Music** |
+| ![The Comfort page](screenshots/options/comfort.jpg) | ![The Music page](screenshots/options/music.jpg) |
+| **Language and Fonts** | **Fixes and Extras** |
+| ![The Language and Fonts page](screenshots/options/language-and-fonts.jpg) | ![The Fixes and Extras page](screenshots/options/fixes-and-extras.jpg) |
+| **Cheats** | |
+| ![The Cheats page](screenshots/options/cheats.jpg) | |
 | **Updates and Reporting Problems** | |
 | ![The Updates and Reporting Problems page](screenshots/options/updates.jpg) | |
 
@@ -64,12 +72,14 @@ If you'd like other lettering, the *Language and Fonts* page in *Mod Options* ch
 
 ## Ambient occlusion, sharpening and other graphics settings
 
-- Ambient occlusion puts soft shading in corners and under ledges. It goes from Off to Very high and starts at Medium.
+- Ambient occlusion puts soft shading in corners and under ledges. It goes from Off to Very high and starts at Low.
 - Sharpening makes textures and edges crisper, and it has three levels.
 - *Visibility Distance* and *Shadows* get two more levels above Ultra, called Extreme and Maximum.
 - *Detail* gets a preset called Max, with everything at the top.
 - A new player starts at Ultra, because the game's list of graphics cards ends in 2010 and calls anything newer *Low*.
-- You can also set the brightness, contrast, color, gamma, bloom and the haze in the distance.
+- You can also set the brightness, color, bloom and the haze in the distance, and the contrast apart for the day and for the night.
+- The menus and panels have their own brightness and contrast, if you find the light paper hard on your eyes or like another look.
+- *Daylight Blacks* gives deeper shadows by day with less glare. It starts on *Deepest*, *Deeper* is milder, and *Default* is the game's own daylight.
 - *Colorful nights* makes the nights less gray and just as dark.
 - Lightning no longer turns the whole screen white, and it comes about every 40 seconds instead of every few.
 
@@ -89,7 +99,7 @@ At sunset and at night the buildings light up from below, all the way round, and
 
 Homes and workplaces get soft lamps, and no two buildings have quite the same ones, so the city doesn't look like one lamp copied all over when you see it from above.
 
-With the Setup version there's a lot more of it. The palace, churches, cathedrals and tall monuments get an even, warm wash of light from the ground all round them, and the palace also has lamps on its balconies and roof. Attractions and hotels get a fainter wash, so the places worth looking at stand out more than the homes do. The colonial fort, museums and excavation sites are lit from below, so they get darker toward the top. The last two are only lit while someone works there, and the spot a tour office sends its tourists to gets a light while the office has guides. With all buildings lit, doors are lit, the water park and the zoo are lit inside, gardens get a gentle glow, fountains are lit from the water and statues from the ground, and farm fields get a faint light so the crops don't turn black. In a big city, zoomed far out, all these lamps cost some frame rate, and *Attractions only* or *Off* gets it back.
+With the Setup version there's a lot more of it. The Ferris wheel and the roller coaster are lit from the ground, so their frames show against the sky, the cruise liner has light on its decks, and a building 24 m or taller gets a wide lamp out in front that catches its upper floors. The moon also lights the roofs more than the ground, and trees and bushes keep enough light that they don't turn into black patches. The palace, churches, cathedrals and tall monuments get an even, warm wash of light from the ground all round them, and the palace also has lamps on its balconies and roof. The modern skyscrapers, the crystal cathedral and the pyramid are floodlit from the bottom up, and factories and distilleries have lamps on several sides, so the big plain buildings don't sit in the dark. Attractions and hotels get a fainter wash, so the places worth looking at stand out more than the homes do. The colonial fort, museums and excavation sites are lit from below, so they get darker toward the top. The last two are only lit while someone works there, and the spot a tour office sends its tourists to gets a light while the office has guides. With all buildings lit, doors are lit, the water park and the zoo are lit inside, gardens get a gentle glow, fountains are lit from the water and statues from the ground, and farm fields get a faint light so the crops don't turn black. In a big city, zoomed far out, all these lamps cost some frame rate, and *Attractions only* or *Off* gets it back.
 
 Buildings added by other mods are lit by the same rules, worked out from the shape of their models.
 
@@ -158,11 +168,15 @@ The pause menu also gets *Cheats*, which puts the game's own 33 cheats on one pa
 
 ## Weather, time of day and disasters
 
-You can hold the sky at any of twelve times of day, and pick clear, cloudy, light rain, rain, heavy rain or a storm to go with it. There are nine ready-made mixes too, like *Morning rain* or *Endless sunset*. If you like the sound of rain and don't want to look at it, you can have just the sound, and random disasters can be switched off. Raindrops start out darker than the game's so they're easier on the eyes, and you can pick how many of them fall.
+Time and weather sit in a second column on the *Visuals* page, so you can see what your city looks like at every hour, wet or dry, while you set the rest. The interface gets out of the way while that page is open, and the rain keeps falling even though the game is paused. You can hold the sky at any of twelve times of day, and pick clear, cloudy, light rain, rain, heavy rain or a storm to go with it. There are nine ready-made mixes too, like *Morning rain* or *Endless sunset*. If you like the sound of rain and don't want to look at it, you can have just the sound, and on the *Game Rules* page random disasters can be switched off. Raindrops start out darker than the game's so they're easier on the eyes, and only half as many fall, which you can change.
 
 ## First person view, touchscreen and comfort settings
 
 *First Person* in the pause menu (or press F) lets you walk around your city on foot, starting from the last place you clicked. You move with W A S D or the arrows, hold Shift to go faster and look around with the mouse. If you stop at the little window of a citizen, a tourist or El Presidente, you can see through their eyes, on foot or in their car, with their thoughts in a box at the side.
+
+![The Ferris wheel at night, seen from the street in first person, with an airship overhead](screenshots/first-person.jpg)
+
+![The roller coaster at night in first person, lit from the ground](screenshots/first-person-coaster.jpg)
 
 Touchscreen mode lets you drag the map, gives you large buttons, and places buildings in two taps, where the first one shows it and the second one builds it.
 
@@ -254,11 +268,11 @@ Windows may warn you before it runs a downloaded script, and some antivirus prog
 
 Setup is a PowerShell script you can open and read. It only goes online when you ask it to check for an update. It needs Windows 10 or 11.
 
-It copies the mod's script files into the game folder and doesn't modify any `.hpk` archive. The program fix changes the exe after backing it up and checking the backup, or adds `faultrep.dll` next to it. Where it changes the exe, it leaves the `.dll` there too as a spare, which does nothing unless a repair puts the original exe back. And the painted apartments add a few files made from your own game's files. Everything it did gets written to `what-was-changed.txt`. You can run Setup again to add or remove parts, and uninstalling puts it all back.
+It copies the mod's script files into the game folder and doesn't modify any `.hpk` archive. The program fix changes the exe after backing it up and checking the backup, or adds `faultrep.dll` next to it. Where it changes the exe, it leaves the `.dll` there too as a spare, which does nothing unless a repair puts the original exe back. And the painted apartments and the night shading add a few files made from your own game's files. For the night shading the game's ready-made shaders are renamed too, so the game builds them again the first time you play, and it may hitch for a while then. Everything it did gets written to `what-was-changed.txt`. You can run Setup again to add or remove parts, and uninstalling puts it all back.
 
 Your saved games are left alone. A game saved with the mod still loads without it, but some settings, like price rules, a held sky and god mode, get written into the save by the game itself. So pick the *Recommended* preset and save once before you remove the mod.
 
-If you'd rather copy files by hand, the zip has a folder called `Manual install (copy contents into game folder)`, which gives you everything except the program fix and the painted apartments. There's also `install-deck-linux-mac.sh` for a Steam Deck, Linux or a Mac.
+If you'd rather copy files by hand, the zip has a folder called `Manual install (copy contents into game folder)`, which gives you everything except the program fix, the painted apartments and the night shading. There's also `install-deck-linux-mac.sh` for a Steam Deck, Linux or a Mac.
 
 ## Updates
 

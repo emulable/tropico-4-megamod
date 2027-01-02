@@ -34,6 +34,9 @@ function Window:SetImage(image) self.image = image end
 function Window:SetContent(items) self.items = items end
 function Window:SetSelectedIdx(idx) self.idx = idx end
 function Window:OnMouseEnter() self.entered = true end
+function Window:MeasureText(text) return 8 * #text, 20 end	-- (near enough for the widths of the narrow page's columns)
+UIL = UIL or {}
+UIL.GetScreenSize = function() return { maxx = function() return screen[1] end, maxy = function() return screen[2] end } end
 function Window:destroy()
 	for i, c in ipairs(self.parent.children) do if c == self then table.remove(self.parent.children, i) break end end
 	self.gone = true
@@ -84,7 +87,9 @@ local function inside(w, what, left, right, bottom)
 			local wide, tall = c.size:x(), c.kind == "TropicoComboBox" and 34 or c.size:y()	-- (its size is that of the open list)
 			if x < left or y < 30 or x + wide > right or y + tall > bottom then outside = outside .. " " .. tostring(c.words or c.kind) .. "@" .. x .. "," .. y end
 			for _, o in ipairs(shown) do
-				if x < o[1] + o[3] and o[1] < x + wide and y + 3 < o[2] + o[4] and o[2] + 3 < y + tall then over = over .. " " .. tostring(c.words or c.kind) .. "/" .. tostring(o[5].words or o[5].kind) end
+				-- (the Visuals page has sixteen rows in a column, 29 units apart: two lists there may share five units)
+				local room = w.side and c.kind == "TropicoComboBox" and o[5].kind == "TropicoComboBox" and 5 or 3
+				if x < o[1] + o[3] and o[1] < x + wide and y + room < o[2] + o[4] and o[2] + room < y + tall then over = over .. " " .. tostring(c.words or c.kind) .. "/" .. tostring(o[5].words or o[5].kind) end
 			end
 			shown[#shown + 1] = { x, y, wide, tall, c }
 		end
@@ -106,14 +111,14 @@ for _, g in ipairs(G.groups) do
 	for p = 1, w.pages do
 		if p > 1 then w.idNext.OnButtonPressed() end
 		pages = pages + 1
-		inside(w, g[1] .. " " .. p, side and 36 or 30, side and 484 or 965, 620)
+		inside(w, g[1] .. " " .. p, 30, side and w.size:x() - 28 or 965, 620)
 		if g[1] ~= "all" and g[1] ~= "changed" then for _, row in ipairs(w.rows) do seen[row.rule.id] = (seen[row.rule.id] or 0) + 1 end end
 		if p > 1 then same(g[1] .. ": back a page is offered", w.idPrev.visible, true) end
 	end
 	if g[1] ~= "all" and g[1] ~= "music" then same(g[1] .. ": one page", w.pages, 1) end
 	if side then
-		same("graphics: one page of fourteen", w.pages .. " " .. #w.rows, "1 14")
-		same("graphics: narrow, at the left edge", w.at:x() .. " " .. w.size:x() .. " " .. w.back.size:x(), "12 520 520")
+		same("graphics: the picture, time and weather, on one page in two columns", w.pages .. " " .. #w.rows, "1 24")
+		same("graphics: narrow, at the left edge, under half the screen", w.at:x() .. " " .. w.size:x() .. " " .. w.back.size:x(), "0 635 635")
 		same("graphics: its own frame and title", w.back.image .. " " .. w.idTitle.words, "UI/ListLarge_1page.tga Visuals")
 		same("graphics: the camera is free", locked[w], nil)
 		same("graphics: no groups beside it", w.links[1].visible or w.star.visible or w.line.visible, false)
@@ -144,7 +149,7 @@ DoSetLightmodel(1, buf(), 500)
 same("light while the options are open: at once", sent[1] and sent[1].time, 0)
 for _, row in ipairs(w.rows) do
 	local r = row.rule
-	for i = #r.steps, 1, -1 do row.list.OnChange(row.list, i) same("graphics " .. r.id .. " " .. i .. ": taken", T4RulesGet(r.id), r.steps[i][1]) end
+	for i = #r.steps, 1, -1 do if r.steps[i][1] ~= "own" then row.list.OnChange(row.list, i) same("graphics " .. r.id .. " " .. i .. ": taken", T4RulesGet(r.id), r.steps[i][1]) end end
 	same("graphics " .. r.id .. ": explained at the foot", w.foot.words, r.note and r.note(r.steps[1][1]) or r.text)
 end
 w:OnDestroy()
@@ -153,10 +158,73 @@ DoSetLightmodel(1, buf(), 500)
 same("light after closing: the game's own pace", sent[1] and sent[1].time, 500)
 G.last_group = "graphics"
 w = open()
-same("opened again on the narrow page", w.at:x() .. " " .. w.size:x(), "12 520")
+same("opened again on the narrow page", w.at:x() .. " " .. w.size:x(), "0 635")
 same("opened again: the camera is free, whichever thread came last", locked[w], nil)
 w.idBack.OnButtonPressed()
 same("back from there: the presets", w.group, "presets")
+
+-- a screen too narrow for two columns: one, and time and weather on a second page
+screen = { 1024, 768 }
+page(w, "graphics")
+same("narrow screen: two pages of one column", w.pages .. " " .. w.size:x() .. " " .. #w.rows, "2 532 16")
+inside(w, "narrow screen, page 1", 30, 504, 620)
+w.idNext.OnButtonPressed()
+same("narrow screen: time and weather on the second", #w.rows .. " " .. w.rows[1].rule.group, "8 weather")
+inside(w, "narrow screen, page 2", 30, 504, 620)
+screen = { 1365, 768 }
+w.idBack.OnButtonPressed()
+threads()
+
+-- in a city the rest of the interface is out of the way while the page is open, and rain falls in the pause
+do
+	local real_ui, real_get = GetInGameInterface, T4RulesGet
+	local mini, tasks = Window.new(Window), Window.new(Window)
+	tasks.visible = false
+	local ui = { children = { mini, tasks }, IsVisible = function() return true end }
+	GetInGameInterface = function() return ui end
+	local now = { weather = "rain", rainshow = "both", raindrops = "darker", rainamount = 100 }
+	T4RulesGet = function(id) if now[id] ~= nil then return now[id] end return real_get(id) end
+	IsPaused = function() return true end
+	Sleep = function() error("one pass") end	-- (no coroutines here: one pass of the loop at a time)
+	hr = hr or {}
+	hr.RainIntensity = 0
+	local placed = {}
+	PlaceParticles = function()
+		local o = { SetRealtimeAnim = function(self, on) self.real = on end, SetOpacity = function(self, a) self.alpha = a end, AttachToCamera = function() end }
+		placed[#placed + 1] = o
+		return o
+	end
+	IsValid = function(o) return o and not o.done end
+	DoneObject = function(o) o.done = true end
+	IsFlagSet = function(v, f) return (v / f) % 2 == 1 end
+	DayNightCycle.rain = { particles = { false, false, false, false, false } }
+	local function falling() local n = 0 for _, o in ipairs(placed) do if not o.done and o.real then n = n + 1 end end return n end
+	w = open()
+	w.parent = ui
+	table.insert(ui.children, w)
+	waiting = {}
+	w:Show("graphics")
+	local view = waiting[#waiting]
+	waiting = {}
+	mini:SetVisible(true)	-- (the game asks for it meanwhile)
+	same("in a city: the interface is out of the way, the page is not", tostring(mini.visible) .. tostring(tasks.visible) .. tostring(w.visible), "falsefalsetrue")
+	pcall(view)
+	same("rain in the pause: five layers, moving", falling() .. " " .. hr.RainIntensity, "5 100")
+	now.rainshow = "nodrops"
+	pcall(view)
+	same("no raindrops: the mist and the splashes stay", falling(), 2)
+	now.weather, now.rainshow = "clear", "both"
+	pcall(view)
+	same("a dry weather: nothing falls", falling() .. " " .. hr.RainIntensity, "0 0")
+	now.weather = "heavy"
+	pcall(view)
+	w:Show("presets")
+	same("back: the interface as the game had it", tostring(mini.visible) .. tostring(tasks.visible), "truefalse")
+	same("and the rain here is taken away", falling() .. " " .. hr.RainIntensity, "0 0")
+	w:OnDestroy()
+	waiting = {}
+	GetInGameInterface, T4RulesGet = real_ui, real_get
+end
 
 -- add-ons of other people: the page with the files in the folder, on, off and their order, and the options they bring along
 do
@@ -186,7 +254,7 @@ do
 	local said = PrintedLines(G.take_extras)
 	same("five refused, each one said", #said, 5)
 	PrintedLines(G.take_extras)
-	same("two taken, also after a second time", G.extras .. " " .. #G.rules .. " " .. #G.groups, "2 76 15")
+	same("two taken, also after a second time", G.extras .. " " .. #G.rules .. " " .. #G.groups, "2 79 14")
 	same("its first step until chosen", T4RulesGet("bees"), 0)
 	OpenDialog = nil
 	w = open()
@@ -233,7 +301,7 @@ do
 	w:OnDestroy()
 	T4RulesExtra, own_files = nil, {}
 	G.take_extras()
-	same("all gone: no page", #G.rules .. " " .. #G.groups, "74 14")
+	same("all gone: no page", #G.rules .. " " .. #G.groups, "77 13")
 end
 
 -- the main menu: Mod Options on its empty line, right below Options; the menu waits behind the window and comes back

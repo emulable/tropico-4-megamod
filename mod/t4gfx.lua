@@ -31,7 +31,11 @@ local function default(k, v) if G[k] == nil then G[k] = v end end
 default("shade", 0)	-- ambient occlusion, in percent of the game's own full strength; 0 = off, as the game ships (Mod Options sets it)
 default("own_shade", true)	-- draw ambient occlusion with the mod's own effect (shader-src/picture.fx); false = with the game's
 default("light_map", false)	-- true: the painted light map lights every building in the city (shader-src/glow.fx). It brightens the dark picture many times over, so the whole view looks filtered, and it is off
+default("ground_fade", true)	-- at night the moon and sky fade over the bottom 2 m toward the ground (G.fade, needs a changed HR/DeferredShading.fx)
+default("ground_floor", 70)	-- how bright the ground stays then at least, in percent of what it is without the fade: never black
 default("sharpen", 0)	-- sharpening of the finished picture: 0 = none, 1 to 3 = low to high (Mod Options sets it)
+default("ui_bright", 100)	-- brightness and contrast of the menus and panels, in percent of the game's own (Mod Options sets them)
+default("ui_contrast", 100)
 default("lightning_flash", 30)	-- how bright a flash of lightning is, in percent of the game's own (which turns the picture white); 100 = the game's own, on and off at once; below that it fades in and out; 0 = no flash, only thunder
 default("lightning_every", 40)	-- seconds between two bursts of lightning, on average, by the clock on the wall; false = the game's own pace (about 6 seconds at normal speed, a second and a half at the fastest)
 default("lightning_soft_up", 80)	-- thousandths of a second until a soft flash is at its brightest
@@ -223,7 +227,7 @@ end
 -- What the shader gets from here: hr.SSAORadius, the radius in thousandths of a meter (the game's own effect does not
 -- read it), and pp_ssao_strength of the lighting set. The engine hands both over with every picture.
 -- [picture begin] made by shader-src/build.py: change shader-src/picture.fx, not these lines
-local PICTURE_NAME = "picture_561fb95a.fx"
+local PICTURE_NAME = "picture_ea7ce482.fx"
 local PICTURE = [==[
 // Tropico 4 Megamod: ambient occlusion and sharpening.
 // Written for this mod; nothing in it is taken from the game's own shaders. The engine fills in the values below by
@@ -368,6 +372,40 @@ float4 Spread(float2 tc, float2 way, uniform bool last)
 float4 SpreadX_ps(flat i) : COLOR { return Spread(i.tc, float2(TexParams0.x, 0), false); }
 float4 SpreadY_ps(flat i) : COLOR { return Spread(i.tc, float2(0, TexParams0.y), true); }
 
+// THE MOON FADES TOWARD THE GROUND. The last step of the shade, done once more with the depth and a picture of the
+// island's heights: the third number says how much of the moon and sky a dot loses, the most at the ground and none
+// from 2 m above it. The game's own shading program, changed by one line, takes it off the moon and the sky only, so
+// lamps keep their light. The fourth number is a floor: how bright the ground stays at least, as a part of what it would
+// be without the fade. (Where the third number is 0, as every other effect leaves it, the fourth is not looked at.)
+// hr.SSAODepthScale is how much of the night is on, 0 to 1000, plus 10000 times the floor in percent (t4gfx.lua, G.fade).
+texture tex1;					// depth
+texture tex2;					// red and green: the ground's height in centimeters; the first dot: the island's width in meters
+sampler deeper = sampler_state { Texture = <tex1>; MinFilter = Point; MagFilter = Point; MipFilter = None;
+	AddressU = Clamp; AddressV = Clamp; SRGBTexture = 0; };
+sampler land = sampler_state { Texture = <tex2>; MinFilter = Point; MagFilter = Point; MipFilter = None;
+	AddressU = Clamp; AddressV = Clamp; SRGBTexture = 0; };
+#define LAND 1024.0
+#define FADE 2.0		// meters
+float Two(float2 cell) { return dot(floor(tex2Dlod(land, float4((cell + 0.5) / LAND, 0, 0)).rg * 255 + 0.5), float2(256, 1)); }
+float4 Ground_ps(deep i) : COLOR
+{
+	float4 made = Spread(i.tc, float2(0, TexParams0.y), true);
+	float4 s = tex2Dlod(deeper, float4(i.tc, 0, 0));
+	#ifdef DEPTH_RAWZ
+		float raw = dot(s.wxy, float3(0.99609381, 0.0038909914, 0.000015199185));
+	#else
+		float raw = s.x;
+	#endif
+	float3 world = EyePosWorld + i.ray / (raw * DepthLinearization.x + DepthLinearization.y);
+	float2 p = world.xy / Two(float2(0, 0)) * LAND - 0.5;
+	float2 a = floor(p), f = p - a;
+	float ground = lerp(lerp(Two(a), Two(a + float2(1, 0)), f.x), lerp(Two(a + float2(0, 1)), Two(a + float2(1, 1)), f.x), f.y) / 100;
+	float least = floor(PostProcSSAOParams.x / 10);
+	made.z = (PostProcSSAOParams.x - 10 * least) * (1 - saturate((world.z - ground) / FADE));	// (no saturate on a constant: the game's compiler fails on it)
+	made.w = least / 100;
+	return made;
+}
+
 float4 Sharpen_ps(flat i, uniform float most, uniform float wide) : COLOR
 {
 	// how far away the neighbors are. From 4K on a dot of a texture covers several dots of the screen, so the stronger
@@ -394,6 +432,7 @@ technique t0 {
 	pass shade { PLAIN VertexShader = compile vs_3_0 Deep_vs(); PixelShader = compile ps_3_0 Shade_ps(); }
 	pass spread_x { PLAIN VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 SpreadX_ps(); }
 	pass spread_y { PLAIN VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 SpreadY_ps(); }
+	pass spread_ground { PLAIN ColorWriteEnable = 15; VertexShader = compile vs_3_0 Deep_vs(); PixelShader = compile ps_3_0 Ground_ps(); }
 	pass sharpen1 { PLAIN ColorWriteEnable = 7; VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 Sharpen_ps(0.15, 1.0); }
 	pass sharpen2 { PLAIN ColorWriteEnable = 7; VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 Sharpen_ps(0.175, 1.4); }
 	pass sharpen3 { PLAIN ColorWriteEnable = 7; VertexShader = compile vs_3_0 Flat_vs(); PixelShader = compile ps_3_0 Sharpen_ps(0.2, 1.9); }
@@ -608,7 +647,7 @@ local function effect_file(which, name, text)
 			return read(name) == text
 		end)
 		G[which] = ok and there and name or false
-		if not G[which] then print("[T4GFX] cannot write " .. name .. " (" .. tostring(there) .. "): " .. (which == "glow_file" and "no light map" or "no sharpening, and the game's own ambient occlusion")) end
+		if not G[which] then print("[T4GFX] cannot write " .. name .. " (" .. tostring(there) .. "): " .. (which == "glow_file" and "no light map" or which == "picture_file" and "no sharpening, and the game's own ambient occlusion" or "no UI brightness or contrast")) end
 	end
 	return G[which]
 end
@@ -641,12 +680,64 @@ local function put_in(effect)
 		effect.stages[shade] = { name = "T4 Shade", shader = file, inputs = { "#depth" }, output = "ssao", pass = "shade" }
 		effect.stages[across] = { name = "T4 Shade spread 1", shader = file, inputs = { "ssao" }, output = "hsao0", pass = "spread_x" }
 		effect.stages[down] = { name = "T4 Shade spread 2", shader = file, inputs = { "hsao0" }, output = "hsao1", pass = "spread_y" }
+		local fade = G.fade
+		if fade and fade.file then	-- (the moon fades toward the ground)
+			effect.registers[#effect.registers + 1] = { name = "t4ground", texture = fade.file }
+			effect.stages[down] = { name = "T4 Shade and ground", shader = file, inputs = { "hsao0", "#depth", "t4ground" }, output = "hsao1", pass = "spread_ground" }
+		end
 		G.shade_built = true
 	end
 	if sharp > 0 then
 		effect.stages[#effect.stages + 1] = { name = "T4 Sharpen", shader = file, inputs = { "#scene" }, output = "#screen", pass = "sharpen" .. sharp }
 		G.sharp_built = sharp
 	end
+end
+
+-- Brightness and contrast for the menus and panels ("UI brightness" and "UI contrast" on the Visuals page). The game draws
+-- them with Shaders/HR/UIL.fx; Setup puts the mod's copy of that file in place (tools/groundfade.py, "interface"), which
+-- reads the two from constant register c31. This last step of every picture writes them there. It stands at 100% too, so
+-- that nothing the engine left in the register reaches the menus. Without the mod's copy the options are not offered.
+do	-- (in a block of its own: the file is near Lua's limit of 200 locals)
+local TONE = [==[
+float4 t4tone : register(c31) = float4((%d - 100) / 100.0, (%d - 100) / 100.0, 0, 0);
+struct corner { float2 pos : POSITION0; float2 tc : TEXCOORD0; };
+struct flat { float4 pos : POSITION; float2 tc : TEXCOORD0; };
+texture tex0;
+sampler points = sampler_state { Texture = <tex0>; };
+flat vs(corner i) { flat o; o.pos = float4(i.pos, 1, 1); o.tc = i.tc; return o; }
+float4 ps(flat i) : COLOR { return t4tone + tex2D(points, i.tc) * 0.001; }
+technique t0 { pass tone { StencilEnable = False; ZEnable = False; ZWriteEnable = False; CullMode = None; FillMode = Solid;
+	AlphaTestEnable = False; AlphaBlendEnable = False; FogEnable = False;
+	VertexShader = compile vs_3_0 vs(); PixelShader = compile ps_3_0 ps(); } }
+]==]
+-- Does the game run the mod's copy of a shader? It reads loose files only while it has no ready-made shaders, so a
+-- repair of the game, which brings Packs/ShaderCache.hpk back, switches them off while they still lie there.
+function G.own_shader(name)
+	local ok, runs = pcall(function()
+		local f = io.open("Shaders/HR/" .. name, "rb")
+		if not f then return false end
+		local text = f:read("*a")
+		f:close()
+		if not string.find(text, "Tropico 4 Megamod", 1, true) then return false end
+		local ready = io.open("Packs/ShaderCache.hpk", "rb")
+		if not ready then return true end
+		ready:close()
+		print("[T4GFX] " .. name .. " is not in use, the game's ready-made shaders are back: run the mod's Setup again")
+		return false
+	end)
+	return ok and runs
+end
+if G.own_shader("UIL.fx") then rawset(_G, "g_T4TONE", G) end	-- (what Mod Options asks for before it offers the two)
+function G.tone_in(effect)
+	G.tone_built = false
+	if not rawget(_G, "g_T4TONE") then return end
+	local name = "tone_" .. G.ui_bright .. "_" .. G.ui_contrast .. ".fx"
+	local file = effect_file(name, name, string.format(TONE, G.ui_bright, G.ui_contrast))
+	if not file then return end
+	effect.registers[#effect.registers + 1] = { name = "t4tone", size_div = 256, format = "a8r8g8b8" }
+	effect.stages[#effect.stages + 1] = { name = "T4 Interface tone", shader = file, inputs = { "#scene" }, output = "t4tone", pass = "tone" }
+	G.tone_built = name
+end
 end
 
 -- Has the engine read the list again. It does so when one of the switches of its picture effects has moved; this one
@@ -671,9 +762,15 @@ local function wrap_picture()
 			ok, err = pcall(G.map.put_in, rawget(_G, "pp_effect"))
 			if not ok then print("[T4GFX] light map: " .. tostring(err)) end
 		end
+		ok, err = pcall(G.tone_in, rawget(_G, "pp_effect"))
+		if not ok then print("[T4GFX] interface tone: " .. tostring(err)) end
 	end
 	PP_Rebuild = G.picture_wrapper
-	if wants_sharp() > 0 or G.own_shade and (hr.EnablePostProcSSAO or 0) > 0 then rebuild() end
+	if rawget(_G, "g_T4TONE") or wants_sharp() > 0 or G.own_shade and (hr.EnablePostProcSSAO or 0) > 0 then rebuild() end
+end
+function G.apply_tone()
+	wrap_picture()
+	if rawget(_G, "g_T4TONE") and G.tone_built ~= "tone_" .. G.ui_bright .. "_" .. G.ui_contrast .. ".fx" then rebuild() end
 end
 local function apply_sharp()
 	wrap_picture()
@@ -885,8 +982,10 @@ end
 OnMsg.NewMapLoaded = map_loaded
 function OnMsg.LoadGame(...)
 	pcall(own_set)
+	if G.fade then G.fade.start() end
 	return map_loaded(...)
 end
+function OnMsg.PostNewMapLoaded() if G.fade then G.fade.start() end end
 
 ---------------------------------------------------------------------------------------------------
 -- See-through buildings. Twenty times a second the game asks whether the camera is inside the box around a building
@@ -1034,11 +1133,11 @@ local SHAPE = {
 	-- With the long list they hang `up` cm over the ground, above people's heads. What lights the street around them softly
 	-- is one more lamp for the whole building (the owner's wish; a second lamp at every lamp was too much): `high` cm up,
 	-- `out` before the front, `wide` cm far, `glow` hundredths of a bare bulb's strength, and out far away.
-	aimed = { lean = 35, cone = 125, power = 135, far = 175, up = 230, glow = 35, high = 450, out = 200, wide = 2000 },
+	aimed = { lean = 35, cone = 125, power = 165, far = 175, up = 230, glow = 20, high = 450, out = 200, wide = 2000 },
 	-- (the lamps of a place to see are at `sight`, and those on open ground, many side by side, at `yard`)
 	-- (inside the walls of a place in `walled` they are all the light there is, and are not turned down)
 	home = 65, sight = 70, yard = 45, walled = { AquaPark = 280, Zoo = 280, Pool = 280 },
-	drama = { yard = 60, sight = 30, power = 24, every = 900, near = 600, far = 2200, height = 65, cone = 90, tall = 800,
+	drama = { yard = 60, sight = 30, power = 40, every = 900, near = 600, far = 2200, height = 65, cone = 90, tall = 800,
 		-- A monument's floodlights: one for every `every` cm of wall and at most `most` at one wall and `all` at the whole
 		-- building. Each stands `out` hundredths of the wall's height away from it (`near` to `far` cm), is `cone` degrees
 		-- wide, and aims at `height` hundredths of the wall, `into` hundredths of its height in from it (or at the middle of
@@ -1046,18 +1145,19 @@ local SHAPE = {
 		-- `vary_reach`, and is `power` hundredths strong, give or take `vary`. A part lower than `low` cm has none. One that
 		-- stands `rise` cm above the roof beside it has them on that roof as well: a cathedral's towers above its nave.
 		-- (`yard`, above: what lamps stand on a monument's open ground, in hundredths. The floodlights are the show.)
-		up = { every = 1100, most = 4, all = 40, out = 12, near = 150, far = 420, cone = 54, height = 80, into = 14, reach = 115, vary_reach = 20,
-			power = 100, vary = 30, low = 500, rise = 700 } },
+		up = { every = 1100, most = 4, all = 40, out = 12, near = 150, far = 420, cone = 54, height = 80, into = 14, reach = 130, vary_reach = 20,
+			power = 125, vary = 30, low = 500, rise = 700 } },
 	gold = RGB(255, 182, 104),	-- the color of every cone, as on real buildings lit from below (never white: it glares)
 	-- a monument's floodlights are not all alike: sodium, the gold above, and a paler bulb (all warm)
 	floods = { RGB(255, 170, 86), RGB(255, 182, 104), RGB(255, 182, 104), RGB(255, 192, 122) },
 	-- A monument's own stone: `power`, in hundredths of the strength above (white stucco glares, dark stone swallows
 	-- light; at the High setting a lamp is at its ceiling already, so only less than 100 shows there). `deep`: where its walls stand far inside its box (the mausoleum, on its terrace), its floodlights aim that
 	-- many hundredths of the box's depth in, not just behind the box's edge, where there is no wall.
-	stone = { ChristStatue = { power = 180 }, GoldenStatue = { power = 190 }, Mausoleum = { power = 190, deep = 40 }, Church = { power = 55 }, Palace = { power = 70 } },
+	stone = { ChristStatue = { power = 180 }, GoldenStatue = { power = 190 }, Mausoleum = { power = 190, deep = 40 }, Church = { power = 55 }, Palace = { power = 70 },
+		Ziggurat = { out = 2200, height = 40, deep = 20, reach = 9500 }, CrystalCathedral = { out = 1500, height = 55, reach = 8000 } },	-- (its faces lean away: farther out, aimed lower)
 	-- ruins, old forts and museums are lit for drama too, but from below only, so that they darken toward the top, by cones
 	-- that lean against their walls, each quite unlike the next
-	old = { reach = 135, power = 140, vary = 30, cone = 100, lean = 20, yard = 70 },
+	old = { reach = 135, power = 150, vary = 30, cone = 100, lean = 20, yard = 70 },
 	-- FEWER LAMPS ("Light detail: Low"; SHAPE.detail, further down). `time`: ms the change takes.
 	-- At the walls: a part of a building whose long and short side have `two` lamps together or fewer keeps two, at
 	-- opposite corners; a far lamp is `wide` hundredths of a near one, or `cover` hundredths of the wall it has to
@@ -1083,11 +1183,61 @@ function SHAPE.ornament(class)
 	if def:IsKindOf("Gardens") or string.find(class, "Garden", 1, true) or string.find(class, "Trees", 1, true) then return "green" end
 	return "other"
 end
+-- THE TALL MODERN ONES are a show as monuments are, whatever the game files them under (the glass pyramid is housing to
+-- it). (The owner, 2027-01-01: "Keep the same dramatic looking lighting for tall structures like the space needle or the
+-- ferris wheel".) Floodlights at the foot, darker toward the top.
+SHAPE.towers = { Ziggurat = "slope", BabelTower = "crown", SkyscraperOffice = "crown", BankModern = "crown", SkyscraperHotel = "crown",
+	SkyscraperHotelModern = "crown", CrystalCathedral = "crown" }
+-- Their glass takes little light from a lamp at the foot, so the upright ones have rings of floodlights higher as well, as
+-- the space needle has: one `from` cm up and one `every` cm above that, `out` cm from the wall, each aimed `rise` cm higher
+-- up its wall, a `less` weaker ring by ring so that a very tall one still darkens toward the top.
+-- A tower far taller than that throws farther (`tall`, `far`), and since it grows thinner as it goes up, each ring aims
+-- `taper` cm farther in than the one below.
+SHAPE.crown = { from = 3500, every = 5500, out = 1500, rise = 4500, reach = 6000, cone = 60, part = 200, less = 25,
+	tall = 15000, far = 9000, taper = 450 }
+function SHAPE.crown.add(class, boxes, places)
+	local C, o = SHAPE.crown, boxes[1]
+	if SHAPE.towers[class] ~= "crown" or not o then return end
+	local walls = { { o.x, o.y, o.ux, o.uy, o.u, -o.vx, -o.vy, o.v }, { o.x + o.vx, o.y + o.vy, o.ux, o.uy, o.u, o.vx, o.vy, o.v },
+		{ o.x, o.y, o.vx, o.vy, o.v, -o.ux, -o.uy, o.u }, { o.x + o.ux, o.y + o.uy, o.vx, o.vy, o.v, o.ux, o.uy, o.u } }
+	local up, level = C.from, 0
+	-- (under a roof that hangs out over its walls they aim lower and are weaker: its underside glared white)
+	local D = SHAPE.decks[class]
+	local below, full = o.h - (D and D.clear or 300), D and D.under or C.part
+	while up < o.h - 2500 do
+		for _, w in ipairs(walls) do
+			local n = Clamp((w[5] + 1500) / 3000, 1, 3)
+			local into = Min(w[8] / 2, 600 + C.taper * level)
+			for k = 1, n do
+				local wx, wy = w[1] + w[3] * (2 * k - 1) / (2 * n), w[2] + w[4] * (2 * k - 1) / (2 * n)
+				places[#places + 1] = { x = wx + w[6] * C.out / w[8], y = wy + w[7] * C.out / w[8], up = up, high = true, fixed = true,
+					flood = true, reach = o.h > C.tall and C.far or C.reach, part = full - C.less * level, tint = SHAPE.floods[4],
+					beam = { aim = { wx - w[6] * into / w[8], wy - w[7] * into / w[8], Min(up + C.rise, below) }, cone = C.cone } }
+			end
+		end
+		up, level = up + C.every, level + 1
+	end
+end
+-- A ROOF PEOPLE SIT ON has lamps beyond both its long edges, each shining flat across to the other side, every other one
+-- from the other edge. (The owner, 2027-01-01: "the tall hotel with a pool needs lights shining horizontally across each
+-- other on the roof".) Beyond the edges, because a lamp standing on the deck left a round pool under itself. In the
+-- model's own cm: `up` a few meters over the deck, `x0` and `x1` out past the two edges, `ys` along them.
+SHAPE.decks = { SkyscraperHotelModern = { up = 7700, x0 = -4600, x1 = 4400, ys = { -2800, -900, 900, 2800 },
+	reach = 8000, part = 85, pitch = 88, cone = 60, under = 70, clear = 2500 } }
+function SHAPE.decks.add(class, places)
+	local D = SHAPE.decks[class]
+	if type(D) ~= "table" or not many() then return end
+	for i, y in ipairs(D.ys) do
+		local from, toward = i % 2 == 1 and D.x0 or D.x1, i % 2 == 1 and 1000 or -1000
+		places[#places + 1] = { x = from, y = y, up = D.up, high = true, fixed = true, reach = D.reach, part = D.part,
+			color = RGB(255, 204, 150), beam = { pitch = D.pitch, cone = D.cone, x = toward, y = 0 } }
+	end
+end
 -- How much of the wash a building gets, in hundredths. `top`: how high the tallest part of it is.
 function SHAPE.show(class, top)
 	if old_site(class) then return 0 end	-- (their own way)
 	local def = g_Classes[class]
-	if LIT_TOO[class] or def and def.category == "Landmarks" and top >= 1000 then return 100 end
+	if SHAPE.towers[class] or LIT_TOO[class] or def and def.category == "Landmarks" and top >= 1000 then return 100 end
 	return def and LIT_KINDS[def.category] and top >= SHAPE.drama.tall and SHAPE.drama.sight or 0
 end
 -- The wash, worked out from the boxes a building is made of: the same rule at each of its four sides.
@@ -1187,8 +1337,10 @@ G.flyers = FLY
 -- dark liner): warm ones over the deck and faint wide ones off both sides for the hull. Places are {x, y, z, reach,
 -- strength in hundredths}, in cm from the ship's middle at the waterline, x toward the bow.
 SHAPE.float = { lit = {}, classes = { "Ship", "LuxuryLiner" },
-	-- (the liner's decks: the dance floor aft 11 m up, the fore deck 5 m)
-	LuxuryLiner = { { -3100, 0, 1550, 1200, 80 }, { -2000, 0, 1600, 1300, 86 }, { 0, 0, 2800, 1400, 60 }, { 1800, 0, 950, 1200, 80 }, { 2800, 0, 900, 1000, 66 },
+	-- (the liner's decks: the dance floor aft 11 m up, the fore deck 5 m. The five over them light the people there; at
+	-- 80, 86, 60, 80 and 66 the decks were dim at the middle brightness. The owner, 2027-01-01: "The ship needs a bit of
+	-- overhead light, or just a light shining across people on the deck".)
+	LuxuryLiner = { { -3100, 0, 1550, 1200, 135 }, { -2000, 0, 1600, 1300, 145 }, { 0, 0, 2800, 1400, 95 }, { 1800, 0, 950, 1200, 135 }, { 2800, 0, 900, 1000, 110 },
 		{ -3000, 1200, 600, 1700, 53 }, { -1000, 1200, 600, 1700, 53 }, { 1000, 1200, 600, 1700, 53 }, { 2800, 1100, 500, 1500, 53 },
 		{ -3000, -1200, 600, 1700, 53 }, { -1000, -1200, 600, 1700, 53 }, { 1000, -1200, 600, 1700, 53 }, { 2800, -1100, 500, 1500, 53 } } }
 -- Any other ship, by its size.
@@ -1338,7 +1490,7 @@ function SHAPE.uplights(boxes, out, class)
 					end
 				end
 				local tall = o.h - base
-				local away = Clamp(tall * U.out / 100, U.near, U.far)
+				local away = stone and stone.out or Clamp(tall * U.out / 100, U.near, U.far)
 				local x, y = wx + w[6] * away / w[8], wy + w[7] * away / w[8]
 				for i = first, #out do	-- (two parts side by side: one floodlight where their walls meet)
 					free = free and not (abs(out[i].x - x) + abs(out[i].y - y) < U.every / 2 and abs(out[i].up - base) < 400)
@@ -1348,10 +1500,10 @@ function SHAPE.uplights(boxes, out, class)
 					-- (a part much higher than it is wide is a tower or a statue, often far thinner than its box: at its middle)
 					local into = o.u < tall / 2 and o.v < tall / 2 and w[8] / 2 or deep and w[8] * deep / 100 or Min(w[8] / 2, tall * U.into / 100)
 					out[#out + 1] = { x = x, y = y, up = base + 30, high = true, fixed = true, flood = true,
-						reach = Clamp(tall * U.reach / 100 * (100 + more_or_less(chance, U.vary_reach)) / 100, 700, 6000),
+						reach = stone and stone.reach or Clamp(tall * U.reach / 100 * (100 + more_or_less(chance, U.vary_reach)) / 100, 700, 6000),
 						part = U.power * (100 + more_or_less(chance * 29 % 97, U.vary)) / 100 * much / 100,
 						tint = SHAPE.floods[chance % #SHAPE.floods + 1],
-						beam = { aim = { wx - w[6] * into / w[8], wy - w[7] * into / w[8], base + tall * U.height / 100 }, cone = U.cone } }
+						beam = { aim = { wx - w[6] * into / w[8], wy - w[7] * into / w[8], base + tall * (stone and stone.height or U.height) / 100 }, cone = U.cone } }
 				end
 			end
 		end
@@ -1629,7 +1781,7 @@ end
 -- its foot with an oval mask, a little larger than the house, for the ground and the people who walk by.
 SHAPE.flats = { Apartment_01 = true, Apartment_02 = true, Apartment_03 = true, Apartment_04 = true,
 	glow = "textures/74340000000000000000000000000009.dds", mask = "textures/LightMasks/t4oval.tga",
-	out = 450, wall_part = 55, lean = 22, cone = 110, wall = RGB(255, 190, 120), yard = RGB(255, 196, 130), box_part = 40, box_up = 450, box_deep = 700, box_wide = 150 }
+	out = 450, wall_part = 55, lean = 22, cone = 110, wall = RGB(255, 190, 120), yard = RGB(255, 196, 130), box_part = 20, box_up = 450, box_deep = 700, box_wide = 150 }
 function SHAPE.flats.on()
 	local F = SHAPE.flats
 	if F.found == nil then
@@ -1673,11 +1825,24 @@ function SHAPE.drab.places(bld)
 	if not place_cache[key] then
 		local box = GetEntityBoundingBox(bld:GetEntity())
 		if not box then return end	-- (no model to measure: lamps as any building has)
-		local reach = Clamp(box:sizez() * 13 / 10, 900, 3000)
+		local def = g_Classes[bld.class]
+		local works = def and def.category == "Industry"
+		local reach = works and Clamp(box:sizez() * 17 / 10, 2200, 3500) or Clamp(box:sizez() * 13 / 10, 900, 3000)
 		local places = {}
+		-- (a factory has lamps at its front and back too, and two on a side that is long: the owner, 2027-01-01, "rum
+		-- distilleries seem unlit")
+		local function along(from, to) return works and to - from >= 5500 and { from + (to - from) / 4, to - (to - from) / 4 } or { (from + to) / 2 } end
 		for _, side in ipairs{ { box:maxy(), 1 }, { box:miny(), -1 } } do
-			places[#places + 1] = { x = (box:minx() + box:maxx()) / 2, y = side[1] + side[2] * F.out, up = D.up, reach = reach, part = D.part, fixed = true,
-				color = F.wall, beam = { pitch = 180 - F.lean, cone = F.cone, x = 0, y = -side[2] * 1000 } }
+			for _, x in ipairs(along(box:minx(), box:maxx())) do
+				places[#places + 1] = { x = x, y = side[1] + side[2] * F.out, up = D.up, reach = reach, part = D.part, fixed = true,
+					color = F.wall, beam = { pitch = 180 - F.lean, cone = F.cone, x = 0, y = -side[2] * 1000 } }
+			end
+		end
+		for _, side in ipairs(works and { { box:maxx(), 1 }, { box:minx(), -1 } } or {}) do
+			for _, y in ipairs(along(box:miny(), box:maxy())) do
+				places[#places + 1] = { x = side[1] + side[2] * F.out, y = y, up = D.up, reach = reach, part = D.part, fixed = true,
+					color = F.wall, beam = { pitch = 180 - F.lean, cone = F.cone, x = -side[2] * 1000, y = 0 } }
+			end
 		end
 		place_cache[key] = places
 	end
@@ -1688,7 +1853,7 @@ end
 -- 2026-12-30: "high light detail isn't lighting the buildings that have like pools and are open. I want those attractions
 -- lit.") A few high, wide, faint lamps over the middle, in rows, at every detail.
 SHAPE.courts = { Pool = true, Spa = true, Hotel = true, LuxuryHotel = true, BeachSite = true, BeachVilla = true,
-	EthnicEnclave = true, CocktailBar = true, ColonialMuseum = true, up = 800, part = 55, apart = 1800 }
+	EthnicEnclave = true, CocktailBar = true, ColonialMuseum = true, up = 800, part = 30, apart = 1800 }
 function SHAPE.court(places, ground)
 	local C = SHAPE.courts
 	if not ground then return end
@@ -1731,9 +1896,48 @@ function SHAPE.needle.places(boxes, foot)
 	return places
 end
 
+-- THE FERRIS WHEEL is lit from the ground and from nowhere else, by four cones (the owner, 2027-01-01: "Two at the
+-- ends, pointing in toward the wheel, one at the front lighting the entrance pointing up at the wheel, one at the back
+-- doing the same"). The wheel stands across the building, in its y-z plane (the model is 5 m thick, 49 m wide and 52 m
+-- high), +x is the front and the platform ends near y = 2850. The front and back ones stand far enough out that their
+-- cones take in the booth and the entrance too. `aim`: the height they point at, above the middle.
+SHAPE.wheel = { FerrisWheel = true,
+	lamps = { { 1600, 0, 90 }, { -1600, 0, 90 }, { 0, 3100, 70 }, { 0, -3100, 70 } },	-- x, y, cone
+	up = 60, aim = 2700, reach = 6000, part = 200 }
+function SHAPE.wheel.places()
+	local W, places = SHAPE.wheel, {}
+	for _, one in ipairs(W.lamps) do
+		places[#places + 1] = { x = one[1], y = one[2], up = W.up, reach = W.reach, part = W.part, high = true, fixed = true, flood = true,
+			beam = { aim = { 0, 0, W.aim }, cone = one[3] } }
+	end
+	return places
+end
+
+-- THE ROLLER COASTER has lamps of its own on the ground, beside its soft ones, so that the track is lit from below like
+-- the Ferris wheel (the owner, 2027-01-01: "one at the coaster entrance shining up and one inside the park shining up at
+-- the coaster"). The gate is at +y (about 2200), the track runs down both long sides and loops at the far end (-y).
+-- The first stands outside the gate, lights its sign and reaches into the park; the second points steeply up under the
+-- loop (flatter, it went over the fence and lit the building behind); the third lights the long run of track on the -x side.
+-- { x, y, aim x, aim y, aim height, cone }
+SHAPE.coaster = { RollerCoaster = true,
+	lamps = { { 0, 2500, 0, 200, 900, 70 }, { 500, -1500, 900, -2300, 1500, 90 }, { 0, -200, -1000, -1300, 900, 100 } },
+	up = 60, reach = 5000, part = 180 }
+G.coaster = SHAPE.coaster	-- (for the tests)
+function SHAPE.coaster.add(places)
+	local C = SHAPE.coaster
+	for _, one in ipairs(C.lamps) do
+		places[#places + 1] = { x = one[1], y = one[2], up = C.up, reach = C.reach, part = C.part, high = true, fixed = true, flood = true,
+			tint = SHAPE.floods[2], beam = { aim = { one[3], one[4], one[5] }, cone = one[6] } }
+	end
+end
+
 local function places_at(bld)
 	local entity, state, class = bld:GetEntity(), bld:GetState(), bld.class
 	if is_field(class) then return field_places(bld) end
+	if SHAPE.wheel[class] == true and not G.map.works() then
+		place_cache.wheel = place_cache.wheel or SHAPE.wheel.places()
+		return place_cache.wheel
+	end
 	if SHAPE.flats[class] == true and many() and not lamps.max and SHAPE.flats.on() and not G.map.works() then return SHAPE.flats.places(bld) end
 	local two = SHAPE.drab.is(class) and not G.map.works() and SHAPE.drab.places(bld)
 	if two then return two end
@@ -1796,6 +2000,9 @@ local function places_at(bld)
 			if not p.color then p.part = (p.part or 100) * soft / 100 * (p.dry and (SHAPE.walled[class] or SHAPE.yard) or 100) / 100 end
 		end
 		if grand then SHAPE.uplights(boxes, places, class) elseif much > 0 then SHAPE.wash(boxes, places, much) end
+		SHAPE.decks.add(class, places)
+		SHAPE.crown.add(class, boxes, places)
+		if SHAPE.coaster[class] == true and not G.map.works() then SHAPE.coaster.add(places) end
 		for _, p in ipairs(places) do
 			if p.wall then
 				local x, y = SHAPE.inward(boxes, p.x, p.y)
@@ -1815,42 +2022,108 @@ local function places_at(bld)
 	return place_cache[key]
 end
 
--- ROOFS AND TERRACES. The lamps at the foot of the walls light nothing that looks up: flat roofs and stepped terraces
--- stayed grey, and small buildings looked sad. (The owner, 2026-12-30: "I don't want any building to be lit too dark.")
--- So every building with lamps has one soft, wide one above it, or a few over a large one. It goes by the model's own
--- measures, so a building that a player adds has it too.
-SHAPE.fill = { part = 44, above = 600, apart = 2600 }
+-- TALL BUILDINGS have a lamp out in front as well, about half way up, that points up and back: it takes the top of the
+-- building and leaves the lower front as it was. (The owner, 2027-01-01. Before that every building with lamps had a soft
+-- one above it, for the roofs; at 44 in hundredths the city read as "too Star Trek-like", and they want "a darker old
+-- world feel". Then: lamps only over buildings 24 m and up, "just pointing from the front of the thing on back", "pointed
+-- up and backward", and a drawing of it: the beam starts out in front at about half the height, its lower edge crosses
+-- the front a little above the middle, its upper edge clears the top.) It goes by the model's own measures, so a building
+-- that a player adds has it too. +x is a building's front.
+-- `tall`: from that height, to the highest part of the model. `part`: strength (0: none at all). `out` and `up`: how far
+-- before the front and how high the lamp stands, in hundredths of the building's height. `rise`: how steeply its middle
+-- points up and back (100: 45 degrees). `cone`: how wide, so the lower edge is `rise`'s angle less half of it (18 degrees,
+-- as drawn). `apart`: one lamp for that much width, in hundredths of the height.
+-- `rear`: a fainter beam the other way, from high up behind, over the roof and down toward the front (their second
+-- drawing: "not as heavy and bright as the one i want fixed", "in opposition to the front lights but is still above the
+-- roof"). `down`: degrees its middle points below level; the rest as above. Off (part 0) until the owner has seen it.
+SHAPE.fill = { part = 100, tall = 2400, out = 31, up = 50, rise = 160, cone = 80, apart = 70,
+	rear = { part = 0, out = 41, up = 158, down = 36, cone = 28, apart = 35 } }
 function SHAPE.fill.over(bld, places)
 	local F, class = SHAPE.fill, bld.class
-	if not places or #places == 0 or not many() or G.map.works() then return places end
-	if is_field(class) or SHAPE.ornament(class) or SHAPE.needle[class] == true or SHAPE.courts[class] == true or RUNWAYS[class] then return places end
+	if not places or #places == 0 or F.part <= 0 or not many() or G.map.works() then return places end
+	if is_field(class) or SHAPE.ornament(class) or SHAPE.needle[class] == true or SHAPE.wheel[class] == true or SHAPE.courts[class] == true or RUNWAYS[class] then return places end
 	F.made = F.made or setmetatable({}, { __mode = "k" })
 	if F.made[places] then return F.made[places] end
 	local entity, state = bld:GetEntity(), bld:GetState()
-	local ground, boxes = ground_of(entity, state), parts_of(entity, state)
-	local top = 0
-	for i = 1, boxes and #boxes or 0 do top = Max(top, boxes[i].h) end
-	if not ground or top == 0 then return places end
+	local boxes = parts_of(entity, state)
+	local top, back, front, left, right = 0, 1000000, -1000000, 1000000, -1000000
+	for i = 1, boxes and #boxes or 0 do
+		local o = boxes[i]
+		top = Max(top, o.h)
+		for _, c in ipairs{ { o.x, o.y }, { o.x + o.ux, o.y + o.uy }, { o.x + o.vx, o.y + o.vy }, { o.x + o.ux + o.vx, o.y + o.uy + o.vy } } do
+			back, front, left, right = Min(back, c[1]), Max(front, c[1]), Min(left, c[2]), Max(right, c[2])
+		end
+	end
+	if top < F.tall or not ground_of(entity, state) then
+		F.made[places] = places
+		return places
+	end
 	local all = {}
 	for i = 1, #places do all[i] = places[i] end
-	local nu, nv = Clamp(ground.u / F.apart + 1, 1, 3), Clamp(ground.v / F.apart + 1, 1, 3)
-	local reach = Clamp(Max(ground.u / nu, ground.v / nv) * 12 / 10 + F.above + 600, 1800, 3600)
-	for i = 0, nu - 1 do
-		for k = 0, nv - 1 do
-			local u, v = ground.u * (2 * i + 1) / (2 * nu), ground.v * (2 * k + 1) / (2 * nv)
-			all[#all + 1] = { x = ground.x + ground.ux * u / ground.u + ground.vx * v / ground.v,
-				y = ground.y + ground.uy * u / ground.u + ground.vy * v / ground.v,
-				up = top + F.above, high = true, reach = reach, part = F.part, fixed = true, fill = true, color = RGB(255, 204, 150) }
+	local step = top * F.apart / 100
+	local n = Clamp((right - left + step - 1) / step, 1, 4)
+	local x, up, mid = front + Max(top * F.out / 100, 600), top * F.up / 100, (back + front) / 2
+	local reach = Clamp(point(x - mid, top - up):Len() * 16 / 10, 2500, 12000)
+	for i = 1, n do
+		local y = left + (right - left) * (2 * i - 1) / (2 * n)
+		all[#all + 1] = { x = x, y = y, up = up, high = true, reach = reach, part = F.part, fixed = true, fill = true,
+			color = RGB(255, 204, 150), beam = { aim = { x - 1000, y, up + 10 * F.rise }, cone = F.cone } }
+	end
+	local R = F.rear
+	if R.part > 0 then
+		local wide = Max(top * R.apart / 100, 1)
+		local m = Clamp((right - left + wide - 1) / wide, 1, 4)
+		for i = 1, m do
+			all[#all + 1] = { x = back - Max(top * R.out / 100, 600), y = left + (right - left) * (2 * i - 1) / (2 * m), up = top * R.up / 100,
+				high = true, reach = Clamp(top * 28 / 10, 3000, 14000), part = R.part, fixed = true, fill = true, rear = true,
+				color = RGB(255, 204, 150), beam = { pitch = 90 - R.down, x = 1000, y = 0, cone = R.cone } }
 		end
 	end
 	F.made[places] = all
+	return all
+end
+-- LAMPS 20 M UP, being tried (the owner, 2027-01-01: "the freed lamps at 20m with wide beams pointing toward the tops.
+-- At various brightnesses. If the moon can handle making the rooftops visible"). One out in front of each building that
+-- is not tall enough for the front beam above, aimed at the middle of its top. Off (part 0) until the owner has chosen.
+SHAPE.over = { part = 0, up = 2000, cone = 70, apart = 2200 }
+function SHAPE.over.add(bld, places)
+	local O, class = SHAPE.over, bld.class
+	if O.part <= 0 or not places or #places == 0 or not many() or G.map.works() then return places end
+	if is_field(class) or SHAPE.ornament(class) or SHAPE.needle[class] == true or SHAPE.wheel[class] == true or SHAPE.courts[class] == true or RUNWAYS[class] then return places end
+	O.made = O.made or setmetatable({}, { __mode = "k" })
+	if O.made[places] then return O.made[places] end
+	local entity, state = bld:GetEntity(), bld:GetState()
+	local boxes = parts_of(entity, state)
+	local top, back, front, left, right = 0, 1000000, -1000000, 1000000, -1000000
+	for i = 1, boxes and #boxes or 0 do
+		local o = boxes[i]
+		top = Max(top, o.h)
+		for _, c in ipairs{ { o.x, o.y }, { o.x + o.ux, o.y + o.uy }, { o.x + o.vx, o.y + o.vy }, { o.x + o.ux + o.vx, o.y + o.uy + o.vy } } do
+			back, front, left, right = Min(back, c[1]), Max(front, c[1]), Min(left, c[2]), Max(right, c[2])
+		end
+	end
+	if top == 0 or top >= SHAPE.fill.tall or not ground_of(entity, state) then
+		O.made[places] = places
+		return places
+	end
+	local all = {}
+	for i = 1, #places do all[i] = places[i] end
+	local n = Clamp((right - left + O.apart - 1) / O.apart, 1, 3)
+	local x, mid = front + Max((O.up - top) * 9 / 10, 600), (back + front) / 2
+	local reach = Clamp(point(x - mid, O.up - top):Len() * 17 / 10, 2200, 6000)
+	for i = 1, n do
+		local y = left + (right - left) * (2 * i - 1) / (2 * n)
+		all[#all + 1] = { x = x, y = y, up = O.up, high = true, reach = reach, part = O.part, fixed = true, fill = true,
+			color = RGB(255, 204, 150), beam = { aim = { mid, y, top }, cone = O.cone } }
+	end
+	O.made[places] = all
 	return all
 end
 -- SCHOOLS stand empty at night, so their lamps are faint. (The owner, 2026-12-30: "the school is lit up a bit brightly".
 -- The game has no opening hours: its day of light lasts a year. So it goes by the kind of building.)
 SHAPE.closed = { GradeSchool = true, HighSchool = true, College = true, part = 30, tint = RGB(255, 168, 108) }
 local function places_of(bld)
-	local C, places = SHAPE.closed, SHAPE.fill.over(bld, places_at(bld))
+	local C, places = SHAPE.closed, SHAPE.over.add(bld, SHAPE.fill.over(bld, places_at(bld)))
 	if C[bld.class] ~= true or not places then return places end
 	C.made = C.made or setmetatable({}, { __mode = "k" })
 	if not C.made[places] then
@@ -1871,6 +2144,8 @@ local function places_of(bld)
 	end
 	return C.made[places]
 end
+-- (for the test scripts: change a number in `SHAPE`, call `forget`, and switch the lamps off and on)
+function G.forget() place_cache, SHAPE.fill.made, SHAPE.over.made, SHAPE.closed.made = {}, nil, nil, nil end
 
 local function lamp_at(l) local p = l:GetPos() return p:x(), p:y(), p:z() end
 
@@ -2808,6 +3083,107 @@ function MAP.forget() MAP.write_end() MAP.map, MAP.version, MAP.looked, MAP.writ
 function OnMsg.PostDoneMap() MAP.forget() pcall(MAP.night, 0) end
 
 function MAP.works() return MAP.wanted and MAP.built and not MAP.failed end
+
+-- THE MOON FADES TOWARD THE GROUND (the owner, 2027-01-01: "tops get full moon and pretty much everying down to like 2m
+-- gets the full moon and it tapers to zero from there to the ground"; then, having seen it: "too dark. I want it to
+-- reach the ground but maybe at a low level. avoiding those black blotches"). So from 2 m down the moon and sky are
+-- taken away little by little, and under it all lies a floor ("something that keeps a floor so we don't have these
+-- blotches"): no dot goes below G.ground_floor percent of the brightness it has without the fade, counted above the
+-- night look's black point, which is where the black patches came from. Lamps are not touched. It needs the mod's own
+-- shade (picture.fx, Ground_ps) and a changed HR/DeferredShading.fx; without that file nothing shows.
+do
+	-- rows: the island's heights, one text a row, as they go into the picture. first, later: rows looked at in one pass,
+	-- while the picture is new and afterwards.
+	local FADE = { side = 1024, turn = 0, level = 0, writes = 0, first = 8, later = 2 }
+	if G.fade_thread and rawget(_G, "IsValidThread") and IsValidThread(G.fade_thread) then DeleteThread(G.fade_thread) end
+	G.fade = FADE
+	function FADE.row_of(j, width)
+		local char, step = string.char, width / (FADE.side * 2)
+		local y, row = step * (2 * j + 1), {}
+		for i = 0, FADE.side - 1 do
+			local h = Clamp(terrain.GetHeight(point(step * (2 * i + 1), y)), 0, 65535)
+			row[i + 1] = char(0, h % 256, h / 256, 255)
+		end
+		if j == 0 then local m = width / 100 row[1] = char(0, m % 256, m / 256, 255) end
+		return table.concat(row)
+	end
+	local function strength(v)	-- (hr.SSAODepthScale is read only by effects that the mod puts in place of the game's)
+		if v ~= FADE.shown and (v > 0 or FADE.shown) then FADE.shown = v hr.SSAODepthScale = v end
+	end
+	local function stop()
+		if FADE.out then FADE.out.file:close() FADE.out = nil end
+		FADE.rows, FADE.file, FADE.goal = nil, nil, nil
+		strength(0)
+	end
+	-- A few rows at a time, over and over, so that the picture follows what is built: building flattens the ground.
+	local function look_at_ground()
+		local width = terrain.GetMapSize()
+		if not FADE.rows then FADE.rows, FADE.at, FADE.done, FADE.dirty = {}, 0, 0, false end
+		local rows = FADE.rows
+		for _ = 1, FADE.done < FADE.side and FADE.first or FADE.later do
+			local row = FADE.row_of(FADE.at, width)
+			if rows[FADE.at + 1] ~= row then rows[FADE.at + 1], FADE.dirty = row, RealTime() end
+			FADE.at = (FADE.at + 1) % FADE.side
+			if FADE.done < FADE.side then FADE.done = FADE.done + 1 end
+		end
+	end
+	local function write_ground()	-- 128 rows a pass
+		local out = FADE.out
+		if not out then
+			-- (the name the engine does not have in use; it keeps a picture under its name, so that one is unloaded after)
+			out = { name = DIR .. "ground_" .. (1 - FADE.turn) .. ".dds", y = 0 }
+			pcall(io.createpath, DIR)
+			out.file = io.open(out.name, "wb")
+			if not out.file then FADE.failed = "cannot write " .. out.name return end
+			MAP.painter = MAP.painter or make_painter()
+			out.file:write(MAP.painter.dds_header(FADE.side, FADE.side))
+			FADE.out, FADE.dirty = out, false
+		end
+		out.file:write(table.concat(FADE.rows, "", out.y + 1, out.y + 128))
+		out.y = out.y + 128
+		if out.y < FADE.side then return end
+		out.file:close()
+		FADE.out, FADE.file, FADE.turn = nil, out.name, 1 - FADE.turn
+		FADE.writes = FADE.writes + 1
+		if rawget(_G, "UnloadTexture") then pcall(UnloadTexture, out.name) end
+		wrap_picture()
+		rebuild()
+	end
+	local function tick()
+		if not G.ground_fade or not city_there() then stop() return 500 end
+		if saving() then return 250 end
+		if MAP.wanted then return 500 end	-- (the light map has the number then)
+		if not G.shade_built then strength(0) return 500 end	-- (ambient occlusion is off)
+		local now, whole = GameTime(), DayNightCycle.transition_interval
+		local goal = type(DayNightCycle.current) == "string" and string.find(DayNightCycle.current, "Night", 1, true) and 1000 or 0
+		if goal ~= FADE.goal then	-- (as the lamps do: over the hour in which the sky changes)
+			FADE.from, FADE.turned = FADE.goal and FADE.level or goal, now
+			FADE.goal = goal
+		end
+		local passed = now - FADE.turned
+		if IsPaused() or passed < 0 or passed >= whole then FADE.from, passed = goal, whole end
+		FADE.level = FADE.from + (goal - FADE.from) * passed / whole
+		if goal == 0 and FADE.level == 0 then strength(0) return 250 end
+		look_at_ground()
+		if FADE.out or FADE.done >= FADE.side and FADE.dirty and (not FADE.file or RealTime() - FADE.dirty > 1500) then write_ground() end
+		strength(FADE.file and FADE.level > 0 and FADE.level + 10000 * Clamp(G.ground_floor, 0, 100) or 0)
+		return (FADE.done < FADE.side or FADE.out) and 0 or 50
+	end
+	FADE.shaded = G.own_shader("DeferredShading.fx")	-- (without it the work would show nothing)
+	function FADE.start()
+		if not G.ground_fade or not FADE.shaded or FADE.failed or G.fade_thread and IsValidThread(G.fade_thread) then return end
+		G.fade_thread = CreateRealTimeThread(function()
+			while not FADE.failed do
+				local ok, wait = pcall(tick)
+				if not ok then FADE.failed = tostring(wait) break end
+				if wait > 0 then Sleep(wait) else WaitNextFrame() end
+			end
+			pcall(stop)
+			print("[T4GFX] ground fade: " .. FADE.failed)
+		end)
+	end
+	function OnMsg.PostDoneMap() pcall(stop) end
+end
 function MAP.switch(on, level)
 	MAP.level = level
 	MAP.wanted = on and not MAP.failed
@@ -3296,6 +3672,32 @@ local function flyers_tick()	-- once a second: who is in the air
 	end
 end
 
+-- LIGHTS WAIT FOR A SMOOTH GAME. After a city is loaded or begun, the first frames can take seconds: with the night
+-- shading in, the game builds its shaders as it goes. Lamps put up then crashed it in about one load in four, on the
+-- thread that draws the smoke, and none did in 13 loads without them (2027-01-01). So no lamp and no headlight is lit
+-- until CALM.frames pictures in a row have come quickly, or CALM.most milliseconds have passed.
+do
+	local CALM = { frames = 60, quick = 100, least = 3000, most = 60000 }
+	G.calm_rule = CALM
+	function G.wait_for_calm()
+		if not rawget(_G, "WaitNextFrame") then return end
+		G.unsettled = (G.unsettled or 0) + 1
+		local mine = G.unsettled
+		CreateRealTimeThread(function()
+			local start, good = RealTime(), 0
+			while mine == G.unsettled and RealTime() - start < CALM.most and (good < CALM.frames or RealTime() - start < CALM.least) do
+				local before = RealTime()
+				WaitNextFrame()
+				local loading = rawget(_G, "IsGameLoading")	-- (the pictures of the loading screen come quickly and say nothing)
+				good = not (loading and loading()) and RealTime() - before < CALM.quick and good + 1 or 0
+			end
+			if mine ~= G.unsettled then return end	-- (another city has been loaded since)
+			G.unsettled = false
+			print("[T4GFX] lights wait over after " .. (RealTime() - start) .. " ms")
+		end)
+	end
+end
+
 local function lamps_tick()	-- true: come back soon, else in a quarter of a second
 	if not city_there() then all_lamps_off() return end
 	if saving() then return end
@@ -3346,7 +3748,8 @@ local function building_lights(which, level, fewer)
 	if IsValidThread(lamps.thread) then return end
 	lamps.thread = CreateRealTimeThread(function()
 		while lamps.strength do
-			local ok, soon = pcall(lamps_tick)
+			local ok, soon = true, false
+			if not G.unsettled then ok, soon = pcall(lamps_tick) end
 			if not ok then
 				lamps.errors = lamps.errors + 1
 				print("[T4GFX] building lights: " .. tostring(soon))
@@ -3529,7 +3932,8 @@ local function headlights(on)
 		local last = RealTime()
 		while heads.on do
 			local now = RealTime()
-			local ok, soon = pcall(beams_tick, Clamp(now - last, 0, 200))
+			local ok, soon = true, false
+			if not G.unsettled then ok, soon = pcall(beams_tick, Clamp(now - last, 0, 200)) end
 			last = now
 			if not ok then
 				heads.errors = heads.errors + 1
@@ -3622,7 +4026,9 @@ function OnMsg.PostDoneMap()
 end
 
 -- No save should hold a lamp or a headlight. If one does, it goes out here.
+function OnMsg.NewMapLoaded() G.wait_for_calm() end
 function OnMsg.LoadGame()
+	G.wait_for_calm()
 	lamps.lit, lamps.count, lamps.next, lamps.seen = {}, 0, nil, {}
 	heads.lit, heads.count, heads.next = {}, 0, false
 	dusk.dark, dusk.turned = nil, false	-- (another city, another hour: nothing to wait for)

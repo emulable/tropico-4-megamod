@@ -168,3 +168,7 @@ Steam 版
 更新失败：{0}
 此更新来自 update-address.txt 中设置的地址：{0}
 从那里下载的是会在这台电脑上运行的程序。要继续吗？(Y / N)
+开（用这个游戏自己的着色器制作的着色器数：{0}）
+夜间着色器（用你自己游戏的着色器制作；随图形部分一起移除）
+游戏预先做好的着色器文件 Packs\ShaderCache.hpk 改名为 ShaderCache.hpk.aside，这样游戏就会用这些文件编译着色器。移除它们时会改回原名。
+如果有夜间着色器（见上文）：删除那些文件，并把 Packs\ShaderCache.hpk.aside 改回 ShaderCache.hpk。

@@ -168,3 +168,7 @@ La actualización no terminó bien. Mira las líneas de arriba.
 La actualización no funcionó: {0}
 Esta actualización viene de una dirección puesta en update-address.txt: {0}
 Lo que venga de ahí es un programa que se ejecutará en este equipo. ¿Seguir? (Y / N)
+activo (sombreadores hechos a partir de los de este juego: {0})
+SOMBREADORES NOCTURNOS (hechos a partir de los de tu juego; se quitan con la parte de gráficos)
+Packs\ShaderCache.hpk, los sombreadores ya preparados del juego, se renombra a ShaderCache.hpk.aside para que el juego genere sus sombreadores a partir de estos. Al quitarlos recupera su nombre.
+Si hay sombreadores nocturnos (ver arriba): borra esos archivos y vuelve a llamar ShaderCache.hpk a Packs\ShaderCache.hpk.aside.

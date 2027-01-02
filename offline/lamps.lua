@@ -1,6 +1,7 @@
 -- Building lights and building transparency (mod/t4gfx.lua): where the lamps go, which buildings get them, how they come on and go
 -- out, that a save never holds one, and what a failure leaves behind; and when a building turns see-through.
 dofile("offline/lib.lua")
+function atan() return 45 * 60 end	-- (the angle of a lamp aimed at a spot: no check here reads it)
 local P = getmetatable(point(0, 0))
 local function root(n) local x = Min(n, 46340) while x * x > n do x = (x + n / x) / 2 end return x end	-- (whole numbers, as in the game)
 P.__add = function(a, b) return point(a.X + b.X, a.Y + b.Y, a.Z and b.Z and a.Z + b.Z or a.Z) end
@@ -76,6 +77,7 @@ end
 local plain = IntersectRayWithScafHeight
 DefineClass.Light = { fade_distance_min = 20000, fade_distance_max = 23000 }
 dofile("mod/t4gfx.lua")
+g_T4GFX.ground_fade = false	-- (the ground fade has a thread of its own; the checks below run the lamps' one)
 PrintedLines(function() Msg("ClassesGenerate") Msg("ClassesGenerate") Msg("Autorun") end)
 local G = g_T4GFX
 local L = G.lamps
@@ -238,9 +240,9 @@ do
 	same("the side lamps stand off the hull", out, true)
 	same("a rowboat has one small one", #small .. " " .. small[1][4], "1 471")
 	same("the liner has its own places, lamps over the dance floor among them", F.LuxuryLiner[2][3] > 1093, true)
-	local warm = true
-	for _, p in ipairs(F.LuxuryLiner) do warm = warm and p[4] >= 900 and p[5] <= 90 end
-	same("the liner's lamps are wide and none is strong", warm, true)
+	local warm = true	-- (over the deck they light the people there; off the sides, for the hull, they stay faint)
+	for _, p in ipairs(F.LuxuryLiner) do warm = warm and p[4] >= 900 and p[5] <= (p[2] == 0 and 150 or 60) end
+	same("the liner's lamps are wide, and those off its sides are faint", warm, true)
 end
 
 -- which buildings, and when
@@ -820,6 +822,7 @@ do
 	DayNightCycle.current = "Sunset" run(10) same("headlights: at sunset too", H.count > 0, true)
 	local left = PlaceObject("SpotLight") left:SetShadowRadius(B.mark)
 	Msg("LoadGame") same("headlights: a load puts out what is left", lamps_on_map() .. " " .. H.count, "0 0")
+	G.unsettled = false	-- (the wait after a load, checked at the end of the file, is over)
 	run(10) G.headlights(false) same("headlights: off", H.count .. " " .. lamps_on_map() .. " " .. tostring(H.on), "0 0 false")
 	-- dusk: one driver after the other
 	do
@@ -895,4 +898,23 @@ same("and no more questions than the game asks", rays, 6)
 same("nearer: only well inside", row("nearer"), "tower clear clear clear clear clear")
 same("farther: from outside and above", row("farther"), "tower tower tower tower tower clear")
 same("never", row("never"), "clear clear clear clear clear clear")
+-- the lights wait after a load until the pictures come quickly
+do
+	Msg("LoadGame")
+	local calm, was, step, frames = thread, WaitNextFrame, 16, 0
+	same("a loaded save: the lights wait", G.unsettled and true or false, true)
+	WaitNextFrame = function() frames = frames + 1 clock = clock + step end
+	local before = clock
+	calm()
+	same("smooth at once: they wait three seconds", G.unsettled == false and clock - before >= 3000 and clock - before < 3100, true)
+	Msg("LoadGame") calm, frames, before = thread, 0, clock
+	WaitNextFrame = function() frames = frames + 1 clock = clock + (frames < 10 and 2000 or 16) end
+	calm()
+	same("slow first pictures: they wait for those to pass", G.unsettled == false and clock - before > 18000 and clock - before < 20000, true)
+	Msg("LoadGame") calm, before = thread, clock
+	WaitNextFrame = function() clock = clock + 500 end
+	calm()
+	same("never smooth: a minute and no longer", G.unsettled == false and clock - before >= 60000 and clock - before <= 60500, true)
+	WaitNextFrame = was
+end
 report("building lights and transparency")

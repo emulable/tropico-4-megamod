@@ -89,8 +89,8 @@ Nur Ton
 Nur Bild
 Helligkeit
 Wie hell die Insel ist.
-Kontrast
-Der Unterschied zwischen Hell und Dunkel.
+Kontrast bei Tag
+Der Unterschied zwischen Hell und Dunkel am Tag.
 Farben
 Wie kräftig die Farben sind.
 Schwarzweiß
@@ -101,8 +101,10 @@ Das Leuchten um helle Dinge.
 Niedrig
 Mittel
 Max
-Gamma
-Helligkeit für alles, auch die Menüs. Nur im Vollbild.
+UI-Helligkeit
+Wie hell Menüs und Anzeigen sind.
+UI-Kontrast
+Weichere oder kräftigere Menüs und Anzeigen.
 Dunst
 Der Dunst in der Ferne.
 Herauszoomen
@@ -149,7 +151,6 @@ Diagrammkorrekturen
 Berichtigt Linien und Jahre in den Diagrammen des Journals und macht die Farben leichter unterscheidbar.
 Das zusätzliche Land bleibt in dieser Stadt offen, weil Sie darauf gebaut haben.
 Ihre eigene Mischung aus den Optionen unten.
-Nur im Vollbild. Das Spiel läuft gerade in einem Fenster.
 Zurzeit niedrig, weil "Details" in den Optionen auf "Max" steht.
 Der Himmel wird langsam heller und wieder dunkler. Keine Blitze.
 Keine Blitze.
@@ -387,3 +388,9 @@ Hellere Tropfen
 Etwas steiler
 Bauen Sie Straßen auf Land, das die Karte sperrt.
 Braucht die Korrektur am Spielprogramm aus dem Setup.
+Schwarz bei Tag
+Tiefere Schatten am Tag und weniger Blendung.
+Tiefer
+Am tiefsten
+Kontrast bei Nacht
+Der Unterschied zwischen Hell und Dunkel in der Nacht.

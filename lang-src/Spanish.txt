@@ -89,8 +89,8 @@ Solo sonido
 Solo imagen
 Brillo
 Lo clara que se ve la isla.
-Contraste
-La diferencia entre lo claro y lo oscuro.
+Contraste de día
+La diferencia entre lo claro y lo oscuro de día.
 Color
 La intensidad de los colores.
 Blanco y negro
@@ -101,8 +101,10 @@ El resplandor alrededor de lo que brilla.
 Bajo
 Medio
 Máximo
-Gamma
-Brillo de toda la pantalla, menús incluidos. Solo pantalla completa.
+Brillo de la interfaz
+Cuánto brillan los menús y paneles.
+Contraste de la interfaz
+Menús y paneles más suaves o más marcados.
 Neblina
 La neblina a lo lejos.
 Alejar la cámara
@@ -149,7 +151,6 @@ Correcciones de gráficas
 Corrige líneas y años en las gráficas del almanaque, y hace que los colores se distingan mejor.
 El terreno extra sigue abierto en esta ciudad, porque has construido en él.
 Tu propia mezcla de las opciones de abajo.
-Solo en pantalla completa. Ahora el juego está en una ventana.
 Ahora está en Bajo: "Calidad" está en "Máximo" en Opciones.
 El cielo se aclara y se apaga despacio. Sin destellos.
 Sin destellos.
@@ -387,3 +388,9 @@ Gotas más brillantes
 Algo más empinada
 Construye carreteras en zonas que el mapa bloquea.
 Requiere la corrección del programa del juego (Setup).
+Negros de día
+Sombras más profundas de día, con menos deslumbramiento.
+Más profundos
+Muy profundos
+Contraste de noche
+La diferencia entre lo claro y lo oscuro de noche.

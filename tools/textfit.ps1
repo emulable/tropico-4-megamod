@@ -50,16 +50,17 @@ foreach ($file in Get-ChildItem (Join-Path $here "lang-src") -Filter *.txt) {
         elseif ($e.StartsWith("W A S D")) { $tests += ,@("corner", $t, 18, $false, 900) }
         elseif ($e -eq "Undo" -or $e -eq "Mod Options" -or $e -eq "Menu" -or $e -eq "Now playing:") { }
         elseif ($e.StartsWith("Click a song")) { $n = Lines-Of $t $lang 16 700; if ($n -gt 3) { $bad++; "$lang`: song help takes $n lines, 3 fit: $t" } }
-        elseif ($rules -match ('group = "graphics", name = ' + [regex]::Escape($q))) { $tests += ,@("name on Graphics", $t, 18, $true, 246) }
+        elseif ($rules -match ('group = "graphics", name = ' + [regex]::Escape($q))) { $tests += ,@("name on Visuals", $t, 18, $true, 230) }
+        elseif ($rules -match ('group = "weather", name = ' + [regex]::Escape($q))) { $tests += ,@("name in its second column", $t, 18, $true, 224) }
         elseif ($rules.Contains("name = $q")) { $tests += ,@("name", $t, 18, $true, 495) }
         elseif ($rules.Contains(", $q }") -or $levels -contains $e) { }
         else {
             $preset = $rules -match [regex]::Escape("text = $q,") + "\s*\r?\n\s*set|" + [regex]::Escape("text = $q },")
             $n = Lines-Of $t $lang 16 $(if ($preset) { 530 } else { 500 })
-            # Game Rules, Economy, Building and Time and Weather have tight rows: one line for each text, but for the options marked two_lines
-            $one = $rules -match ('group = "(rules|economy|building|weather)", name = "[^"]+", text = ' + [regex]::Escape($q) + '(?!, two_lines)')
-            # the Graphics page is narrow: two lines at its foot, 432 wide
-            if ($rules -match ('group = "graphics", name = "[^"]+", text = ' + [regex]::Escape($q)) -or $e.StartsWith("Low right now") -or $e.StartsWith("Full screen only.") -or $e.StartsWith("Changes show")) {
+            # Game Rules, People and Politics, Economy and Building have tight rows: one line for each text, but for the options marked two_lines
+            $one = $rules -match ('group = "(rules|economy|building)", name = "[^"]+", text = ' + [regex]::Escape($q) + '(?!, two_lines)')
+            # the Visuals page is narrow: two lines at its foot, 432 wide at the least (time and weather are on it too)
+            if ($rules -match ('group = "(graphics|weather)", name = "[^"]+", text = ' + [regex]::Escape($q)) -or $e.StartsWith("Low right now") -or $e.StartsWith("Full screen only.") -or $e.StartsWith("Changes show")) {
                 $f = Lines-Of $t $lang 16 432; if ($f -gt 2) { $bad++; "$lang`: $f lines at the foot of Graphics, 2 fit: $t" }
             }
             $fit = if ($one) { 1 } else { 2 }

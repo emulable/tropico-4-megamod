@@ -168,3 +168,7 @@ Aktualizacja nie przebiegła czysto. Zobacz wiersze powyżej.
 Aktualizacja się nie udała: {0}
 Ta aktualizacja pochodzi z adresu wpisanego w update-address.txt: {0}
 To, co stamtąd przyjdzie, jest programem, który uruchomi się na tym komputerze. Kontynuować? (Y / N)
+wł. (shadery zrobione z shaderów tej gry: {0})
+SHADERY NOCNE (zrobione z shaderów twojej gry; znikają razem z częścią graficzną)
+Packs\ShaderCache.hpk, czyli gotowe shadery gry, dostaje nazwę ShaderCache.hpk.aside, żeby gra budowała shadery z tych plików. Po ich usunięciu nazwa wraca.
+Jeśli są shadery nocne (zobacz wyżej): usuń te pliki i zmień nazwę Packs\ShaderCache.hpk.aside z powrotem na ShaderCache.hpk.

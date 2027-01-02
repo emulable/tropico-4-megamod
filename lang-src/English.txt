@@ -89,8 +89,8 @@ Sound only
 Visuals only
 Brightness
 How bright the island is.
-Contrast
-The difference between light and dark.
+Day Contrast
+The difference between light and dark by day.
 Color
 How strong the colors are.
 Black and white
@@ -101,8 +101,10 @@ The glow around bright things.
 Low
 Medium
 Max
-Gamma
-Brightness for the whole screen, menus too. Full screen only.
+UI brightness
+How bright the menus and panels are.
+UI contrast
+Softer or sharper menus and panels.
 Haze
 The haze in the distance.
 Zoom out
@@ -149,7 +151,6 @@ Chart fixes
 Corrects lines and years in the almanac charts, and makes the colors easier to tell apart.
 The extra land stays open in this city, because you built on it.
 Your own mix of the options below.
-Full screen only, and the game is in a window right now.
 Low right now, because Detail is set to Max in Options.
 The sky slowly brightens and fades. No flashes.
 No flashes.
@@ -387,3 +388,9 @@ Brighter drops
 A bit steeper
 Build roads on land the map keeps closed.
 Needs Setup's game program fix.
+Daylight Blacks
+Deeper shadows by day, with less glare.
+Deeper
+Deepest
+Night Contrast
+The difference between light and dark at night.

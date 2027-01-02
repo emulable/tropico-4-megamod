@@ -89,8 +89,8 @@ Tylko dźwięk
 Tylko obraz
 Jasność
 Jak jasna jest wyspa.
-Kontrast
-Różnica między jasnym a ciemnym.
+Kontrast w dzień
+Różnica między jasnym a ciemnym w dzień.
 Nasycenie
 Jak mocne są kolory.
 Czarno-białe
@@ -101,8 +101,10 @@ Poświata wokół jasnych obiektów.
 Niskie
 Średnie
 Max
-Gamma
-Jasność całego ekranu, także menu. Tylko na pełnym ekranie.
+Jasność interfejsu
+Jak jasne są menu i panele.
+Kontrast interfejsu
+Łagodniejsze lub wyraźniejsze menu i panele.
 Zamglenie
 Mgiełka w oddali.
 Oddalenie kamery
@@ -149,7 +151,6 @@ Poprawki wykresów
 Poprawia linie i lata na wykresach w almanachu, a kolory łatwiej odróżnić.
 Dodatkowy teren pozostaje otwarty w tym mieście, bo coś na nim stoi.
 Twoje własne ustawienie opcji poniżej.
-Tylko na pełnym ekranie. Gra jest teraz w oknie.
 Teraz niskie, bo "Ogólna jakość" w Opcjach to "Max".
 Niebo powoli jaśnieje i gaśnie. Bez błysków.
 Bez błysków.
@@ -387,3 +388,9 @@ Jaśniejsze krople
 Nieco bardziej strome
 Buduj drogi na terenie zamkniętym przez mapę.
 Wymaga poprawki programu gry z instalatora (Setup).
+Czerń w dzień
+Głębsze cienie w dzień i mniej blasku.
+Głębsza
+Najgłębsza
+Kontrast w nocy
+Różnica między jasnym a ciemnym w nocy.

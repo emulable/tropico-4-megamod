@@ -119,11 +119,12 @@ function Say-P([string] $text, [string] $indent = " ") {
 }
 
 if ($UserData -ne "" -and (Test-Path -LiteralPath $UserData -PathType Container)) { $env:APPDATA = $UserData }
-$Version = "6"
+$Version = "7"
 $HomeName = "megamod"                      # the mod's own folder inside the game folder
 $Root = Split-Path $PSScriptRoot -Parent            # the megamod folder this script belongs to
 $Patcher = Join-Path $PSScriptRoot "patch-exe.ps1"
 $Painter = Join-Path $PSScriptRoot "paint.ps1"
+$Shader = Join-Path $PSScriptRoot "night-shaders.ps1"
 $Interactive = -not ($Apply -or $Uninstall -or $Status -or $Update)
 
 $PartList = @(
@@ -442,7 +443,7 @@ function Get-AllPlaces($layout, $state) {
 
 # ---- what this setup remembers between runs (megamod\setup-state.json in the game folder) ----
 function Read-State([string] $home4) {
-    $state = [pscustomobject]@{ version = ""; places = @(); folders = @(); first = ""; paint = @(); dll = ""; nospare = $false }
+    $state = [pscustomobject]@{ version = ""; places = @(); folders = @(); first = ""; paint = @(); shaders = @(); dll = ""; nospare = $false }
     $file = Join-Path $home4 "setup-state.json"
     if (Test-Path -LiteralPath $file) {
         try {
@@ -453,6 +454,7 @@ function Read-State([string] $home4) {
             $state.first = [string] $j.first
             $state.dll = [string] $j.dll
             $state.nospare = ($j.nospare -eq $true)     # part 10 without the spare faultrep.dll: the player's choice
+            $state.shaders = @($j.shaders | Where-Object { $_ -and ([string] $_) -match '^Shaders\\HR\\[A-Za-z0-9_]+\.fx\|[0-9A-F]{64}$' })
             $state.paint = @($j.paint | Where-Object { $_ -and ([string] $_) -match '^(Materials|textures)\\(LightMasks\\)?[A-Za-z0-9_.]+\|[0-9A-F]{64}$' })
         } catch { }
     }
@@ -613,6 +615,85 @@ function Set-Paint([string] $gameDir, [string] $home4, $state, [bool] $on) {
     }
     $state.paint = @()
     return ("paint     " + (L "off (files removed: {0})" $n))
+}
+
+# ---- night shaders: five of the game's shaders with a few lines changed, made from the player's own (graphics part).
+# The fifth draws the menus: it reads the UI brightness and contrast (mod\t4gfx.lua) ----
+# The game reads loose shaders only when it has no ready-made ones, so Packs\ShaderCache.hpk is renamed (and back). The
+# shaders it has built for itself (%APPDATA%) are thrown away whenever these change; it builds them again.
+$ShaderMark = "Tropico 4 Megamod"
+function Get-Shaded($state) {
+    $h = @{}
+    foreach ($line in @($state.shaders)) { $p = ([string] $line).Split('|'); if ($p.Count -eq 2) { $h[$p[0]] = $p[1] } }
+    return $h
+}
+function Forget-ShaderCache {
+    Remove-Item (Join-Path $env:APPDATA "Tropico 4\ShaderCache\shaders.*.hpk"), (Join-Path $env:APPDATA "Tropico 4\ShaderCache\shaders.*.hpk.keep") -Force -ErrorAction SilentlyContinue
+}
+function Set-Shaders([string] $gameDir, [string] $home4, $state, [bool] $on) {
+    $cache = Join-Path $gameDir "Packs\ShaderCache.hpk"
+    $aside = $cache + ".aside"
+    $made = Get-Shaded $state
+    $temp = Join-Path $home4 "shading"
+    try {
+        $rels = @(& $Shader -Game $gameDir -List)
+        # another mod's shaders (without this mod's mark in them) are never overwritten and never deleted
+        $others = @($rels | Where-Object { $f = Join-Path $gameDir $_; (Test-Path -LiteralPath $f) -and -not [IO.File]::ReadAllText($f).Contains($ShaderMark) })
+        if ($on) {
+            # (not a failure of the run: the other parts go in)
+            if ($others.Count -gt 0) { return ("night     " + (L "NOT ADDED: another mod's files are in the way, and Setup leaves them alone: {0}" ($others -join ", "))) }
+            $files = @(& $Shader -Game $gameDir -Out $temp)     # (all of them, or none: it stops if the game's are not known)
+            [void] [IO.Directory]::CreateDirectory((Join-Path $gameDir "Shaders\HR"))
+            $lines = @()
+            $changed = $false
+            foreach ($rel in $files) {
+                $src = Join-Path $temp $rel
+                $dst = Join-Path $gameDir $rel
+                $lines += ($rel + "|" + (Hash-Of $src))
+                if (Test-Path -LiteralPath $dst) {
+                    if ((Hash-Of $dst) -eq (Hash-Of $src)) { continue }
+                    if ($made[$rel] -eq (Hash-Of $dst)) { Remove-Item -LiteralPath $dst -Force }     # (an earlier one of this mod's)
+                }
+                [void] (Put-File $gameDir $home4 $src $dst)
+                $changed = $true
+            }
+            if (Test-Path -LiteralPath $cache) {
+                # (both there: a repair of the game brought its ready-made shaders back. The newer ones are the ones to keep.)
+                if (Test-Path -LiteralPath $aside) {
+                    if ((Hash-Of $aside) -eq (Hash-Of $cache)) { Remove-Item -LiteralPath $aside -Force }
+                    else { Move-Item -LiteralPath $aside -Destination ($aside + ".old") -Force }
+                }
+                Move-Item -LiteralPath $cache -Destination $aside
+                $changed = $true
+            }
+            if ($changed) { Forget-ShaderCache }
+            $state.shaders = @($lines)
+            return ("night     " + (L "on (shaders made from this game's own: {0})" $files.Count))
+        }
+        $n = 0
+        foreach ($rel in $rels) {
+            $f = Join-Path $gameDir $rel
+            if (-not (Test-Path -LiteralPath $f) -or $others -contains $rel) { continue }
+            if ($made[$rel] -ne (Hash-Of $f)) { Keep-Aside $gameDir $home4 $f }
+            Remove-Item -LiteralPath $f -Force
+            $n++
+        }
+        foreach ($d in "Shaders\HR", "Shaders") {
+            $full = Join-Path $gameDir $d
+            if ((Test-Path -LiteralPath $full -PathType Container) -and -not (Get-ChildItem -LiteralPath $full -Force | Select-Object -First 1)) { Remove-Item -LiteralPath $full }
+        }
+        if ($others.Count -eq 0) {
+            # (back whenever it is still set aside, also when the shader files were deleted by hand and the note of them is lost)
+            $back = (Test-Path -LiteralPath $aside) -and -not (Test-Path -LiteralPath $cache)
+            if ($back) { Move-Item -LiteralPath $aside -Destination $cache }
+            if ($back -or $n -gt 0 -or $made.Count -gt 0) { Forget-ShaderCache }
+        }
+        $state.shaders = @()
+        return ("night     " + (L "off (files removed: {0})" $n))
+    }
+    # (not counted as a failed run: a game whose shaders are not the known ones goes without this, and has everything else)
+    catch { return ("night     " + (L "NOT CHANGED: {0}" $_.Exception.GetBaseException().Message)) }
+    finally { Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
 # ---- updates ----
@@ -841,6 +922,14 @@ function Write-Record([string] $gameDir, [string] $home4, $layout, $allPlaces, $
     if ($painted.Count -eq 0) { $t += "  " + (L "none") }
     foreach ($f in @($painted | Sort-Object)) { $t += "  " + $f }
     $t += ""
+    $t += (L "NIGHT SHADERS (made from your game's own; they go out with the graphics part)")
+    $shaded = @((Get-Shaded $state).Keys)
+    if ($shaded.Count -eq 0) { $t += "  " + (L "none") }
+    else {
+        foreach ($f in @($shaded | Sort-Object)) { $t += "  " + $f }
+        $t += "  " + (L "Packs\ShaderCache.hpk, the game's ready-made shaders, is renamed to ShaderCache.hpk.aside, so that the game builds its shaders from these. It is renamed back when they are taken out.")
+    }
+    $t += ""
     $t += (L "THE GAME PROGRAM, Tropico4.exe")
     $t += "  " + (L "State now: {0} (SHA-256 {1})" $es.State (Hash-Of $exe))
     if ($es.State -eq "original") { $t += "  " + (L "It is as the game's installer left it, as far as this tool can tell.") }
@@ -884,7 +973,8 @@ function Write-Record([string] $gameDir, [string] $home4, $layout, $allPlaces, $
     $t += "    2. " + (L "Delete the script files listed above. Folders in the second list can go too once they are empty.")
     $t += "    3. " + (L "If the exe is changed: copy megamod\backup\Tropico4.exe.original over Tropico4.exe in the game folder. (GOG Galaxy's ""Verify / Repair"" and Steam's ""Verify integrity of game files"" also bring the original exe back.)")
     $t += "    4. " + (L "If faultrep.dll was added (see above): delete it and exe-patch.log from the game folder.")
-    $t += "    5. " + (L "Delete this megamod folder, and the folder of the same name in %APPDATA%\Tropico 4 if it is there.")
+    $t += "    5. " + (L "If there are night shaders (see above): delete those files, and rename Packs\ShaderCache.hpk.aside back to ShaderCache.hpk.")
+    $t += "    6. " + (L "Delete this megamod folder, and the folder of the same name in %APPDATA%\Tropico 4 if it is there.")
     $t += "  " + (L "If Detail was set to Max, or Visibility Distance or Shadows to Extreme or Maximum, choose a level again in Options > Visuals afterwards: the game does not know those names without the mod.")
     $script:Words = $screen
     $t = @($t | ForEach-Object { Right-To-Left $_ })
@@ -924,7 +1014,7 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
             New-Item -ItemType Directory -Force -Path (Join-Path $home4 "language") | Out-Null
             Get-ChildItem -LiteralPath $texts -Filter "*.lua" -File | ForEach-Object { [void] (Put-File $gameDir $home4 $_.FullName (Join-Path (Join-Path $home4 "language") $_.Name)) }
         }
-        foreach ($f in "setup.ps1", "patch-exe.ps1", "paint.ps1", "faultrep.dll") { Copy-Item -LiteralPath (Join-Path $PSScriptRoot $f) -Destination (Join-Path (Join-Path $home4 "scripts") $f) -Force }
+        foreach ($f in "setup.ps1", "patch-exe.ps1", "paint.ps1", "night-shaders.ps1", "faultrep.dll") { Copy-Item -LiteralPath (Join-Path $PSScriptRoot $f) -Destination (Join-Path (Join-Path $home4 "scripts") $f) -Force }
         $words = Join-Path $PSScriptRoot "lang"
         if (Test-Path -LiteralPath $words -PathType Container) { Get-ChildItem -LiteralPath $words -Filter "*.txt" -File | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $home4 "scripts\lang") -Force } }
         foreach ($part in $LuaParts) {
@@ -996,6 +1086,7 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
     Remove-EmptyFolders $gameDir $allPlaces
 
     $log += Set-Paint $gameDir $home4 $state ([bool] $want["paint"])
+    $log += Set-Shaders $gameDir $home4 $state ([bool] $want["graphics"])
 
     # 3. the game program
     $es = Exe-State $exe $backupDir
@@ -1045,7 +1136,7 @@ function Invoke-Changes([string] $gameDir, [string] $home4, $layout, $state, $wa
     $state.folders = @($made | Where-Object { Test-Path -LiteralPath (Join-Path $gameDir $_) })
     if (-not $state.first) { $state.first = (Get-Date -Format "yyyy-MM-dd HH:mm") }
     New-Item -ItemType Directory -Force -Path $home4 | Out-Null
-    $json = [pscustomobject]@{ version = $state.version; first = $state.first; places = @($state.places); folders = @($state.folders); paint = @($state.paint); dll = $state.dll; nospare = [bool] $state.nospare } | ConvertTo-Json
+    $json = [pscustomobject]@{ version = $state.version; first = $state.first; places = @($state.places); folders = @($state.folders); paint = @($state.paint); shaders = @($state.shaders); dll = $state.dll; nospare = [bool] $state.nospare } | ConvertTo-Json
     [IO.File]::WriteAllText((Join-Path $home4 "setup-state.json"), $json, (New-Object Text.ASCIIEncoding))
     Write-Record $gameDir $home4 $layout $allPlaces $state $action
     if ($script:Kept.Count -gt 0) {
@@ -1065,6 +1156,7 @@ if ($Music) {
 }
 if (-not (Test-Path -LiteralPath $Patcher)) { Stop-Setup (L "A file of this package is missing: {0}" $Patcher) }
 if (-not (Test-Path -LiteralPath $Painter)) { Stop-Setup (L "A file of this package is missing: {0}" $Painter) }
+if (-not (Test-Path -LiteralPath $Shader)) { Stop-Setup (L "A file of this package is missing: {0}" $Shader) }
 if (-not (Test-Path -LiteralPath $Dll)) { Stop-Setup ((L "A file of this package is missing: {0}" $Dll) + "`r`n " + (L "(A virus scanner may have taken it away.)")) }
 foreach ($part in $LuaParts) {
     foreach ($file in (Files-Of $part)) {
